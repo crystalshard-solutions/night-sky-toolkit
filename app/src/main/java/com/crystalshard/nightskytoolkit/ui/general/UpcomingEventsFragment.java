@@ -6,13 +6,11 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.UpcomingAdapter;
@@ -20,7 +18,7 @@ import com.crystalshard.nightskytoolkit.contentprovider.CometsContentProvider;
 import com.crystalshard.nightskytoolkit.data.CometSearchResult;
 import com.crystalshard.nightskytoolkit.data.UpcomingEventResult;
 import com.crystalshard.nightskytoolkit.database.CometsTable;
-import com.crystalshard.nightskytoolkit.databinding.FragmentUpcommingEventsBinding;
+import com.crystalshard.nightskytoolkit.databinding.FragmentUpcomingEventsBinding;
 import com.crystalshard.tables.DateTime;
 import com.crystalshard.tables.EclipseData;
 import com.crystalshard.tables.Eclipses;
@@ -43,16 +41,16 @@ import java.util.Comparator;
 import java.util.GregorianCalendar;
 import java.util.List;
 
-public class UpcommingEventsFragment extends Fragment {
+public class UpcomingEventsFragment extends Fragment {
 
-    private FragmentUpcommingEventsBinding binding;
+    private FragmentUpcomingEventsBinding binding;
     private double DOUBLE_NULL = -99999.0d;
     PlanetConstants planetConstants = new PlanetConstants();
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
 
-        binding = FragmentUpcommingEventsBinding.inflate(inflater, container, false);
+        binding = FragmentUpcomingEventsBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
 

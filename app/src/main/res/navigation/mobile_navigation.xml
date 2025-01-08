@@ -12,13 +12,13 @@
         tools:layout="@layout/fragment_general">
         <action
             android:id="@+id/action_nav_general_to_nav_upcomming_events"
-            app:destination="@id/nav_upcomming_events" />
+            app:destination="@id/nav_upcoming_events" />
     </fragment>
 
     <fragment
-        android:id="@+id/nav_upcomming_events"
-        android:name="com.crystalshard.nightskytoolkit.ui.general.UpcommingEventsFragment"
-        android:label="@string/submenu_upcomming_events"
+        android:id="@+id/nav_upcoming_events"
+        android:name="com.crystalshard.nightskytoolkit.ui.general.UpcomingEventsFragment"
+        android:label="@string/submenu_upcoming_events"
         tools:layout="@layout/fragment_general" />
 
     <fragment

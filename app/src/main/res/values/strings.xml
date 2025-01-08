@@ -1,27 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     // Menus
-    <string name="app_name">Night Sky Toolkit</string>
-    <string name="title_activity_main">MainActivity</string>
-    <string name="navigation_drawer_open">Open navigation drawer</string>
-    <string name="navigation_drawer_close">Close navigation drawer</string>
-    <string name="nav_header_subtitle">Crystalshard Developer</string>
-    <string name="nav_header_desc">Navigation header</string>
     <string name="action_settings">Settings</string>
-    <string name="menu_general">General</string>
-    <string name="submenu_upcomming_events">Upcomming Events</string>
-    <string name="menu_earth_and_moon">Earth and Moon</string>
-    <string name="menu_solar_system">Solar System</string>
-    <string name="menu_stars">Stars</string>
-    <string name="menu_deep_sky">Deep Sky</string>
-    <string name="menu_coordinates">Coordinates</string>
-    <string name="menu_telescope">Telescope</string>
+    <string name="app_name">Night Sky Toolkit</string>
     <string name="menu_astrophotography">Astrophotography</string>
+    <string name="menu_coordinates">Coordinates</string>
+    <string name="menu_deep_sky">Deep Sky</string>
+    <string name="menu_earth_and_moon">Earth and Moon</string>
+    <string name="menu_general">General</string>
     <string name="menu_observation_log">Observation Log</string>
     <string name="menu_references">References</string>
+    <string name="menu_solar_system">Solar System</string>
+    <string name="menu_stars">Stars</string>
+    <string name="menu_telescope">Telescope</string>
+    <string name="nav_header_desc">Navigation header</string>
+    <string name="nav_header_subtitle">Crystalshard Developers</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="no_upcoming_events">No upcoming events</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="submenu_astronomical_time">Astronomical Time</string>
+    <string name="submenu_compass">Compass</string>
+    <string name="submenu_planisphere">Planisphere</string>
+    <string name="submenu_polar_finder">Polar Finder</string>
+    <string name="submenu_upcoming_events">Upcoming Events</string>
+    <string name="visual_limiting_magnitude">Visual Limiting Magnitude</string>
+    <string name="submenu_whats_up_now">What\'s Up Now</string>
+    <string name="submenu_whats_up_tonight">What\'s Up Tonight</string>
+    <string name="title_activity_main">MainActivity</string>
 
     // Planets
     <string name="mercury">Mercury</string>
