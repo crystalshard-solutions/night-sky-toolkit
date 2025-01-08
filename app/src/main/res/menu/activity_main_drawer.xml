@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:showIn="navigation_view">
+
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_general"
+            android:icon="@drawable/ic_menu_camera"
+            android:title="@string/menu_general" />
+        <item
+            android:id="@+id/nav_earth_and_moon"
+            android:icon="@drawable/ic_menu_gallery"
+            android:title="@string/menu_earth_and_moon" />
+        <item
+            android:id="@+id/nav_solar_system"
+            android:icon="@drawable/ic_menu_slideshow"
+            android:title="@string/menu_solar_system" />
+        <item
+            android:id="@+id/nav_stars"
+            android:icon="@drawable/ic_menu_camera"
+            android:title="@string/menu_stars" />
+        <item
+            android:id="@+id/nav_deep_sky"
+            android:icon="@drawable/ic_menu_gallery"
+            android:title="@string/menu_deep_sky" />
+        <item
+            android:id="@+id/nav_coordinates"
+            android:icon="@drawable/ic_menu_slideshow"
+            android:title="@string/menu_coordinates" />
+        <item
+            android:id="@+id/nav_telescope"
+            android:icon="@drawable/ic_menu_camera"
+            android:title="@string/menu_telescope" />
+        <item
+            android:id="@+id/nav_astrophotography"
+            android:icon="@drawable/ic_menu_gallery"
+            android:title="@string/menu_astrophotography" />
+        <item
+            android:id="@+id/nav_observation_log"
+            android:icon="@drawable/ic_menu_slideshow"
+            android:title="@string/menu_observation_log" />
+        <item
+            android:id="@+id/nav_references"
+            android:icon="@drawable/ic_menu_slideshow"
+            android:title="@string/menu_references" />
+    </group>
+</menu>

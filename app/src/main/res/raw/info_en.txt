@@ -1,0 +1,5 @@
+<h3>Night Sky Toolkit</h3>
+
+Version 1.0<br>
+Copyright 2025<br>
+Bruno Almeida<br>

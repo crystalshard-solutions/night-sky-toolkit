@@ -1,0 +1,110 @@
+M1,Crab nebula,5.575,22.0016,7200,6'x4',8.4,Planetary Nebula
+M2,,21.5583,-0.8166,52000,8.2',6.3,Globular Cluster
+M3,,13.7033,28.3833,45000,19',6.4,Globular Cluster
+M4,,16.3933,-26.5333,7000,14',6.4,Globular Cluster
+M5,,15.31,2.0083,27000,12.7',6.2,Globular Cluster
+M6,Butterfly Cluster,17.6683,-32.2166,1850,25',5.3,Open Cluster
+M7,Ptolomey's Cluster,17.8983,-34.8166,1230,60',3.2,Open Cluster
+M8,Lagoon Nebula,18.0633,-24.3833,2500,60'x35',6,Diffuse Nebula
+M9,,17.32,-18.5166,26000,6',7.3,Globular Cluster
+M10,,16.9516,-4.01,16000,8.2',6.7,Globular Cluster
+M11,Wild Duck Cluster,18.8516,-6.2666,5670,10',6.3,Open Cluster
+M12,,16.7867,-1.95,19000,9.3',6.6,Globular Cluster
+M13,,16.695,36.4667,22000,10',5.7,Globular Cluster
+M14,,17.6267,-3.25,23000,3',7.7,Globular Cluster
+M15,,21.5,12.1667,49000,7.4',6,Globular Cluster
+M16,Eagle Nebula,18.3133,-13.7833,4600,35'x28',6.4,Diffuse Nebula
+M17,Omega Nebula,18.3467,-16.1833,3300,46'x37',7,Diffuse Nebula
+M18,,18.3317,-17.1333,4900,9',7.5,Open Cluster
+M19,,17.0433,-26.2667,22000,4.3',6.6,Globular Cluster
+M20,Trifid Nebula,18.0433,-23.0333,2200,29'x27',9,Diffuse Nebula
+M21,,18.0767,-22.5,2960,10',6.5,Open Cluster
+M22,,18.6067,-23.9,10000,17.3',5.9,Globular Cluster
+M23,,17.9467,-19.0167,4490,25',6.9,Open Cluster
+M24,,18.2817,-18.4833,16000,90',4.6,Star Cloud
+M25,,18.5267,-19.25,1790,40',6.5,Open Cluster
+M26,,18.7533,-9.4,4900,9',9.3,Open Cluster
+M27,Dumbbell Nebula,19.9933,22.7167,970,8'x4',7.6,Planetary Nebula
+M28,,18.4083,-24.8667,15000,4.7',7.3,Globular Cluster
+M29,,20.3983,38.5333,3100,12',7.1,Open Cluster
+M30,,21.6733,-23.1833,41000,5.7',8.4,Globular Cluster
+M31,Andromeda Galaxy,0.7117,41.2667,2.3M,109'x62',4.8,Galaxy
+M32,,0.7117,40.8667,2.3M,8.7'x6.5',8.7,Galaxy
+M33,Triangulum Galaxy,1.565,30.65,2.6M,70.8'x41.7',6.7,Galaxy
+M34,,2.7,42.7833,1400,18',5.5,Open Cluster
+M35,,6.1483,24.3333,2570,40',5.3,Open Cluster
+M36,,5.6017,34.1333,3780,12',6.3,Open Cluster
+M37,,5.8733,32.55,4720,20',6.2,Open Cluster
+M38,,5.4783,35.8333,3580,20',7.4,Open Cluster
+M39,,21.5367,48.4333,810,30',5.2,Open Cluster
+M40,,12.3733,58.0833, , ,9.0,Double Star
+M41,,6.7833,-20.7333,2470,30',5,Open Cluster
+M42,Orion Nebula,5.59,-5.45,1300,66'x60',4,Diffuse Nebula
+M43,De Mairan's Nebula,5.5933,-5.2667,1300,20'x15',9,Diffuse Nebula
+M44,,8.6683,19.9833,520,95',3.7,Open Cluster
+M45,Pleiades,3.7833,24.1167,410,100',1.4,Open Cluster
+M46,,7.6967,-14.8167,5930,24',6,Open Cluster
+M47,,7.61,-14.5,3740,25',4.5,Open Cluster
+M48,,8.23,-5.8,3090,30',5.3,Open Cluster
+M49,,12.4967,8,41M,2.8'x1.8',8.6,Galaxy
+M50,,7.0533,-8.3333,2600,16',6.9,Open Cluster
+M51,Whirlpool Galaxy,13.4983,47.2,25.1M,11.2'x6.9',8.1,Galaxy
+M52,,23.4033,61.5833,3810,12',7.3,Open Cluster
+M53,,13.215,18.1667,65000,10',7.6,Globular Cluster
+M54,,18.9183,-30.4833,49000,2.1',7.3,Globular Cluster
+M55,,19.6667,-30.9667,19000,10',7.6,Globular Cluster
+M56,,19.2767,30.1833,34000,5',8.2,Globular Cluster
+M57,Ring nebula,18.8933,33.0333,2150,1.2'x1',9.3,Planetary Nebula
+M58,,12.6283,11.8167,41M,4.4'x3.5',9.2,Galaxy
+M59,,12.7,11.65,41M,2.7'x1.6',9.6,Galaxy
+M60,,12.7283,11.55,41M,2'x1.8',8.9,Galaxy
+M61,,12.365,4.4667,41M,5.6'x5.3',10.1,Galaxy
+M62,,17.02,-30.1167,22000,4.3',6.6,Globular Cluster
+M63,Sunflower Galaxy,13.2633,42.0333,23.8M,12.6'x7.2',9.5,Galaxy
+M64,Blackeye Galaxy,12.945,21.6833,13.4M,10'x5.4',8.8,Galaxy
+M65,,11.315,13.0833,27M,7.8'x1.5',9.3,Galaxy
+M66,,11.3367,12.9833,27M,9.1'x4.2',8.4,Galaxy
+M67,,8.84,11.8167,2700,15',6.1,Open Cluster
+M68,,12.6583,-26.75,37000,2.9',8.2,Globular Cluster
+M69,,18.5733,-32.35,23000,2.8',8.9,Globular Cluster
+M70,,18.72,-32.3,65000,2.5',9.6,Globular Cluster
+M71,,19.8967,18.7833,18000,6.1',9,Globular Cluster
+M72,,20.8917,-12.5333,60000,2',9.8,Globular Cluster
+M73,,20.9817,-12.6333,,2.8',9,Open Cluster
+M74,,1.6117,15.7833,31.6M,10.5'x9.5',10.2,Galaxy
+M75,,20.1017,-21.9167,79000,1.9',8,Globular Cluster
+M76,Little Dumbbell Nebula,1.7067,51.5667,8180,2.5'x1.5',12.2,Planetary Nebula
+M77,,2.7117,0.0167,46.9M,7.1'x6.0',8.9,Galaxy
+M78,,5.7783,0.05,1600,8'x6',8.3,Diffuse Nebula
+M79,,5.4083,-24.55,43000,3.2',7.9,Globular Cluster
+M80,,16.2833,-22.9833,36000,3.3',7.7,Globular Cluster
+M81,Bode's Galaxy,9.9267,69.0667,17.9M,26.9'x14.1',7.9,Galaxy
+M82,Cigar Galaxy,9.93,69.6833,17.9M,11.2'x4.3',8.8,Galaxy
+M83,Southern Pinwheel Galaxy,13.6166,-29.8666,15.3M,12.9'x11.5',8.2,Galaxy
+M84,,12.4183,12.8833,41M,6.4'x5.6',10,Galaxy
+M85,,12.4233,18.1833,54.8M,7.1'x5.5',10,Galaxy
+M86,,12.4366,12.95,54.8M,8.9'x5.8',9.8,Galaxy
+M87,Virgo A,12.5133,12.4,54.8M,8.3'x6.6',9.6,Galaxy
+M88,,12.5333,14.4166,41M,6.9'x3.7',10.7,Galaxy
+M89,,12.595,12.55,41M,5.1'x4.7',10.5,Galaxy
+M90,,12.6133,13.1666,41M,9.6'x4.4',10.3,Galaxy
+M91,,12.59,14.5,41M,5.4'x4.3',11.1,Galaxy
+M92,,17.285,43.0133,36000,8.3',6.1,Globular Cluster
+M93,,7.7433,-23.8666,3580,25',6,Open Cluster
+M94,,12.8483,41.0116,14M,11.2'x9.1',9,Galaxy
+M95,,10.7333,11.7,29M,7.4'x5.0',10.7,Galaxy
+M96,,10.78,11.8166,29M,7.5'x5.2',9.9,Galaxy
+M97,Owl Nebula,11.2466,55.0016,7460,3.2'x3.2',12,Planetary Nebula
+M98,,12.23,14.9,36M,8.4'x1.9',10.7,Galaxy
+M99,,12.3133,14.4166,41M,4.6'x3.9',10.1,Galaxy
+M100,,12.3816,15.8166,41M,5.3'x4.5',10.6,Galaxy
+M101,Pinwheel Galaxy,14.005,54.35,22.5M,28.8'x26.9',8.3,Galaxy
+M102,Spindle Galaxy,15.01,55.75,32M,2.8'x1',10.8,Galaxy
+M103,,1.55,60.7,3740,5',7.4,Open Cluster
+M104,Sombrero Galaxy,12.6666,-11.6166,65.2M,8.7'x3.5',8.7,Galaxy
+M105,,10.7966,12.5833,29M,5.3'x4.7',10.1,Galaxy
+M106,,12.3166,47.3,21M,19.5'x7',8.6,Galaxy
+M107,,16.5416,-13.005,56000,2.2',9.2,Globular Cluster
+M108,,11.1916,55.6666,23M,8.7'x2.3',10.7,Galaxy
+M109,,11.96,53.3833,41M,6.2'x3.5',10.8,Galaxy
+M110,,0.6733,41.6833,2.1M,10'x4.5',9.4,Galaxy

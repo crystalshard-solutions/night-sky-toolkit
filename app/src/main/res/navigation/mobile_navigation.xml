@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/nav_general">
+
+    <fragment
+        android:id="@+id/nav_general"
+        android:name="com.crystalshard.nightskytoolkit.ui.general.GeneralFragment"
+        android:label="@string/menu_general"
+        tools:layout="@layout/fragment_general">
+        <action
+            android:id="@+id/action_nav_general_to_nav_upcomming_events"
+            app:destination="@id/nav_upcomming_events" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_upcomming_events"
+        android:name="com.crystalshard.nightskytoolkit.ui.general.UpcommingEventsFragment"
+        android:label="@string/submenu_upcomming_events"
+        tools:layout="@layout/fragment_general" />
+
+    <fragment
+        android:id="@+id/nav_earth_and_moon"
+        android:name="com.crystalshard.nightskytoolkit.ui.earth_and_moon.EarthandMoonFragment"
+        android:label="@string/menu_earth_and_moon"
+        tools:layout="@layout/fragment_earth_and_moon" />
+
+    <fragment
+        android:id="@+id/nav_solar_system"
+        android:name="com.crystalshard.nightskytoolkit.ui.solar_system.SolarSystemFragment"
+        android:label="@string/menu_solar_system"
+        tools:layout="@layout/fragment_solar_system" />
+</navigation>
