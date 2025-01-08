@@ -14,17 +14,17 @@ import java.util.Arrays;
 import java.util.HashSet;
 
 public class CometsContentProvider extends ContentProvider {
-    public static final Uri ALL_URI = Uri.parse("content://com.smeunier.contentprovider.comets/comets/all");
-    private static final String AUTHORITY = "com.smeunier.contentprovider.comets";
+    public static final Uri ALL_URI = Uri.parse("content://com.crystalshard.contentprovider.comets/comets/all");
+    private static final String AUTHORITY = "com.crystalshard.contentprovider.comets";
     private static final String BASE_PATH = "comets";
     private static final int COMETOBJECTS = 10;
     private static final int COMETOBJECTSALL = 20;
     private static final int COMETOBJECT_ID = 30;
     public static final String CONTENT_ITEM_TYPE = "vnd.android.cursor.item/comets";
     public static final String CONTENT_TYPE = "vnd.android.cursor.dir/comets";
-    public static final Uri CONTENT_URI = Uri.parse("content://com.smeunier.contentprovider.comets/comets");
-    public static final Uri FETCH_URI = Uri.parse("content://com.smeunier.contentprovider.comets/comets/fetch/");
-    public static final Uri SEARCH_URI = Uri.parse("content://com.smeunier.contentprovider.comets/comets/search/");
+    public static final Uri CONTENT_URI = Uri.parse("content://com.crystalshard.contentprovider.comets/comets");
+    public static final Uri FETCH_URI = Uri.parse("content://com.crystalshard.contentprovider.comets/comets/fetch/");
+    public static final Uri SEARCH_URI = Uri.parse("content://com.crystalshard.contentprovider.comets/comets/search/");
     private static final UriMatcher sURIMatcher = new UriMatcher(-1);
     private CometsDatabaseHelper database;
 

@@ -174,7 +174,7 @@ public class CometsDatabaseHelper extends SQLiteOpenHelper {
             r3 = r4
             goto L_0x0035
         */
-        throw new UnsupportedOperationException("Method not decompiled: com.smeunier.nightskytools.database.CometsDatabaseHelper.copyDatabase(android.content.Context):void");
+        throw new UnsupportedOperationException("Method not decompiled: com.crystalshard.nightskytoolkit.database.CometsDatabaseHelper.copyDatabase(android.content.Context):void");
     }
 
     private void setDatabaseVersion() {
