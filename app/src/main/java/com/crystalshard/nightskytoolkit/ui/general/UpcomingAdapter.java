@@ -1,4 +1,4 @@
-package com.crystalshard.nightskytoolkit;
+package com.crystalshard.nightskytoolkit.ui.general;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,6 +8,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.data.UpcomingEventResult;
 
 import java.text.SimpleDateFormat;

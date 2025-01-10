@@ -8,9 +8,10 @@
     tools:context=".ui.general.GeneralFragment"
     android:background="@color/black">
 
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
         <TextView
             android:id="@+id/upcoming_events"
@@ -21,27 +22,30 @@
             android:gravity="start|center_vertical"
             android:textSize="30sp"
             android:text="@string/submenu_upcoming_events"
-            android:textColor="@color/black"
-            android:background="@color/grey"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toTopOf="@id/whats_up_now"/>
+            android:textColor="@color/white"/>
 
         <TextView
-        android:id="@+id/whats_up_now"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginVertical="10dp"
-        android:paddingHorizontal="20dp"
-        android:gravity="start|center_vertical"
-        android:textSize="30sp"
-        android:text="@string/submenu_whats_up_now"
-        android:textColor="@color/black"
-        android:background="@color/grey"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/upcoming_events"/>
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:layout_marginHorizontal="10dp"
+            android:background="@color/grey"/>
+
+        <TextView
+            android:id="@+id/whats_up_now"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginVertical="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="30sp"
+            android:text="@string/submenu_whats_up_now"
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:layout_marginHorizontal="10dp"
+            android:background="@color/grey"/>
 
         <TextView
             android:id="@+id/whats_up_tonight"
@@ -52,11 +56,13 @@
             android:gravity="start|center_vertical"
             android:textSize="30sp"
             android:text="@string/submenu_whats_up_tonight"
-            android:textColor="@color/black"
-            android:background="@color/grey"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/whats_up_now"/>
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:layout_marginHorizontal="10dp"
+            android:background="@color/grey"/>
 
         <TextView
             android:id="@+id/astronomical_time"
@@ -67,11 +73,13 @@
             android:gravity="start|center_vertical"
             android:textSize="30sp"
             android:text="@string/submenu_astronomical_time"
-            android:textColor="@color/black"
-            android:background="@color/grey"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/whats_up_tonight"/>
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:layout_marginHorizontal="10dp"
+            android:background="@color/grey"/>
 
         <TextView
             android:id="@+id/compass"
@@ -82,11 +90,13 @@
             android:gravity="start|center_vertical"
             android:textSize="30sp"
             android:text="@string/submenu_compass"
-            android:textColor="@color/black"
-            android:background="@color/grey"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/astronomical_time"/>
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:layout_marginHorizontal="10dp"
+            android:background="@color/grey"/>
 
         <TextView
             android:id="@+id/planisphere"
@@ -97,11 +107,13 @@
             android:gravity="start|center_vertical"
             android:textSize="30sp"
             android:text="@string/submenu_planisphere"
-            android:textColor="@color/black"
-            android:background="@color/grey"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/compass"/>
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:layout_marginHorizontal="10dp"
+            android:background="@color/grey"/>
 
         <TextView
             android:id="@+id/polar_finder"
@@ -112,11 +124,13 @@
             android:gravity="start|center_vertical"
             android:textSize="30sp"
             android:text="@string/submenu_polar_finder"
-            android:textColor="@color/black"
-            android:background="@color/grey"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/planisphere"/>
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:layout_marginHorizontal="10dp"
+            android:background="@color/grey"/>
 
         <TextView
             android:id="@+id/visual_limiting_magnitude"
@@ -127,13 +141,14 @@
             android:gravity="start|center_vertical"
             android:textSize="30sp"
             android:text="@string/visual_limiting_magnitude"
-            android:textColor="@color/black"
-            android:background="@color/grey"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/polar_finder"/>
+            android:textColor="@color/white"/>
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="2dp"
+            android:layout_marginHorizontal="10dp"
+            android:background="@color/grey"/>
 
+    </LinearLayout>
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
 </ScrollView>

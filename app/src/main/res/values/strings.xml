@@ -28,6 +28,18 @@
     <string name="submenu_whats_up_tonight">What\'s Up Tonight</string>
     <string name="title_activity_main">MainActivity</string>
 
+    // Coordinates
+    <string name="alt">Alt</string>
+    <string name="altitude">Altitude</string>
+    <string name="azi">Azi</string>
+    <string name="azim">Azim</string>
+    <string name="azimuth">Azimuth</string>
+    <string name="mag">Mag</string>
+    <string name="mag_delta">Mag Delta</string>
+
+    // Sun
+    <string name="sun">Sun</string>
+
     // Planets
     <string name="mercury">Mercury</string>
     <string name="venus">Venus</string>
@@ -42,6 +54,7 @@
 
     // Moon
     <string name="moon">Moon</string>
+    <string name="phase">Phase</string>
     <string name="newm">New Moon</string>
     <string name="waxing_crescent">Moon at Waxing Crescent</string>
     <string name="first_quarter">Moon at First Quarter</string>
@@ -79,6 +92,8 @@
     <string name="annular_total">Annular total</string>
     <string name="lunar_eclipse">Lunar eclipse</string>
     <string name="solar_eclipse">Solar eclipse</string>
+    <string name="lunar_eclipse_between">Lunar Eclipse between {0} (UTC) and {1} (UTC)</string>
+    <string name="lunar_eclipse_max">Maximum eclipse occurs at {0} (UTC)</string>
 
     //Meteors and Comets
     <string name="meteor_shower_is_nearing_peak">Meteor shower is nearing peak</string>

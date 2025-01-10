@@ -13,7 +13,6 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.crystalshard.nightskytoolkit.R;
-import com.crystalshard.nightskytoolkit.UpcomingAdapter;
 import com.crystalshard.nightskytoolkit.contentprovider.CometsContentProvider;
 import com.crystalshard.nightskytoolkit.data.CometSearchResult;
 import com.crystalshard.nightskytoolkit.data.UpcomingEventResult;
@@ -64,9 +63,6 @@ public class UpcomingEventsFragment extends Fragment {
         Calendar utcDate = DateTime.getUTCTime(currentDate);
         Calendar endDate = DateTime.getUTCTime(currentDate);
         endDate.add(6, 30);
-
-        System.out.println("Fuso: " + utcDate.getTimeZone().getID());
-        System.out.println("Data: " + utcDate.getTime());
 
         // Conjunção e oposição para cada planeta
         for (int i = 0; i < 8; i++) {
