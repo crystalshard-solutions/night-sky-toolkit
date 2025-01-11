@@ -8,6 +8,8 @@ public class SharedViewModel extends ViewModel {
     private Double latitude;
     private Double longitude;
 
+    private boolean dms;
+
     public Double getLatitude(){
         return latitude;
     }
@@ -16,6 +18,8 @@ public class SharedViewModel extends ViewModel {
         return longitude;
     }
 
+    public boolean getDms() { return dms; }
+
     public void setLatitude(Double lat){
         this.latitude = lat;
     }
@@ -23,5 +27,10 @@ public class SharedViewModel extends ViewModel {
     public void setLongitude(Double lon){
         this.longitude = lon;
     }
+
+    public void setDms(boolean d) { this.dms = d; }
+
+
+
 
 }

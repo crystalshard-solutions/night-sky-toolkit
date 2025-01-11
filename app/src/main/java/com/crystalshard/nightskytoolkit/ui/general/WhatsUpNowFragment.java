@@ -1,6 +1,7 @@
 package com.crystalshard.nightskytoolkit.ui.general;
 
 import android.database.Cursor;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -9,13 +10,16 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.crystalshard.nightskytoolkit.R;
+import com.crystalshard.nightskytoolkit.SharedViewModel;
 import com.crystalshard.nightskytoolkit.contentprovider.MessierContentProvider;
 import com.crystalshard.nightskytoolkit.data.UpcomingEventResult;
 import com.crystalshard.nightskytoolkit.data.WhatsUpResult;
 import com.crystalshard.nightskytoolkit.databinding.FragmentUpcomingEventsBinding;
+import com.crystalshard.nightskytoolkit.databinding.FragmentWhatsUpNowBinding;
 import com.crystalshard.tables.Coordinate;
 import com.crystalshard.tables.DateTime;
 import com.crystalshard.tables.EclipseData;
@@ -27,6 +31,7 @@ import com.crystalshard.tables.PlanetConstants;
 import com.crystalshard.tables.PlanetEnum;
 import com.crystalshard.tables.Planets;
 import com.crystalshard.tables.Sun;
+import com.crystalshard.utils.Utility;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -37,15 +42,18 @@ import java.util.List;
 
 public class WhatsUpNowFragment extends Fragment {
 
-    private FragmentUpcomingEventsBinding binding;
+    private FragmentWhatsUpNowBinding binding;
     private double DOUBLE_NULL = -99999.0d;
     PlanetConstants planetConstants = new PlanetConstants();
+    private SharedViewModel sharedViewModel;
+    Double latitude, longitude;
+    boolean useDMS;
 
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
 
-        binding = FragmentUpcomingEventsBinding.inflate(inflater, container, false);
+        binding = FragmentWhatsUpNowBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
 
@@ -58,26 +66,27 @@ public class WhatsUpNowFragment extends Fragment {
         String moonString;
         GregorianCalendar gregorianCalendar = new GregorianCalendar();
         Calendar utcDate = DateTime.getUTCTime(gregorianCalendar);
+        sharedViewModel = new ViewModelProvider(requireActivity()).get(SharedViewModel.class);
+        latitude = sharedViewModel.getLatitude();
+        longitude = sharedViewModel.getLongitude();
+        useDMS = sharedViewModel.getDms();
 
+        ArrayList<WhatsUpResult> eventList = new ArrayList<>();
 
-
-
-        /*
-        List<WhatsUpResult> eventList = new ArrayList<>();
-        HorizonCoordinate sunHorPos = Coordinate.convertEquToHor(utcDate, this.longitude, this.latitude, Sun.getApparentSunPos(utcDate));
+        HorizonCoordinate sunHorPos = Coordinate.convertEquToHor(utcDate, longitude, latitude, Sun.getApparentSunPos(utcDate));
         if (sunHorPos.altitude > 0.0d) {
-            if (this.useDMS) {
+            if (useDMS) {
                 eventList.add(new WhatsUpResult(getResources().getString(R.string.sun) + "<br/>" + getResources().getString(R.string.alt) + ": " + sunHorPos.getAltitudeDMS().getString(2) + " " + getResources().getString(R.string.azim) + ": " + sunHorPos.getAzimuthDMS().getString(2), "Ephemerides-" + getResources().getString(R.string.sun)));
             } else {
                 eventList.add(new WhatsUpResult(getResources().getString(R.string.sun) + "<br/>" + getResources().getString(R.string.alt) + ": " + Utility.decimalLongFormat.format(sunHorPos.altitude) + "° " + getResources().getString(R.string.azim) + ": " + Utility.decimalLongFormat.format(sunHorPos.azimuth) + "°", "Ephemerides-" + getResources().getString(R.string.sun)));
             }
         }
-        HorizonCoordinate moonHorPos = Coordinate.convertEquToHor(utcDate, this.longitude, this.latitude, Moon.getApparentMoonPos(utcDate));
+        HorizonCoordinate moonHorPos = Coordinate.convertEquToHor(utcDate, longitude, latitude, Moon.getApparentMoonPos(utcDate));
         double moonPhase = Moon.getMoonPhase(utcDate);
         String moonPhaseText = Moon.getMoonStage(getActivity().getApplicationContext(), Moon.getMoonAge(utcDate));
         if (moonHorPos.altitude > 0.0d) {
             String moonString2 = getResources().getString(R.string.moon) + "<br/>" + getResources().getString(R.string.phase) + ": " + Utility.decimalShortFormat.format(100.0d * moonPhase) + "% " + moonPhaseText;
-            if (this.useDMS) {
+            if (useDMS) {
                 moonString = moonString2 + "<br/>" + getResources().getString(R.string.alt) + ": " + moonHorPos.getAltitudeDMS().getString(2) + " " + getResources().getString(R.string.azim) + ": " + moonHorPos.getAzimuthDMS().getString(2);
             } else {
                 moonString = moonString2 + "<br/>" + getResources().getString(R.string.alt) + ": " + Utility.decimalLongFormat.format(moonHorPos.altitude) + "° " + getResources().getString(R.string.azim) + ": " + Utility.decimalLongFormat.format(moonHorPos.azimuth) + "°";
@@ -86,11 +95,11 @@ public class WhatsUpNowFragment extends Fragment {
         }
         for (int i = 0; i < 8; i++) {
             if (i != 2) {
-                HorizonCoordinate planetHorPos = Coordinate.convertEquToHor(utcDate, this.longitude, this.latitude, Planets.getApparentEquPos(utcDate, PlanetEnum.values()[i]));
+                HorizonCoordinate planetHorPos = Coordinate.convertEquToHor(utcDate, longitude, latitude, Planets.getApparentEquPos(utcDate, PlanetEnum.values()[i]));
                 double planetMag = Planets.getMagnitude(utcDate, PlanetEnum.values()[i]);
                 if (planetHorPos.altitude > 0.0d) {
                     String planetString2 = getResources().getString(this.planetConstants.planets[i].name) + "<br/>" + getResources().getString(R.string.mag) + ": " + Utility.decimalShortFormat.format(planetMag);
-                    if (this.useDMS) {
+                    if (useDMS) {
                         planetString = planetString2 + "<br/>" + getResources().getString(R.string.alt) + ": " + planetHorPos.getAltitudeDMS().getString(2) + " " + getResources().getString(R.string.azim) + ": " + planetHorPos.getAzimuthDMS().getString(2);
                     } else {
                         planetString = planetString2 + "<br/>" + getResources().getString(R.string.alt) + ": " + Utility.decimalLongFormat.format(planetHorPos.altitude) + "° " + getResources().getString(R.string.azim) + ": " + Utility.decimalLongFormat.format(planetHorPos.azimuth) + "°";
@@ -105,10 +114,12 @@ public class WhatsUpNowFragment extends Fragment {
                 eventList.add(new WhatsUpResult(getResources().getString(R.string.lunar_eclipse_between).replace("{0}", Utility.timeFormat.format(eclipses.get(i2).firstContactPenumbra.getTime())).replace("{1}", Utility.timeFormat.format(eclipses.get(i2).lastContactPenumbra.getTime())) + "<br/>" + getResources().getString(R.string.lunar_eclipse_max).replace("{0}", Utility.timeFormat.format(eclipses.get(i2).maximumEclipse.getTime())), "Eclipse"));
             }
         }
-        Cursor cursor = getActivity().getContentResolver().query(MessierContentProvider.ALL_URI, new String[]{"id", "name", "otherdesignations", "type", "mag", "ra", "decl"}, (String) null, (String[]) null, (String) null);
+        Uri uri = MessierContentProvider.ALL_URI;
+        String[] projection = {"id", "name", "otherdesignations", "type", "mag", "ra", "decl"};
+        Cursor cursor = requireActivity().getContentResolver().query(uri, projection, null, null, null);
         if (cursor != null && cursor.moveToFirst()) {
             do {
-                HorizonCoordinate messierHorPos = Coordinate.convertEquToHor(utcDate, this.longitude, this.latitude, new EquatorialCoordinate(cursor.isNull(cursor.getColumnIndexOrThrow("ra")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("ra")), cursor.isNull(cursor.getColumnIndexOrThrow("decl")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("decl"))));
+                HorizonCoordinate messierHorPos = Coordinate.convertEquToHor(utcDate, longitude, latitude, new EquatorialCoordinate(cursor.isNull(cursor.getColumnIndexOrThrow("ra")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("ra")), cursor.isNull(cursor.getColumnIndexOrThrow("decl")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("decl"))));
                 if (messierHorPos.altitude > 0.0d) {
                     String name = cursor.getString(cursor.getColumnIndexOrThrow("name"));
                     String id = String.valueOf(cursor.getInt(cursor.getColumnIndexOrThrow("id")));
@@ -121,13 +132,13 @@ public class WhatsUpNowFragment extends Fragment {
                     }
                     String messierString2 = name;
                     if (other != null && other.length() > 0) {
-                        messierString2 = messierString2 + "<br/>" + other.replace("|", ", ");
+                        messierString2 = messierString2 + " (" + other.replace("|", " | ") + ")";
                     }
                     String messierString3 = messierString2 + "<br/>" + type + " ";
                     if (mag != this.DOUBLE_NULL) {
-                        messierString3 = messierString3 + "&nbsp;&nbsp;" + getResources().getString(R.string.mag) + ": " + Utility.decimalShortFormat.format(mag);
+                        messierString3 = messierString3 + " " + getResources().getString(R.string.mag) + ": " + Utility.decimalShortFormat.format(mag);
                     }
-                    if (this.useDMS) {
+                    if (useDMS) {
                         messierString = messierString3 + "<br/>" + getResources().getString(R.string.alt) + ": " + messierHorPos.getAltitudeDMS().getString(2) + " " + getResources().getString(R.string.azim) + ": " + messierHorPos.getAzimuthDMS().getString(2);
                     } else {
                         messierString = messierString3 + "<br/>" + getResources().getString(R.string.alt) + ": " + Utility.decimalLongFormat.format(messierHorPos.altitude) + "° " + getResources().getString(R.string.azim) + ": " + Utility.decimalLongFormat.format(messierHorPos.azimuth) + "°";
@@ -137,17 +148,15 @@ public class WhatsUpNowFragment extends Fragment {
             } while (cursor.moveToNext());
             cursor.close();
         }
-
-
-
-        // Ordenando a lista
-        Collections.sort(arrayList, new ListComparator());
+        eventList.add(new WhatsUpResult(" <br/> <br/> ","Filler"));
 
         // Colocando o resultado no RecycleView
         binding.rv.setLayoutManager(new LinearLayoutManager(getContext()));
-        UpcomingAdapter adapter = new UpcomingAdapter(arrayList);
+        WhatsUpNowAdapter adapter = new WhatsUpNowAdapter(eventList);
         binding.rv.setAdapter(adapter);
-        */
+
+        binding.latlon.setText("Latitude: " + latitude + ", Longitude: " + longitude);
+
 
 
 
@@ -166,23 +175,6 @@ public class WhatsUpNowFragment extends Fragment {
     public void onDestroyView() {
         super.onDestroyView();
         binding = null;
-    }
-
-    private static class ListComparator implements Comparator<UpcomingEventResult> {
-        private ListComparator() {
-        }
-
-        public int compare(UpcomingEventResult event1, UpcomingEventResult event2) {
-            Calendar date1 = event1.date;
-            Calendar date2 = event2.date;
-            if (date1.getTimeInMillis() > date2.getTimeInMillis()) {
-                return 1;
-            }
-            if (date1.getTimeInMillis() == date2.getTimeInMillis()) {
-                return 0;
-            }
-            return -1;
-        }
     }
 
 }

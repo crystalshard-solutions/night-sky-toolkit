@@ -3,6 +3,7 @@ package com.crystalshard.nightskytoolkit.ui.general;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -162,7 +163,7 @@ public class UpcomingEventsFragment extends Fragment {
             arrayList.add(new UpcomingEventResult((Calendar) phaseDate4.clone(), getResources().getString(R.string.last_quarter), "Ephemerides-" + getResources().getString(R.string.moon), false));
         }
 
-        // Chuvas de meteóros
+        // Chuvas de meteoros
         InputStream inputStream = getResources().openRawResource(R.raw.meteorshowers_en);
         BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
         Calendar cal = DateTime.getDatePart(DateTime.getUTCTime(new GregorianCalendar()));
@@ -190,7 +191,17 @@ public class UpcomingEventsFragment extends Fragment {
             inputStream.close();
         } catch (IOException e2) {
         }
-        Cursor cursor = getActivity().getContentResolver().query(Uri.parse(CometsContentProvider.ALL_URI + ""), new String[]{"id", "name", CometsTable.COLUMN_COMETTYPE, "perihelionJD", "perihelionDistance", "perihelionLongitude", "eccentricity", "ascendingNode", "inclination", "period", CometsTable.COLUMN_PERTURBEDEPOCHJD, "absoluteMagnitude", "slopeParameter"}, (String) null, (String[]) null, "name");
+
+        // Cometas
+        String[] projection = {"id", "name", CometsTable.COLUMN_COMETTYPE, "perihelionJD", "perihelionDistance", "perihelionLongitude", "eccentricity", "ascendingNode", "inclination", "period", CometsTable.COLUMN_PERTURBEDEPOCHJD, "absoluteMagnitude", "slopeParameter"};
+        Uri uri = Uri.parse(CometsContentProvider.ALL_URI + "");
+        Cursor cursor = requireActivity().getContentResolver().query(uri, projection, null, null, "name");
+        if(cursor == null){
+            Log.d("cursor", "null");
+        }else{
+            Log.d("cursor", cursor.toString());
+        }
+
         if (cursor != null && cursor.moveToFirst()) {
             do {
                 CometSearchResult comet = new CometSearchResult(String.valueOf(cursor.getInt(cursor.getColumnIndexOrThrow("id"))), cursor.getString(cursor.getColumnIndexOrThrow("name")), cursor.isNull(cursor.getColumnIndexOrThrow("perihelionJD")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("perihelionJD")), cursor.isNull(cursor.getColumnIndexOrThrow("perihelionDistance")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("perihelionDistance")), cursor.isNull(cursor.getColumnIndexOrThrow("perihelionLongitude")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("perihelionLongitude")), cursor.isNull(cursor.getColumnIndexOrThrow("ascendingNode")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("ascendingNode")), cursor.isNull(cursor.getColumnIndexOrThrow("inclination")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("inclination")), cursor.isNull(cursor.getColumnIndexOrThrow("period")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("period")), cursor.isNull(cursor.getColumnIndexOrThrow("absoluteMagnitude")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("absoluteMagnitude")), cursor.isNull(cursor.getColumnIndexOrThrow("slopeParameter")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("slopeParameter")), cursor.isNull(cursor.getColumnIndexOrThrow("eccentricity")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("eccentricity")), cursor.isNull(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERTURBEDEPOCHJD)) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERTURBEDEPOCHJD)), cursor.getString(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_COMETTYPE)));

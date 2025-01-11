@@ -1,21 +1,25 @@
 package com.crystalshard.nightskytoolkit.database;
 
 import android.content.Context;
+import android.content.res.AssetManager;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteException;
 import android.database.sqlite.SQLiteOpenHelper;
-
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 
 public class CometsDatabaseHelper extends SQLiteOpenHelper {
     private static File DATABASE_FILE = null;
     private static final String DATABASE_NAME = "comets.db";
-    private static final String DATABASE_STORED_NAME = "comets.mp3";
+    private static final String DATABASE_STORED_NAME = "comets.db";
     private static final int VERSION = 1;
     private static CometsDatabaseHelper mInstance;
-    private boolean mInvalidDatabaseFile = false;
-    private boolean mIsUpgraded = false;
-    private int mOpenConnections = 0;
+    private boolean mInvalidDatabaseFile;
+    private boolean mIsUpgraded;
+    private int mOpenConnections;
 
     public static synchronized CometsDatabaseHelper getInstance(Context context) {
         CometsDatabaseHelper cometsDatabaseHelper;
@@ -29,12 +33,15 @@ public class CometsDatabaseHelper extends SQLiteOpenHelper {
     }
 
     public CometsDatabaseHelper(Context context) {
-        super(context, DATABASE_NAME, (SQLiteDatabase.CursorFactory) null, 1);
+        super(context, DATABASE_NAME, null, VERSION);
+        this.mInvalidDatabaseFile = false;
+        this.mIsUpgraded = false;
+        this.mOpenConnections = 0;
         SQLiteDatabase db = null;
         try {
-            SQLiteDatabase db2 = getReadableDatabase();
-            if (db2 != null) {
-                db2.close();
+            db = getReadableDatabase();
+            if (db != null) {
+                db.close();
             }
             DATABASE_FILE = context.getDatabasePath(DATABASE_NAME);
             if (this.mInvalidDatabaseFile) {
@@ -43,8 +50,8 @@ public class CometsDatabaseHelper extends SQLiteOpenHelper {
             if (this.mIsUpgraded) {
                 doUpgrade();
             }
-            if (db2 != null && db2.isOpen()) {
-                db2.close();
+            if (db != null && db.isOpen()) {
+                db.close();
             }
         } catch (SQLiteException e) {
             if (db != null && db.isOpen()) {
@@ -58,10 +65,12 @@ public class CometsDatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
+    @Override // android.database.sqlite.SQLiteOpenHelper
     public void onCreate(SQLiteDatabase db) {
         this.mInvalidDatabaseFile = true;
     }
 
+    @Override // android.database.sqlite.SQLiteOpenHelper
     public void onUpgrade(SQLiteDatabase database, int old_version, int new_version) {
         this.mInvalidDatabaseFile = true;
         this.mIsUpgraded = true;
@@ -70,6 +79,7 @@ public class CometsDatabaseHelper extends SQLiteOpenHelper {
     private void doUpgrade() {
     }
 
+    @Override // android.database.sqlite.SQLiteOpenHelper
     public synchronized void onOpen(SQLiteDatabase db) {
         super.onOpen(db);
         this.mOpenConnections++;
@@ -78,6 +88,7 @@ public class CometsDatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
+    @Override // android.database.sqlite.SQLiteOpenHelper, java.lang.AutoCloseable
     public synchronized void close() {
         this.mOpenConnections--;
         if (this.mOpenConnections == 0) {
@@ -85,102 +96,87 @@ public class CometsDatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
-    /* JADX WARNING: Removed duplicated region for block: B:12:0x002d A[SYNTHETIC, Splitter:B:12:0x002d] */
-    /* JADX WARNING: Removed duplicated region for block: B:15:0x0032 A[SYNTHETIC, Splitter:B:15:0x0032] */
-    /* JADX WARNING: Removed duplicated region for block: B:30:0x004d A[SYNTHETIC, Splitter:B:30:0x004d] */
-    /* JADX WARNING: Removed duplicated region for block: B:33:0x0052 A[SYNTHETIC, Splitter:B:33:0x0052] */
-    /* Code decompiled incorrectly, please refer to instructions dump. */
-    private void copyDatabase(Context r9) {
-        /*
-            r8 = this;
-            r7 = 0
-            android.content.res.Resources r6 = r9.getResources()
-            android.content.res.AssetManager r0 = r6.getAssets()
-            r2 = 0
-            r3 = 0
-            java.lang.String r6 = "comets.mp3"
-            java.io.InputStream r2 = r0.open(r6)     // Catch:{ IOException -> 0x0063, all -> 0x004a }
-            java.io.FileOutputStream r4 = new java.io.FileOutputStream     // Catch:{ IOException -> 0x0063, all -> 0x004a }
-            java.io.File r6 = DATABASE_FILE     // Catch:{ IOException -> 0x0063, all -> 0x004a }
-            r4.<init>(r6)     // Catch:{ IOException -> 0x0063, all -> 0x004a }
-            r6 = 1024(0x400, float:1.435E-42)
-            byte[] r1 = new byte[r6]     // Catch:{ IOException -> 0x0029, all -> 0x0060 }
-            r5 = 0
-        L_0x001d:
-            int r5 = r2.read(r1)     // Catch:{ IOException -> 0x0029, all -> 0x0060 }
-            r6 = -1
-            if (r5 == r6) goto L_0x003b
-            r6 = 0
-            r4.write(r1, r6, r5)     // Catch:{ IOException -> 0x0029, all -> 0x0060 }
-            goto L_0x001d
-        L_0x0029:
-            r6 = move-exception
-            r3 = r4
-        L_0x002b:
-            if (r2 == 0) goto L_0x0030
-            r2.close()     // Catch:{ IOException -> 0x0058 }
-        L_0x0030:
-            if (r3 == 0) goto L_0x0035
-            r3.close()     // Catch:{ IOException -> 0x005a }
-        L_0x0035:
-            r8.setDatabaseVersion()
-            r8.mInvalidDatabaseFile = r7
-            return
-        L_0x003b:
-            if (r2 == 0) goto L_0x0040
-            r2.close()     // Catch:{ IOException -> 0x0056 }
-        L_0x0040:
-            if (r4 == 0) goto L_0x0065
-            r4.close()     // Catch:{ IOException -> 0x0047 }
-            r3 = r4
-            goto L_0x0035
-        L_0x0047:
-            r6 = move-exception
-            r3 = r4
-            goto L_0x0035
-        L_0x004a:
-            r6 = move-exception
-        L_0x004b:
-            if (r2 == 0) goto L_0x0050
-            r2.close()     // Catch:{ IOException -> 0x005c }
-        L_0x0050:
-            if (r3 == 0) goto L_0x0055
-            r3.close()     // Catch:{ IOException -> 0x005e }
-        L_0x0055:
-            throw r6
-        L_0x0056:
-            r6 = move-exception
-            goto L_0x0040
-        L_0x0058:
-            r6 = move-exception
-            goto L_0x0030
-        L_0x005a:
-            r6 = move-exception
-            goto L_0x0035
-        L_0x005c:
-            r7 = move-exception
-            goto L_0x0050
-        L_0x005e:
-            r7 = move-exception
-            goto L_0x0055
-        L_0x0060:
-            r6 = move-exception
-            r3 = r4
-            goto L_0x004b
-        L_0x0063:
-            r6 = move-exception
-            goto L_0x002b
-        L_0x0065:
-            r3 = r4
-            goto L_0x0035
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.crystalshard.nightskytoolkit.database.CometsDatabaseHelper.copyDatabase(android.content.Context):void");
+    private void copyDatabase(Context context) {
+        OutputStream out = null;
+        AssetManager assetManager = context.getResources().getAssets();
+        InputStream in = null;
+        OutputStream out2 = null;
+        Throwable th;
+
+        try {
+            in = assetManager.open(DATABASE_STORED_NAME);
+            out = new FileOutputStream(DATABASE_FILE);
+        } catch (IOException e) {
+        } catch (Throwable throwable) {
+            th = throwable;
+        }
+        try {
+            byte[] buffer = new byte[1024];
+            while (true) {
+                assert in != null;
+                int read = in.read(buffer);
+                if (read == -1) {
+                    break;
+                } else {
+                    assert out != null;
+                    out.write(buffer, 0, read);
+                }
+            }
+            if (in != null) {
+                try {
+                    in.close();
+                } catch (IOException e2) {
+                }
+            }
+            if (out != null) {
+                try {
+                    out.close();
+                } catch (IOException e3) {
+                }
+            }
+        } catch (IOException e4) {
+            out2 = out;
+            if (in != null) {
+                try {
+                    in.close();
+                } catch (IOException e5) {
+                }
+            }
+            if (out2 != null) {
+                try {
+                    out2.close();
+                } catch (IOException e6) {
+                }
+            }
+            setDatabaseVersion();
+            this.mInvalidDatabaseFile = false;
+        } catch (Throwable th2) {
+            th = th2;
+            out2 = out;
+            if (in != null) {
+                try {
+                    in.close();
+                } catch (IOException e7) {
+                }
+            }
+            if (out2 == null) {
+                throw th2;
+            }
+            try {
+                out2.close();
+                throw th2;
+            } catch (IOException e8) {
+                throw th2;
+            }
+        }
+        setDatabaseVersion();
+        this.mInvalidDatabaseFile = false;
     }
 
     private void setDatabaseVersion() {
         SQLiteDatabase db = null;
         try {
-            db = SQLiteDatabase.openDatabase(DATABASE_FILE.getAbsolutePath(), (SQLiteDatabase.CursorFactory) null, 0);
+            db = SQLiteDatabase.openDatabase(DATABASE_FILE.getAbsolutePath(), null, 0);
             db.execSQL("PRAGMA user_version = 1");
             if (db != null && db.isOpen()) {
                 db.close();

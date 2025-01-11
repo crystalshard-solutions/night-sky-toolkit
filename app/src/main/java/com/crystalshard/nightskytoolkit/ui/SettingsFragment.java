@@ -77,6 +77,14 @@ public class SettingsFragment extends Fragment {
                 Toast.makeText(requireActivity(), "Location disabled.", Toast.LENGTH_SHORT).show();
             }
         });
+
+        binding.dms.setOnCheckedChangeListener(((buttonView, isChecked) -> {
+            if (isChecked){
+                sharedViewModel.setDms(true);
+            } else{
+                sharedViewModel.setDms(false);
+            }
+        }));
     }
 
     private void getLocation() {

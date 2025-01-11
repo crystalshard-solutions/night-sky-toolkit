@@ -1,24 +1,31 @@
 package com.crystalshard.nightskytoolkit.database;
 
 import android.content.Context;
+import android.content.res.AssetManager;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteException;
 import android.database.sqlite.SQLiteOpenHelper;
+import android.util.Log;
 
 import com.crystalshard.utils.Utility;
-
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.Arrays;
+import java.util.HashSet;
 
 public class MessierDatabaseHelper extends SQLiteOpenHelper {
     private static File DATABASE_FILE = null;
     private static final String DATABASE_NAME = "messier.db";
-    private static final String DATABASE_STORED_NAME = "messier_{0}.mp3";
+    private static final String DATABASE_STORED_NAME = "messier_{0}.db";
     private static final int VERSION = 5;
     private static MessierDatabaseHelper mInstance;
     private String languageCode;
-    private boolean mInvalidDatabaseFile = false;
-    private boolean mIsUpgraded = false;
-    private int mOpenConnections = 0;
+    private boolean mInvalidDatabaseFile;
+    private boolean mIsUpgraded;
+    private int mOpenConnections;
 
     public static synchronized MessierDatabaseHelper getInstance(Context context) {
         MessierDatabaseHelper messierDatabaseHelper;
@@ -32,23 +39,36 @@ public class MessierDatabaseHelper extends SQLiteOpenHelper {
     }
 
     public MessierDatabaseHelper(Context context) {
-        super(context, DATABASE_NAME, (SQLiteDatabase.CursorFactory) null, 5);
+        super(context, DATABASE_NAME,  null, VERSION);
+
+        DATABASE_FILE = context.getDatabasePath(DATABASE_NAME);
+        Log.d("MessierDatabaseHelper", "Banco de dados localizado em: " + DATABASE_FILE.getAbsolutePath());
+        if (!DATABASE_FILE.exists()) {
+            Log.d("MessierDatabaseHelper", "Banco de dados não encontrado, iniciando cópia");
+            copyDatabase(context);
+        } else {
+            Log.d("MessierDatabaseHelper", "Banco de dados já existe");
+        }
+
+        this.mInvalidDatabaseFile = false;
+        this.mIsUpgraded = false;
+        this.mOpenConnections = 0;
         this.languageCode = Utility.GetLanguage(context);
         SQLiteDatabase db = null;
         try {
-            SQLiteDatabase db2 = getReadableDatabase();
-            if (db2 != null) {
-                db2.close();
+            db = getReadableDatabase();
+            if (db != null) {
+                db.close();
             }
             DATABASE_FILE = context.getDatabasePath(DATABASE_NAME);
             if (this.mInvalidDatabaseFile) {
                 copyDatabase(context);
             }
             if (this.mIsUpgraded) {
-                doUpgrade();
+                doUpgrade(context);
             }
-            if (db2 != null && db2.isOpen()) {
-                db2.close();
+            if (db != null && db.isOpen()) {
+                db.close();
             }
         } catch (SQLiteException e) {
             if (db != null && db.isOpen()) {
@@ -62,18 +82,25 @@ public class MessierDatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
+    @Override // android.database.sqlite.SQLiteOpenHelper
     public void onCreate(SQLiteDatabase db) {
         this.mInvalidDatabaseFile = true;
     }
 
+    @Override // android.database.sqlite.SQLiteOpenHelper
     public void onUpgrade(SQLiteDatabase database, int old_version, int new_version) {
         this.mInvalidDatabaseFile = true;
         this.mIsUpgraded = true;
     }
 
-    private void doUpgrade() {
+    private void doUpgrade(Context context) {
+        if (DATABASE_FILE.exists()) {
+            DATABASE_FILE.delete();
+        }
+        copyDatabase(context);
     }
 
+    @Override // android.database.sqlite.SQLiteOpenHelper
     public synchronized void onOpen(SQLiteDatabase db) {
         super.onOpen(db);
         this.mOpenConnections++;
@@ -82,6 +109,7 @@ public class MessierDatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
+    @Override // android.database.sqlite.SQLiteOpenHelper, java.lang.AutoCloseable
     public synchronized void close() {
         this.mOpenConnections--;
         if (this.mOpenConnections == 0) {
@@ -89,104 +117,89 @@ public class MessierDatabaseHelper extends SQLiteOpenHelper {
         }
     }
 
-    /* JADX WARNING: Removed duplicated region for block: B:12:0x0033 A[SYNTHETIC, Splitter:B:12:0x0033] */
-    /* JADX WARNING: Removed duplicated region for block: B:15:0x0038 A[SYNTHETIC, Splitter:B:15:0x0038] */
-    /* JADX WARNING: Removed duplicated region for block: B:30:0x0053 A[SYNTHETIC, Splitter:B:30:0x0053] */
-    /* JADX WARNING: Removed duplicated region for block: B:33:0x0058 A[SYNTHETIC, Splitter:B:33:0x0058] */
-    /* Code decompiled incorrectly, please refer to instructions dump. */
-    private void copyDatabase(Context r10) {
-        /*
-            r9 = this;
-            r8 = 0
-            android.content.res.Resources r6 = r10.getResources()
-            android.content.res.AssetManager r0 = r6.getAssets()
-            r2 = 0
-            r3 = 0
-            java.lang.String r6 = r9.languageCode     // Catch:{ IOException -> 0x0069, all -> 0x0050 }
-            java.lang.String r7 = "messier_{0}.mp3"
-            java.lang.String r6 = com.smeunier.utils.Utility.GetLocalisedFilename((java.lang.String) r6, (java.lang.String) r7)     // Catch:{ IOException -> 0x0069, all -> 0x0050 }
-            java.io.InputStream r2 = r0.open(r6)     // Catch:{ IOException -> 0x0069, all -> 0x0050 }
-            java.io.FileOutputStream r4 = new java.io.FileOutputStream     // Catch:{ IOException -> 0x0069, all -> 0x0050 }
-            java.io.File r6 = DATABASE_FILE     // Catch:{ IOException -> 0x0069, all -> 0x0050 }
-            r4.<init>(r6)     // Catch:{ IOException -> 0x0069, all -> 0x0050 }
-            r6 = 1024(0x400, float:1.435E-42)
-            byte[] r1 = new byte[r6]     // Catch:{ IOException -> 0x002f, all -> 0x0066 }
-            r5 = 0
-        L_0x0023:
-            int r5 = r2.read(r1)     // Catch:{ IOException -> 0x002f, all -> 0x0066 }
-            r6 = -1
-            if (r5 == r6) goto L_0x0041
-            r6 = 0
-            r4.write(r1, r6, r5)     // Catch:{ IOException -> 0x002f, all -> 0x0066 }
-            goto L_0x0023
-        L_0x002f:
-            r6 = move-exception
-            r3 = r4
-        L_0x0031:
-            if (r2 == 0) goto L_0x0036
-            r2.close()     // Catch:{ IOException -> 0x005e }
-        L_0x0036:
-            if (r3 == 0) goto L_0x003b
-            r3.close()     // Catch:{ IOException -> 0x0060 }
-        L_0x003b:
-            r9.setDatabaseVersion()
-            r9.mInvalidDatabaseFile = r8
-            return
-        L_0x0041:
-            if (r2 == 0) goto L_0x0046
-            r2.close()     // Catch:{ IOException -> 0x005c }
-        L_0x0046:
-            if (r4 == 0) goto L_0x006b
-            r4.close()     // Catch:{ IOException -> 0x004d }
-            r3 = r4
-            goto L_0x003b
-        L_0x004d:
-            r6 = move-exception
-            r3 = r4
-            goto L_0x003b
-        L_0x0050:
-            r6 = move-exception
-        L_0x0051:
-            if (r2 == 0) goto L_0x0056
-            r2.close()     // Catch:{ IOException -> 0x0062 }
-        L_0x0056:
-            if (r3 == 0) goto L_0x005b
-            r3.close()     // Catch:{ IOException -> 0x0064 }
-        L_0x005b:
-            throw r6
-        L_0x005c:
-            r6 = move-exception
-            goto L_0x0046
-        L_0x005e:
-            r6 = move-exception
-            goto L_0x0036
-        L_0x0060:
-            r6 = move-exception
-            goto L_0x003b
-        L_0x0062:
-            r7 = move-exception
-            goto L_0x0056
-        L_0x0064:
-            r7 = move-exception
-            goto L_0x005b
-        L_0x0066:
-            r6 = move-exception
-            r3 = r4
-            goto L_0x0051
-        L_0x0069:
-            r6 = move-exception
-            goto L_0x0031
-        L_0x006b:
-            r3 = r4
-            goto L_0x003b
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.smeunier.nightskytools.database.MessierDatabaseHelper.copyDatabase(android.content.Context):void");
+    private void copyDatabase(Context context) {
+        Log.d("MessierDatabaseHelper", "Iniciando cópia do banco de dados dos assets");
+        AssetManager assetManager = context.getResources().getAssets();
+        InputStream in = null;
+        OutputStream out = null;
+        Throwable th;
+        try {
+            String assetPath = Utility.GetLocalisedFilename(this.languageCode, DATABASE_STORED_NAME);
+            Log.d("MessierDatabaseHelper", "Arquivo de origem: " + assetPath);
+            in = assetManager.open(Utility.GetLocalisedFilename(this.languageCode, DATABASE_STORED_NAME));
+            Log.d("MessierDatabaseHelper", "Abrindo arquivo de destino: " + DATABASE_FILE.getAbsolutePath());
+            OutputStream out2 = new FileOutputStream(DATABASE_FILE);
+            try {
+                byte[] buffer = new byte[1024];
+                while (true) {
+                    int read = in.read(buffer);
+                    if (read == -1) {
+                        break;
+                    } else {
+                        out2.write(buffer, 0, read);
+                    }
+                    Log.d("MessierDatabaseHelper", "Banco de dados copiado com sucesso");
+                }
+                if (in != null) {
+                    try {
+                        in.close();
+                    } catch (IOException e) {
+                    }
+                }
+                if (out2 != null) {
+                    try {
+                        out2.close();
+                    } catch (IOException e2) {
+                    }
+                }
+            } catch (IOException e3) {
+                Log.e("MessierDatabaseHelper", "Erro ao copiar banco de dados: " + e3.getMessage(), e3);
+                out = out2;
+                if (in != null) {
+                    try {
+                        in.close();
+                    } catch (IOException e4) {
+                    }
+                }
+                if (out != null) {
+                    try {
+                        out.close();
+                    } catch (IOException e5) {
+                    }
+                }
+                setDatabaseVersion();
+                this.mInvalidDatabaseFile = false;
+            } catch (Throwable throwable) {
+                th = throwable;
+                out = out2;
+                if (in != null) {
+                    try {
+                        in.close();
+                    } catch (IOException e6) {
+                    }
+                }
+                if (out == null) {
+                    throw throwable;
+                }
+                try {
+                    out.close();
+                    throw throwable;
+                } catch (IOException e7) {
+                    throw throwable;
+                }
+            }
+        } catch (IOException e8) {
+        } catch (Throwable th2) {
+            th = th2;
+        }
+        setDatabaseVersion();
+        this.mInvalidDatabaseFile = false;
     }
 
     private void setDatabaseVersion() {
         SQLiteDatabase db = null;
         try {
-            db = SQLiteDatabase.openDatabase(DATABASE_FILE.getAbsolutePath(), (SQLiteDatabase.CursorFactory) null, 0);
+            db = SQLiteDatabase.openDatabase(DATABASE_FILE.getAbsolutePath(), null, 0);
             db.execSQL("PRAGMA user_version = 5");
             if (db != null && db.isOpen()) {
                 db.close();
@@ -202,4 +215,6 @@ public class MessierDatabaseHelper extends SQLiteOpenHelper {
             throw th;
         }
     }
+
+
 }

@@ -4,17 +4,17 @@ import android.content.ContentProvider;
 import android.content.ContentValues;
 import android.content.UriMatcher;
 import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteQueryBuilder;
 import android.net.Uri;
-
 import com.crystalshard.nightskytoolkit.database.CometsDatabaseHelper;
 import com.crystalshard.nightskytoolkit.database.CometsTable;
-
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.HashSet;
 
+/* loaded from: classes.dex */
 public class CometsContentProvider extends ContentProvider {
-    public static final Uri ALL_URI = Uri.parse("content://com.crystalshard.contentprovider.comets/comets/all");
     private static final String AUTHORITY = "com.crystalshard.contentprovider.comets";
     private static final String BASE_PATH = "comets";
     private static final int COMETOBJECTS = 10;
@@ -22,11 +22,12 @@ public class CometsContentProvider extends ContentProvider {
     private static final int COMETOBJECT_ID = 30;
     public static final String CONTENT_ITEM_TYPE = "vnd.android.cursor.item/comets";
     public static final String CONTENT_TYPE = "vnd.android.cursor.dir/comets";
-    public static final Uri CONTENT_URI = Uri.parse("content://com.crystalshard.contentprovider.comets/comets");
-    public static final Uri FETCH_URI = Uri.parse("content://com.crystalshard.contentprovider.comets/comets/fetch/");
-    public static final Uri SEARCH_URI = Uri.parse("content://com.crystalshard.contentprovider.comets/comets/search/");
-    private static final UriMatcher sURIMatcher = new UriMatcher(-1);
     private CometsDatabaseHelper database;
+    public static final Uri CONTENT_URI = Uri.parse("content://com.crystalshard.contentprovider.comets/comets");
+    public static final Uri ALL_URI = Uri.parse("content://com.crystalshard.contentprovider.comets/comets/all");
+    public static final Uri SEARCH_URI = Uri.parse("content://com.crystalshard.contentprovider.comets/comets/search/");
+    public static final Uri FETCH_URI = Uri.parse("content://com.crystalshard.contentprovider.comets/comets/fetch/");
+    private static final UriMatcher sURIMatcher = new UriMatcher(-1);
 
     static {
         sURIMatcher.addURI(AUTHORITY, "comets/all", 20);
@@ -34,16 +35,19 @@ public class CometsContentProvider extends ContentProvider {
         sURIMatcher.addURI(AUTHORITY, "comets/fetch/#", 30);
     }
 
+    @Override // android.content.ContentProvider
     public boolean onCreate() {
         this.database = new CometsDatabaseHelper(getContext());
         return false;
     }
 
+    @Override // android.content.ContentProvider
     public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {
         SQLiteQueryBuilder queryBuilder = new SQLiteQueryBuilder();
         checkColumns(projection);
         queryBuilder.setTables(CometsTable.TABLE_COMETS);
-        switch (sURIMatcher.match(uri)) {
+        int uriType = sURIMatcher.match(uri);
+        switch (uriType) {
             case 10:
                 queryBuilder.appendWhere("name like '%" + uri.getLastPathSegment() + "%'");
                 break;
@@ -55,25 +59,34 @@ public class CometsContentProvider extends ContentProvider {
             default:
                 throw new IllegalArgumentException("Unknown URI: " + uri);
         }
-        Cursor cursor = queryBuilder.query(this.database.getReadableDatabase(), projection, selection, selectionArgs, (String) null, (String) null, sortOrder, "500");
+        SQLiteDatabase db = this.database.getReadableDatabase();
+        Cursor cursor = queryBuilder.query(db, projection, selection, selectionArgs, null, null, sortOrder, "500");
         if (cursor != null) {
             cursor.setNotificationUri(getContext().getContentResolver(), uri);
         }
         return cursor;
     }
 
+    @Override // android.content.ContentProvider
     public String getType(Uri uri) {
         return null;
     }
 
+    @Override // android.content.ContentProvider
     public Uri insert(Uri uri, ContentValues values) {
-        return Uri.parse("comets/" + this.database.getWritableDatabase().insert(CometsTable.TABLE_COMETS, (String) null, values));
+        SQLiteDatabase sqlDB = this.database.getWritableDatabase();
+        long id = sqlDB.insert(CometsTable.TABLE_COMETS, null, values);
+        return Uri.parse("comets/" + id);
     }
 
+    @Override // android.content.ContentProvider
     public int delete(Uri uri, String selection, String[] selectionArgs) {
-        return this.database.getWritableDatabase().delete(CometsTable.TABLE_COMETS, (String) null, (String[]) null);
+        SQLiteDatabase sqlDB = this.database.getWritableDatabase();
+        int rowsDeleted = sqlDB.delete(CometsTable.TABLE_COMETS, null, null);
+        return rowsDeleted;
     }
 
+    @Override // android.content.ContentProvider
     public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs) {
         return 0;
     }
@@ -81,7 +94,9 @@ public class CometsContentProvider extends ContentProvider {
     private void checkColumns(String[] projection) {
         String[] available = {"id", "name", CometsTable.COLUMN_COMETTYPE, "perihelionJD", "perihelionDistance", "perihelionLongitude", "eccentricity", "ascendingNode", "inclination", "period", CometsTable.COLUMN_PERTURBEDEPOCHJD, "absoluteMagnitude", "slopeParameter"};
         if (projection != null) {
-            if (!new HashSet<>(Arrays.asList(available)).containsAll(new HashSet<>(Arrays.asList(projection)))) {
+            Collection<?> requestedColumns = new HashSet<>(Arrays.asList(projection));
+            HashSet<String> availableColumns = new HashSet<>(Arrays.asList(available));
+            if (!availableColumns.containsAll(requestedColumns)) {
                 throw new IllegalArgumentException("Unknown columns in projection");
             }
         }

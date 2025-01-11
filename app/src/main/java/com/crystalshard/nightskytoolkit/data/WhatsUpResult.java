@@ -7,8 +7,16 @@ public class WhatsUpResult {
     public WhatsUpResult() {
     }
 
-    public WhatsUpResult(String description2, String eventType2) {
-        this.description = description2;
-        this.eventType = eventType2;
+    public WhatsUpResult(String description, String eventType) {
+        this.description = description;
+        this.eventType = eventType;
+    }
+
+    public String getDescription(){
+        return description;
+    }
+
+    public String getEventType(){
+        return eventType;
     }
 }

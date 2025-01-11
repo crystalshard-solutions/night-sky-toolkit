@@ -37,6 +37,14 @@ public class GeneralFragment extends Fragment {
             }
         });
 
+        binding.whatsUpNow.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                NavController navController = Navigation.findNavController(view);
+                navController.navigate(R.id.action_nav_general_to_nav_whtas_up_now);
+            }
+        });
+
     }
 
     @Override

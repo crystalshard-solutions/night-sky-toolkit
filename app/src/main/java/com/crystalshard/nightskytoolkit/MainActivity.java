@@ -56,6 +56,10 @@ public class MainActivity extends AppCompatActivity {
 
         fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
         sharedViewModel = new ViewModelProvider(this).get(SharedViewModel.class);
+        sharedViewModel.setLatitude(0.0);
+        sharedViewModel.setLongitude(0.0);
+        sharedViewModel.setDms(true);
+
         boolean isGPSPermissionGranted = getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("location_permission_granted", false);
         if(isGPSPermissionGranted){
             getLocation();

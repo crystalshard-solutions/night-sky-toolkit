@@ -19,13 +19,23 @@
         <action
             android:id="@+id/action_nav_general_to_nav_upcomming_events"
             app:destination="@id/nav_upcoming_events" />
+        <action
+            android:id="@+id/action_nav_general_to_nav_whtas_up_now"
+            app:destination="@id/nav_whtas_up_now" />
     </fragment>
 
     <fragment
         android:id="@+id/nav_upcoming_events"
         android:name="com.crystalshard.nightskytoolkit.ui.general.UpcomingEventsFragment"
         android:label="@string/submenu_upcoming_events"
-        tools:layout="@layout/fragment_general" >
+        tools:layout="@layout/fragment_upcoming_events" >
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_whtas_up_now"
+        android:name="com.crystalshard.nightskytoolkit.ui.general.WhatsUpNowFragment"
+        android:label="@string/submenu_whats_up_now"
+        tools:layout="@layout/fragment_whats_up_now" >
     </fragment>
 
     <fragment
@@ -39,4 +49,5 @@
         android:name="com.crystalshard.nightskytoolkit.ui.solar_system.SolarSystemFragment"
         android:label="@string/menu_solar_system"
         tools:layout="@layout/fragment_solar_system" />
+
 </navigation>

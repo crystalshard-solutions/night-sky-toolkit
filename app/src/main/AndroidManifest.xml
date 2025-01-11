@@ -15,9 +15,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.NightSkyToolkit"
         tools:targetApi="31">
-        <activity
-            android:name=".SharedViewModel"
-            android:exported="false" />
+
         <activity
             android:name=".MainActivity"
             android:exported="false"
@@ -32,6 +30,15 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <provider
+            android:name="com.crystalshard.nightskytoolkit.contentprovider.CometsContentProvider"
+            android:authorities="com.crystalshard.contentprovider.comets"/>
+        <provider
+            android:name="com.crystalshard.nightskytoolkit.contentprovider.MessierContentProvider"
+            android:authorities="com.crystalshard.contentprovider.messier"/>
+
+
     </application>
 
 </manifest>
