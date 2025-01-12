@@ -33,12 +33,14 @@ import com.crystalshard.tables.Planets;
 import com.crystalshard.tables.Sun;
 import com.crystalshard.utils.Utility;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.GregorianCalendar;
 import java.util.List;
+import java.util.Locale;
 
 public class WhatsUpNowFragment extends Fragment {
 
@@ -69,16 +71,16 @@ public class WhatsUpNowFragment extends Fragment {
         sharedViewModel = new ViewModelProvider(requireActivity()).get(SharedViewModel.class);
         latitude = sharedViewModel.getLatitude();
         longitude = sharedViewModel.getLongitude();
-        useDMS = sharedViewModel.getDms();
+        useDMS = requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getBoolean("use_dms", true);
 
         ArrayList<WhatsUpResult> eventList = new ArrayList<>();
 
         HorizonCoordinate sunHorPos = Coordinate.convertEquToHor(utcDate, longitude, latitude, Sun.getApparentSunPos(utcDate));
         if (sunHorPos.altitude > 0.0d) {
             if (useDMS) {
-                eventList.add(new WhatsUpResult(getResources().getString(R.string.sun) + "<br/>" + getResources().getString(R.string.alt) + ": " + sunHorPos.getAltitudeDMS().getString(2) + " " + getResources().getString(R.string.azim) + ": " + sunHorPos.getAzimuthDMS().getString(2), "Ephemerides-" + getResources().getString(R.string.sun)));
+                eventList.add(new WhatsUpResult(getResources().getString(R.string.sun) + "<br/> <br/>" + getResources().getString(R.string.alt) + ": " + sunHorPos.getAltitudeDMS().getString(2) + " " + getResources().getString(R.string.azim) + ": " + sunHorPos.getAzimuthDMS().getString(2), "Ephemerides-" + getResources().getString(R.string.sun)));
             } else {
-                eventList.add(new WhatsUpResult(getResources().getString(R.string.sun) + "<br/>" + getResources().getString(R.string.alt) + ": " + Utility.decimalLongFormat.format(sunHorPos.altitude) + "° " + getResources().getString(R.string.azim) + ": " + Utility.decimalLongFormat.format(sunHorPos.azimuth) + "°", "Ephemerides-" + getResources().getString(R.string.sun)));
+                eventList.add(new WhatsUpResult(getResources().getString(R.string.sun) + "<br/> <br/>" + getResources().getString(R.string.alt) + ": " + Utility.decimalLongFormat.format(sunHorPos.altitude) + "° " + getResources().getString(R.string.azim) + ": " + Utility.decimalLongFormat.format(sunHorPos.azimuth) + "°", "Ephemerides-" + getResources().getString(R.string.sun)));
             }
         }
         HorizonCoordinate moonHorPos = Coordinate.convertEquToHor(utcDate, longitude, latitude, Moon.getApparentMoonPos(utcDate));
@@ -155,19 +157,8 @@ public class WhatsUpNowFragment extends Fragment {
         WhatsUpNowAdapter adapter = new WhatsUpNowAdapter(eventList);
         binding.rv.setAdapter(adapter);
 
-        binding.latlon.setText("Latitude: " + latitude + ", Longitude: " + longitude);
-
-
-
-
-
-
-
-
-
-
-
-
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss z", Locale.getDefault());
+        binding.location.setText("Latitude: " + latitude + ", Longitude: " + longitude + "\n" + sdf.format(gregorianCalendar.getTime()));
 
     }
 

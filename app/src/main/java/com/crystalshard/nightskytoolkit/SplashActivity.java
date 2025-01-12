@@ -2,6 +2,7 @@ package com.crystalshard.nightskytoolkit;
 
 import android.Manifest;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 
@@ -23,12 +24,11 @@ public class SplashActivity extends AppCompatActivity {
     }
 
     private void requestLocationPermission(){
-        ActivityResultLauncher<String[]> requestPermissionsLauncher =
-                registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), permissions -> {
+        ActivityResultLauncher<String[]> requestPermissionsLauncher = registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), permissions -> {
                     Boolean fineLocationGranted = permissions.getOrDefault(android.Manifest.permission.ACCESS_FINE_LOCATION, false);
                     Boolean coarseLocationGranted = permissions.getOrDefault(Manifest.permission.ACCESS_COARSE_LOCATION, false);
 
-                    if(fineLocationGranted || coarseLocationGranted){
+                    if(Boolean.TRUE.equals(fineLocationGranted) || Boolean.TRUE.equals(coarseLocationGranted)){
                         savePermissionState(true);
                     } else{
                         savePermissionState(false);
@@ -40,8 +40,14 @@ public class SplashActivity extends AppCompatActivity {
     }
 
     private void savePermissionState(boolean isGranted) {
-        getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putBoolean("location_permission_granted", isGranted).apply();
+        SharedPreferences prefs = getSharedPreferences("app_preferences", MODE_PRIVATE);
+        if (!prefs.contains("location_permission_granted")){
+            getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putBoolean("location_permission_granted", isGranted).apply();
+        } else if (Boolean.FALSE.equals(isGranted)){
+            getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putBoolean("location_permission_granted", false).apply();
+        }
     }
+
 
     private void navigateToMain(){
         new CountDownTimer(1000, 1000){

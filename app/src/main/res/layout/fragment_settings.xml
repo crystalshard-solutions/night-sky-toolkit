@@ -81,15 +81,17 @@
             android:text="Latitude"
             android:textColor="@color/white"/>
 
-        <TextView
+        <EditText
             android:id="@+id/latitudenum"
             android:layout_width="match_parent"
-            android:layout_height="25dp"
+            android:layout_height="40dp"
             android:layout_marginBottom="10dp"
             android:paddingHorizontal="20dp"
             android:gravity="start|center_vertical"
             android:textSize="15sp"
-            android:text="-"
+            android:hint="Only decimal degrees."
+            android:textColorHint="@color/grey"
+            android:inputType="numberDecimal"
             android:textColor="@color/white"/>
 
         <TextView
@@ -109,15 +111,17 @@
             android:text="Longitude"
             android:textColor="@color/white"/>
 
-        <TextView
+        <EditText
             android:id="@+id/longitudenum"
             android:layout_width="match_parent"
-            android:layout_height="25dp"
+            android:layout_height="40dp"
             android:layout_marginBottom="10dp"
             android:paddingHorizontal="20dp"
             android:gravity="start|center_vertical"
             android:textSize="15sp"
-            android:text="-"
+            android:hint="Only decimal degrees."
+            android:textColorHint="@color/grey"
+            android:inputType="numberDecimal"
             android:textColor="@color/white"/>
 
         <TextView
