@@ -24,8 +24,11 @@ import java.text.DateFormat;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Locale;
+import java.util.Set;
 
 import javax.microedition.khronos.egl.EGL10;
 import javax.microedition.khronos.egl.EGLConfig;
@@ -216,4 +219,19 @@ public class Utility {
         }
         return builder.toString();
     }
+
+    public static boolean hasCommonWord(String text1, String text2) {
+        String[] words1 = text1.toLowerCase().split("\\s+");
+        String[] words2 = text2.toLowerCase().split("\\s+");
+
+        Set<String> set1 = new HashSet<>(Arrays.asList(words1));
+
+        for (String word : words2) {
+            if (set1.contains(word)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
 }

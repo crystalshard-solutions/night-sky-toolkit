@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.contentprovider.MessierContentProvider;
 import com.crystalshard.nightskytoolkit.data.WhatsUpResult;
+import com.crystalshard.nightskytoolkit.database.MessierTable;
 import com.crystalshard.nightskytoolkit.databinding.FragmentWhatsUpNowBinding;
 import com.crystalshard.tables.Coordinate;
 import com.crystalshard.tables.DateTime;
@@ -56,8 +57,8 @@ public class WhatsUpNowFragment extends Fragment {
         String messierString;
         String planetString;
         String moonString;
-        GregorianCalendar gregorianCalendar = new GregorianCalendar();
-        Calendar utcDate = DateTime.getUTCTime(gregorianCalendar);
+        GregorianCalendar currentTime = new GregorianCalendar();
+        Calendar utcDate = DateTime.getUTCTime(currentTime);
 
         latitude = (double) requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
         longitude = (double) requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
@@ -68,9 +69,9 @@ public class WhatsUpNowFragment extends Fragment {
         HorizonCoordinate sunHorPos = Coordinate.convertEquToHor(utcDate, longitude, latitude, Sun.getApparentSunPos(utcDate));
         if (sunHorPos.altitude > 0.0d) {
             if (useDMS) {
-                eventList.add(new WhatsUpResult(getResources().getString(R.string.sun) + "<br/> <br/>" + getResources().getString(R.string.alt) + ": " + sunHorPos.getAltitudeDMS().getString(2) + " " + getResources().getString(R.string.azim) + ": " + sunHorPos.getAzimuthDMS().getString(2), "Ephemerides-" + getResources().getString(R.string.sun)));
+                eventList.add(new WhatsUpResult(getResources().getString(R.string.sun) + "<br/>" + getResources().getString(R.string.alt) + ": " + sunHorPos.getAltitudeDMS().getString(2) + " " + getResources().getString(R.string.azim) + ": " + sunHorPos.getAzimuthDMS().getString(2), "Ephemerides-" + getResources().getString(R.string.sun)));
             } else {
-                eventList.add(new WhatsUpResult(getResources().getString(R.string.sun) + "<br/> <br/>" + getResources().getString(R.string.alt) + ": " + Utility.decimalLongFormat.format(sunHorPos.altitude) + "° " + getResources().getString(R.string.azim) + ": " + Utility.decimalLongFormat.format(sunHorPos.azimuth) + "°", "Ephemerides-" + getResources().getString(R.string.sun)));
+                eventList.add(new WhatsUpResult(getResources().getString(R.string.sun) + "<br/>" + getResources().getString(R.string.alt) + ": " + Utility.decimalLongFormat.format(sunHorPos.altitude) + "° " + getResources().getString(R.string.azim) + ": " + Utility.decimalLongFormat.format(sunHorPos.azimuth) + "°", "Ephemerides-" + getResources().getString(R.string.sun)));
             }
         }
         HorizonCoordinate moonHorPos = Coordinate.convertEquToHor(utcDate, longitude, latitude, Moon.getApparentMoonPos(utcDate));
@@ -107,7 +108,7 @@ public class WhatsUpNowFragment extends Fragment {
             }
         }
         Uri uri = MessierContentProvider.ALL_URI;
-        String[] projection = {"id", "name", "otherdesignations", "type", "mag", "ra", "decl"};
+        String[] projection = {MessierTable.COLUMN_ID, MessierTable.COLUMN_NAME, MessierTable.COLUMN_OTHERDESIGNATIONS, MessierTable.COLUMN_TYPE, MessierTable.COLUMN_MAG, MessierTable.COLUMN_RA, MessierTable.COLUMN_DECLINATION};
         Cursor cursor = requireActivity().getContentResolver().query(uri, projection, null, null, null);
         if (cursor != null && cursor.moveToFirst()) {
             do {
@@ -140,7 +141,7 @@ public class WhatsUpNowFragment extends Fragment {
             } while (cursor.moveToNext());
             cursor.close();
         }
-        eventList.add(new WhatsUpResult(" <br/> <br/> ","Filler"));
+        eventList.add(new WhatsUpResult(" <br/> ","Filler"));
 
         // Colocando o resultado no RecycleView
         binding.rv.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -148,12 +149,12 @@ public class WhatsUpNowFragment extends Fragment {
         binding.rv.setAdapter(adapter);
 
         // Campo inferior da view
-        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss z", Locale.getDefault());
         int latint = (int) (latitude * 1000);
         float lat = (float) latint / 1000;
         int lonint = (int) (longitude * 1000);
         float lon = (float) lonint / 1000;
-        binding.location.setText("Latitude: " + lat + ", Longitude: " + lon + "\n" + sdf.format(gregorianCalendar.getTime()));
+        SimpleDateFormat sdf = new SimpleDateFormat("dd MMM yyyy HH:mm:ss z", Locale.getDefault());
+        binding.location.setText("Latitude: " + lat + ", Longitude: " + lon + "\n" + sdf.format(currentTime.getTime()));
 
     }
 

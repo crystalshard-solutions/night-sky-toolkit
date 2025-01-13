@@ -35,7 +35,7 @@ public class UpcomingAdapter extends RecyclerView.Adapter<UpcomingAdapter.MyView
         UpcomingEventResult event = dm.get(position);
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
         String dt = dateFormat.format(event.getDate().getTime());
-        holder.datetext.setText(dt + " (UTC)");
+        holder.datetext.setText(dt);
         holder.descriptiontext.setText(event.getDescription());
 
     }

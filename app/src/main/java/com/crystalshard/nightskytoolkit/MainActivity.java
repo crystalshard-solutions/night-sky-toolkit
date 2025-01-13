@@ -2,9 +2,12 @@ package com.crystalshard.nightskytoolkit;
 
 import android.content.pm.PackageManager;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.MenuItem;
 import android.view.Menu;
 import android.Manifest;
+import com.crystalshard.nightskytoolkit.database.ZonesTable;
+import com.crystalshard.utils.Utility;
 import com.google.android.material.navigation.NavigationView;
 import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
@@ -17,11 +20,17 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.crystalshard.nightskytoolkit.databinding.ActivityMainBinding;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+import java.util.TimeZone;
 
 public class MainActivity extends AppCompatActivity {
     private AppBarConfiguration mAppBarConfiguration;
     private ActivityMainBinding binding;
     private FusedLocationProviderClient fusedLocationProviderClient;
+    private static final String[] zones = ZonesTable.ZONES;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,8 +43,7 @@ public class MainActivity extends AppCompatActivity {
 
         DrawerLayout drawer = binding.drawerLayout;
         NavigationView navigationView = binding.navView;
-        // Passing each menu ID as a set of Ids because each
-        // menu should be considered as top level destinations.
+        // Passing each menu ID as a set of Ids because each menu should be considered as top level destinations.
         mAppBarConfiguration = new AppBarConfiguration.Builder(
                 R.id.nav_general, R.id.nav_earth_and_moon, R.id.nav_solar_system)
                 .setOpenableLayout(drawer)
@@ -45,9 +53,6 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(navigationView, navController);
 
         fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
-        getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", 0.0F).apply();
-        getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", 0.0F).apply();
-        getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putBoolean("use_dms", true).apply();
 
         boolean isGPSPermissionGranted = getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("location_permission_granted", false);
         if(isGPSPermissionGranted){
@@ -89,6 +94,16 @@ public class MainActivity extends AppCompatActivity {
             if(location != null){
                 getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", (float) location.getLatitude()).apply();
                 getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", (float) location.getLongitude()).apply();
+                TimeZone userTimeZone = TimeZone.getDefault();
+                String displayName = userTimeZone.getDisplayName(Locale.getDefault());
+
+                for(String fuso : zones){
+                    if(Utility.hasCommonWord(fuso, displayName)){
+                        getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putString("timezone", fuso).apply();
+                        Log.d("Fuso", fuso);
+                        break;
+                    }
+                }
             }
         });
 

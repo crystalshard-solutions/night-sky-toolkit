@@ -1,26 +1,44 @@
 package com.crystalshard.nightskytoolkit.ui.general;
 
-import android.content.SharedPreferences;
+import static android.content.Context.MODE_PRIVATE;
 import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-
-import android.preference.PreferenceManager;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-
+import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.data.WhatsUpResult;
+import com.crystalshard.nightskytoolkit.database.ZonesTable;
 import com.crystalshard.nightskytoolkit.databinding.FragmentWhatsUpTonightBinding;
+import com.crystalshard.tables.Coordinate;
 import com.crystalshard.tables.DateTime;
+import com.crystalshard.tables.EclipseData;
+import com.crystalshard.tables.Eclipses;
+import com.crystalshard.tables.Elongation;
+import com.crystalshard.tables.EquatorialCoordinate;
+import com.crystalshard.tables.General;
+import com.crystalshard.tables.HorizonCoordinate;
+import com.crystalshard.tables.Moon;
 import com.crystalshard.tables.PlanetConstants;
+import com.crystalshard.tables.PlanetEnum;
+import com.crystalshard.tables.Planets;
+import com.crystalshard.tables.Sun;
 import com.crystalshard.tables.SunriseSunset;
 import com.crystalshard.utils.Utility;
-
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
+import java.util.List;
+import java.util.Locale;
 
 public class WhatsUpTonightFragment extends Fragment {
 
@@ -29,12 +47,12 @@ public class WhatsUpTonightFragment extends Fragment {
     PlanetConstants planetConstants = new PlanetConstants();
     Double latitude, longitude;
     boolean useDMS;
+    private static final String[] zones = ZonesTable.ZONES;
 
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
         binding = FragmentWhatsUpTonightBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
@@ -43,54 +61,57 @@ public class WhatsUpTonightFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         String sunString;
-        String line;
+        String line = null;
         boolean transitsDuringNight;
         boolean risesDuringNight;
         boolean setsDuringNight;
         String planetStr;
         String planetStr2;
         String greatSpotStr;
+        useDMS = requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getBoolean("use_dms", true);
 
         Calendar currentDate = new GregorianCalendar();
         Calendar utcDate = DateTime.getUTCTime(currentDate);
         Calendar utcDateTomorrow = (Calendar) utcDate.clone();
         utcDateTomorrow.add(6, 1);
-        Double timezone = DateTime.getTimezone(currentDate);
-        /*
+        String timezoneIdfull = requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).getString("timezone", zones[28]); // 28 means UTC
+        int index = timezoneIdfull.indexOf(',');
+        String timezoneId = timezoneIdfull.substring(0, index);
+        double prefTimezone = 0.0d;
         try {
-            String timezoneId = sharedPrefs.getString("prefTimezoneID", "Etc/UTC");
-            this.prefTimezone = DateTime.getTimezone(timezoneId, currentTime.getTime());
-            this.timezoneName = Timezone.getFullName(timezoneId, currentTime);
-        } catch (Exception e3) {
-            this.prefTimezone = 0.0d;
-            this.timezoneName = Timezone.getFullName("Etc/UTC", currentTime);
+            prefTimezone = DateTime.getTimezone(timezoneId, currentDate.getTime());
+        } catch (Exception ignored) {
+
         }
+        Log.d("prefTimezone", String.valueOf(prefTimezone));
         latitude = (double) requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
         longitude = (double) requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
 
         final ArrayList<WhatsUpResult> eventList = new ArrayList<>();
         boolean alwaysLight = false;
-        String sunsetStr = SunriseSunset.getSunset(utcDate, this.prefTimezone, this.longitude, this.latitude);
-        String civilTwilightEndStr = SunriseSunset.getCivilTwilightStart(utcDate, this.prefTimezone, this.longitude, this.latitude);
-        String nauticalTwilightEndStr = SunriseSunset.getNauticalTwilightStart(utcDate, this.prefTimezone, this.longitude, this.latitude);
-        String astroTwilightEndStr = SunriseSunset.getAstronomicalTwilightStart(utcDate, this.prefTimezone, this.longitude, this.latitude);
+
+        // Sunset and sunrise
+        String sunsetStr = SunriseSunset.getSunset(utcDate, prefTimezone, longitude, latitude);
+        String civilTwilightEndStr = SunriseSunset.getCivilTwilightStart(utcDate, prefTimezone, longitude, latitude);
+        String nauticalTwilightEndStr = SunriseSunset.getNauticalTwilightStart(utcDate, prefTimezone, longitude, latitude);
+        String astroTwilightEndStr = SunriseSunset.getAstronomicalTwilightStart(utcDate, prefTimezone, longitude, latitude);
         Calendar sunsetTime = (Calendar) utcDate.clone();
         if (sunsetStr.equals("---")) {
             sunsetTime.set(11, 12);
             sunsetTime.set(12, 0);
             sunsetTime.set(13, 0);
             sunsetTime.set(14, 0);
-            HorizonCoordinate sunHorPos = Coordinate.convertEquToHor(sunsetTime, this.longitude, this.latitude, Sun.getApparentSunPos(sunsetTime));
+            HorizonCoordinate sunHorPos = Coordinate.convertEquToHor(sunsetTime, longitude, latitude, Sun.getApparentSunPos(sunsetTime));
             if (sunHorPos.altitude > 0.0d) {
                 alwaysLight = true;
             }
         } else {
-            sunsetTime = DateTime.getUTCTimeFromString(utcDate, sunsetStr, this.prefTimezone);
+            sunsetTime = DateTime.getUTCTimeFromString(utcDate, sunsetStr, prefTimezone);
         }
-        String sunriseStr = SunriseSunset.getSunrise(utcDateTomorrow, this.prefTimezone, this.longitude, this.latitude);
-        String civilTwilightStartStr = SunriseSunset.getCivilTwilightEnd(utcDateTomorrow, this.prefTimezone, this.longitude, this.latitude);
-        String nauticalTwilightStartStr = SunriseSunset.getNauticalTwilightEnd(utcDateTomorrow, this.prefTimezone, this.longitude, this.latitude);
-        String astroTwilightStartStr = SunriseSunset.getAstronomicalTwilightEnd(utcDateTomorrow, this.prefTimezone, this.longitude, this.latitude);
+        String sunriseStr = SunriseSunset.getSunrise(utcDateTomorrow, prefTimezone, longitude, latitude);
+        String civilTwilightStartStr = SunriseSunset.getCivilTwilightEnd(utcDateTomorrow, prefTimezone, longitude, latitude);
+        String nauticalTwilightStartStr = SunriseSunset.getNauticalTwilightEnd(utcDateTomorrow, prefTimezone, longitude, latitude);
+        String astroTwilightStartStr = SunriseSunset.getAstronomicalTwilightEnd(utcDateTomorrow, prefTimezone, longitude, latitude);
         Calendar sunriseTime = (Calendar) utcDateTomorrow.clone();
         if (sunriseStr.equals("---")) {
             sunriseTime.set(11, 12);
@@ -98,17 +119,19 @@ public class WhatsUpTonightFragment extends Fragment {
             sunriseTime.set(13, 0);
             sunriseTime.set(14, 0);
         } else {
-            sunriseTime = DateTime.getUTCTimeFromString(utcDateTomorrow, sunriseStr, this.prefTimezone);
+            sunriseTime = DateTime.getUTCTimeFromString(utcDateTomorrow, sunriseStr, prefTimezone);
         }
         if (alwaysLight) {
             eventList.add(new WhatsUpResult(getResources().getString(R.string.always_light), "Ephmerides"));
         } else {
-            Calendar sunsetUTC = DateTime.getUTCFromZoneTime(sunsetTime, this.prefTimezone);
-            Calendar sunriseUTC = DateTime.getUTCFromZoneTime(sunriseTime, this.prefTimezone);
+            Calendar sunsetUTC = DateTime.getUTCFromZoneTime(sunsetTime, prefTimezone);
+            Calendar sunriseUTC = DateTime.getUTCFromZoneTime(sunriseTime, prefTimezone);
             long nightLengthMillis = sunriseUTC.getTimeInMillis() - sunsetUTC.getTimeInMillis();
             Calendar midnightUTC = (Calendar) sunsetUTC.clone();
             midnightUTC.add(14, (int) (nightLengthMillis / 2));
-            String sunString2 = getResources().getString(R.string.sunset) + ": " + sunsetStr + " " + getResources().getString(R.string.sunrise) + ":" + sunriseStr;
+            String sunString2 = getResources().getString(R.string.sunset) + ": " + sunsetStr + ", " + getResources().getString(R.string.sunrise) + ": " + sunriseStr;
+
+            // Twilights
             if (!civilTwilightEndStr.equals("---")) {
                 String sunString3 = sunString2 + "<br/>" + getResources().getString(R.string.civil_twilight_ends) + " " + civilTwilightEndStr + ", " + getResources().getString(R.string.starts) + " " + civilTwilightStartStr;
                 if (!nauticalTwilightEndStr.equals("---")) {
@@ -131,26 +154,30 @@ public class WhatsUpTonightFragment extends Fragment {
             if (nightMinutes == 0) {
                 minStr = "00";
             } else if (nightMinutes < 10) {
-                minStr = "0" + String.valueOf(nightMinutes);
+                minStr = "0" + nightMinutes;
             }
-            eventList.add(new WhatsUpResult(sunString + "<br/>" + getResources().getString(R.string.length_of_night) + ": " + String.valueOf(nightHours) + ":" + minStr, "Ephemerides-" + getResources().getString(R.string.sun)));
+            eventList.add(new WhatsUpResult(sunString + "<br/>" + getResources().getString(R.string.length_of_night) + ": " + nightHours + ":" + minStr, "Ephemerides-" + getResources().getString(R.string.sun)));
+
+            // Moon phase, rise and set
             double moonPhase = Moon.getMoonPhase(sunsetUTC);
-            String moonPhaseText = Moon.getMoonStage(getApplicationContext(), Moon.getMoonAge(sunsetUTC));
-            String moonRise = Moon.getMoonrise(utcDate, this.prefTimezone, this.longitude, this.latitude);
-            String moonSet = Moon.getMoonset(utcDate, this.prefTimezone, this.longitude, this.latitude);
-            String moonString = "<b>" + getResources().getString(R.string.moon) + "</b> " + getResources().getString(R.string.rises_at) + " " + moonRise + " " + getResources().getString(R.string.sets_at) + " " + moonSet;
-            eventList.add(new WhatsUpResult(moonString + "<br/> " + getResources().getString(R.string.phase) + ": " + Utility.decimalLongFormat.format(100.0d * moonPhase) + "% " + moonPhaseText, "Ephemerides-" + getResources().getString(R.string.moon)));
+            String moonPhaseText = Moon.getMoonStage(requireContext(), Moon.getMoonAge(sunsetUTC));
+            String moonRise = Moon.getMoonrise(utcDate, prefTimezone, longitude, latitude);
+            String moonSet = Moon.getMoonset(utcDate, prefTimezone, longitude, latitude);
+            String moonString = getResources().getString(R.string.moon) + " " + getResources().getString(R.string.rises_at) + " " + moonRise + " " + getResources().getString(R.string.sets_at) + " " + moonSet;
+            eventList.add(new WhatsUpResult(moonString + "<br/>" + getResources().getString(R.string.phase) + ": " + Utility.decimalLongFormat.format(100.0d * moonPhase) + "% " + moonPhaseText, "Ephemerides-" + getResources().getString(R.string.moon)));
+
+            // Planets
             EquatorialCoordinate[] planetPos = new EquatorialCoordinate[8];
             boolean[] planetVisible = new boolean[8];
             for (int i = 0; i < 8; i++) {
                 if (i != 2) {
                     EquatorialCoordinate planetEquPos = Planets.getApparentEquPos(midnightUTC, PlanetEnum.values()[i]);
                     planetPos[i] = planetEquPos;
-                    String planetTransit = Planets.getTransit(utcDate, this.prefTimezone, this.longitude, this.latitude, PlanetEnum.values()[i]);
-                    Calendar planetTransitTime = DateTime.getUTCTimeFromString(utcDate, planetTransit, this.prefTimezone);
+                    String planetTransit = Planets.getTransit(utcDate, prefTimezone, longitude, latitude, PlanetEnum.values()[i]);
+                    Calendar planetTransitTime = DateTime.getUTCTimeFromString(utcDate, planetTransit, prefTimezone);
                     if (planetTransit.equals("---") || planetTransitTime.getTimeInMillis() < sunsetUTC.getTimeInMillis()) {
-                        planetTransit = Planets.getTransit(utcDateTomorrow, this.prefTimezone, this.longitude, this.latitude, PlanetEnum.values()[i]);
-                        planetTransitTime = DateTime.getUTCTimeFromString(utcDateTomorrow, planetTransit, this.prefTimezone);
+                        planetTransit = Planets.getTransit(utcDateTomorrow, prefTimezone, longitude, latitude, PlanetEnum.values()[i]);
+                        planetTransitTime = DateTime.getUTCTimeFromString(utcDateTomorrow, planetTransit, prefTimezone);
                         if (!planetTransit.equals("---") && planetTransitTime.getTimeInMillis() < sunriseUTC.getTimeInMillis()) {
                             transitsDuringNight = true;
                         } else {
@@ -159,12 +186,12 @@ public class WhatsUpTonightFragment extends Fragment {
                     } else {
                         transitsDuringNight = true;
                     }
-                    HorizonCoordinate planetTransitHorPos = Coordinate.convertEquToHor(planetTransitTime, this.longitude, this.latitude, Planets.getApparentEquPos(planetTransitTime, PlanetEnum.values()[i]));
-                    String planetRise = Planets.getRise(utcDate, this.prefTimezone, this.longitude, this.latitude, PlanetEnum.values()[i]);
-                    Calendar planetRiseTime = DateTime.getUTCTimeFromString(utcDate, planetRise, this.prefTimezone);
+                    HorizonCoordinate planetTransitHorPos = Coordinate.convertEquToHor(planetTransitTime, longitude, latitude, Planets.getApparentEquPos(planetTransitTime, PlanetEnum.values()[i]));
+                    String planetRise = Planets.getRise(utcDate, prefTimezone, longitude, latitude, PlanetEnum.values()[i]);
+                    Calendar planetRiseTime = DateTime.getUTCTimeFromString(utcDate, planetRise, prefTimezone);
                     if (planetRise.equals("---") || planetRiseTime.getTimeInMillis() < sunsetUTC.getTimeInMillis()) {
-                        planetRise = Planets.getRise(utcDateTomorrow, this.prefTimezone, this.longitude, this.latitude, PlanetEnum.values()[i]);
-                        planetRiseTime = DateTime.getUTCTimeFromString(utcDateTomorrow, planetRise, this.prefTimezone);
+                        planetRise = Planets.getRise(utcDateTomorrow, prefTimezone, longitude, latitude, PlanetEnum.values()[i]);
+                        planetRiseTime = DateTime.getUTCTimeFromString(utcDateTomorrow, planetRise, prefTimezone);
                         if (!planetRise.equals("---") && planetRiseTime.getTimeInMillis() < sunriseUTC.getTimeInMillis()) {
                             risesDuringNight = true;
                         } else {
@@ -173,12 +200,12 @@ public class WhatsUpTonightFragment extends Fragment {
                     } else {
                         risesDuringNight = true;
                     }
-                    Coordinate.convertEquToHor(planetRiseTime, this.longitude, this.latitude, Planets.getApparentEquPos(planetRiseTime, PlanetEnum.values()[i]));
-                    String planetSet = Planets.getSet(utcDate, this.prefTimezone, this.longitude, this.latitude, PlanetEnum.values()[i]);
-                    Calendar planetSetTime = DateTime.getUTCTimeFromString(utcDate, planetSet, this.prefTimezone);
+                    Coordinate.convertEquToHor(planetRiseTime, longitude, latitude, Planets.getApparentEquPos(planetRiseTime, PlanetEnum.values()[i]));
+                    String planetSet = Planets.getSet(utcDate, prefTimezone, longitude, latitude, PlanetEnum.values()[i]);
+                    Calendar planetSetTime = DateTime.getUTCTimeFromString(utcDate, planetSet, prefTimezone);
                     if (planetSet.equals("---") || planetSetTime.getTimeInMillis() < sunsetUTC.getTimeInMillis()) {
-                        planetSet = Planets.getSet(utcDateTomorrow, this.prefTimezone, this.longitude, this.latitude, PlanetEnum.values()[i]);
-                        planetSetTime = DateTime.getUTCTimeFromString(utcDateTomorrow, planetSet, this.prefTimezone);
+                        planetSet = Planets.getSet(utcDateTomorrow, prefTimezone, longitude, latitude, PlanetEnum.values()[i]);
+                        planetSetTime = DateTime.getUTCTimeFromString(utcDateTomorrow, planetSet, prefTimezone);
                         if (!planetSet.equals("---") && planetSetTime.getTimeInMillis() < sunriseUTC.getTimeInMillis()) {
                             setsDuringNight = true;
                         } else {
@@ -187,32 +214,32 @@ public class WhatsUpTonightFragment extends Fragment {
                     } else {
                         setsDuringNight = true;
                     }
-                    Coordinate.convertEquToHor(planetRiseTime, this.longitude, this.latitude, Planets.getApparentEquPos(planetRiseTime, PlanetEnum.values()[i]));
+                    Coordinate.convertEquToHor(planetRiseTime, longitude, latitude, Planets.getApparentEquPos(planetRiseTime, PlanetEnum.values()[i]));
                     if (setsDuringNight || risesDuringNight || transitsDuringNight) {
                         planetVisible[i] = true;
-                        String planetStr3 = "<b>" + getResources().getString(this.planetConstants.planets[i].name) + "</b>";
+                        String planetStr3 = getResources().getString(this.planetConstants.planets[i].name);
                         if (planetRiseTime.getTimeInMillis() < planetSetTime.getTimeInMillis()) {
                             planetStr = planetStr3 + " " + getResources().getString(R.string.rises_at) + " " + planetRise + " " + getResources().getString(R.string.sets_at) + " " + planetSet;
                         } else {
                             planetStr = planetStr3 + " " + getResources().getString(R.string.rises_at) + " " + planetRise + " " + getResources().getString(R.string.sets_at) + " " + planetSet;
                         }
                         if (transitsDuringNight) {
-                            if (this.useDMS) {
-                                planetStr2 = planetStr + "<br/>" + getResources().getString(R.string.transit_is_at) + " " + planetTransit + "(" + getResources().getString(R.string.alt) + " " + planetTransitHorPos.getAltitudeDMS().getString(2) + ")";
+                            if (useDMS) {
+                                planetStr2 = planetStr + "<br/>" + getResources().getString(R.string.transit_is_at) + " " + planetTransit + " (" + getResources().getString(R.string.alt) + " " + planetTransitHorPos.getAltitudeDMS().getString(2) + ").";
                             } else {
-                                planetStr2 = planetStr + "<br/>" + getResources().getString(R.string.transit_is_at) + " " + planetTransit + "(" + getResources().getString(R.string.alt) + " " + Utility.decimalLongFormat.format(planetTransitHorPos.altitude) + "°)";
+                                planetStr2 = planetStr + "<br/>" + getResources().getString(R.string.transit_is_at) + " " + planetTransit + " (" + getResources().getString(R.string.alt) + " " + Utility.decimalLongFormat.format(planetTransitHorPos.altitude) + "°).";
                             }
                         } else {
-                            planetStr2 = planetStr + "<br/>" + getResources().getString(R.string.no_transit_visible);
+                            planetStr2 = planetStr + "<br/>" + getResources().getString(R.string.no_transit_visible) + ".";
                         }
                         eventList.add(new WhatsUpResult(planetStr2, "Ephemerides-" + this.planetConstants.planets[i].name));
                         if (i == PlanetEnum.Jupiter.ordinal()) {
                             List<Calendar> greatRedSpotTransits = Planets.getRedSpotTransitsForDay(sunsetUTC, 0.0d);
                             String dates = "";
                             for (Calendar spotDate : greatRedSpotTransits) {
-                                HorizonCoordinate jupiterHorPos = Coordinate.convertEquToHor(spotDate, this.longitude, this.latitude, Planets.getApparentEquPos(spotDate, PlanetEnum.values()[i]));
+                                HorizonCoordinate jupiterHorPos = Coordinate.convertEquToHor(spotDate, longitude, latitude, Planets.getApparentEquPos(spotDate, PlanetEnum.values()[i]));
                                 if (spotDate.getTimeInMillis() < sunriseUTC.getTimeInMillis() && jupiterHorPos.altitude > 0.0d) {
-                                    dates = dates + "<br/>" + Utility.timeShortFormat.format(DateTime.getZoneTime(spotDate, this.prefTimezone).getTime());
+                                    dates = dates + "<br/>" + Utility.timeShortFormat.format(DateTime.getZoneTime(spotDate, prefTimezone).getTime());
                                 }
                             }
                             if (dates.length() > 0) {
@@ -253,21 +280,21 @@ public class WhatsUpTonightFragment extends Fragment {
                 if (i3 != 2) {
                     Calendar nextDate = Planets.getNextOppositionDate(utcDate, PlanetEnum.values()[i3]);
                     if (nextDate.getTimeInMillis() > sunsetUTC.getTimeInMillis() && nextDate.getTimeInMillis() < sunriseUTC.getTimeInMillis()) {
-                        eventList.add(new WhatsUpResult("<b>" + getResources().getString(this.planetConstants.planets[i3].name) + "</b> " + getResources().getString(R.string.is_at_opposition_at) + " " + Utility.timeShortFormat.format(nextDate.getTime()) + "(UTC)", "Conjunction"));
+                        eventList.add(new WhatsUpResult(getResources().getString(this.planetConstants.planets[i3].name) + getResources().getString(R.string.is_at_opposition_at) + " " + Utility.timeShortFormat.format(nextDate.getTime()) + "(UTC)", "Conjunction"));
                     }
                     if (i3 == 0 || i3 == 2) {
                         Elongation elong = Planets.getNextGreatestEasternElongation(utcDate, PlanetEnum.values()[i3]);
                         if (elong.date.getTimeInMillis() > sunsetUTC.getTimeInMillis() && elong.date.getTimeInMillis() < sunriseUTC.getTimeInMillis()) {
-                            eventList.add(new WhatsUpResult("<b>" + getResources().getString(this.planetConstants.planets[i3].name) + "</b> " + getResources().getString(R.string.is_at_greatest_eastern_elongation_at) + " " + Utility.timeShortFormat.format(nextDate.getTime()) + "(UTC)", "Conjunction"));
+                            eventList.add(new WhatsUpResult(getResources().getString(this.planetConstants.planets[i3].name) + getResources().getString(R.string.is_at_greatest_eastern_elongation_at) + " " + Utility.timeShortFormat.format(nextDate.getTime()) + "(UTC)", "Conjunction"));
                         }
                         Elongation elong2 = Planets.getNextGreatestWesternElongation(utcDate, PlanetEnum.values()[i3]);
                         if (elong2.date.getTimeInMillis() > sunsetUTC.getTimeInMillis() && elong2.date.getTimeInMillis() < sunriseUTC.getTimeInMillis()) {
-                            eventList.add(new WhatsUpResult("<b>" + getResources().getString(this.planetConstants.planets[i3].name) + "</b> " + getResources().getString(R.string.is_at_greatest_western_elongation_at) + " " + Utility.timeShortFormat.format(nextDate.getTime()) + "(UTC)", "Conjunction"));
+                            eventList.add(new WhatsUpResult(getResources().getString(this.planetConstants.planets[i3].name) + getResources().getString(R.string.is_at_greatest_western_elongation_at) + " " + Utility.timeShortFormat.format(nextDate.getTime()) + "(UTC)", "Conjunction"));
                         }
                     }
                 }
             }
-            List<EclipseData> eclipses = Eclipses.getLunarEclipses(getApplicationContext(), utcDate.get(1) + 1);
+            List<EclipseData> eclipses = Eclipses.getLunarEclipses(requireContext(), utcDate.get(1) + 1);
             for (int i4 = 0; i4 < eclipses.size(); i4++) {
                 if (eclipses.get(i4).maximumEclipse.getTimeInMillis() > sunsetUTC.getTimeInMillis() && eclipses.get(i4).maximumEclipse.getTimeInMillis() < sunriseUTC.getTimeInMillis()) {
                     String eclipseStr = getResources().getString(R.string.lunar_eclipse_between).replace("{0}", Utility.timeShortFormat.format(eclipses.get(i4).firstContactPenumbra.getTime())).replace("{1}", Utility.timeShortFormat.format(eclipses.get(i4).lastContactPenumbra.getTime()));
@@ -275,9 +302,6 @@ public class WhatsUpTonightFragment extends Fragment {
                 }
             }
             int file = R.raw.meteorshowers_en;
-            if (Utility.GetLanguage(getApplicationContext()).equals("ru")) {
-                file = R.raw.meteorshowers_ru;
-            }
             InputStream inputStream = getResources().openRawResource(file);
             InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
             BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
@@ -299,16 +323,31 @@ public class WhatsUpTonightFragment extends Fragment {
                     if (cal.getTimeInMillis() >= utcDate.getTimeInMillis() && cal.getTimeInMillis() <= utcDateTomorrow.getTimeInMillis()) {
                         eventList.add(new WhatsUpResult(showerName + " " + getResources().getString(R.string.meteor_shower_is_nearing_peak), "Meteor Shower"));
                     }
-                } catch (Exception e) {
+                } catch (Exception ignored) {
                 }
             } while (line != null);
             try {
                 inputStream.close();
-            } catch (IOException e2) {
+            } catch (IOException ignored) {
             }
         }
+        eventList.add(new WhatsUpResult(" <br/> ","Filler"));
 
-         */
+        // Colocando o resultado no RecycleView
+        binding.rv.setLayoutManager(new LinearLayoutManager(getContext()));
+        WhatsUpTonightAdapter adapter = new WhatsUpTonightAdapter(eventList);
+        binding.rv.setAdapter(adapter);
+
+        // Campo inferior da view
+        int latint = (int) (latitude * 1000);
+        float lat = (float) latint / 1000;
+        int lonint = (int) (longitude * 1000);
+        float lon = (float) lonint / 1000;
+        SimpleDateFormat sdf = new SimpleDateFormat("dd MMM yyyy HH:mm:ss z", Locale.getDefault());
+        binding.location.setText("Latitude: " + lat + ", Longitude: " + lon + "\n" + sdf.format(currentDate.getTime()));
+
+
+
     }
 
 

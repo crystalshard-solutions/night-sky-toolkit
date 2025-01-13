@@ -35,9 +35,17 @@ public class WhatsUpNowAdapter extends RecyclerView.Adapter<WhatsUpNowAdapter.My
 
         WhatsUpResult event = dm.get(position);
         String[] partes = event.getDescription().split("<br/>");
-        holder.row1.setText(partes[0]);
-        holder.row2.setText(partes[1]);
-        holder.row3.setText(partes[2]);
+        if(partes.length == 2){
+            holder.row2.setVisibility(View.GONE);
+            holder.row1.setText(partes[0]);
+            holder.row3.setText(partes[1]);
+        } else{
+            holder.row2.setVisibility(View.VISIBLE);
+            holder.row1.setText(partes[0]);
+            holder.row2.setText(partes[1]);
+            holder.row3.setText(partes[2]);
+        }
+
 
     }
 

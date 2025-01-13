@@ -1,5 +1,7 @@
 package com.crystalshard.tables;
 
+import android.util.Log;
+
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
@@ -11,10 +13,12 @@ public class DateTime {
     }
 
     public static double getTimezone(String tzId, Date time) {
+        Log.d("getTimezone  1", tzId);
         return getTimezone(TimeZone.getTimeZone(tzId), time);
     }
 
     public static double getTimezone(TimeZone timezone, Date time) {
+        Log.d("getTimezone 2", timezone.getID());
         int offset = timezone.getRawOffset();
         if (timezone.inDaylightTime(time)) {
             offset += timezone.getDSTSavings();
@@ -274,5 +278,26 @@ public class DateTime {
 
     public static double getDynamicTimeDelta(Calendar cal) {
         return 7.581018518518518E-4d;
+    }
+
+    public static String getFullName(String id, Calendar date) {
+        TimeZone tz = TimeZone.getTimeZone(id);
+        int offset = tz.getOffset(date.getTimeInMillis());
+        int p = Math.abs(offset);
+        StringBuilder name = new StringBuilder();
+        name.append("GMT");
+        if (offset < 0) {
+            name.append('-');
+        } else {
+            name.append('+');
+        }
+        name.append(p / 3600000);
+        name.append(':');
+        int min = (p / 60000) % 60;
+        if (min < 10) {
+            name.append('0');
+        }
+        name.append(min);
+        return name.toString() + "," + tz.getDisplayName();
     }
 }

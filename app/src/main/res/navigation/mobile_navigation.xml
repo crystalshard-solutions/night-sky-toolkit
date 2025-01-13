@@ -22,6 +22,9 @@
         <action
             android:id="@+id/action_nav_general_to_nav_whtas_up_now"
             app:destination="@id/nav_whtas_up_now" />
+        <action
+            android:id="@+id/action_nav_general_to_nav_whtas_up_tonight"
+            app:destination="@id/nav_whtas_up_tonight" />
     </fragment>
 
     <fragment
@@ -36,6 +39,13 @@
         android:name="com.crystalshard.nightskytoolkit.ui.general.WhatsUpNowFragment"
         android:label="@string/submenu_whats_up_now"
         tools:layout="@layout/fragment_whats_up_now" >
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_whtas_up_tonight"
+        android:name="com.crystalshard.nightskytoolkit.ui.general.WhatsUpTonightFragment"
+        android:label="@string/submenu_whats_up_tonight"
+        tools:layout="@layout/fragment_whats_up_tonight" >
     </fragment>
 
     <fragment
