@@ -12,8 +12,6 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProvider;
-import com.crystalshard.nightskytoolkit.SharedViewModel;
 import com.crystalshard.nightskytoolkit.databinding.FragmentSettingsBinding;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
@@ -21,7 +19,6 @@ import com.google.android.gms.location.LocationServices;
 public class SettingsFragment extends Fragment {
 
     private FragmentSettingsBinding binding;
-    private SharedViewModel sharedViewModel;
     private FusedLocationProviderClient fusedLocationProviderClient;
 
     public Double latitude;
@@ -33,16 +30,8 @@ public class SettingsFragment extends Fragment {
 
         binding = FragmentSettingsBinding.inflate(inflater, container, false);
         fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(requireActivity());
-        sharedViewModel = new ViewModelProvider(requireActivity()).get(SharedViewModel.class);
-        latitude = sharedViewModel.getLatitude();
-        longitude = sharedViewModel.getLongitude();
-        if(latitude != null && longitude != null){
-            binding.latitudenum.setText(String.valueOf(latitude));
-            binding.longitudenum.setText(String.valueOf(longitude));
-        } else{
-            binding.latitudenum.setText("null");
-            binding.longitudenum.setText("null");
-        }
+        latitude = (double) requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
+        longitude = (double) requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
 
         boolean isGPSGranted = requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("location_permission_granted", false);
         binding.location.setChecked(isGPSGranted);
@@ -75,8 +64,8 @@ public class SettingsFragment extends Fragment {
                 requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putBoolean("location_permission_granted", false).apply();
                 binding.latitudenum.setText("0.0");
                 binding.longitudenum.setText("0.0");
-                sharedViewModel.setLatitude(0.0);
-                sharedViewModel.setLongitude(0.0);
+                requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", 0.0F).apply();
+                requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", 0.0F).apply();
                 Toast.makeText(requireActivity(), "Location disabled. You can input your own coordinates.", Toast.LENGTH_LONG).show();
                 binding.latitudenum.setEnabled(true);
                 binding.longitudenum.setEnabled(true);
@@ -98,10 +87,10 @@ public class SettingsFragment extends Fragment {
         }
         fusedLocationProviderClient.getLastLocation().addOnSuccessListener(location -> {
             if (location != null) {
-                sharedViewModel.setLatitude(location.getLatitude());
-                sharedViewModel.setLongitude(location.getLongitude());
-                binding.latitudenum.setText(String.valueOf(sharedViewModel.getLatitude()));
-                binding.longitudenum.setText(String.valueOf(sharedViewModel.getLongitude()));
+                requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", (float) location.getLatitude()).apply();
+                requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", (float) location.getLongitude()).apply();
+                binding.latitudenum.setText(String.valueOf(location.getLatitude()));
+                binding.longitudenum.setText(String.valueOf(location.getLongitude()));
                 Toast.makeText(requireActivity(), "Location set.", Toast.LENGTH_SHORT).show();
             }
         });
@@ -122,8 +111,10 @@ public class SettingsFragment extends Fragment {
         } else if (lon  < -180.0){
             lon = -180.0;
         }
-        sharedViewModel.setLatitude(lat);
-        sharedViewModel.setLongitude(lon);
+
+        requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", (float) lat).apply();
+        requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", (float) lon).apply();
+
         binding = null;
     }
 

@@ -1,21 +1,13 @@
 package com.crystalshard.nightskytoolkit;
 
-
-import android.content.Context;
 import android.content.pm.PackageManager;
-import android.location.Location;
-import android.location.LocationListener;
-import android.location.LocationManager;
 import android.os.Bundle;
 import android.view.MenuItem;
 import android.view.Menu;
 import android.Manifest;
-import android.widget.Toast;
-
 import com.google.android.material.navigation.NavigationView;
 import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
-import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
@@ -24,13 +16,11 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
-
 import com.crystalshard.nightskytoolkit.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
     private AppBarConfiguration mAppBarConfiguration;
     private ActivityMainBinding binding;
-    private SharedViewModel sharedViewModel;
     private FusedLocationProviderClient fusedLocationProviderClient;
 
     @Override
@@ -55,10 +45,9 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupWithNavController(navigationView, navController);
 
         fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
-        sharedViewModel = new ViewModelProvider(this).get(SharedViewModel.class);
-        sharedViewModel.setLatitude(0.0);
-        sharedViewModel.setLongitude(0.0);
-        sharedViewModel.setDms(true);
+        getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", 0.0F).apply();
+        getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", 0.0F).apply();
+        getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putBoolean("use_dms", true).apply();
 
         boolean isGPSPermissionGranted = getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("location_permission_granted", false);
         if(isGPSPermissionGranted){
@@ -98,8 +87,8 @@ public class MainActivity extends AppCompatActivity {
         }
         fusedLocationProviderClient.getLastLocation().addOnSuccessListener(location -> {
             if(location != null){
-                sharedViewModel.setLatitude(location.getLatitude());
-                sharedViewModel.setLongitude(location.getLongitude());
+                getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", (float) location.getLatitude()).apply();
+                getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", (float) location.getLongitude()).apply();
             }
         });
 

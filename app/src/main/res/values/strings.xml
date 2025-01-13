@@ -112,5 +112,7 @@
     <string name="capricornus_name">Capricornus</string>
     <string name="aquarius_name">Aquarius</string>
     <string name="pisces_name">Pisces</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 </resources>

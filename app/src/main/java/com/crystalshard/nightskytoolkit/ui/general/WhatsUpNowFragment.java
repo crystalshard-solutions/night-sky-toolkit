@@ -6,19 +6,13 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
-
 import com.crystalshard.nightskytoolkit.R;
-import com.crystalshard.nightskytoolkit.SharedViewModel;
 import com.crystalshard.nightskytoolkit.contentprovider.MessierContentProvider;
-import com.crystalshard.nightskytoolkit.data.UpcomingEventResult;
 import com.crystalshard.nightskytoolkit.data.WhatsUpResult;
-import com.crystalshard.nightskytoolkit.databinding.FragmentUpcomingEventsBinding;
 import com.crystalshard.nightskytoolkit.databinding.FragmentWhatsUpNowBinding;
 import com.crystalshard.tables.Coordinate;
 import com.crystalshard.tables.DateTime;
@@ -32,12 +26,9 @@ import com.crystalshard.tables.PlanetEnum;
 import com.crystalshard.tables.Planets;
 import com.crystalshard.tables.Sun;
 import com.crystalshard.utils.Utility;
-
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.GregorianCalendar;
 import java.util.List;
 import java.util.Locale;
@@ -47,10 +38,8 @@ public class WhatsUpNowFragment extends Fragment {
     private FragmentWhatsUpNowBinding binding;
     private double DOUBLE_NULL = -99999.0d;
     PlanetConstants planetConstants = new PlanetConstants();
-    private SharedViewModel sharedViewModel;
     Double latitude, longitude;
     boolean useDMS;
-
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
@@ -62,15 +51,16 @@ public class WhatsUpNowFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+
         double mag;
         String messierString;
         String planetString;
         String moonString;
         GregorianCalendar gregorianCalendar = new GregorianCalendar();
         Calendar utcDate = DateTime.getUTCTime(gregorianCalendar);
-        sharedViewModel = new ViewModelProvider(requireActivity()).get(SharedViewModel.class);
-        latitude = sharedViewModel.getLatitude();
-        longitude = sharedViewModel.getLongitude();
+
+        latitude = (double) requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
+        longitude = (double) requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
         useDMS = requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getBoolean("use_dms", true);
 
         ArrayList<WhatsUpResult> eventList = new ArrayList<>();
@@ -157,8 +147,13 @@ public class WhatsUpNowFragment extends Fragment {
         WhatsUpNowAdapter adapter = new WhatsUpNowAdapter(eventList);
         binding.rv.setAdapter(adapter);
 
+        // Campo inferior da view
         SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss z", Locale.getDefault());
-        binding.location.setText("Latitude: " + latitude + ", Longitude: " + longitude + "\n" + sdf.format(gregorianCalendar.getTime()));
+        int latint = (int) (latitude * 1000);
+        float lat = (float) latint / 1000;
+        int lonint = (int) (longitude * 1000);
+        float lon = (float) lonint / 1000;
+        binding.location.setText("Latitude: " + lat + ", Longitude: " + lon + "\n" + sdf.format(gregorianCalendar.getTime()));
 
     }
 
