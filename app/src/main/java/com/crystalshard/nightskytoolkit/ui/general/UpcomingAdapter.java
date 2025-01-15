@@ -4,14 +4,11 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.data.UpcomingEventResult;
-
-import java.text.SimpleDateFormat;
+import com.crystalshard.utils.Utility;
 import java.util.ArrayList;
 
 public class UpcomingAdapter extends RecyclerView.Adapter<UpcomingAdapter.MyViewHolder> {
@@ -33,8 +30,7 @@ public class UpcomingAdapter extends RecyclerView.Adapter<UpcomingAdapter.MyView
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
 
         UpcomingEventResult event = dm.get(position);
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
-        String dt = dateFormat.format(event.getDate().getTime());
+        String dt = Utility.dateTimeFormat.format(event.getDate().getTime());
         holder.datetext.setText(dt);
         holder.descriptiontext.setText(event.getDescription());
 

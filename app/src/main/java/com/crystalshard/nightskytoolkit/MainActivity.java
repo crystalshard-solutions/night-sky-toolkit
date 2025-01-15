@@ -2,7 +2,6 @@ package com.crystalshard.nightskytoolkit;
 
 import android.content.pm.PackageManager;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.MenuItem;
 import android.view.Menu;
 import android.Manifest;
@@ -20,9 +19,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
 import com.crystalshard.nightskytoolkit.databinding.ActivityMainBinding;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 import java.util.TimeZone;
 
@@ -44,10 +40,7 @@ public class MainActivity extends AppCompatActivity {
         DrawerLayout drawer = binding.drawerLayout;
         NavigationView navigationView = binding.navView;
         // Passing each menu ID as a set of Ids because each menu should be considered as top level destinations.
-        mAppBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.nav_general, R.id.nav_earth_and_moon, R.id.nav_solar_system)
-                .setOpenableLayout(drawer)
-                .build();
+        mAppBarConfiguration = new AppBarConfiguration.Builder(R.id.nav_general, R.id.nav_earth_and_moon, R.id.nav_solar_system).setOpenableLayout(drawer).build();
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(navigationView, navController);
@@ -100,7 +93,6 @@ public class MainActivity extends AppCompatActivity {
                 for(String fuso : zones){
                     if(Utility.hasCommonWord(fuso, displayName)){
                         getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putString("timezone", fuso).apply();
-                        Log.d("Fuso", fuso);
                         break;
                     }
                 }

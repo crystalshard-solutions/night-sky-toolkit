@@ -6,7 +6,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -33,17 +32,17 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
 import java.util.List;
-import java.util.Locale;
 
 public class WhatsUpTonightFragment extends Fragment {
 
+    public WhatsUpTonightFragment(){
+
+    }
     private FragmentWhatsUpTonightBinding binding;
-    private double DOUBLE_NULL = -99999.0d;
     PlanetConstants planetConstants = new PlanetConstants();
     Double latitude, longitude;
     boolean useDMS;
@@ -51,12 +50,12 @@ public class WhatsUpTonightFragment extends Fragment {
 
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentWhatsUpTonightBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
 
+    @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
@@ -83,7 +82,6 @@ public class WhatsUpTonightFragment extends Fragment {
         } catch (Exception ignored) {
 
         }
-        Log.d("prefTimezone", String.valueOf(prefTimezone));
         latitude = (double) requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
         longitude = (double) requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
 
@@ -343,12 +341,14 @@ public class WhatsUpTonightFragment extends Fragment {
         float lat = (float) latint / 1000;
         int lonint = (int) (longitude * 1000);
         float lon = (float) lonint / 1000;
-        SimpleDateFormat sdf = new SimpleDateFormat("dd MMM yyyy HH:mm:ss z", Locale.getDefault());
-        binding.location.setText("Latitude: " + lat + ", Longitude: " + lon + "\n" + sdf.format(currentDate.getTime()));
-
-
+        binding.location.setText("Latitude: " + lat + ", Longitude: " + lon + "\n" + Utility.dateTimeFormatZoned.format(currentDate.getTime()));
 
     }
 
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
+    }
 
 }

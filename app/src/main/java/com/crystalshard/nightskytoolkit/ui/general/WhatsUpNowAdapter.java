@@ -4,15 +4,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
-
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.crystalshard.nightskytoolkit.R;
-import com.crystalshard.nightskytoolkit.data.UpcomingEventResult;
 import com.crystalshard.nightskytoolkit.data.WhatsUpResult;
-
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 
 public class WhatsUpNowAdapter extends RecyclerView.Adapter<WhatsUpNowAdapter.MyViewHolder> {

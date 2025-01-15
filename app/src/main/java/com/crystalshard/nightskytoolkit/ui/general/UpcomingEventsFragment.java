@@ -3,16 +3,13 @@ package com.crystalshard.nightskytoolkit.ui.general;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
-
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.contentprovider.CometsContentProvider;
 import com.crystalshard.nightskytoolkit.data.CometSearchResult;
@@ -29,7 +26,6 @@ import com.crystalshard.tables.Moon;
 import com.crystalshard.tables.PlanetConstants;
 import com.crystalshard.tables.PlanetEnum;
 import com.crystalshard.tables.Planets;
-
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -43,13 +39,15 @@ import java.util.List;
 
 public class UpcomingEventsFragment extends Fragment {
 
+    public UpcomingEventsFragment(){
+
+    }
     private FragmentUpcomingEventsBinding binding;
     private double DOUBLE_NULL = -99999.0d;
     PlanetConstants planetConstants = new PlanetConstants();
 
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             ViewGroup container, Bundle savedInstanceState) {
-
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentUpcomingEventsBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
@@ -61,18 +59,15 @@ public class UpcomingEventsFragment extends Fragment {
         String line = null;
         ArrayList<UpcomingEventResult> arrayList = new ArrayList();
         Calendar currentDate = DateTime.getDatePart(new GregorianCalendar());
-        Log.d("currentDate", String.valueOf(currentDate.getTime()));
         //Calendar utcDate = DateTime.getUTCTime(currentDate);
         //Calendar endDate = DateTime.getUTCTime(currentDate);
         Calendar endDate = (Calendar) currentDate.clone();
         endDate.add(6, 30);
-        Log.d("endDate", String.valueOf(endDate.getTime()));
 
         // Conjunção e oposição para cada planeta
         for (int i = 0; i < 8; i++) {
             if (i != 2) { //Se não for a Terra
                 Calendar nextDate = Planets.getNextConjunctionDate(currentDate, PlanetEnum.values()[i]);
-                Log.d("nextDate", String.valueOf(nextDate.getTime()));
                 if (nextDate.getTimeInMillis() > currentDate.getTimeInMillis() && nextDate.getTimeInMillis() < endDate.getTimeInMillis()) {
                     arrayList.add(new UpcomingEventResult((Calendar) nextDate.clone(), getResources().getString(R.string.is_at_conjunction).replace("{0}", getResources().getString(this.planetConstants.planets[i].name)), "Conjunction", false));
                 }
@@ -201,9 +196,7 @@ public class UpcomingEventsFragment extends Fragment {
         Uri uri = Uri.parse(CometsContentProvider.ALL_URI + "");
         Cursor cursor = requireActivity().getContentResolver().query(uri, projection, null, null, "name");
         if(cursor == null){
-            Log.d("cursor", "null");
         }else{
-            Log.d("cursor", cursor.toString());
         }
 
         if (cursor != null && cursor.moveToFirst()) {

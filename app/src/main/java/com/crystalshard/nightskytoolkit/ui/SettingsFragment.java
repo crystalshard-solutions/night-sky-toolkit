@@ -5,7 +5,6 @@ import static androidx.core.content.ContextCompat.checkSelfPermission;
 import android.content.pm.PackageManager;
 import android.Manifest;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -21,19 +20,15 @@ import com.crystalshard.nightskytoolkit.databinding.FragmentSettingsBinding;
 import com.crystalshard.utils.Utility;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
-import java.text.SimpleDateFormat;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
 
 public class SettingsFragment extends Fragment {
 
+    public SettingsFragment(){
+
+    }
     private FragmentSettingsBinding binding;
     private FusedLocationProviderClient fusedLocationProviderClient;
 

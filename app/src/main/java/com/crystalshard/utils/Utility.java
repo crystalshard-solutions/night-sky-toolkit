@@ -2,6 +2,7 @@ package com.crystalshard.utils;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.Matrix;
 import android.location.Criteria;
@@ -11,6 +12,7 @@ import android.location.LocationManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Bundle;
+import android.preference.PreferenceManager;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,12 +21,14 @@ import android.widget.ListView;
 
 
 import com.crystalshard.nightskytoolkit.database.OLLogItemTable;
+import com.crystalshard.tables.DateTime;
 
 import java.text.DateFormat;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Calendar;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Locale;
@@ -35,7 +39,6 @@ import javax.microedition.khronos.egl.EGLConfig;
 import javax.microedition.khronos.egl.EGLContext;
 import javax.microedition.khronos.egl.EGLDisplay;
 
-// import io.fabric.sdk.android.services.events.EventsFilesManager;
 
 @SuppressLint({"SimpleDateFormat"})
 public class Utility {
@@ -45,31 +48,14 @@ public class Utility {
     public static DateFormat dateMediumFormat = SimpleDateFormat.getDateInstance(2, Locale.getDefault());
     public static DateFormat dateShortFormat = new SimpleDateFormat("dd MMM yyyy");
     public static SimpleDateFormat dateTimeFormat = new SimpleDateFormat("dd MMM yyyy HH:mm:ss");
+    public static SimpleDateFormat dateTimeFormatShort = new SimpleDateFormat("dd MMM yyyy");
+    public static SimpleDateFormat dateTimeFormatZoned = new SimpleDateFormat("dd MMM yyyy HH:mm z");
     public static DecimalFormat decimalLongFixedFormat = new DecimalFormat("#.00000");
     public static DecimalFormat decimalLongFormat = new DecimalFormat("#0.#####");
     public static DecimalFormat decimalScienceFormat = new DecimalFormat("0.#####E0");
     public static DecimalFormat decimalShortFormat = new DecimalFormat("#0.##");
     public static DateFormat timeFormat = new SimpleDateFormat("HH:mm:ss");
     public static DateFormat timeShortFormat = new SimpleDateFormat("HH:mm");
-
-    /*
-    public static boolean isNetworkAvailable(Context context) {
-        NetworkInfo activeNetworkInfo = ((ConnectivityManager) context.getSystemService("connectivity")).getActiveNetworkInfo();
-        return activeNetworkInfo != null && activeNetworkInfo.isConnected();
-    }
-
-
-
-    public static String convertURL(String str) {
-        try {
-            return new String(str.trim().replace(" ", "%20").replace("&", "%26").replace(",", "%2c").replace("(", "%28").replace(")", "%29").replace("!", "%21").replace("=", "%3D").replace("<", "%3C").replace(">", "%3E").replace("#", "%23").replace("$", "%24").replace("'", "%27").replace("*", "%2A").replace("-", "%2D").replace(".", "%2E").replace("/", "%2F").replace(":", "%3A").replace(";", "%3B").replace("?", "%3F").replace("@", "%40").replace("[", "%5B").replace("\\", "%5C").replace("]", "%5D").replace(EventsFilesManager.ROLL_OVER_FILE_NAME_SEPARATOR, "%5F").replace("`", "%60").replace("{", "%7B").replace("|", "%7C").replace("}", "%7D").replace("+", "%2B"));
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
-    }
-
-     */
 
     public static void setListViewHeightBasedOnChildren(ListView listView) {
         ListAdapter listAdapter = listView.getAdapter();
@@ -130,52 +116,6 @@ public class Utility {
         return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, (float) dp, context.getResources().getDisplayMetrics()));
     }
 
-    /*
-    public static Location getLocation(Context context) {
-        LocationManager lm = (LocationManager) context.getSystemService(OLLogItemTable.COLUMN_LOCATION);
-        Location location = lm.getLastKnownLocation(lm.getBestProvider(new Criteria(), true));
-        if (location == null || (location != null && location.getLatitude() == 0.0d && location.getLongitude() == 0.0d)) {
-            location = lm.getLastKnownLocation("passive");
-        }
-        if (location == null || (location != null && location.getLatitude() == 0.0d && location.getLongitude() == 0.0d)) {
-            try {
-                for (String provider : lm.getAllProviders()) {
-                    if (!(provider == null || (location = lm.getLastKnownLocation(provider)) == null)) {
-                        if (location.getLatitude() != 0.0d || location.getLongitude() != 0.0d) {
-                            break;
-                        }
-                    }
-                }
-            } catch (Exception e) {
-            }
-        }
-        if (location == null) {
-            try {
-                for (String provider2 : lm.getAllProviders()) {
-                    if (provider2 == "network") {
-                        lm.requestLocationUpdates(provider2, 1000, 0.0f, new LocationListener() {
-                            public void onLocationChanged(Location l) {
-                            }
-
-                            public void onProviderEnabled(String p) {
-                            }
-
-                            public void onProviderDisabled(String p) {
-                            }
-
-                            public void onStatusChanged(String p, int status, Bundle extras) {
-                            }
-                        });
-                    }
-                }
-            } catch (Exception e2) {
-            }
-        }
-        return location;
-    }
-
-     */
-
     public static String GetLocalisedFilename(Context context, String filename) {
         return filename.replace("{0}", GetLanguage(context));
     }
@@ -232,6 +172,55 @@ public class Utility {
             }
         }
         return false;
+    }
+
+    public interface SensorListener {
+        void onSensorChanged(float x, float y, float z);
+    }
+
+    public static class SensorHandler implements android.hardware.SensorEventListener {
+
+        private final android.hardware.SensorManager sensorManager;
+        private final android.hardware.Sensor accelerometerSensor;
+        private float lastX = 0f;
+        private float lastY = 0f;
+        private float lastZ = 0f;
+        private final SensorListener listener;
+
+        public SensorHandler(android.content.Context context, SensorListener listener) {
+            this.listener = listener;
+            sensorManager = (android.hardware.SensorManager) context.getSystemService(android.content.Context.SENSOR_SERVICE);
+            accelerometerSensor = sensorManager.getDefaultSensor(android.hardware.Sensor.TYPE_ACCELEROMETER);
+        }
+
+        public void start() {
+            if (accelerometerSensor != null) {
+                sensorManager.registerListener(this, accelerometerSensor, android.hardware.SensorManager.SENSOR_DELAY_NORMAL);
+            }
+        }
+
+        public void stop() {
+            sensorManager.unregisterListener(this);
+        }
+
+        @Override
+        public void onSensorChanged(android.hardware.SensorEvent event) {
+            if (event.sensor.getType() == android.hardware.Sensor.TYPE_ACCELEROMETER) {
+                float x = event.values[0];
+                float y = event.values[1];
+                float z = event.values[2];
+
+                if (lastX != x || lastY != y || lastZ != z) {
+                    listener.onSensorChanged(x, y, z);
+                    lastX = x;
+                    lastY = y;
+                    lastZ = z;
+                }
+            }
+        }
+
+        @Override
+        public void onAccuracyChanged(android.hardware.Sensor sensor, int accuracy) {}
     }
 
 }

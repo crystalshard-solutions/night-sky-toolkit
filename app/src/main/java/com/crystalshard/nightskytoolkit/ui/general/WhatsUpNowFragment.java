@@ -27,24 +27,24 @@ import com.crystalshard.tables.PlanetEnum;
 import com.crystalshard.tables.Planets;
 import com.crystalshard.tables.Sun;
 import com.crystalshard.utils.Utility;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
 import java.util.List;
-import java.util.Locale;
 
 public class WhatsUpNowFragment extends Fragment {
 
+    public WhatsUpNowFragment(){
+
+    }
     private FragmentWhatsUpNowBinding binding;
     private double DOUBLE_NULL = -99999.0d;
     PlanetConstants planetConstants = new PlanetConstants();
     Double latitude, longitude;
     boolean useDMS;
 
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             ViewGroup container, Bundle savedInstanceState) {
-
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentWhatsUpNowBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
@@ -153,8 +153,7 @@ public class WhatsUpNowFragment extends Fragment {
         float lat = (float) latint / 1000;
         int lonint = (int) (longitude * 1000);
         float lon = (float) lonint / 1000;
-        SimpleDateFormat sdf = new SimpleDateFormat("dd MMM yyyy HH:mm:ss z", Locale.getDefault());
-        binding.location.setText("Latitude: " + lat + ", Longitude: " + lon + "\n" + sdf.format(currentTime.getTime()));
+        binding.location.setText("Latitude: " + lat + ", Longitude: " + lon + "\n" + Utility.dateTimeFormatZoned.format(currentTime.getTime()));
 
     }
 

@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black"
+    tools:context=".ui.general.ClinometerCompassFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextView
+            android:id="@+id/rade"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginBottom="10dp"
+            android:text="Ra/De: 23h02m25s / -69º49'17''"
+            android:textColor="@color/white"
+            android:textSize="20dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/previewView" />
+
+        <SeekBar
+            android:id="@+id/zoomSeekBar"
+            android:layout_width="256dp"
+            android:layout_height="256dp"
+            android:layout_marginEnd="20dp"
+            android:progressDrawable="@drawable/seekbar_progress"
+            android:rotation="270"
+            android:thumbOffset="0dp"
+            android:thumb="@drawable/seekbar_thumb"
+            app:layout_constraintEnd_toStartOf="@+id/crossV"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/previewView"
+            android:layout_width="256dp"
+            android:layout_height="256dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/crossH"
+            android:layout_width="25dp"
+            android:layout_height="2dp"
+            android:background="@color/red"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/crossV"
+            android:layout_width="2dp"
+            android:layout_height="25dp"
+            android:background="@color/red"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <LinearLayout
+            android:id="@+id/altitude"
+            android:layout_width="30dp"
+            android:layout_height="256dp"
+            android:orientation="vertical"
+            android:background="@color/red"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/previewView">
+
+            <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/white"/>
+
+        </LinearLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="30dp"
+            android:layout_height="256dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/previewView">
+
+            <TextView
+                android:id="@+id/crossAlt"
+                android:layout_width="20dp"
+                android:layout_height="2dp"
+                android:background="@color/black"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:id="@+id/altitudetext"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:textColor="@color/white"
+            android:text="180º"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/altitude" />
+
+        <LinearLayout
+            android:id="@+id/azimuth"
+            android:layout_width="256dp"
+            android:layout_height="30dp"
+            android:orientation="horizontal"
+            android:background="@color/red"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/previewView">
+
+
+
+            <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="12dp" android:background="@color/white"/>
+            <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="12dp" android:background="@color/white"/>
+
+        </LinearLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="256dp"
+            android:layout_height="30dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/previewView">
+
+            <TextView
+                android:id="@+id/crossAzi"
+                android:layout_width="2dp"
+                android:layout_height="20dp"
+                android:background="@color/black"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:id="@+id/azimuthtext"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:textColor="@color/white"
+            android:text="180º"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/azimuth" />
+
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</FrameLayout>
+

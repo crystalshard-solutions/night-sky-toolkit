@@ -23,8 +23,14 @@
             android:id="@+id/action_nav_general_to_nav_whtas_up_now"
             app:destination="@id/nav_whtas_up_now" />
         <action
-            android:id="@+id/action_nav_general_to_nav_whtas_up_tonight"
-            app:destination="@id/nav_whtas_up_tonight" />
+            android:id="@+id/action_nav_general_to_nav_whats_up_tonight"
+            app:destination="@id/nav_whats_up_tonight" />
+        <action
+            android:id="@+id/action_nav_general_to_nav_astronomical_time"
+            app:destination="@id/nav_astronomical_time" />
+        <action
+            android:id="@+id/action_nav_general_to_nav_clinometer_compass"
+            app:destination="@id/nav_clinometer_compass" />
     </fragment>
 
     <fragment
@@ -42,10 +48,24 @@
     </fragment>
 
     <fragment
-        android:id="@+id/nav_whtas_up_tonight"
+        android:id="@+id/nav_whats_up_tonight"
         android:name="com.crystalshard.nightskytoolkit.ui.general.WhatsUpTonightFragment"
         android:label="@string/submenu_whats_up_tonight"
         tools:layout="@layout/fragment_whats_up_tonight" >
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_astronomical_time"
+        android:name="com.crystalshard.nightskytoolkit.ui.general.AstronomicalTimeFragment"
+        android:label="@string/submenu_astronomical_time"
+        tools:layout="@layout/fragment_astronomical_time" >
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_clinometer_compass"
+        android:name="com.crystalshard.nightskytoolkit.ui.general.ClinometerCompassFragment"
+        android:label="@string/submenu_compass"
+        tools:layout="@layout/fragment_clinometer_compass" >
     </fragment>
 
     <fragment

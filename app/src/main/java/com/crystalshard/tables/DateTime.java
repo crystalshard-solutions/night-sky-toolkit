@@ -280,24 +280,4 @@ public class DateTime {
         return 7.581018518518518E-4d;
     }
 
-    public static String getFullName(String id, Calendar date) {
-        TimeZone tz = TimeZone.getTimeZone(id);
-        int offset = tz.getOffset(date.getTimeInMillis());
-        int p = Math.abs(offset);
-        StringBuilder name = new StringBuilder();
-        name.append("GMT");
-        if (offset < 0) {
-            name.append('-');
-        } else {
-            name.append('+');
-        }
-        name.append(p / 3600000);
-        name.append(':');
-        int min = (p / 60000) % 60;
-        if (min < 10) {
-            name.append('0');
-        }
-        name.append(min);
-        return name.toString() + "," + tz.getDisplayName();
-    }
 }

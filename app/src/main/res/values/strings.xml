@@ -20,7 +20,7 @@
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="no_upcoming_events">No upcoming events</string>
     <string name="submenu_astronomical_time">Astronomical Time</string>
-    <string name="submenu_compass">Compass</string>
+    <string name="submenu_compass">Clinometer Compass</string>
     <string name="submenu_planisphere">Planisphere</string>
     <string name="submenu_polar_finder">Polar Finder</string>
     <string name="submenu_upcoming_events">Upcoming Events</string>
@@ -56,6 +56,8 @@
     <string name="stars">Stars</string>
 
     // Twilight (Princess)
+    <string name="anc">(A/N/C)</string>
+    <string name="cna">(C/N/A)</string>
     <string name="civil_twilight_end">End Civil Twilight</string>
     <string name="civil_twilight_ends">Civil twilight ends</string>
     <string name="civil_twilight_lasts_all_night">Civil twilight lasts all night</string>
@@ -68,6 +70,11 @@
     <string name="astronomical_twilight_ends">Astronomical twilight ends</string>
     <string name="astronomical_twilight_lasts_all_night">Astro twilight lasts all night</string>
     <string name="astronomical_twilight_start">Start Ast Twilight</string>
+    <string name="twilight_start">Twilight Start</string>
+    <string name="twilight_start_full">Twilight starts</string>
+    <string name="twilight_end">Twilight End</string>
+    <string name="twilight_end_full">Twilight ends</string>
+
 
     // Planets
     <string name="mercury">Mercury</string>
@@ -87,6 +94,7 @@
     // Moon
     <string name="moon">Moon</string>
     <string name="phase">Phase</string>
+    <string name="moon_phase">Moon Phase</string>
     <string name="newm">New Moon</string>
     <string name="waxing_crescent">Moon at Waxing Crescent</string>
     <string name="first_quarter">Moon at First Quarter</string>
@@ -95,8 +103,11 @@
     <string name="waning_gibbous">Moon at Waning Gibbous</string>
     <string name="last_quarter">Moon at Last Quarter</string>
     <string name="waning_crescent">Moon at Waning Crescent</string>
+    <string name="moonrise">Moonrise</string>
+    <string name="moonrise_moonset">Moonrise / Moonset</string>
+    <string name="moonset">Moonset</string>
 
-    //Elongations
+    // Elongations
     <string name="is_at_aphelion">{0} is at aphelion</string>
     <string name="is_at_conjunction">{0} is at conjunction</string>
     <string name="is_at_greatest_eastern_elongation">{0} is at greatest eastern elongation</string>
@@ -107,7 +118,7 @@
     <string name="is_at_opposition_at">is at opposition at</string>
     <string name="is_at_perihelion">{0} is at perihelion</string>
 
-    //Equinox
+    // Equinox
     <string name="march_equinox">March Equinox</string>
     <string name="june_solstice">June Solstice</string>
     <string name="september_equinox">September Equinox</string>
@@ -150,6 +161,7 @@
     <string name="pisces_name">Pisces</string>
 
     // Dates and measurements
+    <string name="current_date">Date</string>
     <string name="start_date">Start Date</string>
     <string name="start_time_utc">Start Time (UTC)</string>
     <string name="starting_epoch">Starting Epoch</string>
@@ -161,6 +173,26 @@
     <string name="within_3_degree">{0} and {1} are within 3° of each other.</string>
     <string name="within_4_degree">{0} and {1} are within 4° of each other.</string>
     <string name="within_5_degree">{0} and {1} are within 5° of each other.</string>
+    <string name="longitude">Longitude</string>
+    <string name="latitude">Latitude</string>
+
+
+    // Clock
+    <string name="local_apparent_sidereal_time">local_apparent_sidereal_time</string>
+    <string name="local_apparent_time">Local Apparent Time</string>
+    <string name="local_mean_sidereal_time">Local Sidereal Time</string>
+    <string name="local_mean_time">Local Mean Time</string>
+    <string name="local_time">Local Time</string>
+    <string name="greenwich_mean_sidereal_time">Greenwich Sidereal Time</string>
+    <string name="julian_date">Julian Date</string>
+    <string name="modified_julian_date">Modified Julian Date</string>
+    <string name="noon">Noon</string>
+    <string name="utc_time">UTC Time</string>
+    <string name="eot">Equation of Time</string>
+
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 
 </resources>

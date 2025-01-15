@@ -15,11 +15,12 @@ import com.crystalshard.nightskytoolkit.databinding.FragmentGeneralBinding;
 
 public class GeneralFragment extends Fragment {
 
+    public GeneralFragment(){
+
+    }
     private FragmentGeneralBinding binding;
 
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             ViewGroup container, Bundle savedInstanceState) {
-
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentGeneralBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
@@ -49,7 +50,25 @@ public class GeneralFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 NavController navController = Navigation.findNavController(view);
-                navController.navigate(R.id.action_nav_general_to_nav_whtas_up_tonight);
+                navController.navigate(R.id.action_nav_general_to_nav_whats_up_tonight);
+            }
+        });
+
+        binding.astronomicalTime.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                NavController navController = Navigation.findNavController(view);
+                navController.navigate(R.id.action_nav_general_to_nav_astronomical_time);
+
+            }
+        });
+
+        binding.compass.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                NavController navController = Navigation.findNavController(view);
+                navController.navigate(R.id.action_nav_general_to_nav_clinometer_compass);
+
             }
         });
 
