@@ -1,22 +1,114 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.earth_and_moon.EarthandMoonFragment">
+    tools:context=".ui.earth_and_moon.EarthandMoonFragment"
+    android:background="@color/black">
 
-    <TextView
-        android:id="@+id/text_earth_and_moon"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        android:textAlignment="center"
-        android:textSize="20sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/atmospheric_refraction"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_atmospheric_refraction"
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:id="@+id/daylight_map"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_daylight_map"
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:id="@+id/eclipses"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_eclipses"
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:id="@+id/equinoxes"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_equinoxes"
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:id="@+id/meteor_showers"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_meteor_showers"
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:id="@+id/moon_calendar"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_moon_calendar"
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:id="@+id/satellites"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_satellites"
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:id="@+id/solar_calendar"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_solar_calendar"
+            android:textColor="@color/white"/>
+
+    </LinearLayout>
+
+</ScrollView>

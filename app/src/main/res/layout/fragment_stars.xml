@@ -1,22 +1,101 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.general.GeneralFragment">
+    tools:context=".ui.stars.StarsFragment"
+    android:background="@color/black">
 
-    <TextView
-        android:id="@+id/text_general"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        android:textAlignment="center"
-        android:textSize="20sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-</androidx.constraintlayout.widget.ConstraintLayout>
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/brightest_stars"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_brightest_stars"
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:id="@+id/constellations"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_constellations"
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:id="@+id/hertzsprung_russel_diagram"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_hertzsprung_russel_diagram"
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:id="@+id/magnitude"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_magnitude"
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:id="@+id/stellar_classification"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_stellar_classification"
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:id="@+id/variable_stars"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_variable_stars"
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:id="@+id/visual_binary_stars"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_visual_binary_stars"
+            android:textColor="@color/white"/>
+
+    </LinearLayout>
+
+</ScrollView>

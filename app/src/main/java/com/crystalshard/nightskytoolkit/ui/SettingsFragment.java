@@ -42,8 +42,8 @@ public class SettingsFragment extends Fragment {
 
         binding = FragmentSettingsBinding.inflate(inflater, container, false);
         fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(requireActivity());
-        latitude = (double) requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
-        longitude = (double) requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
+        latitude = (double) requireActivity().getSharedPreferences("user_info", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
+        longitude = (double) requireActivity().getSharedPreferences("user_info", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
 
         boolean isGPSGranted = requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("location_permission_granted", false);
         binding.location.setChecked(isGPSGranted);
@@ -58,7 +58,7 @@ public class SettingsFragment extends Fragment {
         ArrayAdapter<String> sadapter = new ArrayAdapter<String>(requireActivity(), R.layout.spinner_item, zones);
         sadapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         binding.timezonenum.setAdapter(sadapter);
-        String initial_zone = requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).getString("timezone", zones[28]); // 28 means UTC
+        String initial_zone = requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getString("timezone", zones[28]); // 28 means UTC
         binding.timezonenum.setSelection(Arrays.asList(zones).indexOf(initial_zone));
         binding.timezonenum.setEnabled(!isGPSGranted);
 
@@ -86,8 +86,8 @@ public class SettingsFragment extends Fragment {
                 requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putBoolean("location_permission_granted", false).apply();
                 binding.latitudenum.setText("0.0");
                 binding.longitudenum.setText("0.0");
-                requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", 0.0F).apply();
-                requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", 0.0F).apply();
+                requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", 0.0F).apply();
+                requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", 0.0F).apply();
                 Toast.makeText(requireActivity(), "Location disabled. You can input your own coordinates.", Toast.LENGTH_LONG).show();
                 binding.latitudenum.setEnabled(true);
                 binding.longitudenum.setEnabled(true);
@@ -106,7 +106,7 @@ public class SettingsFragment extends Fragment {
         binding.timezonenum.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putString("timezone", zones[position]).apply();
+                requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).edit().putString("timezone", zones[position]).apply();
             }
 
             @Override
@@ -124,8 +124,8 @@ public class SettingsFragment extends Fragment {
         }
         fusedLocationProviderClient.getLastLocation().addOnSuccessListener(location -> {
             if (location != null) {
-                requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", (float) location.getLatitude()).apply();
-                requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", (float) location.getLongitude()).apply();
+                requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", (float) location.getLatitude()).apply();
+                requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", (float) location.getLongitude()).apply();
                 binding.latitudenum.setText(String.valueOf(location.getLatitude()));
                 binding.longitudenum.setText(String.valueOf(location.getLongitude()));
                 Toast.makeText(requireActivity(), "Location set.", Toast.LENGTH_SHORT).show();
@@ -136,7 +136,7 @@ public class SettingsFragment extends Fragment {
 
         for(String fuso : zones) {
             if (Utility.hasCommonWord(fuso, displayName)) {
-                requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putString("timezone", fuso).apply();
+                requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).edit().putString("timezone", fuso).apply();
                 binding.timezonenum.setSelection(Arrays.asList(zones).indexOf(fuso));
                 break;
             }
@@ -159,8 +159,8 @@ public class SettingsFragment extends Fragment {
             lon = -180.0;
         }
 
-        requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", (float) lat).apply();
-        requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", (float) lon).apply();
+        requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", (float) lat).apply();
+        requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", (float) lon).apply();
 
         binding = null;
     }

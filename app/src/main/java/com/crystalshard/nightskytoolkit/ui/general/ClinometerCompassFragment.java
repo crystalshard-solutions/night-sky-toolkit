@@ -190,8 +190,8 @@ public class ClinometerCompassFragment extends Fragment implements Utility.Senso
             updateCompassTextView();
         }
 
-        double latitude = requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
-        double longitude = requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
+        double latitude = requireActivity().getSharedPreferences("user_info", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
+        double longitude = requireActivity().getSharedPreferences("user_info", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
         GregorianCalendar currentTime = new GregorianCalendar();
         Calendar utcDate = DateTime.getUTCTime(currentTime);
         HorizonCoordinate horCoord = new HorizonCoordinate();
@@ -220,7 +220,6 @@ public class ClinometerCompassFragment extends Fragment implements Utility.Senso
                 lastAzi = azimuth;
             }
 
-            binding.crossAzi.setRotation((int) lastAzi);
             float density = requireContext().getResources().getDisplayMetrics().density;
             if(lastAzi >= 10 && lastAzi < 190){
                 binding.azimuthLeft.setX((-2*(lastAzi-10f)+128f)*density);

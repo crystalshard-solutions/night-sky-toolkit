@@ -109,13 +109,13 @@ public class AstronomicalTimeFragment extends Fragment {
             }
             fusedLocationProviderClient.getLastLocation().addOnSuccessListener(location -> {
                 if(location != null){
-                    requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", (float) location.getLatitude()).apply();
-                    requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", (float) location.getLongitude()).apply();
+                    requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", (float) location.getLatitude()).apply();
+                    requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", (float) location.getLongitude()).apply();
                     TimeZone userTimeZone = TimeZone.getDefault();
                     String displayName = userTimeZone.getDisplayName(Locale.getDefault());
                     for(String fuso : zones){
                         if(Utility.hasCommonWord(fuso, displayName)){
-                            requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putString("timezone", fuso).apply();
+                            requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).edit().putString("timezone", fuso).apply();
                             break;
                         }
                     }
@@ -123,8 +123,8 @@ public class AstronomicalTimeFragment extends Fragment {
             });
         }
         prefTimezone = DateTime.getTimezone(currentTime);
-        latitude = (double) requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
-        longitude = (double) requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
+        latitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
+        longitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
     }
 
     @Override

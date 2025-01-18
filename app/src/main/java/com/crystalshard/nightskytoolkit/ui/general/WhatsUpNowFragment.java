@@ -3,6 +3,7 @@ package com.crystalshard.nightskytoolkit.ui.general;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,8 +12,10 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import com.crystalshard.nightskytoolkit.R;
+import com.crystalshard.nightskytoolkit.contentprovider.CaldwellContentProvider;
 import com.crystalshard.nightskytoolkit.contentprovider.MessierContentProvider;
 import com.crystalshard.nightskytoolkit.data.WhatsUpResult;
+import com.crystalshard.nightskytoolkit.database.CaldwellTable;
 import com.crystalshard.nightskytoolkit.database.MessierTable;
 import com.crystalshard.nightskytoolkit.databinding.FragmentWhatsUpNowBinding;
 import com.crystalshard.tables.Coordinate;
@@ -55,17 +58,18 @@ public class WhatsUpNowFragment extends Fragment {
 
         double mag;
         String messierString;
+        String caldwellString;
         String planetString;
         String moonString;
         GregorianCalendar currentTime = new GregorianCalendar();
         Calendar utcDate = DateTime.getUTCTime(currentTime);
 
-        latitude = (double) requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
-        longitude = (double) requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
+        latitude = (double) requireActivity().getSharedPreferences("user_info", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
+        longitude = (double) requireActivity().getSharedPreferences("user_info", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
         useDMS = requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getBoolean("use_dms", true);
 
         ArrayList<WhatsUpResult> eventList = new ArrayList<>();
-
+        // Sun
         HorizonCoordinate sunHorPos = Coordinate.convertEquToHor(utcDate, longitude, latitude, Sun.getApparentSunPos(utcDate));
         if (sunHorPos.altitude > 0.0d) {
             if (useDMS) {
@@ -74,6 +78,7 @@ public class WhatsUpNowFragment extends Fragment {
                 eventList.add(new WhatsUpResult(getResources().getString(R.string.sun) + "<br/>" + getResources().getString(R.string.alt) + ": " + Utility.decimalLongFormat.format(sunHorPos.altitude) + "° " + getResources().getString(R.string.azim) + ": " + Utility.decimalLongFormat.format(sunHorPos.azimuth) + "°", "Ephemerides-" + getResources().getString(R.string.sun)));
             }
         }
+        // Moon
         HorizonCoordinate moonHorPos = Coordinate.convertEquToHor(utcDate, longitude, latitude, Moon.getApparentMoonPos(utcDate));
         double moonPhase = Moon.getMoonPhase(utcDate);
         String moonPhaseText = Moon.getMoonStage(getActivity().getApplicationContext(), Moon.getMoonAge(utcDate));
@@ -86,6 +91,7 @@ public class WhatsUpNowFragment extends Fragment {
             }
             eventList.add(new WhatsUpResult(moonString, "Ephemerides-" + getResources().getString(R.string.moon)));
         }
+        // Planets
         for (int i = 0; i < 8; i++) {
             if (i != 2) {
                 HorizonCoordinate planetHorPos = Coordinate.convertEquToHor(utcDate, longitude, latitude, Planets.getApparentEquPos(utcDate, PlanetEnum.values()[i]));
@@ -101,34 +107,36 @@ public class WhatsUpNowFragment extends Fragment {
                 }
             }
         }
+        // Eclipses
         List<EclipseData> eclipses = Eclipses.getLunarEclipses(getActivity().getApplicationContext(), utcDate.get(1));
         for (int i2 = 0; i2 < eclipses.size(); i2++) {
             if (eclipses.get(i2).firstContactPenumbra.getTimeInMillis() < utcDate.getTimeInMillis() && eclipses.get(i2).lastContactPenumbra.getTimeInMillis() > utcDate.getTimeInMillis()) {
                 eventList.add(new WhatsUpResult(getResources().getString(R.string.lunar_eclipse_between).replace("{0}", Utility.timeFormat.format(eclipses.get(i2).firstContactPenumbra.getTime())).replace("{1}", Utility.timeFormat.format(eclipses.get(i2).lastContactPenumbra.getTime())) + "<br/>" + getResources().getString(R.string.lunar_eclipse_max).replace("{0}", Utility.timeFormat.format(eclipses.get(i2).maximumEclipse.getTime())), "Eclipse"));
             }
         }
+        // M catalog
         Uri uri = MessierContentProvider.ALL_URI;
         String[] projection = {MessierTable.COLUMN_ID, MessierTable.COLUMN_NAME, MessierTable.COLUMN_OTHERDESIGNATIONS, MessierTable.COLUMN_TYPE, MessierTable.COLUMN_MAG, MessierTable.COLUMN_RA, MessierTable.COLUMN_DECLINATION};
         Cursor cursor = requireActivity().getContentResolver().query(uri, projection, null, null, null);
         if (cursor != null && cursor.moveToFirst()) {
             do {
-                HorizonCoordinate messierHorPos = Coordinate.convertEquToHor(utcDate, longitude, latitude, new EquatorialCoordinate(cursor.isNull(cursor.getColumnIndexOrThrow("ra")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("ra")), cursor.isNull(cursor.getColumnIndexOrThrow("decl")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("decl"))));
+                HorizonCoordinate messierHorPos = Coordinate.convertEquToHor(utcDate, longitude, latitude, new EquatorialCoordinate(cursor.isNull(cursor.getColumnIndexOrThrow("ra")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("ra")), cursor.isNull(cursor.getColumnIndexOrThrow("decl")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("decl"))));
                 if (messierHorPos.altitude > 0.0d) {
                     String name = cursor.getString(cursor.getColumnIndexOrThrow("name"));
                     String id = String.valueOf(cursor.getInt(cursor.getColumnIndexOrThrow("id")));
                     String other = cursor.getString(cursor.getColumnIndexOrThrow("otherdesignations"));
                     String type = cursor.getString(cursor.getColumnIndexOrThrow("type"));
                     if (cursor.isNull(cursor.getColumnIndexOrThrow("mag"))) {
-                        mag = this.DOUBLE_NULL;
+                        mag = DOUBLE_NULL;
                     } else {
                         mag = cursor.getDouble(cursor.getColumnIndexOrThrow("mag"));
                     }
                     String messierString2 = name;
-                    if (other != null && other.length() > 0) {
+                    if (other != null && !other.isEmpty()) {
                         messierString2 = messierString2 + " (" + other.replace("|", " | ") + ")";
                     }
                     String messierString3 = messierString2 + "<br/>" + type + " ";
-                    if (mag != this.DOUBLE_NULL) {
+                    if (mag != DOUBLE_NULL) {
                         messierString3 = messierString3 + " " + getResources().getString(R.string.mag) + ": " + Utility.decimalShortFormat.format(mag);
                     }
                     if (useDMS) {
@@ -141,14 +149,53 @@ public class WhatsUpNowFragment extends Fragment {
             } while (cursor.moveToNext());
             cursor.close();
         }
-        eventList.add(new WhatsUpResult(" <br/> ","Filler"));
+        // C catalog
+        uri = CaldwellContentProvider.ALL_URI;
+        projection = new String[] {CaldwellTable.COLUMN_ID, CaldwellTable.COLUMN_NAME, CaldwellTable.COLUMN_OTHERDESIGNATIONS, CaldwellTable.COLUMN_CONSTELLATION, CaldwellTable.COLUMN_RA, CaldwellTable.COLUMN_DECLINATION, CaldwellTable.COLUMN_MAG, CaldwellTable.COLUMN_DIAMETERTEXT, CaldwellTable.COLUMN_LARGEDIAM, CaldwellTable.COLUMN_SMALLDIAM, CaldwellTable.COLUMN_POSITIONANGLE, CaldwellTable.COLUMN_DISTANCE, CaldwellTable.COLUMN_TYPE};
+        cursor = requireActivity().getContentResolver().query(uri, projection, null, null, null);
+        if (cursor != null && cursor.moveToFirst()) {
+            do {
+                HorizonCoordinate caldwellHorPos = Coordinate.convertEquToHor(utcDate, longitude, latitude, new EquatorialCoordinate(cursor.isNull(cursor.getColumnIndexOrThrow("ra")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("ra")), cursor.isNull(cursor.getColumnIndexOrThrow("decl")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("decl"))));
+                if (caldwellHorPos.altitude > 0.0d) {
+                    String name = cursor.getString(cursor.getColumnIndexOrThrow("name"));
+                    String id = String.valueOf(cursor.getInt(cursor.getColumnIndexOrThrow("id")));
+                    String other = cursor.getString(cursor.getColumnIndexOrThrow("otherdesignations"));
+                    String type = cursor.getString(cursor.getColumnIndexOrThrow("type"));
+                    if (cursor.isNull(cursor.getColumnIndexOrThrow("mag"))) {
+                        mag = DOUBLE_NULL;
+                    } else {
+                        mag = cursor.getDouble(cursor.getColumnIndexOrThrow("mag"));
+                    }
+                    String caldwellString2 = name;
+                    if (other != null && !other.isEmpty()) {
+                        caldwellString2 = caldwellString2 + " (" + other.replace("|", " | ") + ")";
+                    }
+                    String caldwellString3 = caldwellString2 + "<br/>" + type + " ";
+                    if (mag != DOUBLE_NULL) {
+                        caldwellString3 = caldwellString3 + " " + getResources().getString(R.string.mag) + ": " + Utility.decimalShortFormat.format(mag);
+                    }
+                    if (useDMS) {
+                        caldwellString = caldwellString3 + "<br/>" + getResources().getString(R.string.alt) + ": " + caldwellHorPos.getAltitudeDMS().getString(2) + " " + getResources().getString(R.string.azim) + ": " + caldwellHorPos.getAzimuthDMS().getString(2);
+                    } else {
+                        caldwellString = caldwellString3 + "<br/>" + getResources().getString(R.string.alt) + ": " + Utility.decimalLongFormat.format(caldwellHorPos.altitude) + "° " + getResources().getString(R.string.azim) + ": " + Utility.decimalLongFormat.format(caldwellHorPos.azimuth) + "°";
+                    }
+                    Log.d("caldwellString", caldwellString);
+                    eventList.add(new WhatsUpResult(caldwellString, "Caldwell-" + id));
+                }
+            } while (cursor.moveToNext());
+            cursor.close();
+        }
+        // Filler
+        if(eventList.size() > 8){
+            eventList.add(new WhatsUpResult(" <br/> ","Filler"));
+        }
 
-        // Colocando o resultado no RecycleView
+        // Result on RecycleView
         binding.rv.setLayoutManager(new LinearLayoutManager(getContext()));
         WhatsUpNowAdapter adapter = new WhatsUpNowAdapter(eventList);
         binding.rv.setAdapter(adapter);
 
-        // Campo inferior da view
+        // Info field
         int latint = (int) (latitude * 1000);
         float lat = (float) latint / 1000;
         int lonint = (int) (longitude * 1000);

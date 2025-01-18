@@ -43,6 +43,9 @@
         <provider
             android:name="com.crystalshard.nightskytoolkit.contentprovider.MessierContentProvider"
             android:authorities="com.crystalshard.contentprovider.messier"/>
+        <provider
+            android:name="com.crystalshard.nightskytoolkit.contentprovider.CaldwellContentProvider"
+            android:authorities="com.crystalshard.contentprovider.caldwell"/>
 
 
     </application>

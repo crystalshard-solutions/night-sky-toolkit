@@ -126,7 +126,7 @@ public class Utility {
 
     public static String GetLanguage(Context context) {
         try {
-            if (Locale.getDefault().getISO3Language().toLowerCase().equals("rus")) {
+            if (Locale.getDefault().getISO3Language().equalsIgnoreCase("rus")) {
                 return "ru";
             }
             return "en";

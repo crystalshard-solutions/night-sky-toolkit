@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    // Menus
+    <!-- Menus -->
     <string name="action_settings">Settings</string>
+    <string name="action_help">Help</string>
+    <string name="action_about">About</string>
     <string name="app_name">Night Sky Toolkit</string>
     <string name="always_light">It is always light tonight</string>
     <string name="menu_astrophotography">Astrophotography</string>
@@ -23,13 +25,35 @@
     <string name="submenu_compass">Clinometer Compass</string>
     <string name="submenu_planisphere">Planisphere</string>
     <string name="submenu_polar_finder">Polar Finder</string>
+    <string name="submenu_atmospheric_refraction">Atmospheric Refraction</string>
+    <string name="submenu_daylight_map">Daylight Map</string>
+    <string name="submenu_eclipses">Eclipses</string>
+    <string name="submenu_equinoxes">Equinoxes</string>
+    <string name="submenu_meteor_showers">Meteor Showers</string>
+    <string name="submenu_moon_calendar">Moon Calendar</string>
+    <string name="submenu_satellites">Satellites</string>
+    <string name="submenu_solar_calendar">Solar Calendar</string>
     <string name="submenu_upcoming_events">Upcoming Events</string>
-    <string name="visual_limiting_magnitude">Visual Limiting Magnitude</string>
+    <string name="submenu_visual_limiting_magnitude">Visual Limiting Magnitude</string>
     <string name="submenu_whats_up_now">What\'s Up Now</string>
     <string name="submenu_whats_up_tonight">What\'s Up Tonight</string>
+    <string name="submenu_comets">Comets</string>
+    <string name="submenu_conjunction_opposition">Conjunction/Opposition</string>
+    <string name="submenu_ephemerides">Ephemerides</string>
+    <string name="submenu_jupiters_moons">Jupiter\'s Moons</string>
+    <string name="submenu_near_earth_asteroids">Near-Earth Asteroids</string>
+    <string name="submenu_planetary_orbits">Planetary Orbits</string>
+    <string name="submenu_saturns_moons">Saturn\'s Moons</string>
+    <string name="submenu_brightest_stars">Brightest Stars</string>
+    <string name="submenu_constellations">Constellations</string>
+    <string name="submenu_hertzsprung_russel_diagram">Hertzsprung-Russel Diagram</string>
+    <string name="submenu_magnitude">Magnitude</string>
+    <string name="submenu_stellar_classification">Stellar Classification</string>
+    <string name="submenu_variable_stars">Variable Stars</string>
+    <string name="submenu_visual_binary_stars">Visual Binary Stars</string>
     <string name="title_activity_main">MainActivity</string>
 
-    // Coordinates
+    <!-- Coordinates -->
     <string name="alt">Alt</string>
     <string name="altitude">Altitude</string>
     <string name="azi">Azi</string>
@@ -38,7 +62,7 @@
     <string name="mag">Mag</string>
     <string name="mag_delta">Mag Delta</string>
 
-    // Sun
+    <!-- Sun -->
     <string name="sun">Sun</string>
     <string name="sunrise">Sunrise</string>
     <string name="sunrise_sunset">Sunrise/Sunset</string>
@@ -49,13 +73,13 @@
     <string name="set">Set</string>
     <string name="sets_at">and sets at</string>
 
-    // Stars
+    <!-- Stars -->
     <string name="star">Star</string>
     <string name="star_cloud">Star cloud</string>
     <string name="star_group">Star group</string>
     <string name="stars">Stars</string>
 
-    // Twilight (Princess)
+    <!-- Twilight (Princess) -->
     <string name="anc">(A/N/C)</string>
     <string name="cna">(C/N/A)</string>
     <string name="civil_twilight_end">End Civil Twilight</string>
@@ -76,7 +100,7 @@
     <string name="twilight_end_full">Twilight ends</string>
 
 
-    // Planets
+    <!-- Planets -->
     <string name="mercury">Mercury</string>
     <string name="venus">Venus</string>
     <string name="earth">Earth</string>
@@ -91,7 +115,7 @@
     <string name="jupiter_great_red_spot_transit_times">Jupiter\'s Great Red Spot transit times:</string>
     <string name="jupiter_masses">Jupiter masses</string>
 
-    // Moon
+    <!-- Moon -->
     <string name="moon">Moon</string>
     <string name="phase">Phase</string>
     <string name="moon_phase">Moon Phase</string>
@@ -107,7 +131,7 @@
     <string name="moonrise_moonset">Moonrise / Moonset</string>
     <string name="moonset">Moonset</string>
 
-    // Elongations
+    <!-- Elongations -->
     <string name="is_at_aphelion">{0} is at aphelion</string>
     <string name="is_at_conjunction">{0} is at conjunction</string>
     <string name="is_at_greatest_eastern_elongation">{0} is at greatest eastern elongation</string>
@@ -118,13 +142,13 @@
     <string name="is_at_opposition_at">is at opposition at</string>
     <string name="is_at_perihelion">{0} is at perihelion</string>
 
-    // Equinox
+    <!-- Equinox -->
     <string name="march_equinox">March Equinox</string>
     <string name="june_solstice">June Solstice</string>
     <string name="september_equinox">September Equinox</string>
     <string name="december_solstice">December Solstice</string>
 
-    //Eclipses
+    <!-- Eclipses -->
     <string name="penumbral">Penumbral</string>
     <string name="umbral">Umbral</string>
     <string name="total">Total</string>
@@ -142,11 +166,11 @@
     <string name="transittime">Transit Time</string>
     <string name="no_transit_visible">No transit visible during the night</string>
 
-    //Meteors and Comets
+    <!-- Meteors and Comets -->
     <string name="meteor_shower_is_nearing_peak">{0} meteor shower is nearing peak</string>
     <string name="comet_at_perihelion">{0} Comet at perihelion</string>
 
-    // Constelations
+    <!--  Constellations -->
     <string name="aries_name">Aries</string>
     <string name="taurus_name">Taurus</string>
     <string name="gemini_name">Gemini</string>
@@ -160,7 +184,7 @@
     <string name="aquarius_name">Aquarius</string>
     <string name="pisces_name">Pisces</string>
 
-    // Dates and measurements
+    <!-- Dates and measurements -->
     <string name="current_date">Date</string>
     <string name="start_date">Start Date</string>
     <string name="start_time_utc">Start Time (UTC)</string>
@@ -177,7 +201,7 @@
     <string name="latitude">Latitude</string>
 
 
-    // Clock
+    <!-- Clock -->
     <string name="local_apparent_sidereal_time">local_apparent_sidereal_time</string>
     <string name="local_apparent_time">Local Apparent Time</string>
     <string name="local_mean_sidereal_time">Local Sidereal Time</string>
@@ -191,8 +215,14 @@
     <string name="eot">Equation of Time</string>
 
 
+    <!-- Help -->
+    <string name="help_general">General astronomical information to help you navigate the night sky.</string>
+    <string name="help_upcoming_events">List of interesting astronomical events coming up in the next 30 days.</string>
+    <string name="help_whats_up_now">Information on which objects are currently visible in the night sky.</string>
+    <string name="help_whats_up_tonight">Information on what phenomena are visible tonight, like sunset/sunrise, moon info, lunar eclipses, which planets will be visible and other planetary events.</string>
+    <string name="help_astronomical_time">Shows time in many formats of interest. \n\n<b>Local Mean Time</b>: The local time based on actual position of the Sun, excluding the correction due to the Equation of Time.\n\n<b>Local Apparent Time</b>: The Local Mean Time including the Equation of Time.\n\n<b>Equation of Time</b>: The difference of the true position of the Sun from the mean position, which varies due to the ellipticity of the Earth\'s orbit.\n\n<b>UTC</b>: The standard time at 0° longitude\n\n<b>Greenwich Sidereal Time</b>: The sidereal time at 0° longitude. Sidereal time is the time with respect to the stars, which is shorter than a standard day by 4 minutes.\n\n<b>Local Sidereal Time</b>: The sidereal time at the current longitude.\n\n<b>Julian Day</b>: The number of days since 12h Jan 1, 4713 BC.\n\n<b>Modified Julian Day</b>: The number of days since 0h Jan 1, 2000.</string>
+    <string name="help_clinometer_compass">Point your camera to an object to see the Altitude, Azimuth, Right Ascension and Declination of the object, based on the provided location.</string>
+    <string name="help_settings">Settings for the app.</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
-
-
 </resources>

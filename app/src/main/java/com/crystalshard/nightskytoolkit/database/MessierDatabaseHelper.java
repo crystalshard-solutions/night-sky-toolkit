@@ -5,16 +5,12 @@ import android.content.res.AssetManager;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteException;
 import android.database.sqlite.SQLiteOpenHelper;
-import android.util.Log;
-
 import com.crystalshard.utils.Utility;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
-import java.util.Arrays;
-import java.util.HashSet;
 
 public class MessierDatabaseHelper extends SQLiteOpenHelper {
     private static File DATABASE_FILE = null;
@@ -22,7 +18,7 @@ public class MessierDatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_STORED_NAME = "messier_{0}.db";
     private static final int VERSION = 5;
     private static MessierDatabaseHelper mInstance;
-    private String languageCode;
+    private final String languageCode;
     private boolean mInvalidDatabaseFile;
     private boolean mIsUpgraded;
     private int mOpenConnections;
@@ -42,12 +38,9 @@ public class MessierDatabaseHelper extends SQLiteOpenHelper {
         super(context, DATABASE_NAME,  null, VERSION);
 
         DATABASE_FILE = context.getDatabasePath(DATABASE_NAME);
-        Log.d("MessierDatabaseHelper", "Banco de dados localizado em: " + DATABASE_FILE.getAbsolutePath());
         if (!DATABASE_FILE.exists()) {
-            Log.d("MessierDatabaseHelper", "Banco de dados não encontrado, iniciando cópia");
             copyDatabase(context);
         } else {
-            Log.d("MessierDatabaseHelper", "Banco de dados já existe");
         }
 
         this.mInvalidDatabaseFile = false;
@@ -118,16 +111,13 @@ public class MessierDatabaseHelper extends SQLiteOpenHelper {
     }
 
     private void copyDatabase(Context context) {
-        Log.d("MessierDatabaseHelper", "Iniciando cópia do banco de dados dos assets");
         AssetManager assetManager = context.getResources().getAssets();
         InputStream in = null;
         OutputStream out = null;
         Throwable th;
         try {
             String assetPath = Utility.GetLocalisedFilename(this.languageCode, DATABASE_STORED_NAME);
-            Log.d("MessierDatabaseHelper", "Arquivo de origem: " + assetPath);
             in = assetManager.open(Utility.GetLocalisedFilename(this.languageCode, DATABASE_STORED_NAME));
-            Log.d("MessierDatabaseHelper", "Abrindo arquivo de destino: " + DATABASE_FILE.getAbsolutePath());
             OutputStream out2 = new FileOutputStream(DATABASE_FILE);
             try {
                 byte[] buffer = new byte[1024];
@@ -138,7 +128,6 @@ public class MessierDatabaseHelper extends SQLiteOpenHelper {
                     } else {
                         out2.write(buffer, 0, read);
                     }
-                    Log.d("MessierDatabaseHelper", "Banco de dados copiado com sucesso");
                 }
                 if (in != null) {
                     try {
@@ -153,7 +142,6 @@ public class MessierDatabaseHelper extends SQLiteOpenHelper {
                     }
                 }
             } catch (IOException e3) {
-                Log.e("MessierDatabaseHelper", "Erro ao copiar banco de dados: " + e3.getMessage(), e3);
                 out = out2;
                 if (in != null) {
                     try {

@@ -73,7 +73,7 @@ public class WhatsUpTonightFragment extends Fragment {
         Calendar utcDate = DateTime.getUTCTime(currentDate);
         Calendar utcDateTomorrow = (Calendar) utcDate.clone();
         utcDateTomorrow.add(6, 1);
-        String timezoneIdfull = requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).getString("timezone", zones[28]); // 28 means UTC
+        String timezoneIdfull = requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getString("timezone", zones[28]); // 28 means UTC
         int index = timezoneIdfull.indexOf(',');
         String timezoneId = timezoneIdfull.substring(0, index);
         double prefTimezone = 0.0d;
@@ -82,8 +82,8 @@ public class WhatsUpTonightFragment extends Fragment {
         } catch (Exception ignored) {
 
         }
-        latitude = (double) requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
-        longitude = (double) requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
+        latitude = (double) requireActivity().getSharedPreferences("user_info", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
+        longitude = (double) requireActivity().getSharedPreferences("user_info", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
 
         final ArrayList<WhatsUpResult> eventList = new ArrayList<>();
         boolean alwaysLight = false;
@@ -129,7 +129,7 @@ public class WhatsUpTonightFragment extends Fragment {
             midnightUTC.add(14, (int) (nightLengthMillis / 2));
             String sunString2 = getResources().getString(R.string.sunset) + ": " + sunsetStr + ", " + getResources().getString(R.string.sunrise) + ": " + sunriseStr;
 
-            // Twilights
+            // Twilight
             if (!civilTwilightEndStr.equals("---")) {
                 String sunString3 = sunString2 + "<br/>" + getResources().getString(R.string.civil_twilight_ends) + " " + civilTwilightEndStr + ", " + getResources().getString(R.string.starts) + " " + civilTwilightStartStr;
                 if (!nauticalTwilightEndStr.equals("---")) {
@@ -252,6 +252,7 @@ public class WhatsUpTonightFragment extends Fragment {
                     }
                 }
             }
+            // Conjunctions
             for (int i2 = 0; i2 < 7; i2++) {
                 if (i2 != 2 && planetVisible[i2]) {
                     for (int j = i2 + 1; j < 8; j++) {
@@ -274,6 +275,7 @@ public class WhatsUpTonightFragment extends Fragment {
                     }
                 }
             }
+            // Oppositions
             for (int i3 = 0; i3 < 8; i3++) {
                 if (i3 != 2) {
                     Calendar nextDate = Planets.getNextOppositionDate(utcDate, PlanetEnum.values()[i3]);
@@ -292,6 +294,7 @@ public class WhatsUpTonightFragment extends Fragment {
                     }
                 }
             }
+            // Lunar eclipse
             List<EclipseData> eclipses = Eclipses.getLunarEclipses(requireContext(), utcDate.get(1) + 1);
             for (int i4 = 0; i4 < eclipses.size(); i4++) {
                 if (eclipses.get(i4).maximumEclipse.getTimeInMillis() > sunsetUTC.getTimeInMillis() && eclipses.get(i4).maximumEclipse.getTimeInMillis() < sunriseUTC.getTimeInMillis()) {
@@ -299,6 +302,7 @@ public class WhatsUpTonightFragment extends Fragment {
                     eventList.add(new WhatsUpResult(eclipseStr + "<br/>" + getResources().getString(R.string.lunar_eclipse_max).replace("{0}", Utility.timeShortFormat.format(eclipses.get(i4).maximumEclipse.getTime())), "Eclipse"));
                 }
             }
+            // Meteor showers
             int file = R.raw.meteorshowers_en;
             InputStream inputStream = getResources().openRawResource(file);
             InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
@@ -329,14 +333,18 @@ public class WhatsUpTonightFragment extends Fragment {
             } catch (IOException ignored) {
             }
         }
-        eventList.add(new WhatsUpResult(" <br/> ","Filler"));
 
-        // Colocando o resultado no RecycleView
+        // Filler
+        if(eventList.size() > 11){
+            eventList.add(new WhatsUpResult(" <br/> ","Filler"));
+        }
+
+        // Result on RecycleView
         binding.rv.setLayoutManager(new LinearLayoutManager(getContext()));
         WhatsUpTonightAdapter adapter = new WhatsUpTonightAdapter(eventList);
         binding.rv.setAdapter(adapter);
 
-        // Campo inferior da view
+        // Info field
         int latint = (int) (latitude * 1000);
         float lat = (float) latint / 1000;
         int lonint = (int) (longitude * 1000);

@@ -11,6 +11,7 @@
         android:label="Configurações"
         tools:layout="@layout/fragment_settings"/>
 
+    <!-- Earth and Moon -->
     <fragment
         android:id="@+id/nav_general"
         android:name="com.crystalshard.nightskytoolkit.ui.general.GeneralFragment"
@@ -68,16 +69,67 @@
         tools:layout="@layout/fragment_clinometer_compass" >
     </fragment>
 
+    <!-- Earth and Moon -->
     <fragment
         android:id="@+id/nav_earth_and_moon"
         android:name="com.crystalshard.nightskytoolkit.ui.earth_and_moon.EarthandMoonFragment"
         android:label="@string/menu_earth_and_moon"
         tools:layout="@layout/fragment_earth_and_moon" />
 
+    <!-- Solar System -->
     <fragment
         android:id="@+id/nav_solar_system"
         android:name="com.crystalshard.nightskytoolkit.ui.solar_system.SolarSystemFragment"
         android:label="@string/menu_solar_system"
         tools:layout="@layout/fragment_solar_system" />
+
+    <!-- Stars -->
+    <fragment
+        android:id="@+id/nav_stars"
+        android:name="com.crystalshard.nightskytoolkit.ui.stars.StarsFragment"
+        android:label="@string/menu_stars"
+        tools:layout="@layout/fragment_stars" />
+
+    <!-- Deep Sky -->
+    <fragment
+        android:id="@+id/nav_deep_sky"
+        android:name="com.crystalshard.nightskytoolkit.ui.deep_sky.DeepSkyFragment"
+        android:label="@string/menu_deep_sky"
+        tools:layout="@layout/fragment_deep_sky" />
+
+    <!-- Coordinates -->
+    <fragment
+        android:id="@+id/nav_coordinates"
+        android:name="com.crystalshard.nightskytoolkit.ui.coordinates.CoordinatesFragment"
+        android:label="@string/menu_coordinates"
+        tools:layout="@layout/fragment_coordinates" />
+
+    <!-- Telescope -->
+    <fragment
+        android:id="@+id/nav_telescope"
+        android:name="com.crystalshard.nightskytoolkit.ui.telescope.TelescopeFragment"
+        android:label="@string/menu_telescope"
+        tools:layout="@layout/fragment_telescope" />
+
+    <!-- Astrophotography -->
+    <fragment
+        android:id="@+id/nav_astrophotography"
+        android:name="com.crystalshard.nightskytoolkit.ui.astrophotography.AstrophotographyFragment"
+        android:label="@string/menu_astrophotography"
+        tools:layout="@layout/fragment_astrophotography" />
+
+    <!-- Observation Log -->
+    <fragment
+        android:id="@+id/nav_observation_log"
+        android:name="com.crystalshard.nightskytoolkit.ui.observation_log.ObservationLogFragment"
+        android:label="@string/menu_observation_log"
+        tools:layout="@layout/fragment_observation_log" />
+
+    <!-- References -->
+    <fragment
+        android:id="@+id/nav_references"
+        android:name="com.crystalshard.nightskytoolkit.ui.references.ReferencesFragment"
+        android:label="@string/menu_references"
+        tools:layout="@layout/fragment_references" />
 
 </navigation>
