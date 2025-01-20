@@ -1,14 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.telescope.TelescopeFragment">
+    tools:context=".ui.telescope.TelescopeFragment"
+    android:background="@color/black">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-</FrameLayout>
+        <TextView
+            android:id="@+id/telescope_fratio"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_telescope_fratio"
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:id="@+id/telescope_magnification"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_telescope_magnification"
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:id="@+id/telescope_resolving_power"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_telescope_resolving_power"
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:id="@+id/telescope_calculator"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_telescope_calculator"
+            android:textColor="@color/white"/>
+
+    </LinearLayout>
+
+</ScrollView>

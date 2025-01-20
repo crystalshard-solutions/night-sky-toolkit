@@ -21,6 +21,13 @@
     <string name="navigation_drawer_close">Close navigation drawer</string>
     <string name="navigation_drawer_open">Open navigation drawer</string>
     <string name="no_upcoming_events">No upcoming events</string>
+    <string name="location_not_granted">Location access has not been granted. Please navigate to your device settings to re-enable it.</string>
+    <string name="location_disabled">Location disabled. You can input your own coordinates.</string>
+    <string name="unable_draw_on_canvas">Unable to draw on canvas</string>
+    <string name="use_dms">Use DMS</string>
+    <string name="use_metric">Use Metric</string>
+    <string name="use_current_location">Use current location</string>
+    <string name="only_decimal">Only decimal degrees.</string>
     <string name="submenu_astronomical_time">Astronomical Time</string>
     <string name="submenu_compass">Clinometer Compass</string>
     <string name="submenu_planisphere">Planisphere</string>
@@ -51,6 +58,32 @@
     <string name="submenu_stellar_classification">Stellar Classification</string>
     <string name="submenu_variable_stars">Variable Stars</string>
     <string name="submenu_visual_binary_stars">Visual Binary Stars</string>
+    <string name="submenu_caldwell_catalog">Caldwell Catalog</string>
+    <string name="submenu_cosmological_redshift">Cosmological Redshift</string>
+    <string name="submenu_messier_catalog">Messier Catalog</string>
+    <string name="submenu_ngc_ic_catalog">NGC/IC Catalog</string>
+    <string name="submenu_simbad_object_search">SIMBAD Object Search</string>
+    <string name="submenu_angular_separation">Angular Separation</string>
+    <string name="submenu_atmospheric_extinction">Atmospheric Extinction</string>
+    <string name="submenu_coordinate_conversion">Coordinate Conversion</string>
+    <string name="submenu_dms_decimal">DMS to Decimal</string>
+    <string name="submenu_precession">Precession</string>
+    <string name="submenu_telescope_fratio">Telescope F-Ratio</string>
+    <string name="submenu_telescope_magnification">Telescope Magnification</string>
+    <string name="submenu_telescope_resolving_power">Telescope Resolving Power</string>
+    <string name="submenu_telescope_calculator">Telescope Calculator</string>
+    <string name="submenu_ccd_resolution">CCD Resolution</string>
+    <string name="submenu_optimal_focal_ratio">Optimal Focal Ratio</string>
+    <string name="submenu_exposure_time">Exposure Time</string>
+    <string name="submenu_max_untracked_exposure_time">Max Untracked Exposure Time</string>
+    <string name="submenu_manage_equipment">Manage Equipment</string>
+    <string name="submenu_log_entry">Log Entry</string>
+    <string name="submenu_view_log_entries">View Log Entries</string>
+    <string name="submenu_export_log">Export Log</string>
+    <string name="submenu_astronomical_constants">Astronomical Constants</string>
+    <string name="submenu_astronomical_symbols">Astronomical Symbols</string>
+    <string name="submenu_glossary">Glossary</string>
+    <string name="submenu_si_units">SI Units</string>
     <string name="title_activity_main">MainActivity</string>
 
     <!-- Coordinates -->
@@ -187,6 +220,7 @@
     <!-- Dates and measurements -->
     <string name="current_date">Date</string>
     <string name="start_date">Start Date</string>
+    <string name="timezone">Timezone</string>
     <string name="start_time_utc">Start Time (UTC)</string>
     <string name="starting_epoch">Starting Epoch</string>
     <string name="starts">starts</string>
@@ -222,7 +256,17 @@
     <string name="help_whats_up_tonight">Information on what phenomena are visible tonight, like sunset/sunrise, moon info, lunar eclipses, which planets will be visible and other planetary events.</string>
     <string name="help_astronomical_time">Shows time in many formats of interest. \n\n<b>Local Mean Time</b>: The local time based on actual position of the Sun, excluding the correction due to the Equation of Time.\n\n<b>Local Apparent Time</b>: The Local Mean Time including the Equation of Time.\n\n<b>Equation of Time</b>: The difference of the true position of the Sun from the mean position, which varies due to the ellipticity of the Earth\'s orbit.\n\n<b>UTC</b>: The standard time at 0° longitude\n\n<b>Greenwich Sidereal Time</b>: The sidereal time at 0° longitude. Sidereal time is the time with respect to the stars, which is shorter than a standard day by 4 minutes.\n\n<b>Local Sidereal Time</b>: The sidereal time at the current longitude.\n\n<b>Julian Day</b>: The number of days since 12h Jan 1, 4713 BC.\n\n<b>Modified Julian Day</b>: The number of days since 0h Jan 1, 2000.</string>
     <string name="help_clinometer_compass">Point your camera to an object to see the Altitude, Azimuth, Right Ascension and Declination of the object, based on the provided location.</string>
+    <string name="help_earth_and_moon">Information on celestial phenomena, including atmospheric refraction, daylight and solar cycles, lunar phases, eclipses, meteor showers and satellite tracking.</string>
+    <string name="help_solar_system">Information on the solar system.</string>
+    <string name="help_stars">Information on the stars.</string>
+    <string name="help_deep_sky">Information on the deep sky.</string>
+    <string name="help_coordinates">Information on the coordinates.</string>
+    <string name="help_telescope">Information on the telescope.</string>
+    <string name="help_astrophotography">Information on astrophotography.</string>
+    <string name="help_observation_log">Information on the observation log.</string>
+    <string name="help_references">Information on references.</string>
     <string name="help_settings">Settings for the app.</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+
 </resources>

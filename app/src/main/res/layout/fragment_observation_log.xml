@@ -1,14 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.observation_log.ObservationLogFragment">
+    tools:context=".ui.observation_log.ObservationLogFragment"
+    android:background="@color/black">
 
-    <!-- TODO: Update blank fragment layout -->
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="@string/hello_blank_fragment" />
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
 
-</FrameLayout>
+        <TextView
+            android:id="@+id/manage_equipment"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_manage_equipment"
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:id="@+id/optimal_focal_ratio"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_log_entry"
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:id="@+id/view_log_entries"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_view_log_entries"
+            android:textColor="@color/white"/>
+
+        <TextView
+            android:id="@+id/export_log"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/button_background"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="20dp"
+            android:gravity="start|center_vertical"
+            android:textSize="25sp"
+            android:text="@string/submenu_export_log"
+            android:textColor="@color/white"/>
+
+    </LinearLayout>
+
+</ScrollView>

@@ -1,7 +1,5 @@
 package com.crystalshard.tables;
 
-import android.util.Log;
-
 import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
@@ -13,12 +11,10 @@ public class DateTime {
     }
 
     public static double getTimezone(String tzId, Date time) {
-        Log.d("getTimezone  1", tzId);
         return getTimezone(TimeZone.getTimeZone(tzId), time);
     }
 
     public static double getTimezone(TimeZone timezone, Date time) {
-        Log.d("getTimezone 2", timezone.getID());
         int offset = timezone.getRawOffset();
         if (timezone.inDaylightTime(time)) {
             offset += timezone.getDSTSavings();
@@ -39,6 +35,18 @@ public class DateTime {
         }
         utcCal.add(11, -(((offset / 1000) / 60) / 60));
         utcCal.add(12, -(((offset / 1000) / 60) % 60));
+        return utcCal;
+    }
+
+    public static Calendar getCurrentTimefromUTC(Calendar cal) {
+        TimeZone timezone = cal.getTimeZone();
+        Calendar utcCal = (Calendar) cal.clone();
+        int offset = timezone.getRawOffset();
+        if (timezone.inDaylightTime(cal.getTime())) {
+            offset += timezone.getDSTSavings();
+        }
+        utcCal.add(11, (((offset / 1000) / 60) / 60));
+        utcCal.add(12, (((offset / 1000) / 60) % 60));
         return utcCal;
     }
 

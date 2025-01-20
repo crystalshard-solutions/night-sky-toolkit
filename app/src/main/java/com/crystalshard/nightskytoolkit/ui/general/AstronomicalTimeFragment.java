@@ -6,6 +6,7 @@ import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -60,6 +61,7 @@ public class AstronomicalTimeFragment extends Fragment {
     private final Runnable runnable = new Runnable() {
         public void run() {
             if (!suspendUpdate) {
+                Log.d("AAAAAAQQQQQUUUUIIIII", "POOORRRAAAA");
                 updateDisplay();
             }
             handler.postDelayed(this, 100);

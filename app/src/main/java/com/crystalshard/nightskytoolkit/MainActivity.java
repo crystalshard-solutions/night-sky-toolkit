@@ -8,12 +8,21 @@ import android.Manifest;
 import com.crystalshard.nightskytoolkit.database.ZonesTable;
 import com.crystalshard.nightskytoolkit.ui.HelpDialogFragment;
 import com.crystalshard.nightskytoolkit.ui.SettingsFragment;
+import com.crystalshard.nightskytoolkit.ui.astrophotography.AstrophotographyFragment;
+import com.crystalshard.nightskytoolkit.ui.coordinates.CoordinatesFragment;
+import com.crystalshard.nightskytoolkit.ui.deep_sky.DeepSkyFragment;
+import com.crystalshard.nightskytoolkit.ui.earth_and_moon.EarthandMoonFragment;
 import com.crystalshard.nightskytoolkit.ui.general.AstronomicalTimeFragment;
 import com.crystalshard.nightskytoolkit.ui.general.ClinometerCompassFragment;
 import com.crystalshard.nightskytoolkit.ui.general.GeneralFragment;
 import com.crystalshard.nightskytoolkit.ui.general.UpcomingEventsFragment;
 import com.crystalshard.nightskytoolkit.ui.general.WhatsUpNowFragment;
 import com.crystalshard.nightskytoolkit.ui.general.WhatsUpTonightFragment;
+import com.crystalshard.nightskytoolkit.ui.observation_log.ObservationLogFragment;
+import com.crystalshard.nightskytoolkit.ui.references.ReferencesFragment;
+import com.crystalshard.nightskytoolkit.ui.solar_system.SolarSystemFragment;
+import com.crystalshard.nightskytoolkit.ui.stars.StarsFragment;
+import com.crystalshard.nightskytoolkit.ui.telescope.TelescopeFragment;
 import com.crystalshard.utils.Utility;
 import com.google.android.material.navigation.NavigationView;
 import androidx.annotation.NonNull;
@@ -166,6 +175,24 @@ public class MainActivity extends AppCompatActivity {
                 dialogFragment = HelpDialogFragment.newInstance(new String[] {getString(R.string.submenu_astronomical_time), getString(R.string.help_astronomical_time)});
             } else if(currentFragment instanceof ClinometerCompassFragment){
                 dialogFragment = HelpDialogFragment.newInstance(new String[] {getString(R.string.submenu_compass), getString(R.string.help_clinometer_compass)});
+            } else if(currentFragment instanceof EarthandMoonFragment){
+                dialogFragment = HelpDialogFragment.newInstance(new String[] {getString(R.string.menu_earth_and_moon), getString(R.string.help_earth_and_moon)});
+            } else if(currentFragment instanceof SolarSystemFragment){
+                dialogFragment = HelpDialogFragment.newInstance(new String[] {getString(R.string.menu_solar_system), getString(R.string.help_solar_system)});
+            } else if(currentFragment instanceof StarsFragment){
+                dialogFragment = HelpDialogFragment.newInstance(new String[] {getString(R.string.menu_stars), getString(R.string.help_stars)});
+            } else if(currentFragment instanceof DeepSkyFragment){
+                dialogFragment = HelpDialogFragment.newInstance(new String[] {getString(R.string.menu_deep_sky), getString(R.string.help_deep_sky)});
+            } else if(currentFragment instanceof CoordinatesFragment){
+                dialogFragment = HelpDialogFragment.newInstance(new String[] {getString(R.string.menu_coordinates), getString(R.string.help_coordinates)});
+            } else if(currentFragment instanceof TelescopeFragment){
+                dialogFragment = HelpDialogFragment.newInstance(new String[] {getString(R.string.menu_telescope), getString(R.string.help_telescope)});
+            } else if(currentFragment instanceof AstrophotographyFragment){
+                dialogFragment = HelpDialogFragment.newInstance(new String[] {getString(R.string.menu_astrophotography), getString(R.string.help_astrophotography)});
+            } else if(currentFragment instanceof ObservationLogFragment){
+                dialogFragment = HelpDialogFragment.newInstance(new String[] {getString(R.string.menu_observation_log), getString(R.string.help_observation_log)});
+            } else if(currentFragment instanceof ReferencesFragment){
+                dialogFragment = HelpDialogFragment.newInstance(new String[] {getString(R.string.menu_references), getString(R.string.help_references)});
             } else if(currentFragment instanceof SettingsFragment){
                 dialogFragment = HelpDialogFragment.newInstance(new String[] {getString(R.string.action_settings), getString(R.string.help_settings)});
             } else {

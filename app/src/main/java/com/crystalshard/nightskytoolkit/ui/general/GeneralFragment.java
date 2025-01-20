@@ -9,7 +9,6 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
-
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.databinding.FragmentGeneralBinding;
 
@@ -33,7 +32,7 @@ public class GeneralFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 NavController navController = Navigation.findNavController(view);
-                navController.navigate(R.id.action_nav_general_to_nav_upcomming_events);
+                navController.navigate(R.id.action_nav_general_to_nav_upcoming_events);
 
             }
         });
@@ -42,7 +41,7 @@ public class GeneralFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 NavController navController = Navigation.findNavController(view);
-                navController.navigate(R.id.action_nav_general_to_nav_whtas_up_now);
+                navController.navigate(R.id.action_nav_general_to_nav_whats_up_now);
             }
         });
 
@@ -68,6 +67,24 @@ public class GeneralFragment extends Fragment {
             public void onClick(View v) {
                 NavController navController = Navigation.findNavController(view);
                 navController.navigate(R.id.action_nav_general_to_nav_clinometer_compass);
+
+            }
+        });
+
+        binding.planisphere.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                NavController navController = Navigation.findNavController(view);
+                navController.navigate(R.id.action_nav_general_to_nav_planisphere);
+
+            }
+        });
+
+        binding.polarFinder.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                NavController navController = Navigation.findNavController(view);
+                navController.navigate(R.id.action_nav_general_to_nav_polar_finder);
 
             }
         });

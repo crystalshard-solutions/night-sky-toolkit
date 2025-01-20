@@ -8,21 +8,21 @@
     <fragment
         android:id="@+id/nav_settings"
         android:name="com.crystalshard.nightskytoolkit.ui.SettingsFragment"
-        android:label="Configurações"
+        android:label="@string/action_settings"
         tools:layout="@layout/fragment_settings"/>
 
-    <!-- Earth and Moon -->
+    <!-- General -->
     <fragment
         android:id="@+id/nav_general"
         android:name="com.crystalshard.nightskytoolkit.ui.general.GeneralFragment"
         android:label="@string/menu_general"
         tools:layout="@layout/fragment_general">
         <action
-            android:id="@+id/action_nav_general_to_nav_upcomming_events"
+            android:id="@+id/action_nav_general_to_nav_upcoming_events"
             app:destination="@id/nav_upcoming_events" />
         <action
-            android:id="@+id/action_nav_general_to_nav_whtas_up_now"
-            app:destination="@id/nav_whtas_up_now" />
+            android:id="@+id/action_nav_general_to_nav_whats_up_now"
+            app:destination="@id/nav_whats_up_now" />
         <action
             android:id="@+id/action_nav_general_to_nav_whats_up_tonight"
             app:destination="@id/nav_whats_up_tonight" />
@@ -32,6 +32,12 @@
         <action
             android:id="@+id/action_nav_general_to_nav_clinometer_compass"
             app:destination="@id/nav_clinometer_compass" />
+        <action
+            android:id="@+id/action_nav_general_to_nav_planisphere"
+            app:destination="@id/nav_planisphere" />
+        <action
+            android:id="@+id/action_nav_general_to_nav_polar_finder"
+            app:destination="@id/nav_polar_finder" />
     </fragment>
 
     <fragment
@@ -42,7 +48,7 @@
     </fragment>
 
     <fragment
-        android:id="@+id/nav_whtas_up_now"
+        android:id="@+id/nav_whats_up_now"
         android:name="com.crystalshard.nightskytoolkit.ui.general.WhatsUpNowFragment"
         android:label="@string/submenu_whats_up_now"
         tools:layout="@layout/fragment_whats_up_now" >
@@ -67,6 +73,20 @@
         android:name="com.crystalshard.nightskytoolkit.ui.general.ClinometerCompassFragment"
         android:label="@string/submenu_compass"
         tools:layout="@layout/fragment_clinometer_compass" >
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_planisphere"
+        android:name="com.crystalshard.nightskytoolkit.ui.general.PlanisphereFragment"
+        android:label="@string/submenu_planisphere"
+        tools:layout="@layout/fragment_planisphere" >
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_polar_finder"
+        android:name="com.crystalshard.nightskytoolkit.ui.general.PolarFinderFragment"
+        android:label="@string/submenu_polar_finder"
+        tools:layout="@layout/fragment_polar_finder" >
     </fragment>
 
     <!-- Earth and Moon -->

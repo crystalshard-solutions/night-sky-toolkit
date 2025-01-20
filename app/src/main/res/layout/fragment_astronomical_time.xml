@@ -127,10 +127,12 @@
                     <TextView android:textColor="@color/white" android:id="@+id/civil_twilight_end_textview" android:text="11:11" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
 
                 </LinearLayout>
+
             </LinearLayout>
 
-
         </LinearLayout>
+
+        <TextView android:layout_width="match_parent" android:layout_height="2dp" android:layout_margin="10dp" android:layout_marginTop="10dp" android:background="@color/grey"/>
 
     </LinearLayout>
 

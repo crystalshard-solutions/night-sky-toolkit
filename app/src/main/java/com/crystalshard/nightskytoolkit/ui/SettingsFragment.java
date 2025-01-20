@@ -42,8 +42,8 @@ public class SettingsFragment extends Fragment {
 
         binding = FragmentSettingsBinding.inflate(inflater, container, false);
         fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(requireActivity());
-        latitude = (double) requireActivity().getSharedPreferences("user_info", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
-        longitude = (double) requireActivity().getSharedPreferences("user_info", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
+        latitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
+        longitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
 
         boolean isGPSGranted = requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("location_permission_granted", false);
         binding.location.setChecked(isGPSGranted);
@@ -72,7 +72,7 @@ public class SettingsFragment extends Fragment {
         binding.location.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (isChecked) {
                 if (checkSelfPermission(requireActivity(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && checkSelfPermission(requireActivity(), Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-                    Toast.makeText(requireActivity(), "Location access has not been granted. Please navigate to your device settings to re-enable it.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(requireActivity(), getString(R.string.location_not_granted), Toast.LENGTH_LONG).show();
                     binding.location.setChecked(false);
                     requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putBoolean("location_permission_granted", false).apply();
                 } else {
@@ -88,7 +88,7 @@ public class SettingsFragment extends Fragment {
                 binding.longitudenum.setText("0.0");
                 requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", 0.0F).apply();
                 requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", 0.0F).apply();
-                Toast.makeText(requireActivity(), "Location disabled. You can input your own coordinates.", Toast.LENGTH_LONG).show();
+                Toast.makeText(requireActivity(), getString(R.string.location_disabled), Toast.LENGTH_LONG).show();
                 binding.latitudenum.setEnabled(true);
                 binding.longitudenum.setEnabled(true);
                 binding.timezonenum.setEnabled(true);
@@ -146,8 +146,14 @@ public class SettingsFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        double lat = Double.parseDouble(String.valueOf(binding.latitudenum.getText()));
-        double lon = Double.parseDouble(String.valueOf(binding.longitudenum.getText()));
+        double lat = 0.0;
+        double lon = 0.0;
+        if(!binding.latitudenum.getText().toString().trim().isEmpty()){
+            lat = Double.parseDouble(String.valueOf(binding.latitudenum.getText()));
+        }
+        if(!binding.longitudenum.getText().toString().trim().isEmpty()){
+            lon = Double.parseDouble(String.valueOf(binding.longitudenum.getText()));
+        }
         if (lat > 90.0){
             lat = 90.0;
         } else if (lat  < -90.0){

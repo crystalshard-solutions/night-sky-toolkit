@@ -39,11 +39,9 @@ import java.util.List;
 
 public class UpcomingEventsFragment extends Fragment {
 
-    public UpcomingEventsFragment(){
-
-    }
+    public UpcomingEventsFragment(){}
     private FragmentUpcomingEventsBinding binding;
-    private double DOUBLE_NULL = -99999.0d;
+    private final double DOUBLE_NULL = -99999.0d;
     PlanetConstants planetConstants = new PlanetConstants();
 
     @Override

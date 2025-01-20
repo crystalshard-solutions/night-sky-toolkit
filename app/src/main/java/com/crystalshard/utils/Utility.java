@@ -49,7 +49,7 @@ public class Utility {
     public static DateFormat dateShortFormat = new SimpleDateFormat("dd MMM yyyy");
     public static SimpleDateFormat dateTimeFormat = new SimpleDateFormat("dd MMM yyyy HH:mm:ss");
     public static SimpleDateFormat dateTimeFormatShort = new SimpleDateFormat("dd MMM yyyy");
-    public static SimpleDateFormat dateTimeFormatZoned = new SimpleDateFormat("dd MMM yyyy HH:mm z");
+    public static SimpleDateFormat dateTimeFormatZoned = new SimpleDateFormat("dd MMM yyyy HH:mm:ss z");
     public static DecimalFormat decimalLongFixedFormat = new DecimalFormat("#.00000");
     public static DecimalFormat decimalLongFormat = new DecimalFormat("#0.#####");
     public static DecimalFormat decimalScienceFormat = new DecimalFormat("0.#####E0");
