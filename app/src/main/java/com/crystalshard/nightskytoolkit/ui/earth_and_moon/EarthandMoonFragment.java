@@ -55,9 +55,16 @@ public class EarthandMoonFragment extends Fragment {
             }
         });
 
+        binding.eclipses.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                NavController navController = Navigation.findNavController(view);
+                navController.navigate(R.id.action_nav_earth_and_moon_to_nav_eclipses);
+
+            }
+        });
+
     }
-
-
 
     @Override
     public void onDestroyView() {

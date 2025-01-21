@@ -41,7 +41,6 @@ public class UpcomingEventsFragment extends Fragment {
 
     public UpcomingEventsFragment(){}
     private FragmentUpcomingEventsBinding binding;
-    private final double DOUBLE_NULL = -99999.0d;
     PlanetConstants planetConstants = new PlanetConstants();
 
     @Override
@@ -57,14 +56,12 @@ public class UpcomingEventsFragment extends Fragment {
         String line = null;
         ArrayList<UpcomingEventResult> arrayList = new ArrayList();
         Calendar currentDate = DateTime.getDatePart(new GregorianCalendar());
-        //Calendar utcDate = DateTime.getUTCTime(currentDate);
-        //Calendar endDate = DateTime.getUTCTime(currentDate);
         Calendar endDate = (Calendar) currentDate.clone();
         endDate.add(6, 30);
 
-        // Conjunção e oposição para cada planeta
+        // Conjunction and opposition
         for (int i = 0; i < 8; i++) {
-            if (i != 2) { //Se não for a Terra
+            if (i != 2) { // Not Earth
                 Calendar nextDate = Planets.getNextConjunctionDate(currentDate, PlanetEnum.values()[i]);
                 if (nextDate.getTimeInMillis() > currentDate.getTimeInMillis() && nextDate.getTimeInMillis() < endDate.getTimeInMillis()) {
                     arrayList.add(new UpcomingEventResult((Calendar) nextDate.clone(), getResources().getString(R.string.is_at_conjunction).replace("{0}", getResources().getString(this.planetConstants.planets[i].name)), "Conjunction", false));
@@ -73,7 +70,7 @@ public class UpcomingEventsFragment extends Fragment {
                 if (nextDate2.getTimeInMillis() > currentDate.getTimeInMillis() && nextDate2.getTimeInMillis() < endDate.getTimeInMillis()) {
                     arrayList.add(new UpcomingEventResult((Calendar) nextDate2.clone(), getResources().getString(R.string.is_at_opposition).replace("{0}", getResources().getString(this.planetConstants.planets[i].name)), "Conjunction", false));
                 }
-                if (i == 0 || i == 1) { //Elongação de Mercúrio e Vênus
+                if (i == 0 || i == 1) { // Mercury and Venus elongation
                     Elongation elong = Planets.getNextGreatestEasternElongation(currentDate, PlanetEnum.values()[i]);
                     if (elong.date.getTimeInMillis() > currentDate.getTimeInMillis() && elong.date.getTimeInMillis() < endDate.getTimeInMillis()) {
                         arrayList.add(new UpcomingEventResult((Calendar) elong.date.clone(), getResources().getString(R.string.is_at_greatest_eastern_elongation).replace("{0}", getResources().getString(this.planetConstants.planets[i].name)), "Conjunction", false));
@@ -86,7 +83,7 @@ public class UpcomingEventsFragment extends Fragment {
             }
         }
 
-        // Afélio e Periélio
+        // Aphelion and perihelion
         for (int i2 = 0; i2 < 8; i2++) {
             Calendar nextDate3 = Planets.getPerihelionDate(currentDate, PlanetEnum.values()[i2]);
             if (nextDate3.getTimeInMillis() > currentDate.getTimeInMillis() && nextDate3.getTimeInMillis() < endDate.getTimeInMillis()) {
@@ -98,7 +95,7 @@ public class UpcomingEventsFragment extends Fragment {
             }
         }
 
-        // Equinócios
+        // Equinoxes
         Calendar date = Equinoxes.getEquinox(currentDate.get(1), EquinoxType.MarchEquinox);
         if (date.getTimeInMillis() > currentDate.getTimeInMillis() && date.getTimeInMillis() < endDate.getTimeInMillis()) {
             arrayList.add(new UpcomingEventResult(date, getResources().getString(R.string.march_equinox), "Equinox", false));
@@ -117,32 +114,32 @@ public class UpcomingEventsFragment extends Fragment {
         }
 
         // Eclipses
-        List<EclipseData> eclipses = Eclipses.getLunarEclipses(getActivity().getApplicationContext(), currentDate.get(1));
+        List<EclipseData> eclipses = Eclipses.getLunarEclipses(requireActivity(), currentDate.get(1));
         for (int i3 = 0; i3 < eclipses.size(); i3++) {
             if (eclipses.get(i3).maximumEclipse.getTimeInMillis() > currentDate.getTimeInMillis() && eclipses.get(i3).maximumEclipse.getTimeInMillis() < endDate.getTimeInMillis()) {
                 arrayList.add(new UpcomingEventResult(eclipses.get(i3).maximumEclipse, getResources().getString(R.string.lunar_eclipse), "Eclipse", false));
             }
         }
-        List<EclipseData> eclipses2 = Eclipses.getLunarEclipses(getActivity().getApplicationContext(), currentDate.get(1) + 1);
+        List<EclipseData> eclipses2 = Eclipses.getLunarEclipses(requireActivity(), currentDate.get(1) + 1);
         for (int i4 = 0; i4 < eclipses2.size(); i4++) {
             if (eclipses2.get(i4).maximumEclipse.getTimeInMillis() > currentDate.getTimeInMillis() && eclipses2.get(i4).maximumEclipse.getTimeInMillis() < endDate.getTimeInMillis()) {
                 arrayList.add(new UpcomingEventResult(eclipses2.get(i4).maximumEclipse, getResources().getString(R.string.lunar_eclipse), "Eclipse", false));
             }
         }
-        List<EclipseData> eclipses3 = Eclipses.getSolarEclipses(getActivity().getApplicationContext(), currentDate.get(1));
+        List<EclipseData> eclipses3 = Eclipses.getSolarEclipses(requireActivity(), currentDate.get(1));
         for (int i5 = 0; i5 < eclipses3.size(); i5++) {
             if (eclipses3.get(i5).maximumEclipse.getTimeInMillis() > currentDate.getTimeInMillis() && eclipses3.get(i5).maximumEclipse.getTimeInMillis() < endDate.getTimeInMillis()) {
                 arrayList.add(new UpcomingEventResult(eclipses3.get(i5).maximumEclipse, getResources().getString(R.string.solar_eclipse), "Eclipse", false));
             }
         }
-        List<EclipseData> eclipses4 = Eclipses.getSolarEclipses(getActivity().getApplicationContext(), currentDate.get(1) + 1);
+        List<EclipseData> eclipses4 = Eclipses.getSolarEclipses(requireActivity(), currentDate.get(1) + 1);
         for (int i6 = 0; i6 < eclipses4.size(); i6++) {
             if (eclipses4.get(i6).maximumEclipse.getTimeInMillis() > currentDate.getTimeInMillis() && eclipses4.get(i6).maximumEclipse.getTimeInMillis() < endDate.getTimeInMillis()) {
                 arrayList.add(new UpcomingEventResult(eclipses4.get(i6).maximumEclipse, getResources().getString(R.string.solar_eclipse), "Eclipse", false));
             }
         }
 
-        // Fases da lua
+        // Lunar phases
         Calendar phaseDate = Moon.getNextNewMoon(currentDate);
         if (phaseDate.getTimeInMillis() > currentDate.getTimeInMillis() && phaseDate.getTimeInMillis() < endDate.getTimeInMillis()) {
             arrayList.add(new UpcomingEventResult((Calendar) phaseDate.clone(), getResources().getString(R.string.newm), "Ephemerides-" + getResources().getString(R.string.moon), false));
@@ -160,7 +157,7 @@ public class UpcomingEventsFragment extends Fragment {
             arrayList.add(new UpcomingEventResult((Calendar) phaseDate4.clone(), getResources().getString(R.string.last_quarter), "Ephemerides-" + getResources().getString(R.string.moon), false));
         }
 
-        // Chuvas de meteoros
+        // Meteor showers
         InputStream inputStream = getResources().openRawResource(R.raw.meteorshowers_en);
         BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
         Calendar cal = DateTime.getDatePart(DateTime.getUTCTime(new GregorianCalendar()));
@@ -181,15 +178,13 @@ public class UpcomingEventsFragment extends Fragment {
                 if (cal.getTimeInMillis() >= currentDate.getTimeInMillis() && cal.getTimeInMillis() < endDate.getTimeInMillis()) {
                     arrayList.add(new UpcomingEventResult((Calendar) cal.clone(), getResources().getString(R.string.meteor_shower_is_nearing_peak).replace("{0}", showerName), "Meteor Shower", true));
                 }
-            } catch (Exception e) {
-            }
+            } catch (Exception ignored) {}
         } while (line != null);
         try {
             inputStream.close();
-        } catch (IOException e2) {
-        }
+        } catch (IOException ignored) {}
 
-        // Cometas
+        // Comets
         String[] projection = {CometsTable.COLUMN_ID, CometsTable.COLUMN_NAME, CometsTable.COLUMN_COMETTYPE, CometsTable.COLUMN_PERIHELIONJD, CometsTable.COLUMN_PERIHELIONDISTANCE, CometsTable.COLUMN_PERIHELIONLONGITUDE, CometsTable.COLUMN_ECCENTRICITY, CometsTable.COLUMN_ASCENDINGNODE, CometsTable.COLUMN_INCLINATION, CometsTable.COLUMN_PERIOD, CometsTable.COLUMN_PERTURBEDEPOCHJD, CometsTable.COLUMN_ABSOLUTEMAGNITUDE, CometsTable.COLUMN_SLOPEPARAMETER};
         Uri uri = Uri.parse(CometsContentProvider.ALL_URI + "");
         Cursor cursor = requireActivity().getContentResolver().query(uri, projection, null, null, "name");
@@ -199,9 +194,10 @@ public class UpcomingEventsFragment extends Fragment {
 
         if (cursor != null && cursor.moveToFirst()) {
             do {
-                CometSearchResult comet = new CometSearchResult(String.valueOf(cursor.getInt(cursor.getColumnIndexOrThrow("id"))), cursor.getString(cursor.getColumnIndexOrThrow("name")), cursor.isNull(cursor.getColumnIndexOrThrow("perihelionJD")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("perihelionJD")), cursor.isNull(cursor.getColumnIndexOrThrow("perihelionDistance")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("perihelionDistance")), cursor.isNull(cursor.getColumnIndexOrThrow("perihelionLongitude")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("perihelionLongitude")), cursor.isNull(cursor.getColumnIndexOrThrow("ascendingNode")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("ascendingNode")), cursor.isNull(cursor.getColumnIndexOrThrow("inclination")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("inclination")), cursor.isNull(cursor.getColumnIndexOrThrow("period")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("period")), cursor.isNull(cursor.getColumnIndexOrThrow("absoluteMagnitude")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("absoluteMagnitude")), cursor.isNull(cursor.getColumnIndexOrThrow("slopeParameter")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("slopeParameter")), cursor.isNull(cursor.getColumnIndexOrThrow("eccentricity")) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("eccentricity")), cursor.isNull(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERTURBEDEPOCHJD)) ? this.DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERTURBEDEPOCHJD)), cursor.getString(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_COMETTYPE)));
+                final double DOUBLE_NULL = -99999.0d;
+                CometSearchResult comet = new CometSearchResult(String.valueOf(cursor.getInt(cursor.getColumnIndexOrThrow("id"))), cursor.getString(cursor.getColumnIndexOrThrow("name")), cursor.isNull(cursor.getColumnIndexOrThrow("perihelionJD")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("perihelionJD")), cursor.isNull(cursor.getColumnIndexOrThrow("perihelionDistance")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("perihelionDistance")), cursor.isNull(cursor.getColumnIndexOrThrow("perihelionLongitude")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("perihelionLongitude")), cursor.isNull(cursor.getColumnIndexOrThrow("ascendingNode")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("ascendingNode")), cursor.isNull(cursor.getColumnIndexOrThrow("inclination")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("inclination")), cursor.isNull(cursor.getColumnIndexOrThrow("period")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("period")), cursor.isNull(cursor.getColumnIndexOrThrow("absoluteMagnitude")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("absoluteMagnitude")), cursor.isNull(cursor.getColumnIndexOrThrow("slopeParameter")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("slopeParameter")), cursor.isNull(cursor.getColumnIndexOrThrow("eccentricity")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("eccentricity")), cursor.isNull(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERTURBEDEPOCHJD)) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERTURBEDEPOCHJD)), cursor.getString(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_COMETTYPE)));
                 new GregorianCalendar();
-                if (!comet.getType().equals("Periodic") || comet.getPeriod() == this.DOUBLE_NULL) {
+                if (!comet.getType().equals("Periodic") || comet.getPeriod() == DOUBLE_NULL) {
                     perihelionDate = comet.getPerihelionUTCDate();
                 } else {
                     double peridateJD = comet.getPerihelionJD();
@@ -222,10 +218,10 @@ public class UpcomingEventsFragment extends Fragment {
             arrayList.add(new UpcomingEventResult(Calendar.getInstance(), getResources().getString(R.string.no_upcoming_events), "None", false));
         }
 
-        // Ordenando a lista
-        Collections.sort(arrayList, new ListComparator());
+        // Sorting
+        arrayList.sort(new ListComparator());
 
-        // Colocando o resultado no RecycleView
+        // Result on RecycleView
         binding.rv.setLayoutManager(new LinearLayoutManager(getContext()));
         UpcomingAdapter adapter = new UpcomingAdapter(arrayList);
         binding.rv.setAdapter(adapter);

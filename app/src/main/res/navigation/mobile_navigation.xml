@@ -114,6 +114,9 @@
         <action
             android:id="@+id/action_nav_earth_and_moon_to_nav_daylight_map"
             app:destination="@id/nav_daylight_map" />
+        <action
+            android:id="@+id/action_nav_earth_and_moon_to_nav_eclipses"
+            app:destination="@id/nav_eclipses" />
     </fragment>
 
     <fragment
@@ -133,6 +136,11 @@
         android:name="com.crystalshard.nightskytoolkit.ui.earth_and_moon.DaylightMapFragment"
         android:label="@string/submenu_daylight_map"
         tools:layout="@layout/fragment_daylight_map" />
+    <fragment
+        android:id="@+id/nav_eclipses"
+        android:name="com.crystalshard.nightskytoolkit.ui.earth_and_moon.EclipsesFragment"
+        android:label="@string/submenu_eclipses"
+        tools:layout="@layout/fragment_eclipses" />
 
     <!-- Solar System -->
     <fragment

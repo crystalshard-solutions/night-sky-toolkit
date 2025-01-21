@@ -16,12 +16,10 @@ import android.view.SurfaceHolder;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Toast;
-
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.databinding.FragmentDaylightMapBinding;
 import com.crystalshard.tables.DateTime;
 import com.crystalshard.tables.DaylightMap;
-
 import java.util.Calendar;
 import java.util.GregorianCalendar;
 
@@ -100,14 +98,11 @@ public class DaylightMapFragment extends Fragment implements SurfaceHolder.Callb
         Paint paint = new Paint();
         canvas.drawBitmap(mapBitmap,null, new Rect(0, 0, width, k), paint);
         DaylightMap.drawDayNightMap(canvas, utcDate, width, k, false, sunBitmap, moonBitmap);
-        Log.d("Canvas", "Draw complete");
         binding.drawingSurfaceView.getHolder().unlockCanvasAndPost(canvas);
         mapBitmap.recycle();
         sunBitmap.recycle();
         moonBitmap.recycle();
     }
-
-
 
     @Override
     public void surfaceCreated(@NonNull SurfaceHolder holder) {

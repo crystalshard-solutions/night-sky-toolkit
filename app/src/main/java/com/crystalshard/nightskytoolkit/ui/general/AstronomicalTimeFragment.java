@@ -132,6 +132,7 @@ public class AstronomicalTimeFragment extends Fragment {
     public void onDestroyView() {
         super.onDestroyView();
         suspendUpdate = true;
+        handler.removeCallbacks(runnable);
         binding = null;
     }
 

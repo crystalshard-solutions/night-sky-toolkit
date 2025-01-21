@@ -47,7 +47,7 @@ public class Eclipses {
         double totalPhaseSemiduration;
         double partialPhaseSemiduration;
         ArrayList arrayList = new ArrayList();
-        double startK = Math.ceil(calcK((double) year) - 0.5d) + 0.5d;
+        double startK = Math.ceil(calcK(year) - 0.5d) + 0.5d;
         double endK = Math.floor(calcK(((double) year) + 0.99d) + 0.5d) - 0.5d;
         for (double k = startK; k <= endK; k += 1.0d) {
             double T = k / 1236.85d;
@@ -110,7 +110,7 @@ public class Eclipses {
         String eclipseType;
         String totality;
         ArrayList arrayList = new ArrayList();
-        double startK = Math.ceil(calcK((double) year));
+        double startK = Math.ceil(calcK(year));
         double endK = Math.floor(calcK(((double) year) + 0.99d));
         for (double k = startK; k <= endK; k += 1.0d) {
             double T = k / 1236.85d;

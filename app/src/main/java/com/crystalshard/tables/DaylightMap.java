@@ -5,8 +5,6 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
-import android.util.Log;
-
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -85,8 +83,8 @@ public class DaylightMap {
         }
 
         Paint objPaint = new Paint();
-        canvas.drawBitmap(sunBitmap, (Rect) null, new Rect(((int) pixelX(sunGHA)) - 13, ((int) pixelY(sunPos.declination)) - 13, ((int) pixelX(sunGHA)) + 13, ((int) pixelY(sunPos.declination)) + 13), objPaint);
-        canvas.drawBitmap(moonBitmap, (Rect) null, new Rect(((int) pixelX(moonGHA)) - 13, ((int) pixelY(moonPos.declination)) - 13, ((int) pixelX(moonGHA)) + 13, ((int) pixelY(moonPos.declination)) + 13), objPaint);
+        canvas.drawBitmap(sunBitmap, null, new Rect(((int) pixelX(sunGHA)) - 13, ((int) pixelY(sunPos.declination)) - 13, ((int) pixelX(sunGHA)) + 13, ((int) pixelY(sunPos.declination)) + 13), objPaint);
+        canvas.drawBitmap(moonBitmap, null, new Rect(((int) pixelX(moonGHA)) - 13, ((int) pixelY(moonPos.declination)) - 13, ((int) pixelX(moonGHA)) + 13, ((int) pixelY(moonPos.declination)) + 13), objPaint);
         if (isNightMode) {
             objPaint.setColor(-65536);
         } else {

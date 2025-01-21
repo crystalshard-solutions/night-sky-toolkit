@@ -193,12 +193,18 @@
     <string name="annular_total">Annular total</string>
     <string name="lunar_eclipse">Lunar eclipse</string>
     <string name="solar_eclipse">Solar eclipse</string>
+    <string name="lunar_eclipses">Lunar Eclipses</string>
+    <string name="solar_eclipses">Solar Eclipses</string>
     <string name="lunar_eclipse_between">Lunar Eclipse between {0} (UTC) and {1} (UTC)</string>
     <string name="lunar_eclipse_max">Maximum eclipse occurs at {0} (UTC)</string>
     <string name="transit">Transit</string>
     <string name="transit_is_at">Transit is at</string>
     <string name="transittime">Transit Time</string>
     <string name="no_transit_visible">No transit visible during the night</string>
+    <string name="maximum_eclipse">Maximum Eclipse</string>
+    <string name="eclipse_type">Eclipse Type</string>
+    <string name="start_time">Start Time</string>
+    <string name="end_time">End Time</string>"
 
     <!-- Meteors and Comets -->
     <string name="meteor_shower_is_nearing_peak">{0} meteor shower is nearing peak</string>

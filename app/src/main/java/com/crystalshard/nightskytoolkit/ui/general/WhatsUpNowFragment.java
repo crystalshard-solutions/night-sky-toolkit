@@ -1,5 +1,6 @@
 package com.crystalshard.nightskytoolkit.ui.general;
 
+import static android.content.Context.MODE_PRIVATE;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
@@ -37,11 +38,8 @@ import java.util.List;
 
 public class WhatsUpNowFragment extends Fragment {
 
-    public WhatsUpNowFragment(){
-
-    }
+    public WhatsUpNowFragment(){}
     private FragmentWhatsUpNowBinding binding;
-    private double DOUBLE_NULL = -99999.0d;
     PlanetConstants planetConstants = new PlanetConstants();
     Double latitude, longitude;
     boolean useDMS;
@@ -64,9 +62,9 @@ public class WhatsUpNowFragment extends Fragment {
         GregorianCalendar currentTime = new GregorianCalendar();
         Calendar utcDate = DateTime.getUTCTime(currentTime);
 
-        latitude = (double) requireActivity().getSharedPreferences("user_info", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
-        longitude = (double) requireActivity().getSharedPreferences("user_info", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
-        useDMS = requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getBoolean("use_dms", true);
+        latitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
+        longitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
+        useDMS = requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("use_dms", true);
 
         ArrayList<WhatsUpResult> eventList = new ArrayList<>();
         // Sun
@@ -81,7 +79,7 @@ public class WhatsUpNowFragment extends Fragment {
         // Moon
         HorizonCoordinate moonHorPos = Coordinate.convertEquToHor(utcDate, longitude, latitude, Moon.getApparentMoonPos(utcDate));
         double moonPhase = Moon.getMoonPhase(utcDate);
-        String moonPhaseText = Moon.getMoonStage(getActivity().getApplicationContext(), Moon.getMoonAge(utcDate));
+        String moonPhaseText = Moon.getMoonStage(requireActivity(), Moon.getMoonAge(utcDate));
         if (moonHorPos.altitude > 0.0d) {
             String moonString2 = getResources().getString(R.string.moon) + "<br/>" + getResources().getString(R.string.phase) + ": " + Utility.decimalShortFormat.format(100.0d * moonPhase) + "% " + moonPhaseText;
             if (useDMS) {
@@ -108,7 +106,7 @@ public class WhatsUpNowFragment extends Fragment {
             }
         }
         // Eclipses
-        List<EclipseData> eclipses = Eclipses.getLunarEclipses(getActivity().getApplicationContext(), utcDate.get(1));
+        List<EclipseData> eclipses = Eclipses.getLunarEclipses(requireActivity(), utcDate.get(1));
         for (int i2 = 0; i2 < eclipses.size(); i2++) {
             if (eclipses.get(i2).firstContactPenumbra.getTimeInMillis() < utcDate.getTimeInMillis() && eclipses.get(i2).lastContactPenumbra.getTimeInMillis() > utcDate.getTimeInMillis()) {
                 eventList.add(new WhatsUpResult(getResources().getString(R.string.lunar_eclipse_between).replace("{0}", Utility.timeFormat.format(eclipses.get(i2).firstContactPenumbra.getTime())).replace("{1}", Utility.timeFormat.format(eclipses.get(i2).lastContactPenumbra.getTime())) + "<br/>" + getResources().getString(R.string.lunar_eclipse_max).replace("{0}", Utility.timeFormat.format(eclipses.get(i2).maximumEclipse.getTime())), "Eclipse"));
@@ -118,6 +116,7 @@ public class WhatsUpNowFragment extends Fragment {
         Uri uri = MessierContentProvider.ALL_URI;
         String[] projection = {MessierTable.COLUMN_ID, MessierTable.COLUMN_NAME, MessierTable.COLUMN_OTHERDESIGNATIONS, MessierTable.COLUMN_TYPE, MessierTable.COLUMN_MAG, MessierTable.COLUMN_RA, MessierTable.COLUMN_DECLINATION};
         Cursor cursor = requireActivity().getContentResolver().query(uri, projection, null, null, null);
+        final double DOUBLE_NULL = -99999.0d;
         if (cursor != null && cursor.moveToFirst()) {
             do {
                 HorizonCoordinate messierHorPos = Coordinate.convertEquToHor(utcDate, longitude, latitude, new EquatorialCoordinate(cursor.isNull(cursor.getColumnIndexOrThrow("ra")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("ra")), cursor.isNull(cursor.getColumnIndexOrThrow("decl")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("decl"))));
