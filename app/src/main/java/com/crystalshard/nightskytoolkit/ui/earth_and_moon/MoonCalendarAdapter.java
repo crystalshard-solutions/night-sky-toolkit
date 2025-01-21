@@ -53,7 +53,7 @@ public class MoonCalendarAdapter extends RecyclerView.Adapter<MoonCalendarAdapte
         moonImage.centreY = width / 2;
         moonImage.phase = dm.get(position).phase;
         moonImage.darkLeft = dm.get(position).age < Constant.MOON_ORBITALPERIOD / 2.0d;
-        if (latitude < 0.0d) {
+        if (latitude > 0.0d) {
             moonImage.darkLeft = !moonImage.darkLeft;
         }
         moonImage.invalidate();

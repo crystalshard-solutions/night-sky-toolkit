@@ -1,7 +1,6 @@
 package com.crystalshard.nightskytoolkit.ui.earth_and_moon;
 
 import static android.content.Context.MODE_PRIVATE;
-
 import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
@@ -52,7 +51,7 @@ public class MoonCalendarFragment extends Fragment {
         return binding.getRoot();
     }
 
-
+    @Override
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 

@@ -32,8 +32,7 @@ public class SolarCalendarFragment extends Fragment {
     Double latitude, longitude;
     private static final String[] zones = ZonesTable.ZONES;
 
-
-
+    @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentSolarCalendarBinding.inflate(inflater, container, false);
         GregorianCalendar currentTime = new GregorianCalendar();
@@ -50,6 +49,7 @@ public class SolarCalendarFragment extends Fragment {
         return binding.getRoot();
     }
 
+    @Override
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 

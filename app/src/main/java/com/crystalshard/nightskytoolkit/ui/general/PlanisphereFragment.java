@@ -1,35 +1,28 @@
 package com.crystalshard.nightskytoolkit.ui.general;
 
 import static android.content.Context.MODE_PRIVATE;
-
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Paint;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.SurfaceHolder;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
-import android.widget.DatePicker;
 import android.widget.Toast;
-
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
-
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.database.ZonesTable;
 import com.crystalshard.nightskytoolkit.databinding.FragmentPlanisphereBinding;
 import com.crystalshard.tables.DateTime;
 import com.crystalshard.tables.Planisphere;
 import com.crystalshard.utils.Utility;
-
 import java.util.Calendar;
 import java.util.GregorianCalendar;
 import java.util.Objects;
@@ -197,7 +190,7 @@ public class PlanisphereFragment extends Fragment implements SurfaceHolder.Callb
         }
         Canvas canvas = binding.drawingSurfaceView.getHolder().lockCanvas();
         if (canvas == null) {
-            Toast.makeText(requireActivity(), requireActivity().getResources().getString(R.string.unable_draw_on_canvas), Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireActivity(), requireActivity().getResources().getString(R.string.unable_draw_on_canvas), Toast.LENGTH_LONG).show();
             return;
         }
         canvas.drawColor(-16777216);

@@ -18,11 +18,13 @@ public class EarthandMoonFragment extends Fragment {
     public EarthandMoonFragment() {}
     private FragmentEarthAndMoonBinding binding;
 
+    @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentEarthAndMoonBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
 
+    @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
@@ -40,6 +42,15 @@ public class EarthandMoonFragment extends Fragment {
             public void onClick(View v) {
                 NavController navController = Navigation.findNavController(view);
                 navController.navigate(R.id.action_nav_earth_and_moon_to_nav_moon_calendar);
+
+            }
+        });
+
+        binding.daylightMap.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                NavController navController = Navigation.findNavController(view);
+                navController.navigate(R.id.action_nav_earth_and_moon_to_nav_daylight_map);
 
             }
         });
