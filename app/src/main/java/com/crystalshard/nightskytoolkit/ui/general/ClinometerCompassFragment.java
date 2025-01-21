@@ -1,5 +1,6 @@
 package com.crystalshard.nightskytoolkit.ui.general;
 
+import static android.content.Context.MODE_PRIVATE;
 import static java.lang.Math.abs;
 
 import android.Manifest;
@@ -190,8 +191,8 @@ public class ClinometerCompassFragment extends Fragment implements Utility.Senso
             updateCompassTextView();
         }
 
-        double latitude = requireActivity().getSharedPreferences("user_info", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
-        double longitude = requireActivity().getSharedPreferences("user_info", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
+        double latitude = requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
+        double longitude = requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
         GregorianCalendar currentTime = new GregorianCalendar();
         Calendar utcDate = DateTime.getUTCTime(currentTime);
         HorizonCoordinate horCoord = new HorizonCoordinate();

@@ -1,5 +1,7 @@
 package com.crystalshard.tables;
 
+import static android.content.Context.MODE_PRIVATE;
+
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -34,7 +36,7 @@ public class DaylightMap {
         return centerDegH - (pixelDegH * y);
     }
 
-    public static void drawDayNightMap(Canvas canvas, Calendar utcDate, int width, int height, boolean isNightMode, Bitmap sunBitmap, Bitmap moonBitmap) {
+    public static void drawDayNightMap(Canvas canvas, Calendar utcDate, int width, int height, boolean isNightMode, Bitmap sunBitmap, Bitmap moonBitmap, Bitmap locationBitmap, double latitude, double longitude) {
         pixelDegW = 360.0d / width;
         pixelDegH = 180.0d / height;
         centerDegW = ((width / 2.0d) * pixelDegW) - 9.5d;
@@ -47,6 +49,7 @@ public class DaylightMap {
         Paint nightPaint = new Paint();
         nightPaint.setColor(Color.argb(127, 0, 0, 0));
         nightPaint.setStyle(Paint.Style.FILL);
+        /*
         Paint civilTwiPaint = new Paint();
         civilTwiPaint.setColor(Color.argb(160, 0, 0, 0));
         civilTwiPaint.setStyle(Paint.Style.FILL);
@@ -56,6 +59,7 @@ public class DaylightMap {
         Paint astroTwiPaint = new Paint();
         astroTwiPaint.setColor(Color.argb(80, 0, 0, 0));
         astroTwiPaint.setStyle(Paint.Style.FILL);
+         */
         for (int x = 0; x < width; x++) {
             if (northSun) {
                 for (int y = 0; y < height; y++) {
@@ -92,5 +96,14 @@ public class DaylightMap {
         }
         objPaint.setTextSize(30.0f);
         canvas.drawText(longTimeFormat.format(utcDate.getTime()) + " (UTC)", 20.0f, 40.0f, objPaint);
+
+        HorizonCoordinate horCoord = new HorizonCoordinate();
+        horCoord.altitude = 90f;
+        horCoord.azimuth = 0f;
+        EquatorialCoordinate rade = Coordinate.convertHorToEqu(utcDate, longitude, latitude, horCoord);
+        double myGHA = Coordinate.convertRightAscensionToHourAngle(rade.rightAscension, utcDate, 0.0d) * 15.0d;
+        Paint locationPaint = new Paint();
+        canvas.drawBitmap(locationBitmap, null, new Rect(((int) pixelX(myGHA)) - 13, ((int) pixelY(rade.declination)) - 13, ((int) pixelX(myGHA)) + 13, ((int) pixelY(rade.declination)) + 13), locationPaint);
+
     }
 }

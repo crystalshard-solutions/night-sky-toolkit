@@ -1,5 +1,7 @@
 package com.crystalshard.nightskytoolkit.ui.earth_and_moon;
 
+import static android.content.Context.MODE_PRIVATE;
+
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
@@ -20,6 +22,8 @@ import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.databinding.FragmentDaylightMapBinding;
 import com.crystalshard.tables.DateTime;
 import com.crystalshard.tables.DaylightMap;
+import com.crystalshard.utils.Utility;
+
 import java.util.Calendar;
 import java.util.GregorianCalendar;
 
@@ -28,10 +32,10 @@ public class DaylightMapFragment extends Fragment implements SurfaceHolder.Callb
     public DaylightMapFragment() {}
     private FragmentDaylightMapBinding binding;
     Handler drawingHandler = new Handler(Looper.getMainLooper());
-    Bitmap mapBitmap;
-    Bitmap moonBitmap;
-    Bitmap sunBitmap;
+    Bitmap mapBitmap, moonBitmap, sunBitmap, locationBitmap;
+    Calendar currentDate = new GregorianCalendar();
     Calendar utcDate;
+    double latitude, longitude;
 
 
 
@@ -39,9 +43,9 @@ public class DaylightMapFragment extends Fragment implements SurfaceHolder.Callb
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentDaylightMapBinding.inflate(inflater, container, false);
 
-        Calendar currentDate = new GregorianCalendar();
         utcDate = DateTime.getUTCTime(currentDate);
-
+        latitude = requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
+        longitude = requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
 
         return binding.getRoot();
     }
@@ -52,6 +56,13 @@ public class DaylightMapFragment extends Fragment implements SurfaceHolder.Callb
 
         binding.drawingSurfaceView.getHolder().addCallback(this);
         drawingHandler.post(drawDaylightMapOnSurface);
+
+        // Info field
+        int latint = (int) (latitude * 1000);
+        float lat = (float) latint / 1000;
+        int lonint = (int) (longitude * 1000);
+        float lon = (float) lonint / 1000;
+        binding.location.setText("Latitude: " + lat + ", Longitude: " + lon + "\n" + Utility.dateTimeFormatZoned.format(currentDate.getTime()));
 
     }
 
@@ -80,12 +91,14 @@ public class DaylightMapFragment extends Fragment implements SurfaceHolder.Callb
             mapBitmap = BitmapFactory.decodeResource(getResources(), R.drawable.earthmap);
             moonBitmap = BitmapFactory.decodeResource(getResources(), R.drawable.moonsmall);
             sunBitmap = BitmapFactory.decodeResource(getResources(), R.drawable.sunsmall);
+            locationBitmap = BitmapFactory.decodeResource(getResources(), R.drawable.my_location);
         } catch (OutOfMemoryError e) {
             System.gc();
             try{
                 mapBitmap = BitmapFactory.decodeResource(getResources(), R.drawable.earthmap);
                 moonBitmap = BitmapFactory.decodeResource(getResources(), R.drawable.moonsmall);
                 sunBitmap = BitmapFactory.decodeResource(getResources(), R.drawable.sunsmall);
+                locationBitmap = BitmapFactory.decodeResource(getResources(), R.drawable.my_location);
             } catch (OutOfMemoryError e2){
                 Log.e("OutOfMemoryError", "Out of memory error");
             }
@@ -97,11 +110,12 @@ public class DaylightMapFragment extends Fragment implements SurfaceHolder.Callb
         int k = (int) (height/2.5);
         Paint paint = new Paint();
         canvas.drawBitmap(mapBitmap,null, new Rect(0, 0, width, k), paint);
-        DaylightMap.drawDayNightMap(canvas, utcDate, width, k, false, sunBitmap, moonBitmap);
+        DaylightMap.drawDayNightMap(canvas, utcDate, width, k, false, sunBitmap, moonBitmap, locationBitmap, latitude, longitude);
         binding.drawingSurfaceView.getHolder().unlockCanvasAndPost(canvas);
         mapBitmap.recycle();
         sunBitmap.recycle();
         moonBitmap.recycle();
+        locationBitmap.recycle();
     }
 
     @Override
