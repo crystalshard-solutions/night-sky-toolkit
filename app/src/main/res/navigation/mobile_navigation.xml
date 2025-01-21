@@ -38,6 +38,9 @@
         <action
             android:id="@+id/action_nav_general_to_nav_polar_finder"
             app:destination="@id/nav_polar_finder" />
+        <action
+            android:id="@+id/action_nav_general_to_nav_visual_limiting_magnitude"
+            app:destination="@id/nav_visual_limiting_magnitude" />
     </fragment>
 
     <fragment
@@ -89,12 +92,38 @@
         tools:layout="@layout/fragment_polar_finder" >
     </fragment>
 
+    <fragment
+        android:id="@+id/nav_visual_limiting_magnitude"
+        android:name="com.crystalshard.nightskytoolkit.ui.general.VisualLimitingMagnitudeFragment"
+        android:label="@string/submenu_visual_limiting_magnitude"
+        tools:layout="@layout/fragment_visual_limiting_magnitude" >
+    </fragment>
+
     <!-- Earth and Moon -->
     <fragment
         android:id="@+id/nav_earth_and_moon"
         android:name="com.crystalshard.nightskytoolkit.ui.earth_and_moon.EarthandMoonFragment"
         android:label="@string/menu_earth_and_moon"
-        tools:layout="@layout/fragment_earth_and_moon" />
+        tools:layout="@layout/fragment_earth_and_moon" >
+        <action
+            android:id="@+id/action_nav_earth_and_moon_to_nav_solar_calendar"
+            app:destination="@id/nav_solar_calendar" />
+        <action
+            android:id="@+id/action_nav_earth_and_moon_to_nav_moon_calendar"
+            app:destination="@id/nav_moon_calendar" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_solar_calendar"
+        android:name="com.crystalshard.nightskytoolkit.ui.earth_and_moon.SolarCalendarFragment"
+        android:label="@string/submenu_solar_calendar"
+        tools:layout="@layout/fragment_solar_calendar" />
+
+    <fragment
+        android:id="@+id/nav_moon_calendar"
+        android:name="com.crystalshard.nightskytoolkit.ui.earth_and_moon.MoonCalendarFragment"
+        android:label="@string/submenu_moon_calendar"
+        tools:layout="@layout/fragment_moon_calendar" />
 
     <!-- Solar System -->
     <fragment

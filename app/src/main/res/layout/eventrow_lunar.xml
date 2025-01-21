@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/black">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal">
+        <TextView
+            android:textSize="20sp"
+            android:id="@+id/day"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="5dp"
+            android:text="1"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:textColor="@color/white"/>
+
+        <com.crystalshard.utils.DrawPhaseImageView
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:id="@+id/moon"
+            android:scaleType="fitCenter"
+            android:gravity="center"
+            android:src="@drawable/moon" />
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="120dp"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:textSize="16sp"
+                android:id="@+id/row1"
+                android:paddingHorizontal="20dp"
+                android:paddingTop="10dp"
+                android:text="Texto 1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/white"/>
+
+            <TextView
+                android:textSize="16sp"
+                android:id="@+id/row2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="20dp"
+                android:paddingBottom="10dp"
+                android:text="Texto 2"
+                android:textColor="@color/white"/>
+
+
+        </LinearLayout>
+        <TextView
+            android:textSize="16sp"
+            android:id="@+id/row3"
+            android:text="Texto 3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:textColor="@color/white"/>
+
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:layout_marginHorizontal="10dp"
+        android:background="@color/grey"/>
+
+</LinearLayout>

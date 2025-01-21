@@ -13,6 +13,66 @@
         android:orientation="vertical">
 
         <TextView
+            android:id="@+id/ephemerides"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_margin="10dp"
+            android:background="@drawable/button_background"
+            android:gravity="start|center_vertical"
+            android:paddingHorizontal="20dp"
+            android:text="@string/submenu_ephemerides"
+            android:textColor="@color/white"
+            android:textSize="25sp" />
+
+        <TextView
+            android:id="@+id/conjunction_opposition"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_margin="10dp"
+            android:background="@drawable/button_background"
+            android:gravity="start|center_vertical"
+            android:paddingHorizontal="20dp"
+            android:text="@string/submenu_conjunction_opposition"
+            android:textColor="@color/white"
+            android:textSize="25sp" />
+
+        <TextView
+            android:id="@+id/planetary_orbits"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_margin="10dp"
+            android:background="@drawable/button_background"
+            android:gravity="start|center_vertical"
+            android:paddingHorizontal="20dp"
+            android:text="@string/submenu_planetary_orbits"
+            android:textColor="@color/white"
+            android:textSize="25sp" />
+
+        <TextView
+            android:id="@+id/jupiters_moons"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_margin="10dp"
+            android:background="@drawable/button_background"
+            android:gravity="start|center_vertical"
+            android:paddingHorizontal="20dp"
+            android:text="@string/submenu_jupiters_moons"
+            android:textColor="@color/white"
+            android:textSize="25sp" />
+
+        <TextView
+            android:id="@+id/saturns_moons"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_margin="10dp"
+            android:background="@drawable/button_background"
+            android:gravity="start|center_vertical"
+            android:paddingHorizontal="20dp"
+            android:text="@string/submenu_saturns_moons"
+            android:textColor="@color/white"
+            android:textSize="25sp" />
+
+        <TextView
             android:id="@+id/comets"
             android:layout_width="match_parent"
             android:layout_height="50dp"
@@ -25,76 +85,16 @@
             android:textColor="@color/white"/>
 
         <TextView
-            android:id="@+id/conjunction_opposition"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@drawable/button_background"
-            android:layout_margin="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="25sp"
-            android:text="@string/submenu_conjunction_opposition"
-            android:textColor="@color/white"/>
-
-        <TextView
-            android:id="@+id/ephemerides"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@drawable/button_background"
-            android:layout_margin="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="25sp"
-            android:text="@string/submenu_ephemerides"
-            android:textColor="@color/white"/>
-
-        <TextView
-            android:id="@+id/jupiters_moons"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@drawable/button_background"
-            android:layout_margin="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="25sp"
-            android:text="@string/submenu_jupiters_moons"
-            android:textColor="@color/white"/>
-
-        <TextView
             android:id="@+id/near_earth_asteroids"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:background="@drawable/button_background"
             android:layout_margin="10dp"
-            android:paddingHorizontal="20dp"
+            android:background="@drawable/button_background"
             android:gravity="start|center_vertical"
-            android:textSize="25sp"
+            android:paddingHorizontal="20dp"
             android:text="@string/submenu_near_earth_asteroids"
-            android:textColor="@color/white"/>
-
-        <TextView
-            android:id="@+id/planetary_orbits"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@drawable/button_background"
-            android:layout_margin="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="25sp"
-            android:text="@string/submenu_planetary_orbits"
-            android:textColor="@color/white"/>
-
-        <TextView
-            android:id="@+id/saturns_moons"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@drawable/button_background"
-            android:layout_margin="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="25sp"
-            android:text="@string/submenu_saturns_moons"
-            android:textColor="@color/white"/>
+            android:textColor="@color/white"
+            android:textSize="25sp" />
 
     </LinearLayout>
 

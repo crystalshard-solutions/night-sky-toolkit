@@ -48,10 +48,11 @@ public class PlanisphereFragment extends Fragment implements SurfaceHolder.Callb
     Handler drawingHandler = new Handler(Looper.getMainLooper());
     private static final String[] zones = ZonesTable.ZONES;
     private static final String[] quantity = {"1", "2", "5", "6", "7", "10", "15"};
-    private static final String[] kind = {"Hour", "Day", "Month", "Year"};
+    String[] kind;
 
 
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        kind = new String[] {getString(R.string.hour), getString(R.string.day), getString(R.string.month), getString(R.string.year)};
         binding = FragmentPlanisphereBinding.inflate(inflater, container, false);
         planisphere = new Planisphere(requireContext());
         latitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);

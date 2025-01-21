@@ -165,6 +165,7 @@
     <string name="moonset">Moonset</string>
 
     <!-- Elongations -->
+    <string name="elon">Elon</string>
     <string name="is_at_aphelion">{0} is at aphelion</string>
     <string name="is_at_conjunction">{0} is at conjunction</string>
     <string name="is_at_greatest_eastern_elongation">{0} is at greatest eastern elongation</string>
@@ -233,6 +234,10 @@
     <string name="within_5_degree">{0} and {1} are within 5° of each other.</string>
     <string name="longitude">Longitude</string>
     <string name="latitude">Latitude</string>
+    <string name="hour">Hour</string>
+    <string name="day">Day</string>
+    <string name="month">Month</string>
+    <string name="year">Year</string>
 
 
     <!-- Clock -->
@@ -248,6 +253,54 @@
     <string name="utc_time">UTC Time</string>
     <string name="eot">Equation of Time</string>
 
+    <!-- Visual Limiting Magnitude -->
+    <string name="values">Values</string>
+    <string name="elevation">Elevation</string>
+    <string name="date">Date</string>
+    <string name="temperature">Temperature</string>
+    <string name="humidity">Humidity</string>
+    <string name="snellen_ratio">Snellen Ratio</string>
+    <string name="observer_experience">Observer Experience</string>
+    <string name="observer_age">Observer Age</string>
+    <string name="target_altitude">Target Altitude</string>
+    <string name="target_azimuth">Target Azimuth</string>
+    <string name="result">Result</string>
+    <string name="total_sky_brightness">Total Sky Brightness</string>
+    <string name="lunar_contribution">Lunar Contribution</string>
+    <string name="extinction_coefficient">Extinction Coefficient</string>
+    <string name="extinction">Extinction</string>
+    <string name="calculate">Calculate</string>
+    <string name="nanolamberts">nanoLamberts</string>
+    <string name="vmagperarcsec">V mag/arcsec²</string>
+    <string name="vmag_per_airmass">V mag/airmass</string>
+    <string name="vmag">V mag</string>
+
+    <!-- Experience -->
+    <string name="no_observation_experience">No observation experience</string>
+    <string name="very_little_experience">Very little experience</string>
+    <string name="little_experience">Little experience</string>
+    <string name="some_experience">Some experience</string>
+    <string name="below_average_experience">Below average experience</string>
+    <string name="average_experience">Average experience</string>
+    <string name="above_average_experience">Above average experience</string>
+    <string name="very_experienced">Very experienced</string>
+    <string name="highly_experienced">Highly experienced</string>
+    <string name="very_highly_experienced">Very highly experienced</string>
+    <string name="exceptionally_experienced">Exceptionally experienced</string>
+
+    <!-- Months -->
+    <string name="january">January</string>
+    <string name="february">February</string>
+    <string name="march">March</string>
+    <string name="april">April</string>
+    <string name="may">May</string>
+    <string name="june">June</string>
+    <string name="july">July</string>
+    <string name="august">August</string>
+    <string name="september">September</string>
+    <string name="october">October</string>
+    <string name="november">November</string>
+    <string name="december">December</string>
 
     <!-- Help -->
     <string name="help_general">General astronomical information to help you navigate the night sky.</string>

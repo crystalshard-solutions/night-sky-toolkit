@@ -6,4 +6,5 @@
     android:gravity="start|center_vertical"
     android:textColor="@color/white"
     android:padding="5dp"
+    android:background="@color/black"
     />

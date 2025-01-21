@@ -19,8 +19,9 @@
             android:orientation="horizontal"
             android:layout_marginHorizontal="10dp">
             <LinearLayout
-                android:layout_width="180dp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginEnd="10dp"
                 android:orientation="vertical">
                 <TextView android:textColor="@color/white" android:id="@+id/localtime_label_textview" android:textStyle="bold" android:text="@string/local_time" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                 <TextView android:textColor="@color/white" android:id="@+id/localtime_textview" android:text="00:00:00" android:layout_width="wrap_content" android:layout_height="wrap_content"/>

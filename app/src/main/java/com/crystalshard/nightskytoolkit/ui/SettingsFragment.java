@@ -55,6 +55,9 @@ public class SettingsFragment extends Fragment {
         boolean useDMS = requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("use_dms", true);
         binding.dms.setChecked(useDMS);
 
+        boolean useMetric = requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("use_metric", true);
+        binding.metric.setChecked(useMetric);
+
         ArrayAdapter<String> sadapter = new ArrayAdapter<String>(requireActivity(), R.layout.spinner_item, zones);
         sadapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         binding.timezonenum.setAdapter(sadapter);
@@ -114,6 +117,14 @@ public class SettingsFragment extends Fragment {
 
             }
         });
+
+        binding.metric.setOnCheckedChangeListener(((buttonView, isChecked) -> {
+            if (isChecked) {
+                requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putBoolean("use_metric", true).apply();
+            } else {
+                requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).edit().putBoolean("use_metric", false).apply();
+            }
+        }));
 
 
     }

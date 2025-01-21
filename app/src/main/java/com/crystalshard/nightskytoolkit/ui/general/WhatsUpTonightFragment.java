@@ -67,7 +67,7 @@ public class WhatsUpTonightFragment extends Fragment {
         String planetStr;
         String planetStr2;
         String greatSpotStr;
-        useDMS = requireActivity().getSharedPreferences("app_preferences", requireContext().MODE_PRIVATE).getBoolean("use_dms", true);
+        useDMS = requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("use_dms", true);
 
         Calendar currentDate = new GregorianCalendar();
         Calendar utcDate = DateTime.getUTCTime(currentDate);
@@ -82,8 +82,8 @@ public class WhatsUpTonightFragment extends Fragment {
         } catch (Exception ignored) {
 
         }
-        latitude = (double) requireActivity().getSharedPreferences("user_info", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
-        longitude = (double) requireActivity().getSharedPreferences("user_info", requireContext().MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
+        latitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
+        longitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
 
         final ArrayList<WhatsUpResult> eventList = new ArrayList<>();
         boolean alwaysLight = false;

@@ -61,7 +61,6 @@ public class AstronomicalTimeFragment extends Fragment {
     private final Runnable runnable = new Runnable() {
         public void run() {
             if (!suspendUpdate) {
-                Log.d("AAAAAAQQQQQUUUUIIIII", "POOORRRAAAA");
                 updateDisplay();
             }
             handler.postDelayed(this, 100);
