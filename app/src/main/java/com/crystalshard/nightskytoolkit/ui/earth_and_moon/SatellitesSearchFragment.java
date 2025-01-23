@@ -138,9 +138,6 @@ public class SatellitesSearchFragment extends Fragment {
             }
         }
         searchResults.sort(Comparator.comparing(SatelliteSearchResult::getName));
-        if(searchResults.size() > 10){
-            searchResults.add(new SatelliteSearchResult("", "", "", "filler"));
-        }
 
         // Result on RecycleView
         binding.rv.setLayoutManager(new LinearLayoutManager(getContext()));

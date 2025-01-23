@@ -44,13 +44,10 @@ public class SatelliteSearchAdapter extends RecyclerView.Adapter<SatelliteSearch
         holder.satellite.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if(!Objects.equals(event.getTable(), "filler")){
-                    activity.getSharedPreferences("satellite_info", MODE_PRIVATE).edit().putString("table", event.getTable()).apply();
-                    activity.getSharedPreferences("satellite_info", MODE_PRIVATE).edit().putString("noradId", event.getNoradId()).apply();
-                    NavController navController = Navigation.findNavController(v);
-                    navController.navigate(R.id.action_nav_satellites_search_to_nav_satellite_details);
-
-                }
+                activity.getSharedPreferences("satellite_info", MODE_PRIVATE).edit().putString("table", event.getTable()).apply();
+                activity.getSharedPreferences("satellite_info", MODE_PRIVATE).edit().putString("noradId", event.getNoradId()).apply();
+                NavController navController = Navigation.findNavController(v);
+                navController.navigate(R.id.action_nav_satellites_search_to_nav_satellite_details);
             }
         });
 

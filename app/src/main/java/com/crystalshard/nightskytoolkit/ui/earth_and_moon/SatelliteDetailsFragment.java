@@ -52,6 +52,11 @@ public class SatelliteDetailsFragment extends Fragment {
 
     }
 
+
+
+
+
+
     public void updatedDisplay(String table){
         ArrayList<SatelliteSearchResult> searchResults = new ArrayList<>();
         Uri uri = SatellitesContentProvider.ALL_URI;
