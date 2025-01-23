@@ -7,6 +7,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
+
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,6 +19,8 @@ import com.crystalshard.nightskytoolkit.contentprovider.SatellitesContentProvide
 import com.crystalshard.nightskytoolkit.data.SatelliteSearchResult;
 import com.crystalshard.nightskytoolkit.database.SatellitesTable;
 import com.crystalshard.nightskytoolkit.databinding.FragmentSatellitesSearchBinding;
+import android.widget.Toast;
+import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -28,6 +32,9 @@ public class SatellitesSearchFragment extends Fragment {
     public SatellitesSearchFragment() {}
 
     private FragmentSatellitesSearchBinding binding;
+
+    boolean haveSearched = false;
+    String lastSearchString;
 
 
     @Override
@@ -53,11 +60,16 @@ public class SatellitesSearchFragment extends Fragment {
         binding.categories.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                if(position != 0){
-                    updatedDisplay(SatellitesTable.tablesMap.get(parent.getItemAtPosition(position).toString()));
-                } else{
-                    updatedDisplay("All");
+                if(!haveSearched){
+                    if(position != 0){
+                        updatedDisplay(SatellitesTable.tablesMap.get(parent.getItemAtPosition(position).toString()), null);
+                    } else{
+                        updatedDisplay("All", null);
+                    }
+                } else {
+                    search();
                 }
+
 
             }
 
@@ -67,11 +79,37 @@ public class SatellitesSearchFragment extends Fragment {
             }
         });
 
+        binding.searchBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(!binding.searchInput.getText().toString().isEmpty()){
+                    if(!haveSearched){
+                        binding.searchBtn.setText("Reset Search"); // TODO put on strings.
+                        binding.searchInput.setEnabled(false);
+                        search();
+                    } else {
+                        binding.searchBtn.setText("Search");
+                        haveSearched = false;
+                        binding.searchInput.setEnabled(true);
+                        String searchTable = SatellitesTable.tablesMap.get(String.valueOf(binding.categories.getSelectedItem()));
+                        if(searchTable == null){
+                            searchTable = "All";
+                        }
+                        updatedDisplay(searchTable, null);
+                    }
+                }
+
+            }
+
+        });
+
     }
 
-    public void updatedDisplay(String table){
+    public void updatedDisplay(String table, Uri uri){
         ArrayList<SatelliteSearchResult> searchResults = new ArrayList<>();
-        Uri uri = SatellitesContentProvider.ALL_URI;
+        if(uri == null){
+            uri = SatellitesContentProvider.ALL_URI;
+        }
         String[] projection = {SatellitesTable.COLUMN_NAME, SatellitesTable.COLUMN_CLASSIFICATION_TYPE, SatellitesTable.COLUMN_NORADID};
         if(!Objects.equals(table, "All")){
             SatellitesTable.setTable(table);
@@ -85,7 +123,7 @@ public class SatellitesSearchFragment extends Fragment {
                 } while (cursor.moveToNext());
                 cursor.close();
             }
-        } else{
+        } else {
             String[] tableValues = SatellitesTable.tablesMap.values().toArray(new String[0]);
             for(String t : tableValues){
                 SatellitesTable.setTable(t);
@@ -109,15 +147,43 @@ public class SatellitesSearchFragment extends Fragment {
 
         // Result on RecycleView
         binding.rv.setLayoutManager(new LinearLayoutManager(getContext()));
-        SatelliteSearchAdapter adapter = new SatelliteSearchAdapter(searchResults);
+        SatelliteSearchAdapter adapter = new SatelliteSearchAdapter(requireActivity(), searchResults);
         binding.rv.setAdapter(adapter);
 
+    }
+
+    public void search(){
+        lastSearchString = String.valueOf(binding.searchInput.getText()).trim().toUpperCase();
+
+        if (!lastSearchString.matches("^[-a-zA-Z0-9]*$")) {
+            Toast.makeText(requireActivity(), requireContext().getResources().getString(R.string.search_is_invalid), Toast.LENGTH_SHORT).show();
+            binding.searchInput.setEnabled(true);
+            binding.searchBtn.setText("Search");
+        } else {
+            haveSearched = true;
+            Uri uri = null;
+            if (!lastSearchString.isEmpty()) {
+                String str = "";
+                try {
+                    str = URLEncoder.encode(lastSearchString, "utf-8");
+                } catch (Exception ignored) {
+                }
+                uri = Uri.parse(SatellitesContentProvider.SEARCH_URI + str);
+            }
+            String searchTable = SatellitesTable.tablesMap.get(String.valueOf(binding.categories.getSelectedItem()));
+            if(searchTable == null){
+                searchTable = "All";
+            }
+            Log.d("Search", "search: " + searchTable);
+            updatedDisplay(searchTable, uri);
+        }
     }
 
 
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        haveSearched = false;
         binding = null;
     }
 }

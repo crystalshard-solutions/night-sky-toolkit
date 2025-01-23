@@ -61,7 +61,7 @@ public class SatellitesContentProvider extends ContentProvider {
                     val = URLDecoder.decode(uri.getLastPathSegment(), "utf-8");
                 } catch (Exception ignored) {
                 }
-                queryBuilder.appendWhere("name like '%" + val + "%'");
+                queryBuilder.appendWhere("OBJECT_NAME like '%" + val + "%'");
                 break;
             case 15:
                 String[] arr = new String[2];
@@ -69,7 +69,7 @@ public class SatellitesContentProvider extends ContentProvider {
                     arr = URLDecoder.decode(uri.getLastPathSegment(), "utf-8").split("---");
                 } catch (UnsupportedEncodingException ignored) {
                 }
-                queryBuilder.appendWhere("name like '%" + arr[1] + "%' and type = '" + arr[0] + "'");
+                queryBuilder.appendWhere("OBJECT_NAME like '%" + arr[1] + "%' and type = '" + arr[0] + "'");
                 break;
             case 20:
                 break;

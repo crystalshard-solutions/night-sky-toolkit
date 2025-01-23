@@ -39,6 +39,7 @@
     <string name="submenu_meteor_showers">Meteor Showers</string>
     <string name="submenu_moon_calendar">Moon Calendar</string>
     <string name="submenu_satellites">Satellites</string>
+    <string name="submenu_satellite">Satellite</string>
     <string name="submenu_solar_calendar">Solar Calendar</string>
     <string name="submenu_upcoming_events">Upcoming Events</string>
     <string name="submenu_visual_limiting_magnitude">Visual Limiting Magnitude</string>
@@ -85,6 +86,9 @@
     <string name="submenu_glossary">Glossary</string>
     <string name="submenu_si_units">SI Units</string>
     <string name="title_activity_main">MainActivity</string>
+    <string name="search">Search</string>
+    <string name="search_is_invalid">Search is invalid</string>
+
 
     <!-- Coordinates -->
     <string name="alt">Alt</string>

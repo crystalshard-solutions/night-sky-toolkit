@@ -1,5 +1,8 @@
 package com.crystalshard.nightskytoolkit.ui.earth_and_moon;
 
+import static android.content.Context.MODE_PRIVATE;
+
+import android.app.Activity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -7,6 +10,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
+import androidx.navigation.NavController;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.RecyclerView;
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.data.SatelliteSearchResult;
@@ -15,9 +20,11 @@ import java.util.Objects;
 
 public class SatelliteSearchAdapter extends RecyclerView.Adapter<SatelliteSearchAdapter.MyViewHolder> {
     ArrayList<SatelliteSearchResult> dm;
+    Activity activity;
 
-    public SatelliteSearchAdapter(ArrayList<SatelliteSearchResult> dados) {
+    public SatelliteSearchAdapter(Activity activity, ArrayList<SatelliteSearchResult> dados) {
         this.dm = dados;
+        this.activity = activity;
 
     }
 
@@ -38,7 +45,11 @@ public class SatelliteSearchAdapter extends RecyclerView.Adapter<SatelliteSearch
             @Override
             public void onClick(View v) {
                 if(!Objects.equals(event.getTable(), "filler")){
-                    Toast.makeText(v.getContext(), event.getTable(), Toast.LENGTH_SHORT).show();
+                    activity.getSharedPreferences("satellite_info", MODE_PRIVATE).edit().putString("table", event.getTable()).apply();
+                    activity.getSharedPreferences("satellite_info", MODE_PRIVATE).edit().putString("noradId", event.getNoradId()).apply();
+                    NavController navController = Navigation.findNavController(v);
+                    navController.navigate(R.id.action_nav_satellites_search_to_nav_satellite_details);
+
                 }
             }
         });
