@@ -28,12 +28,9 @@ import java.util.Objects;
 public class SatellitesSearchFragment extends Fragment {
 
     public SatellitesSearchFragment() {}
-
     private FragmentSatellitesSearchBinding binding;
-
     boolean haveSearched = false;
     String lastSearchString;
-
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -54,7 +51,6 @@ public class SatellitesSearchFragment extends Fragment {
         sadapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         binding.categories.setAdapter(sadapter);
 
-
         binding.categories.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
@@ -67,14 +63,10 @@ public class SatellitesSearchFragment extends Fragment {
                 } else {
                     search();
                 }
-
-
             }
 
             @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-
-            }
+            public void onNothingSelected(AdapterView<?> parent) {}
         });
 
         binding.searchBtn.setOnClickListener(new View.OnClickListener() {
@@ -89,6 +81,7 @@ public class SatellitesSearchFragment extends Fragment {
                         binding.searchBtn.setText(requireContext().getResources().getString(R.string.search));
                         haveSearched = false;
                         binding.searchInput.setEnabled(true);
+                        binding.searchInput.setText("");
                         String searchTable = SatellitesTable.tablesMap.get(String.valueOf(binding.categories.getSelectedItem()));
                         if(searchTable == null){
                             searchTable = requireContext().getResources().getString(R.string.all);
@@ -96,11 +89,8 @@ public class SatellitesSearchFragment extends Fragment {
                         updatedDisplay(searchTable, null);
                     }
                 }
-
             }
-
         });
-
     }
 
     public void updatedDisplay(String table, Uri uri){
@@ -143,7 +133,6 @@ public class SatellitesSearchFragment extends Fragment {
         binding.rv.setLayoutManager(new LinearLayoutManager(getContext()));
         SatelliteSearchAdapter adapter = new SatelliteSearchAdapter(requireActivity(), searchResults);
         binding.rv.setAdapter(adapter);
-
     }
 
     public void search(){
@@ -160,8 +149,7 @@ public class SatellitesSearchFragment extends Fragment {
                 String str = "";
                 try {
                     str = URLEncoder.encode(lastSearchString, "utf-8");
-                } catch (Exception ignored) {
-                }
+                } catch (Exception ignored) {}
                 uri = Uri.parse(SatellitesContentProvider.SEARCH_URI + str);
             }
             String searchTable = SatellitesTable.tablesMap.get(String.valueOf(binding.categories.getSelectedItem()));
@@ -171,7 +159,6 @@ public class SatellitesSearchFragment extends Fragment {
             updatedDisplay(searchTable, uri);
         }
     }
-
 
     @Override
     public void onDestroyView() {

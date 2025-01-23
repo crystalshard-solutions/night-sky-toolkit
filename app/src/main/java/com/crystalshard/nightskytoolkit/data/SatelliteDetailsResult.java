@@ -5,59 +5,51 @@ import com.crystalshard.tables.DateTime;
 import java.util.Calendar;
 
 public class SatelliteDetailsResult {
-    private double ascendingNode;
-    private double bstar;
-    private String classification;
-    private double eccentricity;
-    private double epochJD;
-    private double epochRevNumber;
-    private double firstDerivativeMeanMotion;
-    private String id;
-    private double inclination;
-    private String internationalIdentifier;
-    private double meanAnomaly;
-    private double meanMotion;
     private String name;
-    private String noradId;
+    private String internationalIdentifier;
+    private String epoch;
+    private double meanMotion;
+    private double eccentricity;
+    private double inclination;
+    private double ascendingNode;
     private double perigeeLongitude;
-    private String satClass;
+    private double meanAnomaly;
+    private int ephemeris;
+    private String classification;
+    private String noradId;
+    private double epochRevNumber;
+    private double bstar;
+    private double firstDerivativeMeanMotion;
     private double secondDerivativeMeanMotion;
-    private String type;
 
     public SatelliteDetailsResult() {
     }
 
-    public SatelliteDetailsResult(String id2, String noradId2, String internationalIdentifier2, String classification2, String name2, String type2, double bstar2, double firstDerivativeMeanMotion2, double secondDerivativeMeanMotion2, double epochJD2, double inclination2, double ascendingNode2, double eccentricity2, double perigeeLongitude2, double meanAnomaly2, double meanMotion2, double epochRevNumber2, String satClass2) {
-        this.id = id2;
-        this.name = name2;
-        this.classification = classification2;
-        this.noradId = noradId2;
-        this.internationalIdentifier = internationalIdentifier2;
-        this.type = type2;
-        this.bstar = bstar2;
-        this.firstDerivativeMeanMotion = firstDerivativeMeanMotion2;
-        this.secondDerivativeMeanMotion = secondDerivativeMeanMotion2;
-        this.perigeeLongitude = perigeeLongitude2;
-        this.ascendingNode = ascendingNode2;
-        this.inclination = inclination2;
-        this.eccentricity = eccentricity2;
-        this.epochJD = epochJD2;
-        this.meanAnomaly = meanAnomaly2;
-        this.meanMotion = meanMotion2;
-        this.epochRevNumber = epochRevNumber2;
-        this.satClass = satClass2;
+    public SatelliteDetailsResult(String name, String internationalIdentifier, String epoch, double meanMotion, double eccentricity, double inclination, double ascendingNode, double perigeeLongitude, double meanAnomaly, int ephemeris, String classification, String noradId, double epochRevNumber, double bstar, double firstDerivativeMeanMotion, double secondDerivativeMeanMotion) {
+        this.name = name;
+        this.internationalIdentifier = internationalIdentifier;
+        this.epoch = epoch;
+        this.meanMotion = meanMotion;
+        this.eccentricity = eccentricity;
+        this.inclination = inclination;
+        this.ascendingNode = ascendingNode;
+        this.perigeeLongitude = perigeeLongitude;
+        this.meanAnomaly = meanAnomaly;
+        this.ephemeris = ephemeris;
+        this.classification = classification;
+        this.noradId = noradId;
+        this.epochRevNumber = epochRevNumber;
+        this.bstar = bstar;
+        this.firstDerivativeMeanMotion = firstDerivativeMeanMotion;
+        this.secondDerivativeMeanMotion = secondDerivativeMeanMotion;
     }
 
-    public String toString() {
-        return this.id + ". " + this.name;
-    }
 
-    public String getId() {
-        return this.id;
+    public double getEphemeris() {
+        return this.ephemeris;
     }
-
-    public String getSatClass() {
-        return this.satClass;
+    public String getEpoch() {
+        return this.epoch.trim();
     }
 
     public String getInternationalIdentifier() {
@@ -74,18 +66,6 @@ public class SatelliteDetailsResult {
 
     public String getName() {
         return this.name.trim();
-    }
-
-    public String getType() {
-        return this.type.trim();
-    }
-
-    public double getEpochJD() {
-        return this.epochJD;
-    }
-
-    public Calendar getEpochUTCDate() {
-        return DateTime.getDateFromJD(this.epochJD);
     }
 
     public double getBStar() {

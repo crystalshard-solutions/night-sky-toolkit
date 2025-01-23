@@ -64,22 +64,22 @@ public class SatellitesContentProvider extends ContentProvider {
                 queryBuilder.appendWhere("OBJECT_NAME like '%" + val + "%'");
                 break;
             case 15:
-                String[] arr = new String[2];
+                String val2 = uri.getLastPathSegment();
                 try {
-                    arr = URLDecoder.decode(uri.getLastPathSegment(), "utf-8").split("---");
+                    val2 = URLDecoder.decode(uri.getLastPathSegment(), "utf-8");
                 } catch (UnsupportedEncodingException ignored) {
                 }
-                queryBuilder.appendWhere("OBJECT_NAME like '%" + arr[1] + "%' and type = '" + arr[0] + "'");
+                queryBuilder.appendWhere("NORAD_CAT_ID like '%" + val2 + "%'");
                 break;
             case 20:
                 break;
             case 25:
-                String val2 = uri.getLastPathSegment();
+                String val3 = uri.getLastPathSegment();
                 try {
-                    val2 = URLDecoder.decode(uri.getLastPathSegment(), "utf-8");
+                    val3 = URLDecoder.decode(uri.getLastPathSegment(), "utf-8");
                 } catch (Exception ignored) {
                 }
-                queryBuilder.appendWhere("type = '" + val2 + "'");
+                queryBuilder.appendWhere("type = '" + val3 + "'");
                 break;
             case 30:
                 queryBuilder.appendWhere("id=" + uri.getLastPathSegment());

@@ -9,19 +9,32 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
+
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.Toast;
+
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.contentprovider.SatellitesContentProvider;
+import com.crystalshard.nightskytoolkit.data.SatelliteDetailsResult;
 import com.crystalshard.nightskytoolkit.data.SatelliteSearchResult;
 import com.crystalshard.nightskytoolkit.database.SatellitesTable;
 import com.crystalshard.nightskytoolkit.databinding.FragmentSatelliteDetailsBinding;
+import com.crystalshard.tables.DateTime;
+import com.crystalshard.utils.Utility;
+
+import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Calendar;
 import java.util.Comparator;
+import java.util.GregorianCalendar;
+import java.util.Map;
 import java.util.Objects;
 
 
@@ -30,14 +43,21 @@ public class SatelliteDetailsFragment extends Fragment {
     public SatelliteDetailsFragment() {}
 
     private FragmentSatelliteDetailsBinding binding;
+    ArrayList<SatelliteDetailsResult> searchResults = new ArrayList<>();
     private String table, noradId;
+    Double latitude, longitude;
+
+    Handler drawingHandler = new Handler(Looper.getMainLooper());
 
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentSatelliteDetailsBinding.inflate(inflater, container, false);
+
         table = requireActivity().getSharedPreferences("satellite_info", MODE_PRIVATE).getString("table", null);
         noradId = requireActivity().getSharedPreferences("satellite_info", MODE_PRIVATE).getString("noradId", null);
+        latitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
+        longitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
 
         return binding.getRoot();
     }
@@ -45,55 +65,75 @@ public class SatelliteDetailsFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        updatedDisplay();
+        binding.name.setText(searchResults.get(0).getName());
+        for (Map.Entry<String, String> entry : SatellitesTable.tablesMap.entrySet()){
+            if(Objects.equals(table, entry.getValue())){
+                binding.type.setText(entry.getKey());
+            }
+        }
+        binding.noradId.setText(searchResults.get(0).getNoradId());
+        binding.identifier.setText(searchResults.get(0).getInternationalIdentifier());
+        binding.epoch.setText(searchResults.get(0).getEpoch());
+        binding.ascnode.setText(String.valueOf(searchResults.get(0).getAscendingNode()));
 
-        binding.table.setText(table);
-        binding.noradId.setText(noradId);
-
+        // Info field
+        int latint = (int) (latitude * 1000);
+        float lat = (float) latint / 1000;
+        int lonint = (int) (longitude * 1000);
+        float lon = (float) lonint / 1000;
+        GregorianCalendar currentTime = new GregorianCalendar();
+        binding.location.setText("Latitude: " + lat + ", Longitude: " + lon + "\n" + Utility.dateTimeFormatZoned.format(currentTime.getTime()));
 
     }
 
 
+    /*
+    private final Runnable updateTimer = new Runnable() {
+        @Override
+        public void run() {
+            Calendar currentTime = new GregorianCalendar();
+            Calendar utcTime = DateTime.getUTCTime(currentTime);
 
-
-
-
-    public void updatedDisplay(String table){
-        ArrayList<SatelliteSearchResult> searchResults = new ArrayList<>();
-        Uri uri = SatellitesContentProvider.ALL_URI;
-        String[] projection = {SatellitesTable.COLUMN_NAME, SatellitesTable.COLUMN_CLASSIFICATION_TYPE, SatellitesTable.COLUMN_NORADID};
-        if(!Objects.equals(table, "All")){
-            SatellitesTable.setTable(table);
-            Cursor cursor = requireActivity().getContentResolver().query(uri, projection, null, null, null);
-            if (cursor != null && cursor.moveToFirst()) {
-                do {
-                    String name = cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_NAME));
-                    String noraId = cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_NORADID));
-                    String classType = cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_CLASSIFICATION_TYPE));
-                    searchResults.add(new SatelliteSearchResult(name, noraId, classType, table));
-                } while (cursor.moveToNext());
-                cursor.close();
-            }
-        } else{
-            String[] tableValues = SatellitesTable.tablesMap.values().toArray(new String[0]);
-            for(String t : tableValues){
-                SatellitesTable.setTable(t);
-                Cursor cursor = requireActivity().getContentResolver().query(uri, projection, null, null, null);
-                if (cursor != null && cursor.moveToFirst()) {
-                    do {
-                        String name = cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_NAME));
-                        String noradId = cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_NORADID));
-                        String classType = cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_CLASSIFICATION_TYPE));
-                        searchResults.add(new SatelliteSearchResult(name, noradId, classType, t));
-                    } while (cursor.moveToNext());
-                    cursor.close();
-                }
-            }
         }
-        searchResults.sort(Comparator.comparing(SatelliteSearchResult::getName));
-        if(searchResults.size() > 10){
-            searchResults.add(new SatelliteSearchResult("", "", "", "filler"));
-        }
+    };
 
+     */
+
+    public void updatedDisplay(){
+        Uri uri;
+        String str = "";
+        try {
+            str = URLEncoder.encode(noradId, "utf-8");
+        } catch (Exception ignored) {}
+        uri = Uri.parse(SatellitesContentProvider.SEARCHTYPE_URI + str);
+        searchResults = new ArrayList<>();
+        String[] projection = {SatellitesTable.COLUMN_NAME, SatellitesTable.COLUMN_INTERNATIONALIDENTIFIER, SatellitesTable.COLUMN_EPOCH, SatellitesTable.COLUMN_MEANMOTION, SatellitesTable.COLUMN_ECCENTRICITY, SatellitesTable.COLUMN_INCLINATION, SatellitesTable.COLUMN_ASCENDINGNODE, SatellitesTable.COLUMN_PERIGEELONGITUDE, SatellitesTable.COLUMN_MEANANOMALY, SatellitesTable.COLUMN_EPHEMERIS_TYPE, SatellitesTable.COLUMN_CLASSIFICATION_TYPE, SatellitesTable.COLUMN_NORADID, SatellitesTable.COLUMN_EPOCHREVNUMBER, SatellitesTable.COLUMN_BSTAR, SatellitesTable.COLUMN_FIRSTDERIVATIVEMEANMOTION, SatellitesTable.COLUMN_SECONDDERIVATIVEMEANMOTION};
+        SatellitesTable.setTable(table);
+        Cursor cursor = requireActivity().getContentResolver().query(uri, projection, null, null, null);
+        if (cursor != null && cursor.moveToFirst()) {
+            do {
+                String name = cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_NAME));
+                String identifier = cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_INTERNATIONALIDENTIFIER));
+                String epoch = cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_EPOCH));
+                double meanMotion = Double.parseDouble(cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_MEANMOTION)));
+                double eccentricity = Double.parseDouble(cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_ECCENTRICITY)));
+                double inclination = Double.parseDouble(cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_INCLINATION)));
+                double ascNode = Double.parseDouble(cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_ASCENDINGNODE)));
+                double peregee = Double.parseDouble(cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_PERIGEELONGITUDE)));
+                double meanAnomaly = Double.parseDouble(cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_MEANANOMALY)));
+                int ephemeis = Integer.parseInt(cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_EPHEMERIS_TYPE)));
+                String classification = cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_CLASSIFICATION_TYPE));
+                String noradID = cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_NORADID));
+                double epochVNo = Double.parseDouble(cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_EPOCHREVNUMBER)));
+                double bstar = Double.parseDouble(cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_BSTAR)));
+                double dot = Double.parseDouble(cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_FIRSTDERIVATIVEMEANMOTION)));
+                double dDot = Double.parseDouble(cursor.getString(cursor.getColumnIndexOrThrow(SatellitesTable.COLUMN_SECONDDERIVATIVEMEANMOTION)));
+
+                searchResults.add(new SatelliteDetailsResult(name, identifier, epoch, meanMotion, eccentricity, inclination, ascNode, peregee, meanAnomaly, ephemeis, classification, noradID, epochVNo, bstar, dot, dDot));
+            } while (cursor.moveToNext());
+            cursor.close();
+        }
 
     }
 
