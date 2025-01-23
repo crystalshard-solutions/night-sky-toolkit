@@ -7,8 +7,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
-
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -50,7 +48,7 @@ public class SatellitesSearchFragment extends Fragment {
         String[] categories = SatellitesTable.tablesMap.keySet().toArray(new String[0]);
         Arrays.sort(categories);
         String[] allCategories = new String[categories.length+1];
-        allCategories[0] = "All";
+        allCategories[0] = requireContext().getResources().getString(R.string.all);
         System.arraycopy(categories, 0, allCategories, 1, categories.length);
         ArrayAdapter<String> sadapter = new ArrayAdapter<String>(requireActivity(), R.layout.spinner_item, allCategories);
         sadapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
@@ -64,7 +62,7 @@ public class SatellitesSearchFragment extends Fragment {
                     if(position != 0){
                         updatedDisplay(SatellitesTable.tablesMap.get(parent.getItemAtPosition(position).toString()), null);
                     } else{
-                        updatedDisplay("All", null);
+                        updatedDisplay(requireContext().getResources().getString(R.string.all), null);
                     }
                 } else {
                     search();
@@ -84,16 +82,16 @@ public class SatellitesSearchFragment extends Fragment {
             public void onClick(View v) {
                 if(!binding.searchInput.getText().toString().isEmpty()){
                     if(!haveSearched){
-                        binding.searchBtn.setText("Reset Search"); // TODO put on strings.
+                        binding.searchBtn.setText(requireContext().getResources().getString(R.string.reset_search));
                         binding.searchInput.setEnabled(false);
                         search();
                     } else {
-                        binding.searchBtn.setText("Search");
+                        binding.searchBtn.setText(requireContext().getResources().getString(R.string.search));
                         haveSearched = false;
                         binding.searchInput.setEnabled(true);
                         String searchTable = SatellitesTable.tablesMap.get(String.valueOf(binding.categories.getSelectedItem()));
                         if(searchTable == null){
-                            searchTable = "All";
+                            searchTable = requireContext().getResources().getString(R.string.all);
                         }
                         updatedDisplay(searchTable, null);
                     }
@@ -111,7 +109,7 @@ public class SatellitesSearchFragment extends Fragment {
             uri = SatellitesContentProvider.ALL_URI;
         }
         String[] projection = {SatellitesTable.COLUMN_NAME, SatellitesTable.COLUMN_CLASSIFICATION_TYPE, SatellitesTable.COLUMN_NORADID};
-        if(!Objects.equals(table, "All")){
+        if(!Objects.equals(table, requireContext().getResources().getString(R.string.all))){
             SatellitesTable.setTable(table);
             Cursor cursor = requireActivity().getContentResolver().query(uri, projection, null, null, null);
             if (cursor != null && cursor.moveToFirst()) {
@@ -144,7 +142,6 @@ public class SatellitesSearchFragment extends Fragment {
             searchResults.add(new SatelliteSearchResult("", "", "", "filler"));
         }
 
-
         // Result on RecycleView
         binding.rv.setLayoutManager(new LinearLayoutManager(getContext()));
         SatelliteSearchAdapter adapter = new SatelliteSearchAdapter(requireActivity(), searchResults);
@@ -158,7 +155,7 @@ public class SatellitesSearchFragment extends Fragment {
         if (!lastSearchString.matches("^[-a-zA-Z0-9]*$")) {
             Toast.makeText(requireActivity(), requireContext().getResources().getString(R.string.search_is_invalid), Toast.LENGTH_SHORT).show();
             binding.searchInput.setEnabled(true);
-            binding.searchBtn.setText("Search");
+            binding.searchBtn.setText(requireContext().getResources().getString(R.string.search));
         } else {
             haveSearched = true;
             Uri uri = null;
@@ -172,9 +169,8 @@ public class SatellitesSearchFragment extends Fragment {
             }
             String searchTable = SatellitesTable.tablesMap.get(String.valueOf(binding.categories.getSelectedItem()));
             if(searchTable == null){
-                searchTable = "All";
+                searchTable = requireContext().getResources().getString(R.string.all);
             }
-            Log.d("Search", "search: " + searchTable);
             updatedDisplay(searchTable, uri);
         }
     }

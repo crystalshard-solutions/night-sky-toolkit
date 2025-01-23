@@ -87,7 +87,9 @@
     <string name="submenu_si_units">SI Units</string>
     <string name="title_activity_main">MainActivity</string>
     <string name="search">Search</string>
+    <string name="reset_search">Reset Search</string>
     <string name="search_is_invalid">Search is invalid</string>
+    <string name="all">All</string>
 
 
     <!-- Coordinates -->
@@ -324,6 +326,8 @@
     <string name="october">October</string>
     <string name="november">November</string>
     <string name="december">December</string>
+
+    <!-- Satellites -->
 
     <!-- Help -->
     <string name="help_general">General astronomical information to help you navigate the night sky.</string>
