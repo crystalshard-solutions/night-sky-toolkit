@@ -177,6 +177,8 @@
     <string name="is_at_perihelion">{0} is at perihelion</string>
 
     <!-- Equinox -->
+    <string name="events">Events</string>
+    <string name="event_type">Event Type</string>
     <string name="march_equinox">March Equinox</string>
     <string name="june_solstice">June Solstice</string>
     <string name="september_equinox">September Equinox</string>
@@ -227,6 +229,7 @@
     <!-- Dates and measurements -->
     <string name="current_date">Date</string>
     <string name="start_date">Start Date</string>
+    <string name="end_date">End Date</string>
     <string name="timezone">Timezone</string>
     <string name="start_time_utc">Start Time (UTC)</string>
     <string name="starting_epoch">Starting Epoch</string>
@@ -244,6 +247,8 @@
     <string name="day">Day</string>
     <string name="month">Month</string>
     <string name="year">Year</string>
+    <string name="ra">RA</string>
+    <string name="decl">Decl</string>
 
 
     <!-- Clock -->
@@ -280,6 +285,14 @@
     <string name="vmagperarcsec">V mag/arcsec²</string>
     <string name="vmag_per_airmass">V mag/airmass</string>
     <string name="vmag">V mag</string>
+
+    <!-- Meteor showers -->
+    <string name="shower_name">Shower Name</string>
+    <string name="peak">Peak</string>
+    <string name="zenith_hourly">Zenith Hourly</string>
+    <string name="velocity">Velocity</string>
+    <string name="rate">Rate</string>
+
 
     <!-- Experience -->
     <string name="no_observation_experience">No observation experience</string>

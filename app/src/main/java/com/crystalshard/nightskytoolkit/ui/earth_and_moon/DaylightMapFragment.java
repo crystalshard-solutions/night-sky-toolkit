@@ -1,7 +1,6 @@
 package com.crystalshard.nightskytoolkit.ui.earth_and_moon;
 
 import static android.content.Context.MODE_PRIVATE;
-
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
@@ -23,7 +22,6 @@ import com.crystalshard.nightskytoolkit.databinding.FragmentDaylightMapBinding;
 import com.crystalshard.tables.DateTime;
 import com.crystalshard.tables.DaylightMap;
 import com.crystalshard.utils.Utility;
-
 import java.util.Calendar;
 import java.util.GregorianCalendar;
 
@@ -82,8 +80,6 @@ public class DaylightMapFragment extends Fragment implements SurfaceHolder.Callb
         if (canvas == null) {
             Toast.makeText(requireActivity(), requireActivity().getResources().getString(R.string.unable_draw_on_canvas), Toast.LENGTH_LONG).show();
             return;
-        } else{
-            Log.d("Canvas", "Drawing...");
         }
 
         System.gc();

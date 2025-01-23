@@ -18,7 +18,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.NightSkyToolkit"
-        tools:targetApi="31">
+        tools:targetApi="34">
 
         <activity
             android:name=".MainActivity"
@@ -46,6 +46,9 @@
         <provider
             android:name="com.crystalshard.nightskytoolkit.contentprovider.CaldwellContentProvider"
             android:authorities="com.crystalshard.contentprovider.caldwell"/>
+        <provider
+            android:name="com.crystalshard.nightskytoolkit.contentprovider.SatellitesContentProvider"
+            android:authorities="com.crystalshard.contentprovider.satellites"/>
 
 
     </application>

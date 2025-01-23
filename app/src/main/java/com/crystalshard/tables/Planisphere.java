@@ -300,7 +300,7 @@ public class Planisphere {
             }
         }
         paint.setColor(textColor);
-        for (int i3 = 0; i3 < 6; i3++) {
+        for (int i3 = 0; i3 < 8; i3++) {
             if (i3 != 2) {
                 EquatorialCoordinate planetPos = Planets.getApparentEquPos(date, PlanetEnum.values()[i3]);
                 double HA3 = Coordinate.convertRightAscensionToHourAngle(planetPos.rightAscension, date, longitude) * 15.0d;

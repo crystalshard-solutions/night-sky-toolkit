@@ -13,7 +13,6 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 
-/* loaded from: classes.dex */
 public class CometsContentProvider extends ContentProvider {
     private static final String AUTHORITY = "com.crystalshard.contentprovider.comets";
     private static final String BASE_PATH = "comets";
@@ -35,13 +34,13 @@ public class CometsContentProvider extends ContentProvider {
         sURIMatcher.addURI(AUTHORITY, "comets/fetch/#", 30);
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public boolean onCreate() {
         this.database = new CometsDatabaseHelper(getContext());
         return false;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {
         SQLiteQueryBuilder queryBuilder = new SQLiteQueryBuilder();
         checkColumns(projection);
@@ -67,26 +66,26 @@ public class CometsContentProvider extends ContentProvider {
         return cursor;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public String getType(Uri uri) {
         return null;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public Uri insert(Uri uri, ContentValues values) {
         SQLiteDatabase sqlDB = this.database.getWritableDatabase();
         long id = sqlDB.insert(CometsTable.TABLE_COMETS, null, values);
         return Uri.parse(BASE_PATH + "/" + id);
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public int delete(Uri uri, String selection, String[] selectionArgs) {
         SQLiteDatabase sqlDB = this.database.getWritableDatabase();
         int rowsDeleted = sqlDB.delete(CometsTable.TABLE_COMETS, null, null);
         return rowsDeleted;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs) {
         return 0;
     }

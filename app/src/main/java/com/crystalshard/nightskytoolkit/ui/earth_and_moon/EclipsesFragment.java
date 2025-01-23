@@ -1,26 +1,22 @@
 package com.crystalshard.nightskytoolkit.ui.earth_and_moon;
 
 import static android.content.Context.MODE_PRIVATE;
-
 import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
-
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.databinding.FragmentEclipsesBinding;
 import com.crystalshard.tables.DateTime;
 import com.crystalshard.tables.EclipseData;
 import com.crystalshard.tables.Eclipses;
 import com.crystalshard.utils.Utility;
-
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
@@ -92,10 +88,10 @@ public class EclipsesFragment extends Fragment {
 
         // Result on RecycleView
         binding.rvSolar.setLayoutManager(new LinearLayoutManager(getContext()));
-        EclipsesAdapter adapter = new EclipsesAdapter(requireContext(), solarEclipses, true);
+        EclipsesAdapter adapter = new EclipsesAdapter(solarEclipses, true);
         binding.rvSolar.setAdapter(adapter);
         binding.rvLunar.setLayoutManager(new LinearLayoutManager(getContext()));
-        EclipsesAdapter adapter2 = new EclipsesAdapter(requireContext(), lunarEclipses, false);
+        EclipsesAdapter adapter2 = new EclipsesAdapter(lunarEclipses, false);
         binding.rvLunar.setAdapter(adapter2);
     }
 

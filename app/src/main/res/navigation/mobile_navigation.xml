@@ -117,6 +117,15 @@
         <action
             android:id="@+id/action_nav_earth_and_moon_to_nav_eclipses"
             app:destination="@id/nav_eclipses" />
+        <action
+            android:id="@+id/action_nav_earth_and_moon_to_nav_equinoxes"
+            app:destination="@id/nav_equinoxes" />
+        <action
+            android:id="@+id/action_nav_earth_and_moon_to_nav_meteor_showers"
+            app:destination="@id/nav_meteor_showers" />
+        <action
+            android:id="@+id/action_nav_earth_and_moon_to_nav_satellites_search"
+            app:destination="@id/nav_satellites_search" />
     </fragment>
 
     <fragment
@@ -136,11 +145,30 @@
         android:name="com.crystalshard.nightskytoolkit.ui.earth_and_moon.DaylightMapFragment"
         android:label="@string/submenu_daylight_map"
         tools:layout="@layout/fragment_daylight_map" />
+
     <fragment
         android:id="@+id/nav_eclipses"
         android:name="com.crystalshard.nightskytoolkit.ui.earth_and_moon.EclipsesFragment"
         android:label="@string/submenu_eclipses"
         tools:layout="@layout/fragment_eclipses" />
+
+    <fragment
+        android:id="@+id/nav_equinoxes"
+        android:name="com.crystalshard.nightskytoolkit.ui.earth_and_moon.EquinoxesFragment"
+        android:label="@string/submenu_equinoxes"
+        tools:layout="@layout/fragment_equinoxes" />
+
+    <fragment
+        android:id="@+id/nav_meteor_showers"
+        android:name="com.crystalshard.nightskytoolkit.ui.earth_and_moon.MeteorShowersFragment"
+        android:label="@string/submenu_meteor_showers"
+        tools:layout="@layout/fragment_meteor_showers" />
+
+    <fragment
+        android:id="@+id/nav_satellites_search"
+        android:name="com.crystalshard.nightskytoolkit.ui.earth_and_moon.SatellitesSearchFragment"
+        android:label="@string/submenu_satellites"
+        tools:layout="@layout/fragment_satellites_search" />
 
     <!-- Solar System -->
     <fragment

@@ -1,23 +1,16 @@
 package com.crystalshard.nightskytoolkit.ui.earth_and_moon;
 
 import android.content.Context;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.TextView;
-
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.data.MoonListData;
-import com.crystalshard.nightskytoolkit.data.SolarListData;
 import com.crystalshard.tables.Constant;
 import com.crystalshard.utils.DrawPhaseImageView;
-import com.crystalshard.utils.Utility;
-
 import java.util.List;
 
 public class MoonCalendarAdapter extends RecyclerView.Adapter<MoonCalendarAdapter.MyViewHolder> {
@@ -85,7 +78,6 @@ public class MoonCalendarAdapter extends RecyclerView.Adapter<MoonCalendarAdapte
             row1 = itemView.findViewById(R.id.row1);
             row2 = itemView.findViewById(R.id.row2);
             row3 = itemView.findViewById(R.id.row3);
-            Log.d("MyViewHolder", String.valueOf(moon));
 
         }
     }

@@ -79,9 +79,7 @@ public class WhatsUpTonightFragment extends Fragment {
         double prefTimezone = 0.0d;
         try {
             prefTimezone = DateTime.getTimezone(timezoneId, currentDate.getTime());
-        } catch (Exception ignored) {
-
-        }
+        } catch (Exception ignored) {}
         latitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
         longitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
 

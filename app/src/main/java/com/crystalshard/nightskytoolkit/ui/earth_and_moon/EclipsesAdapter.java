@@ -18,12 +18,10 @@ import com.crystalshard.utils.Utility;
 import java.util.List;
 
 public class EclipsesAdapter extends RecyclerView.Adapter<EclipsesAdapter.MyViewHolder> {
-    private final Context context;
     List<EclipseData> dm;
     boolean solar;
 
-    public EclipsesAdapter(Context context , List<EclipseData> dados, boolean solar) {
-        this.context = context;
+    public EclipsesAdapter(List<EclipseData> dados, boolean solar) {
         this.dm = dados;
         this.solar = solar;
 

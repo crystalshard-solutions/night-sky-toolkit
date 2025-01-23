@@ -41,7 +41,7 @@ public class Equinoxes {
     }
 
     public static Calendar getEquinox(int year, EquinoxType type) {
-        double JDE = getApproxDate((double) year, type);
+        double JDE = getApproxDate(year, type);
         double T = (JDE - 2451545.0d) / 36525.0d;
         double W = MathExt.putIn360Deg((96.0d * T) - 2.47d);
         return DateTime.getDateFromJD(JDE + ((1.0E-5d * getSumS(T)) / ((1.0d + (0.0334d * MathExt.cos(W))) + (7.0E-4d * MathExt.cos(2.0d * W)))));

@@ -4,7 +4,6 @@ import static android.content.Context.MODE_PRIVATE;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -178,7 +177,6 @@ public class WhatsUpNowFragment extends Fragment {
                     } else {
                         caldwellString = caldwellString3 + "<br/>" + getResources().getString(R.string.alt) + ": " + Utility.decimalLongFormat.format(caldwellHorPos.altitude) + "° " + getResources().getString(R.string.azim) + ": " + Utility.decimalLongFormat.format(caldwellHorPos.azimuth) + "°";
                     }
-                    Log.d("caldwellString", caldwellString);
                     eventList.add(new WhatsUpResult(caldwellString, "Caldwell-" + id));
                 }
             } while (cursor.moveToNext());

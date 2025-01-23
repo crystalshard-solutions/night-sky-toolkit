@@ -17,7 +17,6 @@ import com.crystalshard.nightskytoolkit.databinding.FragmentSolarCalendarBinding
 import com.crystalshard.tables.DateTime;
 import com.crystalshard.tables.SunriseSunset;
 import com.crystalshard.utils.Utility;
-
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
@@ -77,7 +76,7 @@ public class SolarCalendarFragment extends Fragment {
 
         String[] monthNames = {getString(R.string.january), getString(R.string.february), getString(R.string.march), getString(R.string.april), getString(R.string.may), getString(R.string.june), getString(R.string.july), getString(R.string.august), getString(R.string.september), getString(R.string.october), getString(R.string.november), getString(R.string.december)};
         ArrayAdapter<String> yearAdapter = new ArrayAdapter<String>(requireActivity(), R.layout.spinner_item, monthNames);
-        sadapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        yearAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         binding.month.setAdapter(yearAdapter);
         binding.month.setSelection(utcDate.get(Calendar.MONTH));
 
