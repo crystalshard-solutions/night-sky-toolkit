@@ -43,7 +43,7 @@ public class SolarCalendarAdapter extends RecyclerView.Adapter<SolarCalendarAdap
         } else{
             holder.day.setText(String.valueOf(position + 1));
         }
-        holder.row1.setText(event.sunRise + " " + event.sunSet);
+        holder.row1.setText(context.getResources().getString(R.string.rise) + ": " + event.sunRise + " " + context.getResources().getString(R.string.set) + ": " + event.sunSet);
         holder.row2.setText(context.getResources().getString(R.string.twilight_start_full) + ": " + event.civilTwilightStarts + " " + event.nauticalTwilightStarts + " " + event.astroTwilightStarts);
         holder.row3.setText(context.getResources().getString(R.string.twilight_end_full) + ": " + event.astroTwilightEnds + " " + event.nauticalTwilightEnds + " " + event.civilTwilightEnds);
 

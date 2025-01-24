@@ -35,7 +35,10 @@ public class MoonCalendarAdapter extends RecyclerView.Adapter<MoonCalendarAdapte
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
 
+        MoonListData event = dm.get(position);
+
         DrawPhaseImageView moonImage = holder.moon;
+        final int w = holder.moon.getWidth();
         float density = context.getResources().getDisplayMetrics().density;
         int width = 70 * (int) density;
 
@@ -44,14 +47,14 @@ public class MoonCalendarAdapter extends RecyclerView.Adapter<MoonCalendarAdapte
         moonImage.radius = (int) Math.round(95.0d * sizeRatio);
         moonImage.centreX = width / 2;
         moonImage.centreY = width / 2;
-        moonImage.phase = dm.get(position).phase;
-        moonImage.darkLeft = dm.get(position).age < Constant.MOON_ORBITALPERIOD / 2.0d;
+        moonImage.phase = event.phase;
+        moonImage.darkLeft = event.age < Constant.MOON_ORBITALPERIOD / 2.0d;
         if (latitude > 0.0d) {
             moonImage.darkLeft = !moonImage.darkLeft;
         }
         moonImage.invalidate();
 
-        MoonListData event = dm.get(position);
+
         if(position < 9){
             holder.day.setText("0" + (position + 1));
         } else{

@@ -25,6 +25,7 @@ import com.crystalshard.nightskytoolkit.data.SatelliteDetailsResult;
 import com.crystalshard.nightskytoolkit.data.SatelliteSearchResult;
 import com.crystalshard.nightskytoolkit.database.SatellitesTable;
 import com.crystalshard.nightskytoolkit.databinding.FragmentSatelliteDetailsBinding;
+import com.crystalshard.tables.DMS;
 import com.crystalshard.tables.DateTime;
 import com.crystalshard.utils.Utility;
 
@@ -46,8 +47,9 @@ public class SatelliteDetailsFragment extends Fragment {
     ArrayList<SatelliteDetailsResult> searchResults = new ArrayList<>();
     private String table, noradId;
     Double latitude, longitude;
-
-    Handler drawingHandler = new Handler(Looper.getMainLooper());
+    boolean suspendUpdate = false;
+    boolean useDMS;
+    Handler handler = new Handler(Looper.getMainLooper());
 
 
     @Override
@@ -58,6 +60,7 @@ public class SatelliteDetailsFragment extends Fragment {
         noradId = requireActivity().getSharedPreferences("satellite_info", MODE_PRIVATE).getString("noradId", null);
         latitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
         longitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
+        useDMS = requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("use_dms", true);
 
         return binding.getRoot();
     }
@@ -65,6 +68,7 @@ public class SatelliteDetailsFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        suspendUpdate = false;
         updatedDisplay();
         binding.name.setText(searchResults.get(0).getName());
         for (Map.Entry<String, String> entry : SatellitesTable.tablesMap.entrySet()){
@@ -74,8 +78,22 @@ public class SatelliteDetailsFragment extends Fragment {
         }
         binding.noradId.setText(searchResults.get(0).getNoradId());
         binding.identifier.setText(searchResults.get(0).getInternationalIdentifier());
-        binding.epoch.setText(searchResults.get(0).getEpoch());
-        binding.ascnode.setText(String.valueOf(searchResults.get(0).getAscendingNode()));
+        Calendar epochDate = Utility.convertStringToCalendar(searchResults.get(0).getEpoch());
+        binding.epoch.setText(Utility.dateTimeFormat.format(DateTime.getUTCTime(epochDate).getTime()));
+
+        if(useDMS){
+            binding.inclination.setText(new DMS(searchResults.get(0).getInclination()).getString(0));
+            binding.ascnode.setText(new DMS(searchResults.get(0).getAscendingNode()).getString(0));
+            binding.agrperigee.setText(new DMS(searchResults.get(0).getPerigeeLongitude()).getString(0));
+            binding.meanAnomaly.setText(new DMS(searchResults.get(0).getMeanAnomaly()).getString(0));
+        }else{
+            binding.inclination.setText(searchResults.get(0).getInclination() + "°");
+            binding.ascnode.setText(searchResults.get(0).getAscendingNode() + "°");
+            binding.agrperigee.setText(searchResults.get(0).getPerigeeLongitude() + "°");
+            binding.meanAnomaly.setText(searchResults.get(0).getMeanAnomaly() + "°");
+
+        }
+
 
         // Info field
         int latint = (int) (latitude * 1000);
@@ -84,21 +102,27 @@ public class SatelliteDetailsFragment extends Fragment {
         float lon = (float) lonint / 1000;
         GregorianCalendar currentTime = new GregorianCalendar();
         binding.location.setText("Latitude: " + lat + ", Longitude: " + lon + "\n" + Utility.dateTimeFormatZoned.format(currentTime.getTime()));
+        handler.postDelayed(runnable, 500);
 
     }
 
 
-    /*
-    private final Runnable updateTimer = new Runnable() {
-        @Override
-        public void run() {
-            Calendar currentTime = new GregorianCalendar();
-            Calendar utcTime = DateTime.getUTCTime(currentTime);
 
+    private final Runnable runnable = new Runnable() {
+        public void run() {
+            if (!suspendUpdate) {
+                // Info field
+                int latint = (int) (latitude * 1000);
+                float lat = (float) latint / 1000;
+                int lonint = (int) (longitude * 1000);
+                float lon = (float) lonint / 1000;
+                GregorianCalendar currentTime = new GregorianCalendar();
+                binding.location.setText("Latitude: " + lat + ", Longitude: " + lon + "\n" + Utility.dateTimeFormatZoned.format(currentTime.getTime()));
+            }
+            handler.postDelayed(this, 100);
         }
     };
 
-     */
 
     public void updatedDisplay(){
         Uri uri;
@@ -141,8 +165,8 @@ public class SatelliteDetailsFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        requireActivity().getSharedPreferences("satellite_info", MODE_PRIVATE).edit().putString("table", null).apply();
-        requireActivity().getSharedPreferences("satellite_info", MODE_PRIVATE).edit().putString("noradId", null).apply();
+        suspendUpdate = true;
+        handler.removeCallbacks(runnable);
         binding = null;
     }
 }

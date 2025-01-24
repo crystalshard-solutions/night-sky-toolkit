@@ -67,15 +67,15 @@ public class PlanisphereFragment extends Fragment implements SurfaceHolder.Callb
         kindadapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         binding.kind.setAdapter(kindadapter);
 
+        binding.drawingSurfaceView.getHolder().addCallback(this);
+        drawingHandler.post(drawPlanisphereOnSurface);
+
         return binding.getRoot();
     }
 
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-
-        binding.drawingSurfaceView.getHolder().addCallback(this);
-        drawingHandler.post(drawPlanisphereOnSurface);
-
+        
         binding.quantity.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {

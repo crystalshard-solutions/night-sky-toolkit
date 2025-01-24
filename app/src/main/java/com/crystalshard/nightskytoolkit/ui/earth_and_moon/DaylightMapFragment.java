@@ -103,10 +103,10 @@ public class DaylightMapFragment extends Fragment implements SurfaceHolder.Callb
         canvas.drawColor(-16777216);
         int width = binding.drawingSurfaceView.getWidth();
         int height = binding.drawingSurfaceView.getHeight();
-        int k = (int) (height/2.5);
+        int h = height/2;
         Paint paint = new Paint();
-        canvas.drawBitmap(mapBitmap,null, new Rect(0, 0, width, k), paint);
-        DaylightMap.drawDayNightMap(canvas, utcDate, width, k, false, sunBitmap, moonBitmap, locationBitmap, latitude, longitude);
+        canvas.drawBitmap(mapBitmap,null, new Rect(0, 0, width, h), paint);
+        DaylightMap.drawDayNightMap(canvas, utcDate, width, h, false, sunBitmap, moonBitmap, locationBitmap, latitude, longitude);
         binding.drawingSurfaceView.getHolder().unlockCanvasAndPost(canvas);
         mapBitmap.recycle();
         sunBitmap.recycle();
