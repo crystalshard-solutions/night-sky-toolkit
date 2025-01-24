@@ -91,8 +91,10 @@ public class SatelliteDetailsFragment extends Fragment {
             binding.ascnode.setText(searchResults.get(0).getAscendingNode() + "°");
             binding.agrperigee.setText(searchResults.get(0).getPerigeeLongitude() + "°");
             binding.meanAnomaly.setText(searchResults.get(0).getMeanAnomaly() + "°");
-
         }
+
+        binding.meanMotion.setText(String.valueOf(searchResults.get(0).getMeanMotion()));
+        binding.eccentricity.setText(String.valueOf(searchResults.get(0).getEccentricity()));
 
 
         // Info field
