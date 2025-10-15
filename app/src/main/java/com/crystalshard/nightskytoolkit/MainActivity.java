@@ -44,15 +44,40 @@ import com.crystalshard.nightskytoolkit.databinding.ActivityMainBinding;
 import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
-
+/**
+ * The main activity of the application, which hosts all fragments and manages navigation.
+ * It sets up the navigation drawer, action bar, and handles top-level user interactions
+ * like settings and help. It also manages location services for the app.
+ */
 public class MainActivity extends AppCompatActivity {
+    /**
+     * Configuration for the app bar, which manages the behavior of the Navigation button.
+     */
     private AppBarConfiguration mAppBarConfiguration;
+    /**
+     * View binding object for the main activity layout.
+     */
     private ActivityMainBinding binding;
+    /**
+     * The main entry point for interacting with the fused location provider.
+     */
     private FusedLocationProviderClient fusedLocationProviderClient;
+    /**
+     * A static array of time zone identifiers.
+     */
     private static final String[] zones = ZonesTable.ZONES;
-
+    /**
+     * Called when the activity is first created. This is where you should do all of your normal static set up:
+     * create views, bind data to lists, etc. This method also receives a Bundle containing the activity's
+     * previously frozen state, if there was one.
+     *
+     * @param savedInstanceState If the activity is being re-initialized after
+     *                           previously being shut down then this Bundle contains the data it most
+     *                           recently supplied in onSaveInstanceState(Bundle). Otherwise it is null.
+     */
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Sets the default night mode for the application to not be active.
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         super.onCreate(savedInstanceState);
 
@@ -81,6 +106,7 @@ public class MainActivity extends AppCompatActivity {
 
         fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
 
+        // Checks if the user has granted location permission in a previous session.
         boolean isGPSPermissionGranted = getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("location_permission_granted", false);
         if(isGPSPermissionGranted){
             getLocation();
@@ -88,6 +114,13 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
+    /**
+     * Initialize the contents of the Activity's standard options menu. You should place your menu items in to menu.
+     * This is only called once, the first time the options menu is displayed.
+     *
+     * @param menu The options menu in which you place your items.
+     * @return You must return true for the menu to be displayed; if you return false it will not be shown.
+     */
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         // Inflate the menu; this adds items to the action bar if it is present.
@@ -95,6 +128,12 @@ public class MainActivity extends AppCompatActivity {
         return true;
     }
 
+    /**
+     * This method is called whenever the user chooses to navigate Up within your application's activity hierarchy from the action bar.
+     * The NavController will handle the Up button behavior.
+     *
+     * @return true if Up navigation completed successfully and this Activity was finished, false otherwise.
+     */
     @Override
     public boolean onSupportNavigateUp() {
         NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_content_main);
@@ -102,6 +141,13 @@ public class MainActivity extends AppCompatActivity {
                 || super.onSupportNavigateUp();
     }
 
+    /**
+     * This hook is called whenever an item in your options menu is selected. The default implementation
+     * simply returns false to allow normal menu processing to proceed.
+     *
+     * @param item The menu item that was selected. This object is never null.
+     * @return boolean Return false to allow normal menu processing to proceed, true to consume it here.
+     */
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item){
         int id = item.getItemId();
@@ -121,6 +167,10 @@ public class MainActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
+    /**
+     * Retrieves the last known location of the device and stores the latitude, longitude, and time zone in shared preferences.
+     * This method requires that location permissions have already been granted.
+     */
     private void getLocation(){
         if(ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED){
             return;
@@ -143,6 +193,12 @@ public class MainActivity extends AppCompatActivity {
 
     }
 
+    /**
+     * Gets the currently visible fragment that is hosted within the NavHostFragment.
+     * This is useful for determining what content the user is currently viewing.
+     *
+     * @return The currently visible Fragment, or null if no fragment is found or visible.
+     */
     private Fragment getCurrentFragment(){
         Fragment navHostFragment = getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment_content_main);
         Fragment currentFragment = null;
@@ -159,6 +215,11 @@ public class MainActivity extends AppCompatActivity {
         return currentFragment;
     }
 
+    /**
+     * Shows a help dialog specific to the currently displayed fragment. It determines the current
+     * fragment and displays a corresponding help message by creating a new instance of HelpDialogFragment
+     * with the appropriate title and message.
+     */
     private void showHelpDialogForCurrentFragment() {
         Fragment currentFragment = getCurrentFragment();
         if (currentFragment != null) {
@@ -196,6 +257,7 @@ public class MainActivity extends AppCompatActivity {
             } else if(currentFragment instanceof SettingsFragment){
                 dialogFragment = HelpDialogFragment.newInstance(new String[] {getString(R.string.action_settings), getString(R.string.help_settings)});
             } else {
+                // Provides a default help message if the current fragment is not recognized or not implemented.
                 dialogFragment = HelpDialogFragment.newInstance(new String[] {"Help", "Not implemented yet"});
             }
             dialogFragment.show(getSupportFragmentManager(), "helpDialog");

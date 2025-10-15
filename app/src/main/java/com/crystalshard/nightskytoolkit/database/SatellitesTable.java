@@ -1,8 +1,6 @@
 package com.crystalshard.nightskytoolkit.database;
 
 import static java.util.Map.entry;
-
-import java.util.HashMap;
 import java.util.Map;
 
 public class SatellitesTable {
