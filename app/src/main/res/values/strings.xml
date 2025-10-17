@@ -334,9 +334,9 @@
     <string name="help_angular_separation">Finds the angular distance between two celestial objects.</string>
     <string name="help_astronomical_time_short">Displays time in multiple astronomical formats.</string>
     <string name="help_astronomical_time">Displays time in formats like UTC, Sidereal, and Julian Day.</string>
-    <string name="help_astronomicalconstants">List of common constants used in astronomy.</string>
-    <string name="help_astronomicalglossary">A glossary of common astronomical terms.</string>
-    <string name="help_astronomicalsymbols">List of frequently used astronomical symbols.</string>
+    <string name="help_astronomical_constants">List of common constants used in astronomy.</string>
+    <string name="help_glossary">A glossary of common astronomical terms.</string>
+    <string name="help_astronomical_symbols">List of frequently used astronomical symbols.</string>
     <string name="help_astrophotography">Information and tips on astrophotography.</string>
     <string name="help_atmospheric_extinction">Estimates magnitude loss due to the atmosphere at different altitudes.</string>
     <string name="help_atmospheric_refraction">Calculates the apparent and true height of objects due to refraction.</string>
@@ -390,7 +390,7 @@
     <string name="help_saturns_moons">Image showing current and 12-day forecast of Saturn\'s 5 largest moons.</string>
     <string name="help_settings">Application configuration and preferences.</string>
     <string name="help_simbad_object_search">Search the SIMBAD database (over 7.3 million objects) by name or coordinates.</string>
-    <string name="help_siunits">List of SI units and common prefixes in general usage.</string>
+    <string name="help_si_units">List of SI units and common prefixes in general usage.</string>
     <string name="help_skymap">Real-time sky view based on device orientation with optional tracking.</string>
     <string name="help_soho">Loads the latest solar images from the SOHO satellite (requires internet).</string>
     <string name="help_solar_calendar">Details of solar events for the specified month.</string>
