@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -13,101 +12,358 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <TextView
+        <LinearLayout
             android:id="@+id/whats_up_now"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@drawable/button_background"
+            android:layout_height="130dp"
+            android:orientation="horizontal"
+            android:background="@drawable/card_gradient_background"
             android:layout_margin="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="25sp"
-            android:text="@string/submenu_whats_up_now"
-            android:textColor="@color/white"/>
+            android:padding="15dp"
+            android:clickable="true"
+            android:focusable="true">
 
-        <TextView
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_galaxy"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="15dp"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/whats_up_now_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="start"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:text="@string/submenu_whats_up_now"
+                    android:textColor="@color/white"/>
+                <TextView
+                    android:id="@+id/whats_up_now_subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="start"
+                    android:textSize="14sp"
+                    android:text="@string/help_whats_up_now"
+                    android:textColor="#B0C4DE"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/whats_up_tonight"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@drawable/button_background"
+            android:layout_height="130dp"
+            android:orientation="horizontal"
+            android:background="@drawable/card_gradient_background"
             android:layout_margin="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="25sp"
-            android:text="@string/submenu_whats_up_tonight"
-            android:textColor="@color/white"/>
+            android:padding="15dp"
+            android:clickable="true"
+            android:focusable="true">
 
-        <TextView
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_moon_stars"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="15dp"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/whats_up_tonight_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="start"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:text="@string/submenu_whats_up_tonight"
+                    android:textColor="@color/white"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="start"
+                    android:textSize="14sp"
+                    android:text="@string/help_whats_up_tonight"
+                    android:textColor="#B0C4DE"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/upcoming_events"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
+            android:layout_height="130dp"
+            android:orientation="horizontal"
+            android:background="@drawable/card_gradient_background"
             android:layout_margin="10dp"
-            android:background="@drawable/button_background"
-            android:gravity="start|center_vertical"
-            android:paddingHorizontal="20dp"
-            android:text="@string/submenu_upcoming_events"
-            android:textColor="@color/white"
-            android:textSize="25sp" />
+            android:padding="15dp"
+            android:clickable="true"
+            android:focusable="true">
 
-        <TextView
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_meteor_shower"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="15dp"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/upcoming_events_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="start"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:text="@string/submenu_upcoming_events"
+                    android:textColor="@color/white"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="start"
+                    android:textSize="14sp"
+                    android:text="@string/help_upcoming_events"
+                    android:textColor="#B0C4DE"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/astronomical_time"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@drawable/button_background"
+            android:layout_height="130dp"
+            android:orientation="horizontal"
+            android:background="@drawable/card_gradient_background"
             android:layout_margin="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="25sp"
-            android:text="@string/submenu_astronomical_time"
-            android:textColor="@color/white"/>
+            android:padding="15dp"
+            android:clickable="true"
+            android:focusable="true">
 
-        <TextView
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_clock"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="15dp"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/astronomical_time_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="start"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:text="@string/submenu_astronomical_time"
+                    android:textColor="@color/white"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="start"
+                    android:textSize="14sp"
+                    android:text="@string/help_astronomical_time_short"
+                    android:textColor="#B0C4DE"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/compass"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@drawable/button_background"
+            android:layout_height="130dp"
+            android:orientation="horizontal"
+            android:background="@drawable/card_gradient_background"
             android:layout_margin="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="25sp"
-            android:text="@string/submenu_compass"
-            android:textColor="@color/white"/>
+            android:padding="15dp"
+            android:clickable="true"
+            android:focusable="true">
 
-        <TextView
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_sextante"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="15dp"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/compass_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="start"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:text="@string/submenu_compass"
+                    android:textColor="@color/white"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="start"
+                    android:textSize="14sp"
+                    android:text="@string/help_clinometer_compass"
+                    android:textColor="#B0C4DE"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/planisphere"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@drawable/button_background"
+            android:layout_height="130dp"
+            android:orientation="horizontal"
+            android:background="@drawable/card_gradient_background"
             android:layout_margin="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="25sp"
-            android:text="@string/submenu_planisphere"
-            android:textColor="@color/white"/>
+            android:padding="15dp"
+            android:clickable="true"
+            android:focusable="true">
 
-        <TextView
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_constellation"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="15dp"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/planisphere_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="start"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:text="@string/submenu_planisphere"
+                    android:textColor="@color/white"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="start"
+                    android:textSize="14sp"
+                    android:text="@string/help_planisphere"
+                    android:textColor="#B0C4DE"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/polar_finder"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@drawable/button_background"
+            android:layout_height="130dp"
+            android:orientation="horizontal"
+            android:background="@drawable/card_gradient_background"
             android:layout_margin="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="25sp"
-            android:text="@string/submenu_polar_finder"
-            android:textColor="@color/white"/>
+            android:padding="15dp"
+            android:clickable="true"
+            android:focusable="true">
 
-        <TextView
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_polar_star"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="15dp"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/polar_finder_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="start"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:text="@string/submenu_polar_finder"
+                    android:textColor="@color/white"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="start"
+                    android:textSize="14sp"
+                    android:text="@string/help_polar_finder"
+                    android:textColor="#B0C4DE"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/visual_limiting_magnitude"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@drawable/button_background"
+            android:layout_height="130dp"
+            android:orientation="horizontal"
+            android:background="@drawable/card_gradient_background"
             android:layout_margin="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="25sp"
-            android:text="@string/submenu_visual_limiting_magnitude"
-            android:textColor="@color/white"/>
+            android:padding="15dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_magnitude"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="15dp"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/visual_limiting_magnitude_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="start"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:text="@string/submenu_visual_limiting_magnitude"
+                    android:textColor="@color/white"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="start"
+                    android:textSize="14sp"
+                    android:text="@string/help_visual_limiting_magnitude_short"
+                    android:textColor="#B0C4DE"/>
+            </LinearLayout>
+
+        </LinearLayout>
 
     </LinearLayout>
 
