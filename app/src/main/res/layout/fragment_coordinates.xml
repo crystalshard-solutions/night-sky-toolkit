@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.coordinates.CoordinatesFragment"
+    tools:context=".ui.general.GeneralFragment"
     android:background="@color/black">
 
     <LinearLayout
@@ -12,65 +12,226 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <TextView
+        <LinearLayout
             android:id="@+id/angular_separation"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@drawable/button_background"
+            android:layout_height="130dp"
+            android:orientation="horizontal"
+            android:background="@drawable/card_gradient_background"
             android:layout_margin="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="25sp"
-            android:text="@string/submenu_angular_separation"
-            android:textColor="@color/white"/>
+            android:padding="15dp"
+            android:clickable="true"
+            android:focusable="true">
 
-        <TextView
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_galaxy"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="15dp"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/angular_separation_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="start"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:text="@string/submenu_angular_separation"
+                    android:textColor="@color/white"/>
+                <TextView
+                    android:id="@+id/solar_calendar_subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="start"
+                    android:textSize="14sp"
+                    android:text="@string/help_angular_separation"
+                    android:textColor="#B0C4DE"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/atmospheric_extinction"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@drawable/button_background"
+            android:layout_height="130dp"
+            android:orientation="horizontal"
+            android:background="@drawable/card_gradient_background"
             android:layout_margin="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="25sp"
-            android:text="@string/submenu_atmospheric_extinction"
-            android:textColor="@color/white"/>
+            android:padding="15dp"
+            android:clickable="true"
+            android:focusable="true">
 
-        <TextView
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_moon_stars"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="15dp"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/atmospheric_extinction_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="start"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:text="@string/submenu_atmospheric_extinction"
+                    android:textColor="@color/white"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="start"
+                    android:textSize="14sp"
+                    android:text="@string/help_atmospheric_extinction"
+                    android:textColor="#B0C4DE"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/coordinate_conversion"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@drawable/button_background"
+            android:layout_height="130dp"
+            android:orientation="horizontal"
+            android:background="@drawable/card_gradient_background"
             android:layout_margin="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="25sp"
-            android:text="@string/submenu_coordinate_conversion"
-            android:textColor="@color/white"/>
+            android:padding="15dp"
+            android:clickable="true"
+            android:focusable="true">
 
-        <TextView
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_meteor_shower"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="15dp"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/coordinate_conversion_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="start"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:text="@string/submenu_coordinate_conversion"
+                    android:textColor="@color/white"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="start"
+                    android:textSize="14sp"
+                    android:text="@string/help_coordinate_conversion"
+                    android:textColor="#B0C4DE"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/dms_decimal"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@drawable/button_background"
+            android:layout_height="130dp"
+            android:orientation="horizontal"
+            android:background="@drawable/card_gradient_background"
             android:layout_margin="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="25sp"
-            android:text="@string/submenu_dms_decimal"
-            android:textColor="@color/white"/>
+            android:padding="15dp"
+            android:clickable="true"
+            android:focusable="true">
 
-        <TextView
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_clock"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="15dp"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/dms_decimal_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="start"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:text="@string/submenu_dms_decimal"
+                    android:textColor="@color/white"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="start"
+                    android:textSize="14sp"
+                    android:text="@string/help_dms_decimal"
+                    android:textColor="#B0C4DE"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/precession"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:background="@drawable/button_background"
+            android:layout_height="130dp"
+            android:orientation="horizontal"
+            android:background="@drawable/card_gradient_background"
             android:layout_margin="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="25sp"
-            android:text="@string/submenu_precession"
-            android:textColor="@color/white"/>
+            android:padding="15dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/ic_sextante"
+                android:layout_gravity="center_vertical"
+                android:layout_marginEnd="15dp"/>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/precession_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="start"
+                    android:textSize="28sp"
+                    android:textStyle="bold"
+                    android:text="@string/submenu_precession"
+                    android:textColor="@color/white"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="start"
+                    android:textSize="14sp"
+                    android:text="@string/help_precession"
+                    android:textColor="#B0C4DE"/>
+            </LinearLayout>
+
+        </LinearLayout>
 
     </LinearLayout>
 
