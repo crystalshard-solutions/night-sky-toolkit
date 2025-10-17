@@ -4,6 +4,6 @@
 
     <corners android:radius="10dp"/> <gradient
     android:angle="270"
-    android:startColor="#0D1B42"  android:endColor="#127FA0"    android:type="linear"/>
+    android:startColor="@color/dark_blue"  android:endColor="@color/blue"    android:type="linear"/>
 
 </shape>

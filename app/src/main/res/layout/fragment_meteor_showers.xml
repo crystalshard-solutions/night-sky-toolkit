@@ -100,6 +100,7 @@
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv"
+                android:background="@drawable/card_gradient_background"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
 

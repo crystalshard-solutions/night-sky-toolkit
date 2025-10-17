@@ -138,9 +138,9 @@
             android:id="@+id/location"
             android:layout_width="match_parent"
             android:layout_height="70dp"
-            android:background="@color/grey"
+            android:background="@drawable/card_gradient_background"
             android:padding="10dp"
-            android:textColor="@color/black"
+            android:textColor="@color/white"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"/>

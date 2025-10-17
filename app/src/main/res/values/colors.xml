@@ -3,6 +3,9 @@
     <color name="maroon">#FFA91D3A</color>
     <color name="red">#FFC73659</color>
     <color name="grey">#FFCCCCCC</color>
+    <color name="grey2">#FF999999</color>
+    <color name="dark_blue">#0D1B42</color>
+    <color name="blue">#127FA0</color>
     <color name="black">#FF151515</color>
     <color name="white">#FFFFFFFF</color>
 </resources>
