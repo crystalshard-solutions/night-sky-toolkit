@@ -17,7 +17,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:layout_marginBottom="10dp"
-            android:text="Ra/De: 23h02m25s / -69º49'17''"
+            android:text="23h 02m 25.87s, -069º 49' 17.43''"
             android:textColor="@color/grey"
             android:textSize="20dp"
             app:layout_constraintEnd_toEndOf="parent"

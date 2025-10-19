@@ -156,24 +156,42 @@ public class ClinometerCompassFragment extends Fragment implements Utility.Senso
         }
     }
 
+    // A simple low-pass filter function
+    private float[] lowPass(float[] input, float[] output) {
+        if (output == null) return input;
+        float alpha = 0.05f; // This value determines the amount of smoothing. Play with it (0.0 to 1.0)
+        for (int i = 0; i < input.length; i++) {
+            output[i] = output[i] + alpha * (input[i] - output[i]);
+        }
+        return output;
+    }
+
+
     @Override
     public void onSensorChanged(float x, float y, float z) {}
 
     @Override
     public void onSensorChanged(SensorEvent event) {
         if (event.sensor.getType() == Sensor.TYPE_ACCELEROMETER) {
-            float x = event.values[0];
-            float y = event.values[1];
-            float z = event.values[2];
-            float pitch = (float) (Math.atan2(y, Math.sqrt(x*x + z*z))*180/Math.PI);
+            // Apply low-pass filter to accelerometer data
+            accelerometerValues = lowPass(event.values.clone(), accelerometerValues);
+            Log.d("Accelerometer", "X: " + accelerometerValues[0] + ", Y: " + accelerometerValues[1]+ ", z: " + accelerometerValues[2]);
+
+            if (accelerometerValues == null) return; // a null check to be safe
+
+            float ax = accelerometerValues[0];
+            float ay = accelerometerValues[1];
+            float az = accelerometerValues[2];
+            float pitch = (float) (Math.atan2(ax, Math.sqrt(ay*ay + az*az))*180/Math.PI);
             float density = requireContext().getResources().getDisplayMetrics().density;
             float p = 256f * density;
-            if(z < 0){
+            if(az < 0){
                 altitude = (90f - pitch);
             } else{
                 altitude = (pitch - 90f);
             }
 
+            // The 'abs(altitude - lastAlt)' check also helps smoothing the sensors.
             if(abs(altitude - lastAlt) >= 1) {
                 lastAlt = altitude;
             }
@@ -183,9 +201,9 @@ public class ClinometerCompassFragment extends Fragment implements Utility.Senso
             binding.crossAlt.setTranslationY((int) cl);
             binding.altitudetext.setText(alt + "º");
 
-            accelerometerValues = event.values.clone();
         } else if (event.sensor.getType() == Sensor.TYPE_MAGNETIC_FIELD) {
-            magnetometerValues = event.values.clone();
+            // Apply low-pass filter to magnetometer data
+            magnetometerValues = lowPass(event.values.clone(), magnetometerValues);
         }
         if (accelerometerValues != null && magnetometerValues != null) {
             updateCompassTextView();
@@ -201,6 +219,7 @@ public class ClinometerCompassFragment extends Fragment implements Utility.Senso
         EquatorialCoordinate rade = Coordinate.convertHorToEqu(utcDate, longitude, latitude, horCoord);
         binding.rade.setText(rade.getRightAscensionHMS().getString(1) + ", " + rade.getDeclinationDMS().getString(1));
     }
+
 
     @Override
     public void onAccuracyChanged(Sensor sensor, int accuracy) {}
@@ -220,7 +239,7 @@ public class ClinometerCompassFragment extends Fragment implements Utility.Senso
             if(abs(azimuth - lastAzi) >= 1){
                 lastAzi = azimuth;
             }
-
+            // Change values here to make the compass point better
             float density = requireContext().getResources().getDisplayMetrics().density;
             if(lastAzi >= 10 && lastAzi < 190){
                 binding.azimuthLeft.setX((-2*(lastAzi-10f)+128f)*density);
