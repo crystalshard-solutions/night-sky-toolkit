@@ -10,6 +10,8 @@
     <string name="height">Height</string>
     <string name="refraction">Refraction</string>
     <string name="object">Object</string>
+    <string name="planet">Planet</string>
+    <string name="date_utc">Date (UTC)</string>
     <string name="observational_data">Observational Data</string>
     <string name="physical_properties">Physical Properties</string>
     <string name="menu_astrophotography">Astrophotography</string>
@@ -192,6 +194,11 @@
     <string name="moonset">Moonset</string>
 
     <!-- Elongations -->
+    <string name="conjunction">Conjunction</string>
+    <string name="opposition">Opposition</string>
+    <string name="inferior_conjunction">Inferior Conjunction</string>
+    <string name="superior_conjunction">Superior Conjunction</string>
+    <string name="greatest_eastern_elongation">Greatest Eastern Elongation</string>
     <string name="elon">Elon</string>
     <string name="is_at_aphelion">{0} is at aphelion</string>
     <string name="is_at_conjunction">{0} is at conjunction</string>
