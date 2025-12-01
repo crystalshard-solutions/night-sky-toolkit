@@ -37,7 +37,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
-                        android:layout_marginBottom="10dp"
+                        android:layout_marginBottom="15dp"
                         android:text="@string/find"
                         android:textColor="@color/white"/>
                     <TextView
@@ -59,14 +59,16 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal">
+
                         <EditText
                             android:id="@+id/degrees"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
-                            android:text="20"
-                            android:textColor="@color/white"
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:digits="0123456789"
                             android:inputType="number"
-                            android:digits="0123456789"/>
+                            android:text="20"
+                            android:textColor="@color/white" />
+
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="match_parent"
@@ -74,8 +76,8 @@
                             android:textColor="@color/white"/>
                         <EditText
                             android:id="@+id/minutes"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
                             android:text="45"
                             android:textColor="@color/white"
                             android:inputType="numberDecimal"
@@ -87,8 +89,8 @@
                             android:textColor="@color/white"/>
                         <EditText
                             android:id="@+id/seconds"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
                             android:text="80"
                             android:textColor="@color/white"
                             android:inputType="numberDecimal"
