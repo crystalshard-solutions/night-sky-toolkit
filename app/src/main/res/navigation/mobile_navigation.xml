@@ -126,6 +126,9 @@
         <action
             android:id="@+id/action_nav_earth_and_moon_to_nav_satellites_search"
             app:destination="@id/nav_satellites_search" />
+        <action
+            android:id="@+id/action_nav_earth_and_moon_to_nav_atmospheric_refraction"
+            app:destination="@id/nav_atmospheric_refraction" />
     </fragment>
 
     <fragment
@@ -179,6 +182,12 @@
         android:name="com.crystalshard.nightskytoolkit.ui.earth_and_moon.SatelliteDetailsFragment"
         android:label="@string/submenu_satellite"
         tools:layout="@layout/fragment_satellites_search" />
+
+    <fragment
+        android:id="@+id/nav_atmospheric_refraction"
+        android:name="com.crystalshard.nightskytoolkit.ui.earth_and_moon.AtmosphericRefractionFragment"
+        android:label="@string/submenu_atmospheric_refraction"
+        tools:layout="@layout/fragment_atmospheric_refraction" />
 
     <!-- Solar System -->
     <fragment
