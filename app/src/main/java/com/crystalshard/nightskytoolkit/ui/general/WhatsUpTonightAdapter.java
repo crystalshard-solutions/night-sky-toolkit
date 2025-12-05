@@ -30,7 +30,7 @@ public class WhatsUpTonightAdapter extends RecyclerView.Adapter<WhatsUpTonightAd
 
         WhatsUpResult event = dm.get(position);
         String[] partes = event.getDescription().split("<br/>");
-        if(partes.length == 5){
+        if(partes.length == 5) {
             holder.row2.setVisibility(View.VISIBLE);
             holder.row3.setVisibility(View.VISIBLE);
             holder.row4.setVisibility(View.VISIBLE);
@@ -40,6 +40,23 @@ public class WhatsUpTonightAdapter extends RecyclerView.Adapter<WhatsUpTonightAd
             holder.row3.setText(partes[2]);
             holder.row4.setText(partes[3]);
             holder.row5.setText(partes[4]);
+        } else if(partes.length == 4){
+            holder.row2.setVisibility(View.VISIBLE);
+            holder.row3.setVisibility(View.VISIBLE);
+            holder.row4.setVisibility(View.VISIBLE);
+            holder.row1.setText(partes[0]);
+            holder.row2.setText(partes[1]);
+            holder.row3.setText(partes[2]);
+            holder.row4.setText(partes[3]);
+            holder.row5.setVisibility(View.GONE);
+        } else if(partes.length == 3){
+            holder.row2.setVisibility(View.VISIBLE);
+            holder.row3.setVisibility(View.VISIBLE);
+            holder.row1.setText(partes[0]);
+            holder.row2.setText(partes[1]);
+            holder.row3.setText(partes[2]);
+            holder.row4.setVisibility(View.GONE);
+            holder.row5.setVisibility(View.GONE);
         } else if(partes.length == 2){
             holder.row2.setVisibility(View.VISIBLE);
             holder.row1.setText(partes[0]);
@@ -54,8 +71,6 @@ public class WhatsUpTonightAdapter extends RecyclerView.Adapter<WhatsUpTonightAd
             holder.row4.setVisibility(View.GONE);
             holder.row5.setVisibility(View.GONE);
         }
-
-
     }
 
     @Override

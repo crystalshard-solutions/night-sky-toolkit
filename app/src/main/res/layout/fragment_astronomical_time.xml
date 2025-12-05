@@ -34,7 +34,7 @@
                 <TextView android:textColor="@color/white" android:id="@+id/juliandate_label_textview" android:textStyle="bold" android:text="@string/julian_date" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                 <TextView android:textColor="@color/white" android:id="@+id/juliandate_textview" android:text="2460000.00000" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                 <TextView android:textColor="@color/white" android:id="@+id/latitude_label_textview" android:textStyle="bold" android:text="@string/latitude" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/latitude_textview" android:text="-014º 51' 15.84''" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <TextView android:textColor="@color/white" android:id="@+id/latitudeTextview" android:text="-000º 00' 00.00''" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
 
             </LinearLayout>
             <LinearLayout
@@ -52,7 +52,7 @@
                 <TextView android:textColor="@color/white" android:id="@+id/modifiedjuliandate_label_textview" android:textStyle="bold" android:text="@string/modified_julian_date" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                 <TextView android:textColor="@color/white" android:id="@+id/modifiedjuliandate_textview" android:text="60689.13075" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                 <TextView android:textColor="@color/white" android:id="@+id/longitude_label_textview" android:textStyle="bold" android:text="@string/longitude" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/longitude_textview" android:text="-040º 51' 06.09''" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <TextView android:textColor="@color/white" android:id="@+id/longitudeTextview" android:text="-000º 00' 00.00''" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
             </LinearLayout>
         </LinearLayout>
 

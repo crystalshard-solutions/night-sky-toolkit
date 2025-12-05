@@ -213,7 +213,7 @@ public class WhatsUpTonightFragment extends Fragment {
                     Coordinate.convertEquToHor(planetRiseTime, longitude, latitude, Planets.getApparentEquPos(planetRiseTime, PlanetEnum.values()[i]));
                     if (setsDuringNight || risesDuringNight || transitsDuringNight) {
                         planetVisible[i] = true;
-                        String planetStr3 = getResources().getString(this.planetConstants.planets[i].name);
+                        String planetStr3 = getResources().getString(planetConstants.planets[i].name);
                         if (planetRiseTime.getTimeInMillis() < planetSetTime.getTimeInMillis()) {
                             planetStr = planetStr3 + " " + getResources().getString(R.string.rises_at) + " " + planetRise + " " + getResources().getString(R.string.sets_at) + " " + planetSet;
                         } else {
@@ -228,7 +228,7 @@ public class WhatsUpTonightFragment extends Fragment {
                         } else {
                             planetStr2 = planetStr + "<br/>" + getResources().getString(R.string.no_transit_visible) + ".";
                         }
-                        eventList.add(new WhatsUpResult(planetStr2, "Ephemerides-" + this.planetConstants.planets[i].name));
+                        eventList.add(new WhatsUpResult(planetStr2, "Ephemerides-" + planetConstants.planets[i].name));
                         if (i == PlanetEnum.Jupiter.ordinal()) {
                             List<Calendar> greatRedSpotTransits = Planets.getRedSpotTransitsForDay(sunsetUTC, 0.0d);
                             String dates = "";
@@ -239,7 +239,7 @@ public class WhatsUpTonightFragment extends Fragment {
                                 }
                             }
                             if (dates.length() > 0) {
-                                greatSpotStr = getResources().getString(R.string.jupiter_great_red_spot_transit_times) + dates;
+                                greatSpotStr = getResources().getString(R.string.jupiter_great_red_spot_transit_times) + "<br/>" + dates;
                             } else {
                                 greatSpotStr = getResources().getString(R.string.jupiter_great_red_spot_not_visible);
                             }
@@ -257,17 +257,17 @@ public class WhatsUpTonightFragment extends Fragment {
                         if (j != 2 && planetVisible[j]) {
                             double distance = General.getAngularSeparation(planetPos[i2].rightAscension, planetPos[i2].declination, planetPos[j].rightAscension, planetPos[j].declination);
                             if (distance < 1.0d) {
-                                eventList.add(new WhatsUpResult(getResources().getString(R.string.within_1_degree).replace("{0}", getResources().getString(this.planetConstants.planets[i2].name)).replace("{1}", getResources().getString(this.planetConstants.planets[j].name)), "Ephemerides-" + getResources().getString(this.planetConstants.planets[i2].name)));
+                                eventList.add(new WhatsUpResult(getResources().getString(R.string.within_1_degree).replace("{0}", getResources().getString(planetConstants.planets[i2].name)).replace("{1}", getResources().getString(planetConstants.planets[j].name)), "Ephemerides-" + getResources().getString(planetConstants.planets[i2].name)));
                             } else if (distance < 2.0d) {
-                                eventList.add(new WhatsUpResult(getResources().getString(R.string.within_2_degree).replace("{0}", getResources().getString(this.planetConstants.planets[i2].name)).replace("{1}", getResources().getString(this.planetConstants.planets[j].name)), "Ephemerides-" + getResources().getString(this.planetConstants.planets[i2].name)));
+                                eventList.add(new WhatsUpResult(getResources().getString(R.string.within_2_degree).replace("{0}", getResources().getString(planetConstants.planets[i2].name)).replace("{1}", getResources().getString(planetConstants.planets[j].name)), "Ephemerides-" + getResources().getString(planetConstants.planets[i2].name)));
                             } else if (distance < 3.0d) {
-                                eventList.add(new WhatsUpResult(getResources().getString(R.string.within_3_degree).replace("{0}", getResources().getString(this.planetConstants.planets[i2].name)).replace("{1}", getResources().getString(this.planetConstants.planets[j].name)), "Ephemerides-" + getResources().getString(this.planetConstants.planets[i2].name)));
+                                eventList.add(new WhatsUpResult(getResources().getString(R.string.within_3_degree).replace("{0}", getResources().getString(planetConstants.planets[i2].name)).replace("{1}", getResources().getString(planetConstants.planets[j].name)), "Ephemerides-" + getResources().getString(planetConstants.planets[i2].name)));
                             } else if (distance < 4.0d) {
-                                eventList.add(new WhatsUpResult(getResources().getString(R.string.within_4_degree).replace("{0}", getResources().getString(this.planetConstants.planets[i2].name)).replace("{1}", getResources().getString(this.planetConstants.planets[j].name)), "Ephemerides-" + getResources().getString(this.planetConstants.planets[i2].name)));
+                                eventList.add(new WhatsUpResult(getResources().getString(R.string.within_4_degree).replace("{0}", getResources().getString(planetConstants.planets[i2].name)).replace("{1}", getResources().getString(planetConstants.planets[j].name)), "Ephemerides-" + getResources().getString(planetConstants.planets[i2].name)));
                             } else if (distance < 5.0d) {
-                                eventList.add(new WhatsUpResult(getResources().getString(R.string.within_5_degree).replace("{0}", getResources().getString(this.planetConstants.planets[i2].name)).replace("{1}", getResources().getString(this.planetConstants.planets[j].name)), "Ephemerides-" + getResources().getString(this.planetConstants.planets[i2].name)));
+                                eventList.add(new WhatsUpResult(getResources().getString(R.string.within_5_degree).replace("{0}", getResources().getString(planetConstants.planets[i2].name)).replace("{1}", getResources().getString(planetConstants.planets[j].name)), "Ephemerides-" + getResources().getString(planetConstants.planets[i2].name)));
                             } else if (distance < 10.0d) {
-                                eventList.add(new WhatsUpResult(getResources().getString(R.string.within_10_degree).replace("{0}", getResources().getString(this.planetConstants.planets[i2].name)).replace("{1}", getResources().getString(this.planetConstants.planets[j].name)), "Ephemerides-" + getResources().getString(this.planetConstants.planets[i2].name)));
+                                eventList.add(new WhatsUpResult(getResources().getString(R.string.within_10_degree).replace("{0}", getResources().getString(planetConstants.planets[i2].name)).replace("{1}", getResources().getString(planetConstants.planets[j].name)), "Ephemerides-" + getResources().getString(planetConstants.planets[i2].name)));
                             }
                         }
                     }
@@ -278,16 +278,16 @@ public class WhatsUpTonightFragment extends Fragment {
                 if (i3 != 2) {
                     Calendar nextDate = Planets.getNextOppositionDate(utcDate, PlanetEnum.values()[i3]);
                     if (nextDate.getTimeInMillis() > sunsetUTC.getTimeInMillis() && nextDate.getTimeInMillis() < sunriseUTC.getTimeInMillis()) {
-                        eventList.add(new WhatsUpResult(getResources().getString(this.planetConstants.planets[i3].name) + getResources().getString(R.string.is_at_opposition_at) + " " + Utility.timeShortFormat.format(nextDate.getTime()) + "(UTC)", "Conjunction"));
+                        eventList.add(new WhatsUpResult(getResources().getString(planetConstants.planets[i3].name) + getResources().getString(R.string.is_at_opposition_at) + " " + Utility.timeShortFormat.format(nextDate.getTime()) + "(UTC)", "Conjunction"));
                     }
                     if (i3 == 0 || i3 == 2) {
                         Elongation elong = Planets.getNextGreatestEasternElongation(utcDate, PlanetEnum.values()[i3]);
                         if (elong.date.getTimeInMillis() > sunsetUTC.getTimeInMillis() && elong.date.getTimeInMillis() < sunriseUTC.getTimeInMillis()) {
-                            eventList.add(new WhatsUpResult(getResources().getString(this.planetConstants.planets[i3].name) + getResources().getString(R.string.is_at_greatest_eastern_elongation_at) + " " + Utility.timeShortFormat.format(nextDate.getTime()) + "(UTC)", "Conjunction"));
+                            eventList.add(new WhatsUpResult(getResources().getString(planetConstants.planets[i3].name) + getResources().getString(R.string.is_at_greatest_eastern_elongation_at) + " " + Utility.timeShortFormat.format(nextDate.getTime()) + "(UTC)", "Conjunction"));
                         }
                         Elongation elong2 = Planets.getNextGreatestWesternElongation(utcDate, PlanetEnum.values()[i3]);
                         if (elong2.date.getTimeInMillis() > sunsetUTC.getTimeInMillis() && elong2.date.getTimeInMillis() < sunriseUTC.getTimeInMillis()) {
-                            eventList.add(new WhatsUpResult(getResources().getString(this.planetConstants.planets[i3].name) + getResources().getString(R.string.is_at_greatest_western_elongation_at) + " " + Utility.timeShortFormat.format(nextDate.getTime()) + "(UTC)", "Conjunction"));
+                            eventList.add(new WhatsUpResult(getResources().getString(planetConstants.planets[i3].name) + getResources().getString(R.string.is_at_greatest_western_elongation_at) + " " + Utility.timeShortFormat.format(nextDate.getTime()) + "(UTC)", "Conjunction"));
                         }
                     }
                 }

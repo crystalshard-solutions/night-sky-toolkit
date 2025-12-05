@@ -14,24 +14,7 @@
     <string name="object">Object</string>
     <string name="planet">Planet</string>
     <string name="date_utc">Date (UTC)</string>
-    <string name="observational_data">Observational Data</string>
-    <string name="physical_properties">Physical Properties</string>
     <string name="menu_astrophotography">Astrophotography</string>
-    <string name="distance">Distance</string>
-    <string name="angular_diameter">Angular Diameter</string>
-    <string name="apparent_right_ascension">Apparent Right Ascension</string>
-    <string name="apparent_declination">Apparent Declination</string>
-    <string name="ecliptic_lon">Ecliptic Longitude</string>
-    <string name="ecliptic_lat">Ecliptic Latitude</string>
-    <string name="current_alt">Current Altitude</string>
-    <string name="current_azi">Current Azimuth</string>
-    <string name="carrington">Carrington Rotation Number</string>
-    <string name="luminosity">Luminosity</string>
-    <string name="mass">Mass</string>
-    <string name="radius">Radius</string>
-    <string name="surface_temperature">Surface Temperature</string>
-    <string name="mean_ecliptic_lon">Mean Ecliptic Longitude</string>
-    <string name="mean_anomaly">Mean Anomaly</string>
     <string name="menu_coordinates">Coordinates</string>
     <string name="menu_deep_sky">Deep Sky</string>
     <string name="menu_earth_and_moon">Earth and Moon</string>
@@ -116,7 +99,7 @@
     <string name="reset_search">Clear</string>
     <string name="search_is_invalid">Invalid search.</string>
     <string name="all">All</string>
-
+    <string name="none">None</string>
 
     <!-- Coordinates -->
     <string name="alt">Alt</string>
@@ -143,6 +126,8 @@
     <string name="star_cloud">Star cloud</string>
     <string name="star_group">Star group</string>
     <string name="stars">Stars</string>
+    <string name="constellation">Constellation</string>
+
 
     <!-- Twilight (Princess) -->
     <string name="anc">(A/N/C)</string>
@@ -184,6 +169,9 @@
     <string name="jupiter_great_red_spot_not_visible">Jupiter\'s Great Red Spot will not be visible.</string>
     <string name="jupiter_great_red_spot_transit_times">Jupiter\'s Great Red Spot transit times:</string>
     <string name="jupiter_masses">Jupiter masses</string>
+    <string name="great_red_spot_transits">Great Red Spot Transits</string>
+    <string name="ring_tilt">Ring Tilt</string>
+    <string name="planet_type">Planet Type</string>
 
     <!-- Moon -->
     <string name="moon">Moon</string>
@@ -200,6 +188,12 @@
     <string name="moonrise">Moonrise</string>
     <string name="moonrise_moonset">Moonrise / Moonset</string>
     <string name="moonset">Moonset</string>
+    <string name="age">Age</string>
+    <string name="days">Days</string>
+    <string name="stage">Stage</string>
+    <string name="libration_longitude">Libration Longitude</string>
+    <string name="libration_latitude">Libration Latitude</string>
+    <string name="position_angle">Position Angle</string>
 
     <!-- Elongations -->
     <string name="conjunction">Conjunction</string>
@@ -207,6 +201,7 @@
     <string name="inferior_conjunction">Inferior Conjunction</string>
     <string name="superior_conjunction">Superior Conjunction</string>
     <string name="greatest_eastern_elongation">Greatest Eastern Elongation</string>
+    <string name="greatest_western_elongation">Greatest Western Elongation</string>
     <string name="elon">Elon</string>
     <string name="is_at_aphelion">{0} is at aphelion</string>
     <string name="is_at_conjunction">{0} is at conjunction</string>
@@ -251,8 +246,8 @@
     <string name="end_time">End Time</string>"
 
     <!-- Meteors and Comets -->
-    <string name="meteor_shower_is_nearing_peak">{0} meteor shower is nearing peak</string>
-    <string name="comet_at_perihelion">{0} Comet at perihelion</string>
+    <string name="meteor_shower_is_nearing_peak">meteor shower is nearing peak</string>
+    <string name="comet_at_perihelion">Comet at perihelion</string>
 
     <!--  Constellations -->
     <string name="aries_name">Aries</string>
@@ -361,7 +356,58 @@
     <string name="november">November</string>
     <string name="december">December</string>
 
-    <!-- Satellites -->
+    <!-- Ephemerides -->
+    <string name="observational_data">Observational Data</string>
+    <string name="physical_properties">Physical Properties</string>
+    <string name="distance">Distance</string>
+    <string name="angular_diameter">Angular Diameter</string>
+    <string name="apparent_right_ascension">Apparent Right Ascension</string>
+    <string name="apparent_declination">Apparent Declination</string>
+    <string name="apparent_magnitude">Apparent Magnitude</string>
+    <string name="luminosity">Luminosity</string>
+    <string name="mass">Mass</string>
+    <string name="radius">Radius</string>
+    <string name="surface_temperature">Surface Temperature</string>
+    <string name="mean_ecliptic_lon">Mean Ecliptic Longitude</string>
+    <string name="mean_anomaly">Mean Anomaly</string>
+    <string name="ecliptic_longitude">Ecliptic Longitude</string>
+    <string name="ecliptic_latitude">Ecliptic Latitude</string>
+    <string name="current_altitude">Current Altitude</string>
+    <string name="current_azimuth">Current Azimuth</string>
+    <string name="carrington_rotation_number">Carrington Rotation Number</string>
+    <string name="mean_ecliptic_longitude">Mean Ecliptic Longitude</string>
+    <string name="orbital_properties">Orbital Properties</string>
+    <string name="ascending_node">Ascending Node</string>
+    <string name="eccentricity">Eccentricity</string>
+    <string name="inclination">Inclination</string>
+    <string name="bright_limb">Bright Limb</string>
+    <string name="mean_elongation">Mean Elongation</string>
+    <string name="distance_to_earth">Distance to Earth</string>
+    <string name="conjunctions">Conjunctions</string>
+    <string name="oppositions">Oppositions</string>
+    <string name="perihelion">Perihelion</string>
+    <string name="aphelion">Aphelion</string>
+    <string name="perihelion_date">Perihelion Date</string>
+    <string name="aphelion_date">Aphelion Date</string>
+    <string name="orbital_period">Orbital Period</string>
+    <string name="avg_orbital_velocity">Average Orbital Velocity</string>
+    <string name="orbital_inclination">Orbital Inclination</string>
+    <string name="orbital_eccentricity">Orbital Eccentricity</string>
+    <string name="mean_longitude">Mean Longitude</string>
+    <string name="perihelion_longitude">Perihelion Longitude</string>
+    <string name="equatorial_radius">Equatorial Radius</string>
+    <string name="avg_albedo">Average Albedo</string>
+    <string name="escape_velocity">Escape Velocity</string>
+    <string name="avg_density">average Density</string>
+    <string name="oblateness">Oblateness</string>
+    <string name="rotational_period">Rotational Period</string>
+    <string name="sidereal_period">Sidereal Period</string>
+    <string name="surface_gravity">Surface Gravity</string>
+    <string name="number_of_satellites">Number of Satellites</string>
+
+
+
+
 
     <!-- Help -->
     <string name="help_telescope_calculator">Calculates Airy disc diameter, wavelength, or aperture.</string>

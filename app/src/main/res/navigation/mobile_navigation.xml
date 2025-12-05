@@ -194,7 +194,17 @@
         android:id="@+id/nav_solar_system"
         android:name="com.crystalshard.nightskytoolkit.ui.solar_system.SolarSystemFragment"
         android:label="@string/menu_solar_system"
-        tools:layout="@layout/fragment_solar_system" />
+        tools:layout="@layout/fragment_solar_system">
+        <action
+            android:id="@+id/action_nav_solar_system_to_nav_nav_ephemerides"
+            app:destination="@id/nav_ephemerides" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_ephemerides"
+        android:name="com.crystalshard.nightskytoolkit.ui.solar_system.EphemeridesFragment"
+        android:label="@string/submenu_ephemerides"
+        tools:layout="@layout/fragment_ephemerides" />
 
     <!-- Stars -->
     <fragment
