@@ -55,6 +55,9 @@
         android:name="com.crystalshard.nightskytoolkit.ui.general.WhatsUpNowFragment"
         android:label="@string/submenu_whats_up_now"
         tools:layout="@layout/fragment_whats_up_now" >
+        <action
+            android:id="@+id/action_nav_whats_up_now_to_nav_ephemerides"
+            app:destination="@id/nav_ephemerides" />
     </fragment>
 
     <fragment
@@ -62,6 +65,9 @@
         android:name="com.crystalshard.nightskytoolkit.ui.general.WhatsUpTonightFragment"
         android:label="@string/submenu_whats_up_tonight"
         tools:layout="@layout/fragment_whats_up_tonight" >
+        <action
+            android:id="@+id/action_nav_whats_up_tonight_to_nav_ephemerides"
+            app:destination="@id/nav_ephemerides" />
     </fragment>
 
     <fragment

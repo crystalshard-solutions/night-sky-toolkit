@@ -33,8 +33,11 @@ public class EphemeridesAdapter extends RecyclerView.Adapter<EphemeridesAdapter.
         if (event.isHeader()){
             holder.header.setVisibility(View.VISIBLE);
             holder.header.setText(event.getLabel());
+            holder.column1.setVisibility(View.GONE);
+            holder.column2.setVisibility(View.GONE);
         }
         else{
+            holder.header.setVisibility(View.GONE);
             holder.column1.setText(event.getLabel());
             holder.column2.setText(event.getText());
         }

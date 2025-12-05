@@ -1,6 +1,5 @@
 package com.crystalshard.nightskytoolkit.ui.solar_system;
 import static android.content.Context.MODE_PRIVATE;
-
 import android.Manifest;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
@@ -9,7 +8,6 @@ import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
-
 import android.os.Handler;
 import android.os.Looper;
 import android.view.LayoutInflater;
@@ -19,10 +17,8 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.data.TableItem;
-import com.crystalshard.nightskytoolkit.database.SatellitesTable;
 import com.crystalshard.nightskytoolkit.database.ZonesTable;
 import com.crystalshard.nightskytoolkit.databinding.FragmentEphemeridesBinding;
-import com.crystalshard.nightskytoolkit.ui.general.WhatsUpNowAdapter;
 import com.crystalshard.tables.Constant;
 import com.crystalshard.tables.Coordinate;
 import com.crystalshard.tables.DMS;
@@ -73,18 +69,21 @@ public class EphemeridesFragment extends Fragment {
     boolean useCurrentLocation = false;
     PlanetConstants planetConstants = new PlanetConstants();
     DwarfPlanetConstants dwarfPlanetConstants = new DwarfPlanetConstants();
+    String solarObject;
 
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentEphemeridesBinding.inflate(inflater, container, false);
+
+        solarObject = requireActivity().getSharedPreferences("Ephemerides", MODE_PRIVATE).getString("object", "");
+
         return binding.getRoot();
     }
 
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        RecyclerView recyclerView = binding.rv;
-        recyclerView.setNestedScrollingEnabled(false);
-        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+        //RecyclerView recyclerView = binding.rv;
+        //recyclerView.setNestedScrollingEnabled(false);
 
         suspendUpdate = false;
         useCurrentLocation = requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("location_permission_granted", false);
@@ -97,10 +96,22 @@ public class EphemeridesFragment extends Fragment {
 
         handler.postDelayed(runnable, 500);
 
-        String[] experience = new String[] {getString(R.string.sun), getString(R.string.moon), getString(R.string.mercury), getString(R.string.venus), getString(R.string.earth), getString(R.string.mars), getString(R.string.jupiter), getString(R.string.saturn), getString(R.string.uranus), getString(R.string.neptune), getString(R.string.pluto), getString(R.string.ceres), getString(R.string.haumea), getString(R.string.makemake), getString(R.string.eris)};
-        ArrayAdapter<String> sadapter = new ArrayAdapter<String>(requireActivity(), R.layout.spinner_item, experience);
+        String[] solarObjects = new String[] {getString(R.string.sun), getString(R.string.moon), getString(R.string.mercury), getString(R.string.venus), getString(R.string.earth), getString(R.string.mars), getString(R.string.jupiter), getString(R.string.saturn), getString(R.string.uranus), getString(R.string.neptune), getString(R.string.pluto), getString(R.string.ceres), getString(R.string.haumea), getString(R.string.makemake), getString(R.string.eris)};
+        ArrayAdapter<String> sadapter = new ArrayAdapter<String>(requireActivity(), R.layout.spinner_item, solarObjects);
         sadapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         binding.objectSpinner.setAdapter(sadapter);
+
+        int position = -1;
+        for (int i = 0; i < solarObjects.length; i++) {
+            if (solarObjects[i].equals(solarObject)) {
+                position = i;
+                break;
+            }
+        }
+        if (position != -1) {
+            binding.objectSpinner.setSelection(position);
+        }
+
         binding.objectSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
@@ -238,8 +249,10 @@ public class EphemeridesFragment extends Fragment {
 
         // Sun
         if (currentObject.equals(getResources().getString(R.string.sun))) {
-            binding.objectImageView.setImageResource(R.drawable.sun);
-            //items.add(new TableItem(getResources().getString(R.string.observational_data), "", true));
+            DrawPhaseImageView objectImage = binding.objectImageView;
+            objectImage.setImageResource(R.drawable.sun);
+            objectImage.radius = 0;
+            objectImage.invalidate();
             double distance = Sun.getSunDistance(utcTime);
             if (useMetric) {
                 convertedDistanceSun = Utility.scientific(Utility.decimalScienceFormat.format(Length.MetersToKM(Length.AUToMeters(distance)))) + " km";
@@ -321,9 +334,9 @@ public class EphemeridesFragment extends Fragment {
                 items.add(new TableItem(getResources().getString(R.string.mean_anomaly), Utility.decimalLongFormat.format(Sun.getSunMeanAnomaly(utcTime)) + "°", false));
             }
 
-            // Moon
+        // Moon
         } else if (currentObject.equals(getResources().getString(R.string.moon))) {
-            DrawPhaseImageView objectImage = (DrawPhaseImageView) binding.objectImageView;
+            DrawPhaseImageView objectImage = binding.objectImageView;
             objectImage.setImageResource(R.drawable.moon);
             objectImage.drawPhase = true;
             objectImage.radius = (int) Math.round(91.0d * (objectImage.getHeight() / 200.0d));
@@ -439,14 +452,14 @@ public class EphemeridesFragment extends Fragment {
                 items.add(new TableItem(getResources().getString(R.string.mean_elongation), Utility.decimalLongFormat.format(Moon.getMoonMeanElongation(utcTime)) + "°", false));
             }
 
-            // Other planets
+        // Other planets
         } else if (currentObject.equals(getResources().getString(R.string.mercury)) || currentObject.equals(getResources().getString(R.string.venus)) || currentObject.equals(getResources().getString(R.string.earth)) || currentObject.equals(getResources().getString(R.string.mars)) || currentObject.equals(getResources().getString(R.string.jupiter)) || currentObject.equals(getResources().getString(R.string.saturn)) || currentObject.equals(getResources().getString(R.string.neptune)) || currentObject.equals(getResources().getString(R.string.uranus))) {
             PlanetEnum planet = PlanetEnum.Mercury;
             if (currentObject.equals(getResources().getString(R.string.venus))) {
                 planet = PlanetEnum.Venus;
                 Calendar nextOpposition = Planets.getNextOppositionDate(utcTime, planet);
                 Calendar nextConjunction = Planets.getNextConjunctionDate(utcTime, planet);
-                DrawPhaseImageView objectImage = (DrawPhaseImageView) binding.objectImageView;
+                DrawPhaseImageView objectImage = binding.objectImageView;
                 objectImage.setImageResource(R.drawable.venus);
                 objectImage.drawPhase = true;
                 double sizeRatio = objectImage.getHeight() / 200.0d;
@@ -459,7 +472,7 @@ public class EphemeridesFragment extends Fragment {
             } else if (currentObject.equals(getResources().getString(R.string.mercury))) {
                 Calendar nextOpposition2 = Planets.getNextOppositionDate(utcTime, planet);
                 Calendar nextConjunction2 = Planets.getNextConjunctionDate(utcTime, planet);
-                DrawPhaseImageView objectImage = (DrawPhaseImageView) binding.objectImageView;
+                DrawPhaseImageView objectImage = binding.objectImageView;
                 objectImage.setImageResource(R.drawable.mercury);
                 objectImage.drawPhase = true;
                 double sizeRatio2 = objectImage.getHeight() / 200.0d;
@@ -470,22 +483,40 @@ public class EphemeridesFragment extends Fragment {
                 objectImage.darkLeft = nextOpposition2.getTimeInMillis() > nextConjunction2.getTimeInMillis();
                 objectImage.invalidate();
             } else if (currentObject.equals(getResources().getString(R.string.earth))) {
-                binding.objectImageView.setImageResource(R.drawable.earth);
+                DrawPhaseImageView objectImage = binding.objectImageView;
+                objectImage.setImageResource(R.drawable.earth);
+                objectImage.radius = 0;
+                objectImage.invalidate();
                 planet = PlanetEnum.Earth;
             } else if (currentObject.equals(getResources().getString(R.string.mars))) {
-                binding.objectImageView.setImageResource(R.drawable.mars);
+                DrawPhaseImageView objectImage = binding.objectImageView;
+                objectImage.setImageResource(R.drawable.mars);
+                objectImage.radius = 0;
+                objectImage.invalidate();
                 planet = PlanetEnum.Mars;
             } else if (currentObject.equals(getResources().getString(R.string.jupiter))) {
-                binding.objectImageView.setImageResource(R.drawable.jupiter);
+                DrawPhaseImageView objectImage = binding.objectImageView;
+                objectImage.setImageResource(R.drawable.jupiter);
+                objectImage.radius = 0;
+                objectImage.invalidate();
                 planet = PlanetEnum.Jupiter;
             } else if (currentObject.equals(getResources().getString(R.string.saturn))) {
-                binding.objectImageView.setImageResource(R.drawable.saturn);
+                DrawPhaseImageView objectImage = binding.objectImageView;
+                objectImage.setImageResource(R.drawable.saturn);
+                objectImage.radius = 0;
+                objectImage.invalidate();
                 planet = PlanetEnum.Saturn;
             } else if (currentObject.equals(getResources().getString(R.string.uranus))) {
-                binding.objectImageView.setImageResource(R.drawable.uranus);
+                DrawPhaseImageView objectImage = binding.objectImageView;
+                objectImage.setImageResource(R.drawable.uranus);
+                objectImage.radius = 0;
+                objectImage.invalidate();
                 planet = PlanetEnum.Uranus;
             } else if (currentObject.equals(getResources().getString(R.string.neptune))) {
-                binding.objectImageView.setImageResource(R.drawable.neptune);
+                DrawPhaseImageView objectImage = binding.objectImageView;
+                objectImage.setImageResource(R.drawable.neptune);
+                objectImage.radius = 0;
+                objectImage.invalidate();
                 planet = PlanetEnum.Neptune;
             }
             double meanLongitude = Planets.getMeanLongitude(utcTime, planet);
@@ -493,7 +524,6 @@ public class EphemeridesFragment extends Fragment {
 
             // Dwarf planets
             if (planet != PlanetEnum.Earth) {
-                //items.add(new TableItem(getResources().getString(R.string.observational_data), "", true));
                 double distance3 = Planets.getDistanceToEarth(utcTime, planet);
                 items.add(new TableItem(getResources().getString(R.string.angular_diameter), new DMS(Planets.getAngDiam(utcTime, planet)).getString(2), false));
                 items.add(new TableItem(getResources().getString(R.string.apparent_magnitude), Utility.decimalShortFormat.format(Planets.getMagnitude(utcTime, planet)), false));
@@ -663,25 +693,39 @@ public class EphemeridesFragment extends Fragment {
         } else {
             DwarfPlanetEnum dwarfPlanet = DwarfPlanetEnum.Ceres;
             if (currentObject.equals(getResources().getString(R.string.ceres))) {
-                binding.objectImageView.setImageResource(R.drawable.ceres);
+                DrawPhaseImageView objectImage = binding.objectImageView;
+                objectImage.setImageResource(R.drawable.ceres);
+                objectImage.radius = 0;
+                objectImage.invalidate();
                 dwarfPlanet = DwarfPlanetEnum.Ceres;
             } else if (currentObject.equals(getResources().getString(R.string.pluto))) {
-                binding.objectImageView.setImageResource(R.drawable.pluto);
+                DrawPhaseImageView objectImage = binding.objectImageView;
+                objectImage.setImageResource(R.drawable.pluto);
+                objectImage.radius = 0;
+                objectImage.invalidate();
                 dwarfPlanet = DwarfPlanetEnum.Pluto;
             } else if (currentObject.equals(getResources().getString(R.string.haumea))) {
-                binding.objectImageView.setImageResource(R.drawable.haumea);
+                DrawPhaseImageView objectImage = binding.objectImageView;
+                objectImage.setImageResource(R.drawable.haumea);
+                objectImage.radius = 0;
+                objectImage.invalidate();
                 dwarfPlanet = DwarfPlanetEnum.Haumea;
             } else if (currentObject.equals(getResources().getString(R.string.makemake))) {
-                binding.objectImageView.setImageResource(R.drawable.makemake);
+                DrawPhaseImageView objectImage = binding.objectImageView;
+                objectImage.setImageResource(R.drawable.makemake);
+                objectImage.radius = 0;
+                objectImage.invalidate();
                 dwarfPlanet = DwarfPlanetEnum.Makemake;
             } else if (currentObject.equals(getResources().getString(R.string.eris))) {
-                binding.objectImageView.setImageResource(R.drawable.eris);
+                DrawPhaseImageView objectImage = binding.objectImageView;
+                objectImage.setImageResource(R.drawable.eris);
+                objectImage.radius = 0;
+                objectImage.invalidate();
                 dwarfPlanet = DwarfPlanetEnum.Eris;
             }
             double perihelionLongitude2 = dwarfPlanetConstants.planets[dwarfPlanet.ordinal()].perihelionLongitude;
             double meanAnomaly = DwarfPlanets.getMeanAnomaly(utcTime, dwarfPlanet);
             double meanLongitude2 = DwarfPlanets.getMeanLongitude(meanAnomaly, perihelionLongitude2);
-            //items.add(new TableItem(getResources().getString(R.string.observational_data), "", true));
             double distance4 = DwarfPlanets.getDistanceToEarth(utcTime, dwarfPlanet);
             items.add(new TableItem(getResources().getString(R.string.apparent_magnitude), Utility.decimalShortFormat.format(DwarfPlanets.getMagnitude(utcTime, dwarfPlanet)), false));
             String planetRise2 = DwarfPlanets.getRise(utcTime, prefTimezone, longitude, latitude, dwarfPlanet);
@@ -798,9 +842,11 @@ public class EphemeridesFragment extends Fragment {
         }
 
         // Result on RecycleView
-        binding.rv.setLayoutManager(new LinearLayoutManager(getContext()));
+        RecyclerView recyclerView = binding.rv;
+        //recyclerView.setNestedScrollingEnabled(false);
+        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         EphemeridesAdapter adapter = new EphemeridesAdapter(items);
-        binding.rv.setAdapter(adapter);
+        recyclerView.setAdapter(adapter);
     }
 
     private void updateLocation(Calendar currentTime) {
@@ -874,10 +920,34 @@ public class EphemeridesFragment extends Fragment {
         return sb.toString();
     }
 
+    private String toSuperscript(int exponent) {
+        String normalDigits = String.valueOf(exponent);
+        StringBuilder builder = new StringBuilder();
+
+        for (char c : normalDigits.toCharArray()) {
+            switch (c) {
+                case '0': builder.append('\u2070'); break;
+                case '1': builder.append('\u00B9'); break;
+                case '2': builder.append('\u00B2'); break;
+                case '3': builder.append('\u00B3'); break;
+                case '4': builder.append('\u2074'); break;
+                case '5': builder.append('\u2075'); break;
+                case '6': builder.append('\u2076'); break;
+                case '7': builder.append('\u2077'); break;
+                case '8': builder.append('\u2078'); break;
+                case '9': builder.append('\u2079'); break;
+                case '-': builder.append('\u207B'); break; // Handle negative exponents
+                default:  builder.append(c); break;
+            }
+        }
+        return builder.toString();
+    }
+
     @Override
     public void onDestroyView() {
         super.onDestroyView();
         suspendUpdate = true;
+        requireActivity().getSharedPreferences("Ephemerides", MODE_PRIVATE).edit().putString("object", "").apply();
         handler.removeCallbacks(runnable);
         binding = null;
     }

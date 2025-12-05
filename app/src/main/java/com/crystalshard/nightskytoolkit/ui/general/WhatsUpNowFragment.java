@@ -189,7 +189,7 @@ public class WhatsUpNowFragment extends Fragment {
 
         // Result on RecycleView
         binding.rv.setLayoutManager(new LinearLayoutManager(getContext()));
-        WhatsUpNowAdapter adapter = new WhatsUpNowAdapter(eventList);
+        WhatsUpNowAdapter adapter = new WhatsUpNowAdapter(requireActivity(), eventList);
         binding.rv.setAdapter(adapter);
 
         // Info field

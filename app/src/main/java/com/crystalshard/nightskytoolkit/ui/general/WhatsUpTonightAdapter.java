@@ -1,10 +1,16 @@
 package com.crystalshard.nightskytoolkit.ui.general;
 
+import static android.content.Context.MODE_PRIVATE;
+
+import android.app.Activity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
+import androidx.navigation.NavController;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.RecyclerView;
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.data.WhatsUpResult;
@@ -12,9 +18,11 @@ import java.util.ArrayList;
 
 public class WhatsUpTonightAdapter extends RecyclerView.Adapter<WhatsUpTonightAdapter.MyViewHolder> {
     ArrayList<WhatsUpResult> dm;
+    Activity activity;
 
-    public WhatsUpTonightAdapter(ArrayList<WhatsUpResult> dados) {
+    public WhatsUpTonightAdapter(Activity activity, ArrayList<WhatsUpResult> dados) {
         this.dm = dados;
+        this.activity = activity;
 
     }
 
@@ -71,6 +79,20 @@ public class WhatsUpTonightAdapter extends RecyclerView.Adapter<WhatsUpTonightAd
             holder.row4.setVisibility(View.GONE);
             holder.row5.setVisibility(View.GONE);
         }
+
+        holder.eventLayout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if(event.getEventType().contains("Ephemerides-")){
+                    String object = event.getEventType().replace("Ephemerides-", "");
+                    activity.getSharedPreferences("Ephemerides", MODE_PRIVATE).edit().putString("object", object).apply();
+                    NavController navController = Navigation.findNavController(v);
+                    navController.navigate(R.id.action_nav_whats_up_tonight_to_nav_ephemerides);
+                }
+
+            }
+        });
+
     }
 
     @Override
@@ -80,6 +102,7 @@ public class WhatsUpTonightAdapter extends RecyclerView.Adapter<WhatsUpTonightAd
 
     public class MyViewHolder extends RecyclerView.ViewHolder{
         TextView row1, row2, row3, row4, row5;
+        LinearLayout eventLayout;
         public MyViewHolder(@NonNull View itemView) {
             super(itemView);
             row1 = itemView.findViewById(R.id.row1);
@@ -87,6 +110,7 @@ public class WhatsUpTonightAdapter extends RecyclerView.Adapter<WhatsUpTonightAd
             row3 = itemView.findViewById(R.id.row3);
             row4 = itemView.findViewById(R.id.row4);
             row5 = itemView.findViewById(R.id.row5);
+            eventLayout = itemView.findViewById(R.id.eventLayout);
 
         }
     }

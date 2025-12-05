@@ -118,7 +118,7 @@ public class WhatsUpTonightFragment extends Fragment {
             sunriseTime = DateTime.getUTCTimeFromString(utcDateTomorrow, sunriseStr, prefTimezone);
         }
         if (alwaysLight) {
-            eventList.add(new WhatsUpResult(getResources().getString(R.string.always_light), "Ephmerides"));
+            eventList.add(new WhatsUpResult(getResources().getString(R.string.always_light), "Ephemerides"));
         } else {
             Calendar sunsetUTC = DateTime.getUTCFromZoneTime(sunsetTime, prefTimezone);
             Calendar sunriseUTC = DateTime.getUTCFromZoneTime(sunriseTime, prefTimezone);
@@ -228,7 +228,7 @@ public class WhatsUpTonightFragment extends Fragment {
                         } else {
                             planetStr2 = planetStr + "<br/>" + getResources().getString(R.string.no_transit_visible) + ".";
                         }
-                        eventList.add(new WhatsUpResult(planetStr2, "Ephemerides-" + planetConstants.planets[i].name));
+                        eventList.add(new WhatsUpResult(planetStr2, "Ephemerides-" + getResources().getString(planetConstants.planets[i].name)));
                         if (i == PlanetEnum.Jupiter.ordinal()) {
                             List<Calendar> greatRedSpotTransits = Planets.getRedSpotTransitsForDay(sunsetUTC, 0.0d);
                             String dates = "";
@@ -239,7 +239,7 @@ public class WhatsUpTonightFragment extends Fragment {
                                 }
                             }
                             if (dates.length() > 0) {
-                                greatSpotStr = getResources().getString(R.string.jupiter_great_red_spot_transit_times) + "<br/>" + dates;
+                                greatSpotStr = getResources().getString(R.string.jupiter_great_red_spot_transit_times) + dates;
                             } else {
                                 greatSpotStr = getResources().getString(R.string.jupiter_great_red_spot_not_visible);
                             }
@@ -339,7 +339,7 @@ public class WhatsUpTonightFragment extends Fragment {
 
         // Result on RecycleView
         binding.rv.setLayoutManager(new LinearLayoutManager(getContext()));
-        WhatsUpTonightAdapter adapter = new WhatsUpTonightAdapter(eventList);
+        WhatsUpTonightAdapter adapter = new WhatsUpTonightAdapter(requireActivity(), eventList);
         binding.rv.setAdapter(adapter);
 
         // Info field

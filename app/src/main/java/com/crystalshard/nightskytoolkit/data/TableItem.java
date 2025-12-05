@@ -2,7 +2,6 @@ package com.crystalshard.nightskytoolkit.data;
 
 public class TableItem {
     private boolean _isHeader;
-    private boolean hasId;
     private String label;
     private String text;
 
@@ -13,7 +12,6 @@ public class TableItem {
         this.label = label;
         this.text = text;
         this._isHeader = isHeader;
-        this.hasId = false;
     }
 
     public String toString() {
