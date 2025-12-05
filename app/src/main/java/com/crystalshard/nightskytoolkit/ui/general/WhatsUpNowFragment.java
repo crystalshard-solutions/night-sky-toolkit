@@ -121,7 +121,7 @@ public class WhatsUpNowFragment extends Fragment {
                 HorizonCoordinate messierHorPos = Coordinate.convertEquToHor(utcDate, longitude, latitude, new EquatorialCoordinate(cursor.isNull(cursor.getColumnIndexOrThrow("ra")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("ra")), cursor.isNull(cursor.getColumnIndexOrThrow("decl")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("decl"))));
                 if (messierHorPos.altitude > 0.0d) {
                     String name = cursor.getString(cursor.getColumnIndexOrThrow("name"));
-                    String id = String.valueOf(cursor.getInt(cursor.getColumnIndexOrThrow("id")));
+                    //String id = String.valueOf(cursor.getInt(cursor.getColumnIndexOrThrow("id")));
                     String other = cursor.getString(cursor.getColumnIndexOrThrow("otherdesignations"));
                     String type = cursor.getString(cursor.getColumnIndexOrThrow("type"));
                     if (cursor.isNull(cursor.getColumnIndexOrThrow("mag"))) {
@@ -142,7 +142,7 @@ public class WhatsUpNowFragment extends Fragment {
                     } else {
                         messierString = messierString3 + "<br/>" + getResources().getString(R.string.alt) + ": " + Utility.decimalLongFormat.format(messierHorPos.altitude) + "° " + getResources().getString(R.string.azim) + ": " + Utility.decimalLongFormat.format(messierHorPos.azimuth) + "°";
                     }
-                    eventList.add(new WhatsUpResult(messierString, "Messier-" + id));
+                    eventList.add(new WhatsUpResult(messierString, "Messier-" + name));
                 }
             } while (cursor.moveToNext());
             cursor.close();
@@ -156,7 +156,7 @@ public class WhatsUpNowFragment extends Fragment {
                 HorizonCoordinate caldwellHorPos = Coordinate.convertEquToHor(utcDate, longitude, latitude, new EquatorialCoordinate(cursor.isNull(cursor.getColumnIndexOrThrow("ra")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("ra")), cursor.isNull(cursor.getColumnIndexOrThrow("decl")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("decl"))));
                 if (caldwellHorPos.altitude > 0.0d) {
                     String name = cursor.getString(cursor.getColumnIndexOrThrow("name"));
-                    String id = String.valueOf(cursor.getInt(cursor.getColumnIndexOrThrow("id")));
+                    //String id = String.valueOf(cursor.getInt(cursor.getColumnIndexOrThrow("id")));
                     String other = cursor.getString(cursor.getColumnIndexOrThrow("otherdesignations"));
                     String type = cursor.getString(cursor.getColumnIndexOrThrow("type"));
                     if (cursor.isNull(cursor.getColumnIndexOrThrow("mag"))) {
@@ -177,7 +177,7 @@ public class WhatsUpNowFragment extends Fragment {
                     } else {
                         caldwellString = caldwellString3 + "<br/>" + getResources().getString(R.string.alt) + ": " + Utility.decimalLongFormat.format(caldwellHorPos.altitude) + "° " + getResources().getString(R.string.azim) + ": " + Utility.decimalLongFormat.format(caldwellHorPos.azimuth) + "°";
                     }
-                    eventList.add(new WhatsUpResult(caldwellString, "Caldwell-" + id));
+                    eventList.add(new WhatsUpResult(caldwellString, "Caldwell-" + name));
                 }
             } while (cursor.moveToNext());
             cursor.close();
