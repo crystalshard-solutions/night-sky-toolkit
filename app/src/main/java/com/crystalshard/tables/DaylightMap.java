@@ -36,7 +36,7 @@ public class DaylightMap {
         return centerDegH - (pixelDegH * y);
     }
 
-    public static void drawDayNightMap(Canvas canvas, Calendar utcDate, int width, int height, boolean isNightMode, Bitmap sunBitmap, Bitmap moonBitmap, Bitmap locationBitmap, double latitude, double longitude) {
+    public static void drawDayNightMap(Canvas canvas, Calendar utcDate, int width, int height, Bitmap sunBitmap, Bitmap moonBitmap, Bitmap locationBitmap, double latitude, double longitude) {
         pixelDegW = 360.0d / width;
         pixelDegH = 180.0d / height;
         centerDegW = ((width / 2.0d) * pixelDegW) - 2.0d; // -2 to try adjust to the map...
@@ -166,11 +166,7 @@ public class DaylightMap {
         Paint objPaint = new Paint();
         canvas.drawBitmap(sunBitmap, null, new Rect(((int) pixelX(sunGHA)) - 13, ((int) pixelY(sunPos.declination)) - 13, ((int) pixelX(sunGHA)) + 13, ((int) pixelY(sunPos.declination)) + 13), objPaint);
         canvas.drawBitmap(moonBitmap, null, new Rect(((int) pixelX(moonGHA)) - 13, ((int) pixelY(moonPos.declination)) - 13, ((int) pixelX(moonGHA)) + 13, ((int) pixelY(moonPos.declination)) + 13), objPaint);
-        if (isNightMode) {
-            objPaint.setColor(-65536);
-        } else {
-            objPaint.setColor(-16776961);
-        }
+        objPaint.setColor(-16776961);
         objPaint.setTextSize(30.0f);
         canvas.drawText(longTimeFormat.format(utcDate.getTime()) + " (UTC)", 20.0f, 40.0f, objPaint);
 
