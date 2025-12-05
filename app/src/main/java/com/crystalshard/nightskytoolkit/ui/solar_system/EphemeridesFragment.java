@@ -74,7 +74,7 @@ public class EphemeridesFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentEphemeridesBinding.inflate(inflater, container, false);
 
-        solarObject = requireActivity().getSharedPreferences("Ephemerides", MODE_PRIVATE).getString("object", "");
+        solarObject = requireContext().getSharedPreferences("Ephemerides", MODE_PRIVATE).getString("object", "");
 
         return binding.getRoot();
     }
@@ -86,10 +86,10 @@ public class EphemeridesFragment extends Fragment {
         //recyclerView.setNestedScrollingEnabled(false);
 
         suspendUpdate = false;
-        useCurrentLocation = requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("location_permission_granted", false);
-        useDMS = requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("use_dms", true);
-        useMetric = requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("use_metric", true);
-        fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(requireActivity());
+        useCurrentLocation = requireContext().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("location_permission_granted", false);
+        useDMS = requireContext().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("use_dms", true);
+        useMetric = requireContext().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("use_metric", true);
+        fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(requireContext());
 
         Calendar currentTime = new GregorianCalendar();
         updateLocation(currentTime);
@@ -97,7 +97,7 @@ public class EphemeridesFragment extends Fragment {
         handler.postDelayed(runnable, 500);
 
         String[] solarObjects = new String[] {getString(R.string.sun), getString(R.string.moon), getString(R.string.mercury), getString(R.string.venus), getString(R.string.earth), getString(R.string.mars), getString(R.string.jupiter), getString(R.string.saturn), getString(R.string.uranus), getString(R.string.neptune), getString(R.string.pluto), getString(R.string.ceres), getString(R.string.haumea), getString(R.string.makemake), getString(R.string.eris)};
-        ArrayAdapter<String> sadapter = new ArrayAdapter<String>(requireActivity(), R.layout.spinner_item, solarObjects);
+        ArrayAdapter<String> sadapter = new ArrayAdapter<String>(requireContext(), R.layout.spinner_item, solarObjects);
         sadapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         binding.objectSpinner.setAdapter(sadapter);
 
@@ -856,13 +856,13 @@ public class EphemeridesFragment extends Fragment {
             }
             fusedLocationProviderClient.getLastLocation().addOnSuccessListener(location -> {
                 if(location != null){
-                    requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", (float) location.getLatitude()).apply();
-                    requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", (float) location.getLongitude()).apply();
+                    requireContext().getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", (float) location.getLatitude()).apply();
+                    requireContext().getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", (float) location.getLongitude()).apply();
                     TimeZone userTimeZone = TimeZone.getDefault();
                     String displayName = userTimeZone.getDisplayName(Locale.getDefault());
                     for(String fuso : zones){
                         if(Utility.hasCommonWord(fuso, displayName)){
-                            requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).edit().putString("timezone", fuso).apply();
+                            requireContext().getSharedPreferences("user_info", MODE_PRIVATE).edit().putString("timezone", fuso).apply();
                             break;
                         }
                     }
@@ -870,8 +870,8 @@ public class EphemeridesFragment extends Fragment {
             });
         }
         prefTimezone = DateTime.getTimezone(currentTime);
-        latitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
-        longitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
+        latitude = (double) requireContext().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
+        longitude = (double) requireContext().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
     }
 
     private String dateListToString(List<Calendar> list, String conjunction, DateFormat dateFormat) {
@@ -947,7 +947,6 @@ public class EphemeridesFragment extends Fragment {
     public void onDestroyView() {
         super.onDestroyView();
         suspendUpdate = true;
-        requireActivity().getSharedPreferences("Ephemerides", MODE_PRIVATE).edit().putString("object", "").apply();
         handler.removeCallbacks(runnable);
         binding = null;
     }

@@ -1,5 +1,7 @@
 package com.crystalshard.nightskytoolkit.ui.solar_system;
 
+import static android.content.Context.MODE_PRIVATE;
+
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -30,9 +32,9 @@ public class SolarSystemFragment extends Fragment {
         binding.ephemerides.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                requireContext().getSharedPreferences("Ephemerides", MODE_PRIVATE).edit().putString("object", "").apply();
                 NavController navController = Navigation.findNavController(view);
                 navController.navigate(R.id.action_nav_solar_system_to_nav_nav_ephemerides);
-
             }
         });
 
