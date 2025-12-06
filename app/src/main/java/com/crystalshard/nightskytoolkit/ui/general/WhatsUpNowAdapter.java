@@ -62,6 +62,11 @@ public class WhatsUpNowAdapter extends RecyclerView.Adapter<WhatsUpNowAdapter.My
                     activity.getSharedPreferences("caldwell_info", MODE_PRIVATE).edit().putString("id", id).apply();
                     NavController navController = Navigation.findNavController(v);
                     navController.navigate(R.id.action_nav_whats_up_now_to_nav_caldwell_details);
+                } else if (event.getEventType().contains("Messier-")) {
+                    String id = event.getEventType().replace("Messier-M", "");
+                    activity.getSharedPreferences("messier_info", MODE_PRIVATE).edit().putString("id", id).apply();
+                    NavController navController = Navigation.findNavController(v);
+                    navController.navigate(R.id.action_nav_whats_up_now_to_nav_messier_details);
                 }
 
             }

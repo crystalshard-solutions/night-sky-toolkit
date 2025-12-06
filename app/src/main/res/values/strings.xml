@@ -72,6 +72,7 @@
     <string name="submenu_caldwell_details">Caldwell Object Details</string>
     <string name="submenu_cosmological_redshift">Cosmological Redshift</string>
     <string name="submenu_messier_catalog">Messier Catalog</string>
+    <string name="submenu_messier_details">Messier Object Details</string>
     <string name="submenu_ngc_ic_catalog">NGC/IC Catalog</string>
     <string name="submenu_simbad_object_search">SIMBAD Object Search</string>
     <string name="submenu_angular_separation">Angular Separation</string>

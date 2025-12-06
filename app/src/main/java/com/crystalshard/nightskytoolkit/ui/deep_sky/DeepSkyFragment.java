@@ -34,6 +34,15 @@ public class DeepSkyFragment extends Fragment {
                 navController.navigate(R.id.action_nav_deep_sky_to_nav_caldwell_catalog);
             }
         });
+
+        binding.messierCatalog.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                NavController navController = Navigation.findNavController(view);
+                navController.navigate(R.id.action_nav_deep_sky_to_nav_messier_catalog);
+            }
+        });
+
         }
 
     @Override

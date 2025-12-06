@@ -61,6 +61,9 @@
         <action
             android:id="@+id/action_nav_whats_up_now_to_nav_caldwell_details"
             app:destination="@id/nav_caldwell_details" />
+        <action
+            android:id="@+id/action_nav_whats_up_now_to_nav_messier_details"
+            app:destination="@id/nav_messier_details" />
     </fragment>
 
     <fragment
@@ -232,6 +235,9 @@
         <action
             android:id="@+id/action_nav_deep_sky_to_nav_caldwell_catalog"
             app:destination="@id/nav_nav_caldwell_catalog" />
+        <action
+            android:id="@+id/action_nav_deep_sky_to_nav_messier_catalog"
+            app:destination="@id/nav_nav_messier_catalog" />
     </fragment>
 
     <fragment
@@ -250,8 +256,21 @@
         android:label="@string/submenu_caldwell_details"
         tools:layout="@layout/fragment_satellites_search" />
 
+    <fragment
+        android:id="@+id/nav_nav_messier_catalog"
+        android:name="com.crystalshard.nightskytoolkit.ui.deep_sky.MessierCatalogFragment"
+        android:label="@string/submenu_messier_catalog"
+        tools:layout="@layout/fragment_messier_catalog">
+        <action
+            android:id="@+id/action_nav_messier_catalog_to_nav_messier_details"
+            app:destination="@id/nav_messier_details" />
+    </fragment>
 
-
+    <fragment
+        android:id="@+id/nav_messier_details"
+        android:name="com.crystalshard.nightskytoolkit.ui.deep_sky.MessierDetailsFragment"
+        android:label="@string/submenu_messier_details"
+        tools:layout="@layout/fragment_satellites_search" />
 
     <!-- Coordinates -->
     <fragment

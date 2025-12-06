@@ -1,5 +1,4 @@
 package com.crystalshard.nightskytoolkit.ui.deep_sky;
-//CaldwellCatalogFragment
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
@@ -10,25 +9,12 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.contentprovider.CaldwellContentProvider;
-import com.crystalshard.nightskytoolkit.contentprovider.SatellitesContentProvider;
 import com.crystalshard.nightskytoolkit.data.CaldwellSearchResult;
-import com.crystalshard.nightskytoolkit.data.SatelliteSearchResult;
 import com.crystalshard.nightskytoolkit.database.CaldwellTable;
-import com.crystalshard.nightskytoolkit.database.SatellitesTable;
 import com.crystalshard.nightskytoolkit.databinding.FragmentCaldwellCatalogBinding;
-import com.crystalshard.nightskytoolkit.databinding.FragmentSatellitesSearchBinding;
-import com.crystalshard.nightskytoolkit.ui.earth_and_moon.SatelliteSearchAdapter;
-
-import android.widget.Toast;
-import java.net.URLEncoder;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Comparator;
-import java.util.Objects;
 
 
 public class CaldwellCatalogFragment extends Fragment {

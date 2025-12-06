@@ -1,7 +1,5 @@
 package com.crystalshard.nightskytoolkit.ui.deep_sky;
-
 import static android.content.Context.MODE_PRIVATE;
-
 import android.app.Activity;
 import android.view.LayoutInflater;
 import android.view.View;
