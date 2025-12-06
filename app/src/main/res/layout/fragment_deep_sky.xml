@@ -13,7 +13,7 @@
         android:orientation="vertical">
 
         <LinearLayout
-            android:id="@+id/caldwell_catalog"
+            android:id="@+id/caldwellCatalog"
             android:layout_width="match_parent"
             android:layout_height="130dp"
             android:orientation="horizontal"

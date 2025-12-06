@@ -69,6 +69,7 @@
     <string name="submenu_variable_stars">Variable Stars</string>
     <string name="submenu_visual_binary_stars">Visual Binary Stars</string>
     <string name="submenu_caldwell_catalog">Caldwell Catalog</string>
+    <string name="submenu_caldwell_details">Caldwell Object Details</string>
     <string name="submenu_cosmological_redshift">Cosmological Redshift</string>
     <string name="submenu_messier_catalog">Messier Catalog</string>
     <string name="submenu_ngc_ic_catalog">NGC/IC Catalog</string>
@@ -100,6 +101,9 @@
     <string name="search_is_invalid">Invalid search.</string>
     <string name="all">All</string>
     <string name="none">None</string>
+    <string name="no_results_found">No results found.</string>
+    <string name="unknown">Unknown</string>
+
 
     <!-- Coordinates -->
     <string name="alt">Alt</string>
@@ -109,6 +113,8 @@
     <string name="azimuth">Azimuth</string>
     <string name="mag">Mag</string>
     <string name="mag_delta">Mag Delta</string>
+    <string name="diameter">Diamater</string>
+
 
     <!-- Sun -->
     <string name="sun">Sun</string>
@@ -404,9 +410,6 @@
     <string name="sidereal_period">Sidereal Period</string>
     <string name="surface_gravity">Surface Gravity</string>
     <string name="number_of_satellites">Number of Satellites</string>
-
-
-
 
 
     <!-- Help -->

@@ -40,7 +40,6 @@ public class MessierDatabaseHelper extends SQLiteOpenHelper {
         DATABASE_FILE = context.getDatabasePath(DATABASE_NAME);
         if (!DATABASE_FILE.exists()) {
             copyDatabase(context);
-        } else {
         }
 
         this.mInvalidDatabaseFile = false;

@@ -29,7 +29,7 @@ public class CaldwellSearchResult {
     }
 
     public String getOtherDesignations() {
-        return this.otherDesignations.replace("|", ",");
+        return this.otherDesignations.replace("|", ",  ");
     }
 
     public String getType() {

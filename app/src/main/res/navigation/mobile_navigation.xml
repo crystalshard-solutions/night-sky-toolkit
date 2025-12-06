@@ -58,6 +58,9 @@
         <action
             android:id="@+id/action_nav_whats_up_now_to_nav_ephemerides"
             app:destination="@id/nav_ephemerides" />
+        <action
+            android:id="@+id/action_nav_whats_up_now_to_nav_caldwell_details"
+            app:destination="@id/nav_caldwell_details" />
     </fragment>
 
     <fragment
@@ -68,6 +71,7 @@
         <action
             android:id="@+id/action_nav_whats_up_tonight_to_nav_ephemerides"
             app:destination="@id/nav_ephemerides" />
+
     </fragment>
 
     <fragment
@@ -224,7 +228,30 @@
         android:id="@+id/nav_deep_sky"
         android:name="com.crystalshard.nightskytoolkit.ui.deep_sky.DeepSkyFragment"
         android:label="@string/menu_deep_sky"
-        tools:layout="@layout/fragment_deep_sky" />
+        tools:layout="@layout/fragment_deep_sky">
+        <action
+            android:id="@+id/action_nav_deep_sky_to_nav_caldwell_catalog"
+            app:destination="@id/nav_nav_caldwell_catalog" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_nav_caldwell_catalog"
+        android:name="com.crystalshard.nightskytoolkit.ui.deep_sky.CaldwellCatalogFragment"
+        android:label="@string/submenu_caldwell_catalog"
+        tools:layout="@layout/fragment_caldwell_catalog">
+        <action
+            android:id="@+id/action_nav_caldwell_catalog_to_nav_caldwell_details"
+            app:destination="@id/nav_caldwell_details" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_caldwell_details"
+        android:name="com.crystalshard.nightskytoolkit.ui.deep_sky.CaldwellDetailsFragment"
+        android:label="@string/submenu_caldwell_details"
+        tools:layout="@layout/fragment_satellites_search" />
+
+
+
 
     <!-- Coordinates -->
     <fragment

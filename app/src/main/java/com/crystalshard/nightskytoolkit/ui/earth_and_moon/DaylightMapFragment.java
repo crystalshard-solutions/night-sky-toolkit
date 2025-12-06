@@ -35,8 +35,6 @@ public class DaylightMapFragment extends Fragment implements SurfaceHolder.Callb
     Calendar utcDate;
     double latitude, longitude;
 
-
-
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         binding = FragmentDaylightMapBinding.inflate(inflater, container, false);
