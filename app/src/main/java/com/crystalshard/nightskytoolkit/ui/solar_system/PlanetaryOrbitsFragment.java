@@ -151,9 +151,9 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
         binding.clock.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                enabled = true;
+                enabled = false;
                 speed = 1;
-                binding.quantity.setText(String.valueOf(speed));
+                binding.quantity.setText(R.string.pause);
                 showDateTimePickerDialog();
             }
         });
