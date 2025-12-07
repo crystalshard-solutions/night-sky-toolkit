@@ -106,6 +106,7 @@
     <string name="unknown">Unknown</string>
     <string name="no_memory_image">No memory image</string>
     <string name="pause">Pause</string>
+    <string name="speed">Speed:</string>
 
 
     <!-- Coordinates -->

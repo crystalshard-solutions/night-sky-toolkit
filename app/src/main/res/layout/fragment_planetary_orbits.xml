@@ -19,13 +19,23 @@
         app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
-            android:id="@+id/quantity"
-            android:layout_width="90dp"
+            android:layout_width="70dp"
             android:layout_height="match_parent"
             android:gravity="center"
-            android:text="1"
+            android:textSize="20sp"
+            android:text="@string/speed"
             android:textColor="@color/white"
-            android:layout_marginHorizontal="5dp"/>
+            android:layout_marginStart="5dp"/>
+
+        <TextView
+            android:id="@+id/quantity"
+            android:layout_width="70dp"
+            android:layout_height="match_parent"
+            android:gravity="center|start"
+            android:textSize="20sp"
+            android:text="@string/pause"
+            android:textColor="@color/white"
+            android:layout_marginEnd="5dp"/>
 
         <ImageView
             android:id="@+id/reverse"
@@ -78,6 +88,24 @@
         app:layout_constraintEnd_toEndOf="parent"/>
 
     <LinearLayout
+        android:id="@+id/date"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="10dp"
+        app:layout_constraintTop_toBottomOf="@id/menu"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+        <TextView
+            android:id="@+id/date_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="01 Dec 2025"
+            android:textColor="@color/white"/>
+    </LinearLayout>
+
+    <LinearLayout
         android:id="@+id/planets"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -85,7 +113,7 @@
         android:layout_marginStart="5dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toTopOf="@+id/date">
+        app:layout_constraintBottom_toBottomOf="parent">
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -208,26 +236,5 @@
                 android:textColor="@color/white"/>
         </LinearLayout>
     </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/date"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginStart="5dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent">
-        <TextView
-            android:id="@+id/date_text"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="01 Dec 2025"
-            android:textColor="@color/white"/>
-    </LinearLayout>
-
-
-
-
 
 </androidx.constraintlayout.widget.ConstraintLayout>

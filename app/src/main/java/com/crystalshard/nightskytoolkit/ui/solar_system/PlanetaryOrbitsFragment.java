@@ -62,7 +62,7 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
         longitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
         Calendar currentDate = new GregorianCalendar();
         utcDate = DateTime.getUTCTime(currentDate);
-
+        binding.quantity.setText(String.valueOf(speed));
         binding.drawingSurfaceView.getHolder().addCallback(this);
         drawingHandler.post(drawOrbitsOnSurface);
 
