@@ -34,7 +34,15 @@ public class SolarSystemFragment extends Fragment {
             public void onClick(View v) {
                 requireContext().getSharedPreferences("Ephemerides", MODE_PRIVATE).edit().putString("object", "").apply();
                 NavController navController = Navigation.findNavController(view);
-                navController.navigate(R.id.action_nav_solar_system_to_nav_nav_ephemerides);
+                navController.navigate(R.id.action_nav_solar_system_to_nav_ephemerides);
+            }
+        });
+
+        binding.conjunctionOpposition.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                NavController navController = Navigation.findNavController(view);
+                navController.navigate(R.id.action_nav_solar_system_to_nav_conjunction_opposition);
             }
         });
 

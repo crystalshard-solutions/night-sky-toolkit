@@ -209,8 +209,11 @@
         android:label="@string/menu_solar_system"
         tools:layout="@layout/fragment_solar_system">
         <action
-            android:id="@+id/action_nav_solar_system_to_nav_nav_ephemerides"
+            android:id="@+id/action_nav_solar_system_to_nav_ephemerides"
             app:destination="@id/nav_ephemerides" />
+        <action
+            android:id="@+id/action_nav_solar_system_to_nav_conjunction_opposition"
+            app:destination="@id/nav_conjunction_opposition" />
     </fragment>
 
     <fragment
@@ -218,6 +221,12 @@
         android:name="com.crystalshard.nightskytoolkit.ui.solar_system.EphemeridesFragment"
         android:label="@string/submenu_ephemerides"
         tools:layout="@layout/fragment_ephemerides" />
+
+    <fragment
+        android:id="@+id/nav_conjunction_opposition"
+        android:name="com.crystalshard.nightskytoolkit.ui.solar_system.ConjunctionOppositionFragment"
+        android:label="@string/submenu_conjunction_opposition"
+        tools:layout="@layout/fragment_conjunction_opposition" />
 
     <!-- Stars -->
     <fragment

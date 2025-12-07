@@ -58,7 +58,7 @@
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/conjunction_opposition"
+            android:id="@+id/conjunctionOpposition"
             android:layout_width="match_parent"
             android:layout_height="130dp"
             android:orientation="horizontal"
