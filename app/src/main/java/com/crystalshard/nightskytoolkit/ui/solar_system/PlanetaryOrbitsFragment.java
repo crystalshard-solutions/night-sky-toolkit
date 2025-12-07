@@ -44,11 +44,7 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
     Double latitude, longitude;
     Calendar utcDate;
     int speed = 1;
-    int direction = 1;
-    String speedType = "";
     Handler drawingHandler = new Handler(Looper.getMainLooper());
-    private static final String[] quantity = {"1", "2", "5", "6", "7", "10", "15"};
-    String[] kind;
     private ScaleGestureDetector detector;
     Bitmap sunBitmap;
     PlanetConstants planetConstants = new PlanetConstants();
@@ -61,20 +57,11 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
 
 
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        kind = new String[]{getString(R.string.day), getString(R.string.month), getString(R.string.year)};
         binding = FragmentPlanetaryOrbitsBinding.inflate(inflater, container, false);
         latitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
         longitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
         Calendar currentDate = new GregorianCalendar();
         utcDate = DateTime.getUTCTime(currentDate);
-
-        ArrayAdapter<String> quantadapter = new ArrayAdapter<String>(requireActivity(), R.layout.spinner_item, quantity);
-        quantadapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        binding.quantity.setAdapter(quantadapter);
-
-        ArrayAdapter<String> kindadapter = new ArrayAdapter<String>(requireActivity(), R.layout.spinner_item, kind);
-        kindadapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        binding.kind.setAdapter(kindadapter);
 
         binding.drawingSurfaceView.getHolder().addCallback(this);
         drawingHandler.post(drawOrbitsOnSurface);
@@ -101,35 +88,19 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
             }
         });
 
-        binding.quantity.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                speed = Integer.parseInt(quantity[position]);
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-
-            }
-        });
-
-        binding.kind.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                speedType = kind[position];
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> parent) {
-
-            }
-        });
-
         binding.forward.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 enabled = true;
-                direction = 1;
+                if(speed >= -10 && speed < 10){
+                    speed += 1;
+                } else if ((speed >= 10 && speed < 100) || (speed < -10 && speed >= -100)) {
+                    speed += 10;
+                }
+                if (speed == 0){
+                    speed = 1;
+                }
+                binding.quantity.setText(String.valueOf(speed));
             }
         });
 
@@ -137,14 +108,29 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
             @Override
             public void onClick(View v) {
                 enabled = true;
-                direction = -1;
+                if(speed > -10 && speed <= 10){
+                    speed -= 1;
+                } else if ((speed > 10 && speed <= 100) || (speed <= -10 && speed > -100)) {
+                    speed -= 10;
+                }
+                if (speed == 0){
+                    speed = -1;
+                }
+                binding.quantity.setText(String.valueOf(speed));
+
             }
         });
 
         binding.pause.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                enabled = !enabled;
+                if (enabled){
+                    binding.quantity.setText(R.string.pause);
+                    enabled = false;
+                }else{
+                    enabled = true;
+                    binding.quantity.setText(String.valueOf(speed));
+                }
             }
         });
 
@@ -153,6 +139,9 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
             public void onClick(View v) {
                 Calendar currentDate = new GregorianCalendar();
                 utcDate = DateTime.getUTCTime(currentDate);
+                enabled = true;
+                speed = 1;
+                binding.quantity.setText(String.valueOf(speed));
                 if (drawingHandler != null) {
                     drawingHandler.post(drawOrbitsOnSurface);
                 }
@@ -162,6 +151,9 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
         binding.clock.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                enabled = true;
+                speed = 1;
+                binding.quantity.setText(String.valueOf(speed));
                 showDateTimePickerDialog();
             }
         });
@@ -262,13 +254,7 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
         binding.drawingSurfaceView.getHolder().unlockCanvasAndPost(canvas);
 
         if (enabled) {
-            if (speedType.equals(getResources().getString(R.string.day))) {
-                utcDate.add(11, (int) (Math.round((speed * 24.0d) / 10.0d) * direction));
-            } else if (speedType.equals(getResources().getString(R.string.month))) {
-                utcDate.add(6, (int) (Math.round((speed * 30.0d) / 10.0d) * direction));
-            } else if (speedType.equals(getResources().getString(R.string.year))) {
-                utcDate.add(2, (int) (Math.round((speed * 12.0d) / 10.0d) * direction));
-            }
+            utcDate.add(11, (int) Math.round((speed * 24.0d) / 10.0d));
         }
 
         binding.dateText.setText(Utility.dateShortFormat.format(utcDate.getTime()));
