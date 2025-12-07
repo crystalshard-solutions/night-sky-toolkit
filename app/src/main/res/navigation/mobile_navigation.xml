@@ -214,6 +214,9 @@
         <action
             android:id="@+id/action_nav_solar_system_to_nav_conjunction_opposition"
             app:destination="@id/nav_conjunction_opposition" />
+        <action
+            android:id="@+id/action_nav_solar_system_to_nav_planetary_orbits"
+            app:destination="@id/nav_planetary_orbits" />
     </fragment>
 
     <fragment
@@ -227,6 +230,12 @@
         android:name="com.crystalshard.nightskytoolkit.ui.solar_system.ConjunctionOppositionFragment"
         android:label="@string/submenu_conjunction_opposition"
         tools:layout="@layout/fragment_conjunction_opposition" />
+
+    <fragment
+        android:id="@+id/nav_planetary_orbits"
+        android:name="com.crystalshard.nightskytoolkit.ui.solar_system.PlanetaryOrbitsFragment"
+        android:label="@string/submenu_planetary_orbits"
+        tools:layout="@layout/fragment_planetary_orbits" />
 
     <!-- Stars -->
     <fragment
