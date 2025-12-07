@@ -62,7 +62,7 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
         longitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
         Calendar currentDate = new GregorianCalendar();
         utcDate = DateTime.getUTCTime(currentDate);
-        binding.quantity.setText(String.valueOf(speed));
+        binding.quantity.setText(String.valueOf(speed + " d/s"));
         binding.drawingSurfaceView.getHolder().addCallback(this);
         drawingHandler.post(drawOrbitsOnSurface);
 
@@ -92,6 +92,9 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
             @Override
             public void onClick(View v) {
                 enabled = true;
+                if (speed == 100) {
+                    speed = 1000;
+                }
                 if(speed >= -10 && speed < 10){
                     speed += 1;
                 } else if ((speed >= 10 && speed < 100) || (speed < -10 && speed >= -100)) {
@@ -100,7 +103,11 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
                 if (speed == 0){
                     speed = 1;
                 }
-                binding.quantity.setText(String.valueOf(speed));
+                if (speed == -1000) {
+                    speed = -100;
+                }
+
+                binding.quantity.setText(String.valueOf(speed + " d/s"));
             }
         });
 
@@ -108,6 +115,9 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
             @Override
             public void onClick(View v) {
                 enabled = true;
+                if (speed == -100) {
+                    speed = -1000;
+                }
                 if(speed > -10 && speed <= 10){
                     speed -= 1;
                 } else if ((speed > 10 && speed <= 100) || (speed <= -10 && speed > -100)) {
@@ -116,7 +126,11 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
                 if (speed == 0){
                     speed = -1;
                 }
-                binding.quantity.setText(String.valueOf(speed));
+                if (speed == 1000) {
+                    speed = 100;
+                }
+
+                binding.quantity.setText(String.valueOf(speed + " d/s"));
 
             }
         });
@@ -129,7 +143,7 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
                     enabled = false;
                 }else{
                     enabled = true;
-                    binding.quantity.setText(String.valueOf(speed));
+                    binding.quantity.setText(String.valueOf(speed + " d/s"));
                 }
             }
         });
@@ -141,7 +155,7 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
                 utcDate = DateTime.getUTCTime(currentDate);
                 enabled = true;
                 speed = 1;
-                binding.quantity.setText(String.valueOf(speed));
+                binding.quantity.setText(String.valueOf(speed + " d/s"));
                 if (drawingHandler != null) {
                     drawingHandler.post(drawOrbitsOnSurface);
                 }
@@ -254,7 +268,7 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
         binding.drawingSurfaceView.getHolder().unlockCanvasAndPost(canvas);
 
         if (enabled) {
-            utcDate.add(11, (int) Math.round((speed * 24.0d) / 10.0d));
+            utcDate.add(11, speed);
         }
 
         binding.dateText.setText(Utility.dateShortFormat.format(utcDate.getTime()));
