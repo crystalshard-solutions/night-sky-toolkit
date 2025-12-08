@@ -108,7 +108,6 @@
     <string name="pause">Pause</string>
     <string name="speed">Speed:</string>
 
-
     <!-- Coordinates -->
     <string name="alt">Alt</string>
     <string name="altitude">Altitude</string>
@@ -118,7 +117,6 @@
     <string name="mag">Mag</string>
     <string name="mag_delta">Mag Delta</string>
     <string name="diameter">Diamater</string>
-
 
     <!-- Sun -->
     <string name="sun">Sun</string>
@@ -210,8 +208,11 @@
     <string name="europa">Europa</string>
     <string name="ganymede">Ganymede</string>
     <string name="callisto">Callisto</string>
-
-
+    <string name="enceladus">Enceladus</string>
+    <string name="titan">Titan</string>
+    <string name="tethys">Tethys</string>
+    <string name="dione">Dione</string>
+    <string name="rhea">Rhea</string>
 
     <!-- Elongations -->
     <string name="conjunction">Conjunction</string>

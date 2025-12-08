@@ -220,6 +220,9 @@
         <action
             android:id="@+id/action_nav_solar_system_to_nav_jupiter_moons"
             app:destination="@id/nav_jupiter_moons" />
+        <action
+            android:id="@+id/action_nav_solar_system_to_nav_saturn_moons"
+            app:destination="@id/nav_saturn_moons" />
     </fragment>
 
     <fragment
@@ -245,6 +248,12 @@
         android:name="com.crystalshard.nightskytoolkit.ui.solar_system.JupiterMoonsFragment"
         android:label="@string/submenu_jupiter_moons"
         tools:layout="@layout/fragment_jupiter_moons" />
+
+    <fragment
+        android:id="@+id/nav_saturn_moons"
+        android:name="com.crystalshard.nightskytoolkit.ui.solar_system.SaturnMoonsFragment"
+        android:label="@string/submenu_saturns_moons"
+        tools:layout="@layout/fragment_saturn_moons" />
 
     <!-- Stars -->
     <fragment

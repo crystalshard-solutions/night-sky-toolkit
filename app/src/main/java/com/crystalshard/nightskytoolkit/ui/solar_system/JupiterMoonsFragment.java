@@ -39,13 +39,11 @@ public class JupiterMoonsFragment extends Fragment implements SurfaceHolder.Call
     public JupiterMoonsFragment() {}
     private FragmentJupiterMoonsBinding binding;
     Double latitude, longitude;
-    Double timezone = 0.0d;
     Calendar utcDate;
     int speed = 1;
     int direction = 1;
     String speedType = "";
     Handler drawingHandler = new Handler(Looper.getMainLooper());
-    private static final String[] zones = ZonesTable.ZONES;
     private static final String[] quantity = {"1", "2", "5", "6", "7", "10", "15"};
     String[] kind;
     Bitmap jupiterBitmap;
@@ -66,13 +64,6 @@ public class JupiterMoonsFragment extends Fragment implements SurfaceHolder.Call
         jupiterBitmap = BitmapFactory.decodeResource(getResources(), R.drawable.jupitersmall);
         this.jupiterMoonConstants = new JupiterMoonConstants();
         this.drawingHandler.post(drawJupiterMoonsOnSurface);
-
-        String timezoneIdfull = requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getString("timezone", zones[28]); // 28 means UTC
-        int index = timezoneIdfull.indexOf(',');
-        String timezoneId = timezoneIdfull.substring(0, index);
-        try {
-            timezone = DateTime.getTimezone(timezoneId, currentDate.getTime());
-        } catch (Exception ignored) {}
 
         ArrayAdapter<String> quantadapter = new ArrayAdapter<String>(requireActivity(), R.layout.spinner_item, quantity);
         quantadapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);

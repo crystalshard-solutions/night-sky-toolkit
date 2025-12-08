@@ -1,0 +1,71 @@
+package com.crystalshard.tables;
+
+import java.util.Calendar;
+
+public class SaturnsMoons {
+    public static Point[] getMoonRectPositions(Calendar utcDate) {
+        double jd = DateTime.getJulianDay(utcDate);
+        double T = (jd - 2415020.0d) / 36525.0d;
+        double T1 = T - Math.floor(T);
+        double eccEarth = Planets.getEccentricity(utcDate, PlanetEnum.Earth);
+        double MEarth = MathExt.degToRad((358.47583d + (36000.0d * T1)) - (0.95025d * T));
+        double CEarth = (2.0d * eccEarth * Math.sin(MEarth)) + (1.25d * eccEarth * eccEarth * Math.sin(2.0d * MEarth));
+        double LEarth = MathExt.degToRad(99.697d + (36000.0d * T1) + (0.76892d * T)) + CEarth;
+        double E8 = MathExt.degToRad(23.452294d - (0.0130125d * T));
+        double eccSaturn = Planets.getEccentricity(utcDate, PlanetEnum.Saturn);
+        double MSaturn = MathExt.degToRad(175.46622d + (1080.0d * T1) + (141.55147d * T));
+        double CSaturn = (2.0d * eccSaturn * Math.sin(MSaturn)) + (1.25d * eccSaturn * eccSaturn * Math.sin(2.0d * MSaturn));
+        double LSaturn = MathExt.degToRad(266.564d + (1080.0d * T1) + (143.509884d * T)) + CSaturn;
+        double B6 = MathExt.degToRad(2.49d) * Math.sin(LSaturn - MathExt.degToRad(112.79d + (0.87d * T)));
+        double LEarth2 = MathExt.putIn2PIRad(LEarth);
+        double LSaturn2 = MathExt.putIn2PIRad(LSaturn);
+        double K = LEarth2 - LSaturn2;
+        double D1 = Math.sqrt(((9.554747d * 9.554747d) + 1.0d) - ((2.0d * 9.554747d) * Math.cos(K)));
+        double P2 = Math.sin(K) / D1;
+        double L3 = LSaturn2 - Math.atan(P2 / Math.sqrt(1.0d - (P2 * P2)));
+        double B3 = (B6 * 9.554747d) / D1;
+        double Q1 = (Math.sin(L3) * Math.cos(E8)) - ((Math.sin(B3) * Math.sin(E8)) / Math.cos(B3));
+        double Q2 = Math.cos(L3);
+        double A4 = Math.atan2(Q1, Q2);
+        double D4 = (Math.sin(B3) * Math.cos(E8)) + (Math.cos(B3) * Math.sin(E8) * Math.sin(L3));
+        double D42 = Math.atan(D4 / Math.sqrt(1.0d - (D4 * D4)));
+        double LT = D1 / 6318825.0d;
+        double I6 = MathExt.degToRad(28.08d);
+        double N6 = MathExt.degToRad(168.12d + (1.4d * T));
+        double J6 = (Math.cos(I6) * Math.cos(E8)) - ((Math.sin(I6) * Math.sin(E8)) * Math.cos(N6));
+        double J62 = Math.atan(Math.sqrt(1.0d - (J6 * J6)) / J6);
+        double D7 = (Math.cos(I6) * Math.sin(E8)) + (Math.sin(I6) * Math.cos(E8) * Math.cos(N6));
+        double N7 = Math.atan((Math.sin(I6) * Math.sin(N6)) / D7) + 3.141592653589793d;
+        double D72 = (Math.sin(I6) * Math.cos(E8)) + (Math.cos(I6) * Math.sin(E8) * Math.cos(N6));
+        double W6 = Math.atan((Math.sin(E8) * Math.sin(N6)) / D72);
+        double B62 = ((Math.sin(J62) * Math.cos(D42)) * Math.sin(A4 - N7)) - (Math.cos(J62) * Math.sin(D42));
+        double B63 = Math.atan(B62 / Math.sqrt(1.0d - (B62 * B62)));
+        double U6 = (Math.cos(J62) * Math.cos(D42) * Math.sin(A4 - N7)) + (Math.sin(J62) * Math.sin(D42));
+        double U7 = Math.cos(D42) * Math.cos(A4 - N7);
+        double U62 = Math.atan2(U6, U7);
+        double TA = T1 - LT;
+        double TB = T - LT;
+        double O2 = MathExt.degToRad(187.76d + (9596160.0d * TA) + (124.126763d * TB));
+        double O3 = MathExt.degToRad(355.32d + (6964920.0d * TA) + (322.62375d * TB));
+        double O4 = MathExt.degToRad(191.71d + (4804200.0d * TA) + (114.885173d * TB));
+        double O5 = MathExt.degToRad(101.37d + (2910600.0d * TA) + (80.467853d * TB));
+        double O6 = MathExt.degToRad(271.66d + (824400.0d * TA) + (225.475797d * TB));
+        double O22 = MathExt.putIn2PIRad((O2 - N6) + W6);
+        double O32 = MathExt.putIn2PIRad((O3 - N6) + W6);
+        double O42 = MathExt.putIn2PIRad((O4 - N6) + W6);
+        double O52 = MathExt.putIn2PIRad((O5 - N6) + W6);
+        double O62 = MathExt.putIn2PIRad((O6 - N6) + W6);
+        double X2 = 4.1d * Math.sin(O22 - U62);
+        double Y2 = 4.1d * Math.sin(B63) * Math.cos(O22 - U62);
+        double X3 = 5.08d * Math.sin(O32 - U62);
+        double Y3 = 5.08d * Math.sin(B63) * Math.cos(O32 - U62);
+        double X4 = 6.51d * Math.sin(O42 - U62);
+        double Y4 = 6.51d * Math.sin(B63) * Math.cos(O42 - U62);
+        double X5 = 9.09d * Math.sin(O52 - U62);
+        double Y5 = 9.09d * Math.sin(B63) * Math.cos(O52 - U62);
+        double X6 = 21.1d * Math.sin(O62 - U62);
+        double Y6 = 21.1d * Math.sin(B63) * Math.cos(O62 - U62);
+        Point[] positions = {new Point((-1.0d) * X2, (-1.0d) * Y2), new Point((-1.0d) * X3, (-1.0d) * Y3), new Point((-1.0d) * X4, (-1.0d) * Y4), new Point((-1.0d) * X5, (-1.0d) * Y5), new Point((-1.0d) * X6 * 0.95d, (-1.0d) * Y6 * 0.95d)};
+        return positions;
+    }
+}
