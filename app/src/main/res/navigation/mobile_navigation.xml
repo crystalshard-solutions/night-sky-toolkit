@@ -260,7 +260,17 @@
         android:id="@+id/nav_stars"
         android:name="com.crystalshard.nightskytoolkit.ui.stars.StarsFragment"
         android:label="@string/menu_stars"
-        tools:layout="@layout/fragment_stars" />
+        tools:layout="@layout/fragment_stars">
+        <action
+            android:id="@+id/action_nav_stars_to_nav_hertzsprung_russel_diagram"
+            app:destination="@id/nav_hertzsprung_russel_diagram" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_hertzsprung_russel_diagram"
+        android:name="com.crystalshard.nightskytoolkit.ui.stars.HertzsprungRussellDiagramFragment"
+        android:label="@string/submenu_hertzsprung_russel_diagram"
+        tools:layout="@layout/fragment_hertzsprung_russell_diagram" />
 
     <!-- Deep Sky -->
     <fragment
