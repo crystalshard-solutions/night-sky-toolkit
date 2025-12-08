@@ -217,6 +217,9 @@
         <action
             android:id="@+id/action_nav_solar_system_to_nav_planetary_orbits"
             app:destination="@id/nav_planetary_orbits" />
+        <action
+            android:id="@+id/action_nav_solar_system_to_nav_jupiter_moons"
+            app:destination="@id/nav_jupiter_moons" />
     </fragment>
 
     <fragment
@@ -236,6 +239,12 @@
         android:name="com.crystalshard.nightskytoolkit.ui.solar_system.PlanetaryOrbitsFragment"
         android:label="@string/submenu_planetary_orbits"
         tools:layout="@layout/fragment_planetary_orbits" />
+
+    <fragment
+        android:id="@+id/nav_jupiter_moons"
+        android:name="com.crystalshard.nightskytoolkit.ui.solar_system.JupiterMoonsFragment"
+        android:label="@string/submenu_jupiter_moons"
+        tools:layout="@layout/fragment_jupiter_moons" />
 
     <!-- Stars -->
     <fragment

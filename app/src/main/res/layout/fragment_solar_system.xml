@@ -175,7 +175,7 @@
                     android:gravity="start"
                     android:textSize="28sp"
                     android:textStyle="bold"
-                    android:text="@string/submenu_jupiters_moons"
+                    android:text="@string/submenu_jupiter_moons"
                     android:textColor="@color/white"/>
                 <TextView
                     android:layout_width="match_parent"

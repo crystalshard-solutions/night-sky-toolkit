@@ -57,7 +57,7 @@
     <string name="submenu_comets">Comets</string>
     <string name="submenu_conjunction_opposition">Conjunction/Opposition</string>
     <string name="submenu_ephemerides">Ephemerides</string>
-    <string name="submenu_jupiters_moons">Jupiter\'s Moons</string>
+    <string name="submenu_jupiter_moons">Jupiter\'s Moons</string>
     <string name="submenu_near_earth_asteroids">Near-Earth Asteroids</string>
     <string name="submenu_planetary_orbits">Planetary Orbits</string>
     <string name="submenu_saturns_moons">Saturn\'s Moons</string>
@@ -176,7 +176,9 @@
     <string name="eris">Eris</string>
     <string name="terrestrial_planet">Terrestrial planet</string>
     <string name="gas_giant">Gas Giant</string>
+    <string name="jupiter_great_red_spot_visible">Jupiter\'s Great Red Spot visible.</string>
     <string name="jupiter_great_red_spot_not_visible">Jupiter\'s Great Red Spot will not be visible.</string>
+    <string name="jupiter_great_red_spot_next_transit">Jupiter\'s Great Red Spot next transit</string>
     <string name="jupiter_great_red_spot_transit_times">Jupiter\'s Great Red Spot transit times:</string>
     <string name="jupiter_masses">Jupiter masses</string>
     <string name="great_red_spot_transits">Great Red Spot Transits</string>
@@ -204,6 +206,12 @@
     <string name="libration_longitude">Libration Longitude</string>
     <string name="libration_latitude">Libration Latitude</string>
     <string name="position_angle">Position Angle</string>
+    <string name="io">Io</string>
+    <string name="europa">Europa</string>
+    <string name="ganymede">Ganymede</string>
+    <string name="callisto">Callisto</string>
+
+
 
     <!-- Elongations -->
     <string name="conjunction">Conjunction</string>

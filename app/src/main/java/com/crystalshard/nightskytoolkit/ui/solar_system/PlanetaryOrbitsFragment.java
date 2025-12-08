@@ -93,7 +93,7 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
             public void onClick(View v) {
                 enabled = true;
                 if (speed == 100) {
-                    speed = 1000;
+                    speed = 365;
                 }
                 if(speed >= -10 && speed < 10){
                     speed += 1;
@@ -103,7 +103,7 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
                 if (speed == 0){
                     speed = 1;
                 }
-                if (speed == -1000) {
+                if (speed == -365) {
                     speed = -100;
                 }
 
@@ -116,7 +116,7 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
             public void onClick(View v) {
                 enabled = true;
                 if (speed == -100) {
-                    speed = -1000;
+                    speed = -365;
                 }
                 if(speed > -10 && speed <= 10){
                     speed -= 1;
@@ -126,7 +126,7 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
                 if (speed == 0){
                     speed = -1;
                 }
-                if (speed == 1000) {
+                if (speed == 365) {
                     speed = 100;
                 }
 
