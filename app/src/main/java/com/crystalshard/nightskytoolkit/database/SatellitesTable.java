@@ -10,6 +10,7 @@ public class SatellitesTable {
     public static final String COLUMN_CLASSIFICATION = "classification";
     public static final String COLUMN_ECCENTRICITY = "ECCENTRICITY";
     public static final String COLUMN_EPOCH = "EPOCH";
+    public static final String COLUMN_EPOCHJD = "EPOCH_JD";
     public static final String COLUMN_EPHEMERIS_TYPE = "EPHEMERIS_TYPE";
     public static final String COLUMN_EPOCHREVNUMBER = "REV_AT_EPOCH";
     public static final String COLUMN_FIRSTDERIVATIVEMEANMOTION = "MEAN_MOTION_DOT";
@@ -25,7 +26,6 @@ public class SatellitesTable {
     public static final String COLUMN_TYPE = "type";
     public static final String COLUMN_CLASSIFICATION_TYPE = "CLASSIFICATION_TYPE";
     public static final String COLUMN_ELEMENT_SET_NO = "ELEMENT_SET_NO";
-
     public static final String TABLE_ARGOS = "ARGOS";
     public static final String TABLE_GOES = "GOES";
     public static final String TABLE_NOAA = "NOAA";
@@ -46,13 +46,12 @@ public class SatellitesTable {
     public static final String TABLE_GLO_OPS = "glo_ops";
     public static final String TABLE_GLOBALSTAR = "globalstar";
     public static final String TABLE_GNSS = "gnss";
-    public static final String TABLE_GORIZONT = "gorizont";
     public static final String TABLE_GPS_OPS = "gps_ops";
+    public static final String TABLE_HULIANWANG_DIGUI = "hulianwang_digui";
     public static final String TABLE_INTELSAT = "intelsat";
-    public static final String TABLE_IRIDIUM = "iridium";
     public static final String TABLE_IRIDIUM_NEXT = "iridium_next";
+    public static final String TABLE_KUIPER = "kuiper";
     public static final String TABLE_MILITARY = "military";
-    public static final String TABLE_MOLNIYA = "molniya";
     public static final String TABLE_MUSSON = "musson";
     public static final String TABLE_NNSS = "nnss";
     public static final String TABLE_ONEWEB = "oneweb";
@@ -60,8 +59,8 @@ public class SatellitesTable {
     public static final String TABLE_OTHER = "other";
     public static final String TABLE_OTHER_COMM = "other_comm";
     public static final String TABLE_PLANET = "planet";
+    public static final String TABLE_QIANFAN = "qianfan";
     public static final String TABLE_RADAR = "radar";
-    public static final String TABLE_RADUGA = "raduga";
     public static final String TABLE_SARSAT = "sarsat";
     public static final String TABLE_SATNOGS = "satnogs";
     public static final String TABLE_SBAS = "sbas";
@@ -70,7 +69,7 @@ public class SatellitesTable {
     public static final String TABLE_SPIRE = "spire";
     public static final String TABLE_STARLINK = "starlink";
     public static final String TABLE_STATIONS = "stations";
-    public static final String TABLE_SWARM = "swarm";
+    public static final String TABLE_TELESAT = "telesat";
     public static final String TABLE_WEATHER = "weather";
     public static final String TABLE_X_COMM = "x_comm";
 
@@ -93,20 +92,19 @@ public class SatellitesTable {
         entry("Intelsat", TABLE_INTELSAT),
         entry("SES", TABLE_SES),
         entry("Eutelsat", TABLE_EUTELSAT),
-        entry("Iridium", TABLE_IRIDIUM),
+        entry("Telesat", TABLE_TELESAT),
         entry("Iridium NEXT", TABLE_IRIDIUM_NEXT),
         entry("Starlink", TABLE_STARLINK),
         entry("OneWeb", TABLE_ONEWEB),
+        entry("Hulianwang Digui", TABLE_HULIANWANG_DIGUI),
+        entry("Kuiper", TABLE_KUIPER),
+        entry("Qianfan", TABLE_QIANFAN),
         entry("Orbcomm", TABLE_ORBCOMM),
         entry("Globalstar", TABLE_GLOBALSTAR),
-        entry("Swarm", TABLE_SWARM),
         entry("Amateur Radio", TABLE_AMATEUR),
         entry("SatNOGS", TABLE_SATNOGS),
         entry("Experimental Comm", TABLE_X_COMM),
         entry("Other Comm", TABLE_OTHER_COMM),
-        entry("Gorizont", TABLE_GORIZONT),
-        entry("Raduga", TABLE_RADUGA),
-        entry("Molniya", TABLE_MOLNIYA),
         entry("GNSS", TABLE_GNSS),
         entry("GPS Operational", TABLE_GPS_OPS),
         entry("GLONASS Operational", TABLE_GLO_OPS),
@@ -123,6 +121,104 @@ public class SatellitesTable {
         entry("Radar Calibration", TABLE_RADAR),
         entry("CubeSats", TABLE_CUBESAT),
         entry("Other Satellites", TABLE_OTHER)
+    );
+
+    public static final Map<String, String> typesMap = Map.ofEntries(
+            entry("Space Stations", "Special-Interest Satellites"),
+            entry("Weather", "Weather & Earth Resources Satellites"),
+            entry("NOAA", "Weather & Earth Resources Satellites"),
+            entry("GOES", "Weather & Earth Resources Satellites"),
+            entry("Earth Resources", "Weather & Earth Resources Satellites"),
+            entry("Search & Rescue (SARSAT)", "Weather & Earth Resources Satellites"),
+            entry("Disaster Monitoring", "Weather & Earth Resources Satellites"),
+            entry("Tracking and Data Relay Satellite System (TDRSS)", "Weather & Earth Resources Satellites"),
+            entry("ARGOS Data Collection System", "Weather & Earth Resources Satellites"),
+            entry("Planet", "Weather & Earth Resources Satellites"),
+            entry("Spire", "Weather & Earth Resources Satellites"),
+            entry("Active Geosynchronous", "Communications Satellites"),
+            entry("GEO Protected Zone", "Communications Satellites"),
+            entry("GEO Protected Zone Plus", "Communications Satellites"),
+            entry("Intelsat", "Communications Satellites"),
+            entry("SES", "Communications Satellites"),
+            entry("Eutelsat", "Communications Satellites"),
+            entry("Telesat", "Communications Satellites"),
+            entry("Iridium NEXT", "Communications Satellites"),
+            entry("Starlink", "Communications Satellites"),
+            entry("OneWeb", "Communications Satellites"),
+            entry("Hulianwang Digui", "Communications Satellites"),
+            entry("Kuiper", "Communications Satellites"),
+            entry("Qianfan", "Communications Satellites"),
+            entry("Orbcomm", "Communications Satellites"),
+            entry("Globalstar", "Communications Satellites"),
+            entry("Amateur Radio", "Communications Satellites"),
+            entry("SatNOGS", "Communications Satellites"),
+            entry("Experimental Comm", "Communications Satellites"),
+            entry("Other Comm", "Communications Satellites"),
+            entry("GNSS", "Navigation Satellites"),
+            entry("GPS Operational", "Navigation Satellites"),
+            entry("GLONASS Operational", "Navigation Satellites"),
+            entry("Galileo", "Navigation Satellites"),
+            entry("Beidou", "Navigation Satellites"),
+            entry("Satellite-Based Augmentation System (WAAS/EGNOS/MSAS)", "Navigation Satellites"),
+            entry("Navy Navigation Satellite System (NNSS)", "Navigation Satellites"),
+            entry("Russian LEO Navigation", "Navigation Satellites"),
+            entry("Space & Earth Science", "Scientific Satellites"),
+            entry("Geodetic", "Scientific Satellites"),
+            entry("Engineering", "Scientific Satellites"),
+            entry("Education", "Scientific Satellites"),
+            entry("Miscellaneous Military", "Miscellaneous Satellites"),
+            entry("Radar Calibration", "Miscellaneous Satellites"),
+            entry("CubeSats", "Miscellaneous Satellites"),
+            entry("Other Satellites", "Miscellaneous Satellites")
+    );
+
+    public static final Map<String, String> linksMap = Map.ofEntries(
+            entry("Space Stations", "https://celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=tle"),
+            entry("Weather", "https://celestrak.org/NORAD/elements/gp.php?GROUP=weather&FORMAT=tle"),
+            entry("NOAA", "https://celestrak.org/NORAD/elements/gp.php?GROUP=noaa&FORMAT=tle"),
+            entry("GOES", "https://celestrak.org/NORAD/elements/gp.php?GROUP=goes&FORMAT=tle"),
+            entry("Earth Resources", "https://celestrak.org/NORAD/elements/gp.php?GROUP=resource&FORMAT=tle"),
+            entry("Search & Rescue (SARSAT)", "https://celestrak.org/NORAD/elements/gp.php?GROUP=sarsat&FORMAT=tle"),
+            entry("Disaster Monitoring","https://celestrak.org/NORAD/elements/gp.php?GROUP=dmc&FORMAT=tle"),
+            entry("Tracking and Data Relay Satellite System (TDRSS)", "https://celestrak.org/NORAD/elements/gp.php?GROUP=tdrss&FORMAT=tle"),
+            entry("ARGOS Data Collection System", "https://celestrak.org/NORAD/elements/gp.php?GROUP=argos&FORMAT=tle"),
+            entry("Planet", "https://celestrak.org/NORAD/elements/gp.php?GROUP=planet&FORMAT=tle"),
+            entry("Spire", "https://celestrak.org/NORAD/elements/gp.php?GROUP=spire&FORMAT=tle"),
+            entry("Active Geosynchronous", "https://celestrak.org/NORAD/elements/gp.php?GROUP=geo&FORMAT=tle"),
+            entry("GEO Protected Zone", "https://celestrak.org/NORAD/elements/gp.php?SPECIAL=gpz&FORMAT=tle"),
+            entry("GEO Protected Zone Plus", "https://celestrak.org/NORAD/elements/gp.php?SPECIAL=gpz-plus&FORMAT=tle"),
+            entry("Intelsat", "https://celestrak.org/NORAD/elements/gp.php?GROUP=intelsat&FORMAT=tle"),
+            entry("SES", "https://celestrak.org/NORAD/elements/gp.php?GROUP=ses&FORMAT=tle"),
+            entry("Eutelsat", "https://celestrak.org/NORAD/elements/gp.php?GROUP=eutelsat&FORMAT=tle"),
+            entry("Telesat", "https://celestrak.org/NORAD/elements/gp.php?GROUP=telesat&FORMAT=tle"),
+            entry("Iridium NEXT", "https://celestrak.org/NORAD/elements/gp.php?GROUP=iridium-NEXT&FORMAT=tle"),
+            entry("Starlink", "https://celestrak.org/NORAD/elements/gp.php?GROUP=starlink&FORMAT=tle"),
+            entry("OneWeb", "https://celestrak.org/NORAD/elements/gp.php?GROUP=oneweb&FORMAT=tle"),
+            entry("Hulianwang Digui", "https://celestrak.org/NORAD/elements/gp.php?GROUP=hulianwang&FORMAT=tle"),
+            entry("Kuiper", "https://celestrak.org/NORAD/elements/gp.php?GROUP=kuiper&FORMAT=tle"),
+            entry("Qianfan", "https://celestrak.org/NORAD/elements/gp.php?GROUP=qianfan&FORMAT=tle"),
+            entry("Orbcomm", "https://celestrak.org/NORAD/elements/gp.php?GROUP=orbcomm&FORMAT=tle"),
+            entry("Globalstar", "https://celestrak.org/NORAD/elements/gp.php?GROUP=globalstar&FORMAT=tle"),
+            entry("Amateur Radio", "https://celestrak.org/NORAD/elements/gp.php?GROUP=amateur&FORMAT=tle"),
+            entry("SatNOGS", "https://celestrak.org/NORAD/elements/gp.php?GROUP=satnogs&FORMAT=tle"),
+            entry("Experimental Comm", "https://celestrak.org/NORAD/elements/gp.php?GROUP=x-comm&FORMAT=tle"),
+            entry("Other Comm", "https://celestrak.org/NORAD/elements/gp.php?GROUP=other-comm&FORMAT=tle"),
+            entry("GNSS", "https://celestrak.org/NORAD/elements/gp.php?GROUP=gnss&FORMAT=tle"),
+            entry("GPS Operational", "https://celestrak.org/NORAD/elements/gp.php?GROUP=gps-ops&FORMAT=tle"),
+            entry("GLONASS Operational", "https://celestrak.org/NORAD/elements/gp.php?GROUP=glo-ops&FORMAT=tle"),
+            entry("Galileo", "https://celestrak.org/NORAD/elements/gp.php?GROUP=galileo&FORMAT=tle"),
+            entry("Beidou", "https://celestrak.org/NORAD/elements/gp.php?GROUP=beidou&FORMAT=tle"),
+            entry("Satellite-Based Augmentation System (WAAS/EGNOS/MSAS)", "https://celestrak.org/NORAD/elements/gp.php?GROUP=sbas&FORMAT=tle"),
+            entry("Navy Navigation Satellite System (NNSS)", "https://celestrak.org/NORAD/elements/gp.php?GROUP=nnss&FORMAT=tle"),
+            entry("Russian LEO Navigation", "https://celestrak.org/NORAD/elements/gp.php?GROUP=musson&FORMAT=tle"),
+            entry("Space & Earth Science", "https://celestrak.org/NORAD/elements/gp.php?GROUP=science&FORMAT=tle"),
+            entry("Geodetic", "https://celestrak.org/NORAD/elements/gp.php?GROUP=geodetic&FORMAT=tle"),
+            entry("Engineering", "https://celestrak.org/NORAD/elements/gp.php?GROUP=engineering&FORMAT=tle"),
+            entry("Education", "https://celestrak.org/NORAD/elements/gp.php?GROUP=education&FORMAT=tle"),
+            entry("Miscellaneous Military", "https://celestrak.org/NORAD/elements/gp.php?GROUP=military&FORMAT=tle"),
+            entry("Radar Calibration", "https://celestrak.org/NORAD/elements/gp.php?GROUP=radar&FORMAT=tle"),
+            entry("CubeSats", "https://celestrak.org/NORAD/elements/gp.php?GROUP=cubesat&FORMAT=tle"),
+            entry("Other Satellites", "https://celestrak.org/NORAD/elements/gp.php?GROUP=other&FORMAT=tle")
     );
 
     public static String table;

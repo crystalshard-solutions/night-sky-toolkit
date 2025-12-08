@@ -98,6 +98,7 @@
     <string name="submenu_si_units">SI Units</string>
     <string name="title_activity_main">MainActivity</string>
     <string name="search">Search</string>
+    <string name="update">Update data</string>
     <string name="reset_search">Clear</string>
     <string name="search_is_invalid">Invalid search.</string>
     <string name="all">All</string>
@@ -107,6 +108,9 @@
     <string name="no_memory_image">No memory image</string>
     <string name="pause">Pause</string>
     <string name="speed">Speed:</string>
+    <string name="no_network_connection_available">No network connection available</string>
+    <string name="error_retrieving_data">Error retrieving data</string>
+    <string name="downloading">Downloading...</string>
 
     <!-- Coordinates -->
     <string name="alt">Alt</string>

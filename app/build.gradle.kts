@@ -6,6 +6,8 @@ android {
     namespace = "com.crystalshard.nightskytoolkit"
     compileSdk = 34
 
+    useLibrary("org.apache.http.legacy")
+
     defaultConfig {
         applicationId = "com.crystalshard.nightskytoolkit"
         minSdk = 31
