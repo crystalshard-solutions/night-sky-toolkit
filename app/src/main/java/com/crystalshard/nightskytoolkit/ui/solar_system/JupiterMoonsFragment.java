@@ -33,8 +33,6 @@ public class JupiterMoonsFragment extends Fragment implements SurfaceHolder.Call
 
     public JupiterMoonsFragment() {}
     private FragmentJupiterMoonsBinding binding;
-    Double latitude, longitude;
-    Calendar utcDate;
     int speed = 1;
     int direction = 1;
     String speedType = "";
@@ -43,7 +41,7 @@ public class JupiterMoonsFragment extends Fragment implements SurfaceHolder.Call
     String[] kind;
     Bitmap jupiterBitmap;
     JupiterMoonConstants jupiterMoonConstants;
-    Calendar currentDate = new GregorianCalendar();
+    Calendar currentDate = new GregorianCalendar();;
     float screenScaleFactor = 1.0f;
     int jupiterRadius = 16;
 
@@ -51,10 +49,6 @@ public class JupiterMoonsFragment extends Fragment implements SurfaceHolder.Call
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         kind = new String[] {getString(R.string.hour), getString(R.string.day), getString(R.string.month), getString(R.string.year)};
         binding = FragmentJupiterMoonsBinding.inflate(inflater, container, false);
-        latitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
-        longitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
-        Calendar currentDate = new GregorianCalendar();
-        utcDate = DateTime.getUTCTime(currentDate);
 
         jupiterBitmap = BitmapFactory.decodeResource(getResources(), R.drawable.jupitersmall);
         this.jupiterMoonConstants = new JupiterMoonConstants();
@@ -120,8 +114,7 @@ public class JupiterMoonsFragment extends Fragment implements SurfaceHolder.Call
         binding.now.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Calendar date = new GregorianCalendar();
-                currentDate = DateTime.getUTCTime(date);
+                currentDate = new GregorianCalendar();
                 drawingHandler.post(drawJupiterMoonsOnSurface);
             }
         });
@@ -137,16 +130,15 @@ public class JupiterMoonsFragment extends Fragment implements SurfaceHolder.Call
     private void showDateTimePickerDialog() {
         // Get current date and time components
         Calendar date = new GregorianCalendar();
-        utcDate = DateTime.getUTCTime(date);
-        int year = utcDate.get(Calendar.YEAR);
-        int month = utcDate.get(Calendar.MONTH);
-        int day = utcDate.get(Calendar.DAY_OF_MONTH);
-        int hour = utcDate.get(Calendar.HOUR_OF_DAY);
-        int minute = utcDate.get(Calendar.MINUTE);
+        int year = date.get(Calendar.YEAR);
+        int month = date.get(Calendar.MONTH);
+        int day = date.get(Calendar.DAY_OF_MONTH);
+        int hour = date.get(Calendar.HOUR_OF_DAY);
+        int minute = date.get(Calendar.MINUTE);
 
         // Create DatePickerDialog
         DatePickerDialog datePickerDialog = new DatePickerDialog(requireActivity(), (view, year1, month1, dayOfMonth) -> {
-            // Update utcDate with selected date
+            // Update date with selected date
             currentDate.set(Calendar.YEAR, year1);
             currentDate.set(Calendar.MONTH, month1);
             currentDate.set(Calendar.DAY_OF_MONTH, dayOfMonth);

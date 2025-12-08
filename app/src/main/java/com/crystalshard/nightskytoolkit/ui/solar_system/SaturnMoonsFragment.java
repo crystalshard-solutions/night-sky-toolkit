@@ -32,8 +32,7 @@ public class SaturnMoonsFragment extends Fragment implements SurfaceHolder.Callb
 
     public SaturnMoonsFragment() {}
     private FragmentSaturnMoonsBinding binding;
-    Double latitude, longitude;
-    Calendar utcDate;
+
     int speed = 1;
     int direction = 1;
     String speedType = "";
@@ -50,10 +49,6 @@ public class SaturnMoonsFragment extends Fragment implements SurfaceHolder.Callb
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         kind = new String[] {getString(R.string.hour), getString(R.string.day), getString(R.string.month), getString(R.string.year)};
         binding = FragmentSaturnMoonsBinding.inflate(inflater, container, false);
-        latitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
-        longitude = (double) requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
-        Calendar currentDate = new GregorianCalendar();
-        utcDate = DateTime.getUTCTime(currentDate);
 
         saturnBitmap = BitmapFactory.decodeResource(getResources(), R.drawable.saturnsmall);
         saturnMoonConstants = new SaturnMoonConstants();
@@ -119,8 +114,7 @@ public class SaturnMoonsFragment extends Fragment implements SurfaceHolder.Callb
         binding.now.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Calendar date = new GregorianCalendar();
-                currentDate = DateTime.getUTCTime(date);
+                currentDate = new GregorianCalendar();
                 drawingHandler.post(drawSaturnMoonsOnSurface);
             }
         });
@@ -136,12 +130,11 @@ public class SaturnMoonsFragment extends Fragment implements SurfaceHolder.Callb
     private void showDateTimePickerDialog() {
         // Get current date and time components
         Calendar date = new GregorianCalendar();
-        utcDate = DateTime.getUTCTime(date);
-        int year = utcDate.get(Calendar.YEAR);
-        int month = utcDate.get(Calendar.MONTH);
-        int day = utcDate.get(Calendar.DAY_OF_MONTH);
-        int hour = utcDate.get(Calendar.HOUR_OF_DAY);
-        int minute = utcDate.get(Calendar.MINUTE);
+        int year = date.get(Calendar.YEAR);
+        int month = date.get(Calendar.MONTH);
+        int day = date.get(Calendar.DAY_OF_MONTH);
+        int hour = date.get(Calendar.HOUR_OF_DAY);
+        int minute = date.get(Calendar.MINUTE);
 
         // Create DatePickerDialog
         DatePickerDialog datePickerDialog = new DatePickerDialog(requireActivity(), (view, year1, month1, dayOfMonth) -> {
