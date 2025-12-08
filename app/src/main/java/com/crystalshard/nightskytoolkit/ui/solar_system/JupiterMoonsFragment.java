@@ -186,7 +186,7 @@ public class JupiterMoonsFragment extends Fragment implements SurfaceHolder.Call
             screenScaleFactor = 1.5f;
         }
         double sideWidth = binding.drawingSurfaceView.getWidth();
-        double sideHeight = 115.0f * screenScaleFactor;
+        double sideHeight = 350.0d; //115.0f * screenScaleFactor;
         double sideCenterX = sideWidth / 2.0d;
         double sideCenterY = (sideHeight / 2.0d) + xOffset;
         jupiterRadius = (int) Math.floor(sideWidth / 60.0d);
@@ -199,7 +199,7 @@ public class JupiterMoonsFragment extends Fragment implements SurfaceHolder.Call
         paint.setAntiAlias(true);
         paint.setColor(-16776961);
         canvas.drawLine(0.0f, (float) sideCenterY, (float) sideWidth, (float) sideCenterY, paint);
-        canvas.drawBitmap(jupiterBitmap, (Rect) null, new Rect((int) (sideCenterX - (jupiterRadius * 1.2d)), (int) (sideCenterY - (jupiterRadius * 1.2d)), (int) ((jupiterRadius * 1.2d) + sideCenterX), (int) ((jupiterRadius * 1.2d) + sideCenterY)), paint);
+        canvas.drawBitmap(jupiterBitmap, (Rect) null, new Rect((int) (sideCenterX - ((jupiterRadius * 2) * 1.2d)), (int) (sideCenterY - ((jupiterRadius * 2) * 1.2d)), (int) (((jupiterRadius + 8) * 1.2d) + sideCenterX), (int) (((jupiterRadius + 8) * 1.2d) + sideCenterY)), paint);
         for (int i = 0; i < moonPositions.length; i++) {
             paint.setColor(jupiterMoonConstants.moons[i].color);
             canvas.drawCircle((float) ((moonPositions[i].x * jupiterRadius) + sideCenterX), (float) ((moonPositions[i].y * jupiterRadius) + sideCenterY), 5.0f * screenScaleFactor, paint);

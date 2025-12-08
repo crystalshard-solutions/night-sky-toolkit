@@ -186,12 +186,13 @@ public class SaturnMoonsFragment extends Fragment implements SurfaceHolder.Callb
             screenScaleFactor = 1.5f;
         }
         double sideWidth = binding.drawingSurfaceView.getWidth();
+        double sideHeight = 350.0d;
         double sideCenterX = sideWidth / 2.0d;
-        double sideCenterY = (350.0d / 2.0d) + xOffset;
+        double sideCenterY = (sideHeight / 2.0d) + xOffset;
         saturnRadius = (int) Math.floor(sideWidth / 60.0d);
         Paint paint = new Paint();
         canvas.drawColor(-7829368);
-        Rect border = new Rect(0, 3, (int) sideWidth, (int) ((350.0d + xOffset) - 3.0d));
+        Rect border = new Rect(0, 3, (int) sideWidth, (int) ((sideHeight + xOffset) - 3.0d));
         paint.setStrokeWidth(1.0f);
         paint.setColor(-16777216);
         canvas.drawRect(border, paint);
@@ -202,10 +203,10 @@ public class SaturnMoonsFragment extends Fragment implements SurfaceHolder.Callb
         for (int i = 0; i < moonPositions.length; i++) {
             paint.setColor(saturnMoonConstants.moons[i].color);
             canvas.drawCircle((float) ((moonPositions[i].x * saturnRadius) + sideCenterX), (float) ((moonPositions[i].y * saturnRadius) + sideCenterY), 4.0f * screenScaleFactor, paint);
-            canvas.drawCircle(10.0f + (i * 105 * screenScaleFactor), (float) ((350.0d + xOffset) - 20.0d), 4.0f * screenScaleFactor, paint);
+            canvas.drawCircle(10.0f + (i * 105 * screenScaleFactor), (float) ((sideHeight + xOffset) - 20.0d), 4.0f * screenScaleFactor, paint);
             paint.setColor(-1);
             paint.setTextSize(20.0f * screenScaleFactor);
-            canvas.drawText(getResources().getString(saturnMoonConstants.moons[i].name), 20.0f + (i * 105 * screenScaleFactor), (float) ((350.0d + xOffset) - (10.0f * screenScaleFactor)), paint);
+            canvas.drawText(getResources().getString(saturnMoonConstants.moons[i].name), 20.0f + (i * 105 * screenScaleFactor), (float) ((sideHeight + xOffset) - (10.0f * screenScaleFactor)), paint);
         }
         canvas.drawText(Utility.dateTimeFormat.format(currentDate.getTime()), 5.0f, (int) ((20.0f * screenScaleFactor) + xOffset), paint);
         double spiralHeight = (binding.drawingSurfaceView.getHeight() - 350.0d) - xOffset;
