@@ -11,28 +11,22 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.LayoutInflater;
-import android.view.ScaleGestureDetector;
 import android.view.SurfaceHolder;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
-import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import com.crystalshard.nightskytoolkit.R;
-import com.crystalshard.nightskytoolkit.database.ZonesTable;
 import com.crystalshard.nightskytoolkit.databinding.FragmentSaturnMoonsBinding;
 import com.crystalshard.tables.DateTime;
 import com.crystalshard.tables.SaturnMoonConstants;
 import com.crystalshard.tables.SaturnsMoons;
-import com.crystalshard.tables.Planets;
-import com.crystalshard.tables.Planisphere;
 import com.crystalshard.tables.Point;
 import com.crystalshard.utils.Utility;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
-import java.util.Objects;
 
 public class SaturnMoonsFragment extends Fragment implements SurfaceHolder.Callback {
 
