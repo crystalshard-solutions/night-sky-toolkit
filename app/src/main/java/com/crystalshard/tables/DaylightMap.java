@@ -1,12 +1,8 @@
 package com.crystalshard.tables;
-
-import static android.content.Context.MODE_PRIVATE;
-
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.Rect;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -236,7 +232,7 @@ public class DaylightMap {
     }
 
     public static void drawDayNightMap(Canvas canvas, Calendar utcDate, int width, int height, Bitmap sunBitmap, Bitmap moonBitmap, Bitmap locationBitmap, double latitude, double longitude) {
-        // 1. Configurações e Posições Astronômicas
+        // Configurações e Posições Astronômicas
         pixelDegW = 360.0d / width;
         pixelDegH = 180.0d / height;
         // O centro W não precisa de ajuste mágico se o mapa for 0-360, mas mantemos a sua lógica
@@ -259,7 +255,7 @@ public class DaylightMap {
         // Crepúsculo Náutico: >= 96.0d
         // Crepúsculo Civil: >= 90.0d
 
-        // 2. Definição das Tintas (Paints)
+        // Definição das Tintas (Paints)
         Paint nightPaint = new Paint();
         nightPaint.setColor(Color.argb(90, 0, 0, 0));
         nightPaint.setStyle(Paint.Style.FILL);
@@ -277,7 +273,7 @@ public class DaylightMap {
         civilTwiPaint.setStyle(Paint.Style.FILL);
 
 
-        // 3. Otimização do Desenho Dia/Noite
+        // Otimização do Desenho Dia/Noite
         // Itera apenas sobre a largura (colunas), otimizando as chamadas drawRect
         for (int x = 0; x < width; x++) {
             double lambda = pixelLambda(x);
@@ -379,21 +375,7 @@ public class DaylightMap {
             }
         }
 
-        // 4. Desenho dos Icones do Sol, Lua e Localização (sem alteração)
-        Paint objPaint = new Paint();
-        canvas.drawBitmap(sunBitmap, null, new Rect(((int) pixelX(sunGHA)) - 13, ((int) pixelY(sunPos.declination)) - 13, ((int) pixelX(sunGHA)) + 13, ((int) pixelY(sunPos.declination)) + 13), objPaint);
-        canvas.drawBitmap(moonBitmap, null, new Rect(((int) pixelX(moonGHA)) - 13, ((int) pixelY(moonPos.declination)) - 13, ((int) pixelX(moonGHA)) + 13, ((int) pixelY(moonPos.declination)) + 13), objPaint);
-
-        HorizonCoordinate horCoord = new HorizonCoordinate();
-        horCoord.altitude = 90f;
-        horCoord.azimuth = 0f;
-        EquatorialCoordinate rade = Coordinate.convertHorToEqu(utcDate, longitude, latitude, horCoord);
-        double myHA = Coordinate.convertRightAscensionToHourAngle(rade.rightAscension, utcDate, 0.0d) * 15.0d;
-        Paint locationPaint = new Paint();
-        canvas.drawBitmap(locationBitmap, null, new Rect(((int) pixelX(myHA)) - 13, ((int) pixelY(rade.declination)) - 13, ((int) pixelX(myHA)) + 13, ((int) pixelY(rade.declination)) + 13), locationPaint);
-
-
-        // 5. Desenho das Linhas de Referência (Trópicos, Equador, Círculos Polares) (sem alteração)
+        // Desenho das Linhas de Referência (Trópicos, Equador, Círculos Polares)
         final float TROPIC_LATITUDE = 23.4366f;
         double pixelDegH_local = 180.0d / height; // Recálculo local (embora já esteja nas vars estáticas)
 
@@ -431,6 +413,20 @@ public class DaylightMap {
         linePaint.setColor(0xFF4682B4);
         canvas.drawLine(0.0f, arcticCircleY, (float) width, arcticCircleY, linePaint);
         canvas.drawLine(0.0f, antarcticCircleY, (float) width, antarcticCircleY, linePaint);
+
+        // Desenho dos Icones do Sol, Lua e Localização
+        Paint objPaint = new Paint();
+        canvas.drawBitmap(sunBitmap, null, new Rect(((int) pixelX(sunGHA)) - 13, ((int) pixelY(sunPos.declination)) - 13, ((int) pixelX(sunGHA)) + 13, ((int) pixelY(sunPos.declination)) + 13), objPaint);
+        canvas.drawBitmap(moonBitmap, null, new Rect(((int) pixelX(moonGHA)) - 13, ((int) pixelY(moonPos.declination)) - 13, ((int) pixelX(moonGHA)) + 13, ((int) pixelY(moonPos.declination)) + 13), objPaint);
+
+        HorizonCoordinate horCoord = new HorizonCoordinate();
+        horCoord.altitude = 90f;
+        horCoord.azimuth = 0f;
+        EquatorialCoordinate rade = Coordinate.convertHorToEqu(utcDate, longitude, latitude, horCoord);
+        double myHA = Coordinate.convertRightAscensionToHourAngle(rade.rightAscension, utcDate, 0.0d) * 15.0d;
+        Paint locationPaint = new Paint();
+        canvas.drawBitmap(locationBitmap, null, new Rect(((int) pixelX(myHA)) - 13, ((int) pixelY(rade.declination)) - 13, ((int) pixelX(myHA)) + 13, ((int) pixelY(rade.declination)) + 13), locationPaint);
+
     }
 
 }
