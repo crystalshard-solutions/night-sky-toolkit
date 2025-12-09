@@ -6,6 +6,7 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.Rect;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -36,7 +37,7 @@ public class DaylightMap {
         return centerDegH - (pixelDegH * y);
     }
 
-    public static void drawDayNightMap(Canvas canvas, Calendar utcDate, int width, int height, Bitmap sunBitmap, Bitmap moonBitmap, Bitmap locationBitmap, double latitude, double longitude) {
+    public static void drawDayNightMapOld(Canvas canvas, Calendar utcDate, int width, int height, Bitmap sunBitmap, Bitmap moonBitmap, Bitmap locationBitmap, double latitude, double longitude) {
         pixelDegW = 360.0d / width;
         pixelDegH = 180.0d / height;
         centerDegW = ((width / 2.0d) * pixelDegW) - 2.0d; // -2 to try adjust to the map...
@@ -233,4 +234,203 @@ public class DaylightMap {
         canvas.drawLine(0.0f, antarcticCircleY, (float) width, antarcticCircleY, paint);
 
     }
+
+    public static void drawDayNightMap(Canvas canvas, Calendar utcDate, int width, int height, Bitmap sunBitmap, Bitmap moonBitmap, Bitmap locationBitmap, double latitude, double longitude) {
+        // 1. Configurações e Posições Astronômicas
+        pixelDegW = 360.0d / width;
+        pixelDegH = 180.0d / height;
+        // O centro W não precisa de ajuste mágico se o mapa for 0-360, mas mantemos a sua lógica
+        centerDegW = ((width / 2.0d) * pixelDegW) - 2.0d;
+        centerDegH = (height / 2.0d) * pixelDegH;
+
+        EquatorialCoordinate sunPos = Sun.getApparentSunPos(utcDate);
+        // GHA (Greenwich Hour Angle) do Sol
+        double sunGHA = Coordinate.convertRightAscensionToHourAngle(sunPos.rightAscension, utcDate, 0.0d) * 15.0d;
+        double sunDeclinationRad = Math.toRadians(sunPos.declination);
+        boolean northSun = sunPos.declination >= 0.0d;
+
+        // Posições da Lua e do Local (mantidas para o desenho final)
+        EquatorialCoordinate moonPos = Moon.getApparentMoonPos(utcDate);
+        double moonGHA = Coordinate.convertRightAscensionToHourAngle(moonPos.rightAscension, utcDate, 0.0d) * 15.0d;
+
+        // Ângulos zenitais limites (em graus) para as fases:
+        // Noite: >= 108.0d
+        // Crepúsculo Astronômico: >= 102.0d
+        // Crepúsculo Náutico: >= 96.0d
+        // Crepúsculo Civil: >= 90.0d
+
+        // 2. Definição das Tintas (Paints)
+        Paint nightPaint = new Paint();
+        nightPaint.setColor(Color.argb(90, 0, 0, 0));
+        nightPaint.setStyle(Paint.Style.FILL);
+
+        Paint astroTwiPaint = new Paint();
+        astroTwiPaint.setColor(Color.argb(80, 0, 0, 0));
+        astroTwiPaint.setStyle(Paint.Style.FILL);
+
+        Paint nautTwiPaint = new Paint();
+        nautTwiPaint.setColor(Color.argb(70, 0, 0, 0));
+        nautTwiPaint.setStyle(Paint.Style.FILL);
+
+        Paint civilTwiPaint = new Paint();
+        civilTwiPaint.setColor(Color.argb(60, 0, 0, 0));
+        civilTwiPaint.setStyle(Paint.Style.FILL);
+
+
+        // 3. Otimização do Desenho Dia/Noite
+        // Itera apenas sobre a largura (colunas), otimizando as chamadas drawRect
+        for (int x = 0; x < width; x++) {
+            double lambda = pixelLambda(x);
+            double lambdaRad = Math.toRadians(lambda);
+            double cosSunGHA_minus_Lambda = MathExt.cos(sunGHA - lambda); // Pré-cálculo da Longitude (Lambda)
+
+            int yNightLimit = -1;
+            int yAstroLimit = -1;
+            int yNautLimit = -1;
+            int yCivilLimit = -1;
+
+            if (northSun) {
+                // Se o Sol está ao Norte (Declinação >= 0), a noite está no Sul (y alto)
+                for (int y = 0; y < height; y++) {
+                    double phi = pixelPhi(y); // Latitude do pixel y
+                    double phiRad = Math.toRadians(phi);
+
+                    // Fórmula do Ângulo Central (Central Angle) para o Zênite do Sol (Zenith Angle)
+                    // cos(Zenith Angle) = sin(phi) * sin(Declination) + cos(phi) * cos(Declination) * cos(Hour Angle)
+                    double centralAngleCos = (Math.sin(phiRad) * Math.sin(sunDeclinationRad))
+                            + (Math.cos(phiRad) * Math.cos(sunDeclinationRad) * cosSunGHA_minus_Lambda);
+
+                    double centralAngle = Math.toDegrees(Math.acos(centralAngleCos));
+
+                    // A escuridão só cresce (ou permanece a mesma) à medida que 'y' aumenta no hemisfério N (indo para o sul)
+                    if (centralAngle >= 90.0d && yCivilLimit == -1) {
+                        yCivilLimit = y;
+                    }
+                    if (centralAngle >= 96.0d && yNautLimit == -1) {
+                        yNautLimit = y;
+                    }
+                    if (centralAngle >= 102.0d && yAstroLimit == -1) {
+                        yAstroLimit = y;
+                    }
+                    if (centralAngle >= 108.0d && yNightLimit == -1) {
+                        yNightLimit = y;
+                        break; // Noite é a região mais escura, podemos parar a busca
+                    }
+                }
+            } else {
+                // Se o Sol está ao Sul (Declinação < 0), a noite está no Norte (y baixo)
+                for (int y = height - 1; y >= 0; y--) {
+                    double phi = pixelPhi(y); // Latitude do pixel y
+                    double phiRad = Math.toRadians(phi);
+
+                    double centralAngleCos = (Math.sin(phiRad) * Math.sin(sunDeclinationRad))
+                            + (Math.cos(phiRad) * Math.cos(sunDeclinationRad) * cosSunGHA_minus_Lambda);
+
+                    double centralAngle = Math.toDegrees(Math.acos(centralAngleCos));
+
+                    // A escuridão só cresce à medida que 'y' diminui (indo para o norte)
+                    if (centralAngle >= 90.0d && yCivilLimit == -1) {
+                        yCivilLimit = y + 1; // +1 para incluir o pixel
+                    }
+                    if (centralAngle >= 96.0d && yNautLimit == -1) {
+                        yNautLimit = y + 1;
+                    }
+                    if (centralAngle >= 102.0d && yAstroLimit == -1) {
+                        yAstroLimit = y + 1;
+                    }
+                    if (centralAngle >= 108.0d && yNightLimit == -1) {
+                        yNightLimit = y + 1;
+                        break;
+                    }
+                }
+            }
+
+            // Desenha as regiões de escuridão com **uma única chamada drawRect** por coluna
+            // Usa a ordem decrescente de escuridão para que as áreas mais claras (crepúsculo)
+            // cubram as áreas mais escuras (noite) nas regiões de sobreposição, se houver
+            if (northSun) {
+                // Noite e Crepúsculos estão na parte inferior (y alto)
+                if (yNightLimit != -1) {
+                    canvas.drawRect(x, yNightLimit, x + 1, height, nightPaint);
+                }
+                if (yAstroLimit != -1) {
+                    canvas.drawRect(x, yAstroLimit, x + 1, height, astroTwiPaint);
+                }
+                if (yNautLimit != -1) {
+                    canvas.drawRect(x, yNautLimit, x + 1, height, nautTwiPaint);
+                }
+                if (yCivilLimit != -1) {
+                    canvas.drawRect(x, yCivilLimit, x + 1, height, civilTwiPaint);
+                }
+            } else {
+                // Noite e Crepúsculos estão na parte superior (y baixo)
+                if (yNightLimit != -1) {
+                    canvas.drawRect(x, 0, x + 1, yNightLimit, nightPaint);
+                }
+                if (yAstroLimit != -1) {
+                    canvas.drawRect(x, 0, x + 1, yAstroLimit, astroTwiPaint);
+                }
+                if (yNautLimit != -1) {
+                    canvas.drawRect(x, 0, x + 1, yNautLimit, nautTwiPaint);
+                }
+                if (yCivilLimit != -1) {
+                    canvas.drawRect(x, 0, x + 1, yCivilLimit, civilTwiPaint);
+                }
+            }
+        }
+
+        // 4. Desenho dos Icones do Sol, Lua e Localização (sem alteração)
+        Paint objPaint = new Paint();
+        canvas.drawBitmap(sunBitmap, null, new Rect(((int) pixelX(sunGHA)) - 13, ((int) pixelY(sunPos.declination)) - 13, ((int) pixelX(sunGHA)) + 13, ((int) pixelY(sunPos.declination)) + 13), objPaint);
+        canvas.drawBitmap(moonBitmap, null, new Rect(((int) pixelX(moonGHA)) - 13, ((int) pixelY(moonPos.declination)) - 13, ((int) pixelX(moonGHA)) + 13, ((int) pixelY(moonPos.declination)) + 13), objPaint);
+
+        HorizonCoordinate horCoord = new HorizonCoordinate();
+        horCoord.altitude = 90f;
+        horCoord.azimuth = 0f;
+        EquatorialCoordinate rade = Coordinate.convertHorToEqu(utcDate, longitude, latitude, horCoord);
+        double myHA = Coordinate.convertRightAscensionToHourAngle(rade.rightAscension, utcDate, 0.0d) * 15.0d;
+        Paint locationPaint = new Paint();
+        canvas.drawBitmap(locationBitmap, null, new Rect(((int) pixelX(myHA)) - 13, ((int) pixelY(rade.declination)) - 13, ((int) pixelX(myHA)) + 13, ((int) pixelY(rade.declination)) + 13), locationPaint);
+
+
+        // 5. Desenho das Linhas de Referência (Trópicos, Equador, Círculos Polares) (sem alteração)
+        final float TROPIC_LATITUDE = 23.4366f;
+        double pixelDegH_local = 180.0d / height; // Recálculo local (embora já esteja nas vars estáticas)
+
+        // Coordenadas Y dos Trópicos
+        float tropicCancerLat = TROPIC_LATITUDE;
+        float tropicCancerY = (float) (height / 2.0f - (tropicCancerLat / pixelDegH_local));
+        float tropicCapricornLat = -TROPIC_LATITUDE;
+        float tropicCapricornY = (float) (height / 2.0f - (tropicCapricornLat / pixelDegH_local));
+
+        // Coordenada Y do Equador
+        float equatorY = height / 2.0f;
+
+        // Coordenadas Y dos Círculos Polares
+        final float ARCTIC_LATITUDE = 66.5634f;
+        float arcticCircleY = (float) (height / 2.0f - (ARCTIC_LATITUDE / pixelDegH_local));
+        float antarcticCircleLat = -ARCTIC_LATITUDE;
+        float antarcticCircleY = (float) (height / 2.0f - (antarcticCircleLat / pixelDegH_local));
+
+
+        Paint linePaint = new Paint();
+
+        // Trópico de Câncer e Capricórnio (Coral)
+        linePaint.setStrokeWidth(2.0f);
+        linePaint.setColor(0xFFFF7F50);
+        canvas.drawLine(0.0f, tropicCancerY, (float) width, tropicCancerY, linePaint);
+        canvas.drawLine(0.0f, tropicCapricornY, (float) width, tropicCapricornY, linePaint);
+
+        // Equador (Verde)
+        linePaint.setColor(0xFF00FF00);
+        linePaint.setStrokeWidth(1.0f);
+        canvas.drawLine(0.0f, equatorY, (float) width, equatorY, linePaint);
+
+        // Círculos Polares (Azul-Aço)
+        linePaint.setStrokeWidth(1.5f);
+        linePaint.setColor(0xFF4682B4);
+        canvas.drawLine(0.0f, arcticCircleY, (float) width, arcticCircleY, linePaint);
+        canvas.drawLine(0.0f, antarcticCircleY, (float) width, antarcticCircleY, linePaint);
+    }
+
 }
