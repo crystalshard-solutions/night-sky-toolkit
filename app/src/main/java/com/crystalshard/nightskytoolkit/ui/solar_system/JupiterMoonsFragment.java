@@ -205,14 +205,14 @@ public class JupiterMoonsFragment extends Fragment implements SurfaceHolder.Call
             canvas.drawCircle((float) ((moonPositions[i].x * jupiterRadius) + sideCenterX), (float) ((moonPositions[i].y * jupiterRadius) + sideCenterY), 5.0f * screenScaleFactor, paint);
             canvas.drawCircle(10.0f + (i * 160 * screenScaleFactor), (float) ((sideHeight + xOffset) - 20.0d), 5.0f * screenScaleFactor, paint);
             paint.setColor(-1);
-            paint.setTextSize(20.0f);
+            paint.setTextSize(20.0f * screenScaleFactor);
             canvas.drawText(getResources().getString(jupiterMoonConstants.moons[i].name), 20.0f + (i * 160 * screenScaleFactor), (float) ((sideHeight + xOffset) - 10.0d), paint);
         }
         canvas.drawText(Utility.dateTimeFormat.format(currentDate.getTime()), 5.0f, (int) (20.0d + xOffset), paint);
         Paint grsPaint = new Paint();
         grsPaint.setStrokeWidth(1.0f);
         grsPaint.setColor(-1);
-        grsPaint.setTextSize(20.0f);
+        grsPaint.setTextSize(20.0f * screenScaleFactor);
         grsPaint.setAntiAlias(true);
         grsPaint.setTextAlign(Paint.Align.RIGHT);
         Calendar grsDateStart = (Calendar) currentDate.clone();

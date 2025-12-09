@@ -202,11 +202,11 @@ public class SaturnMoonsFragment extends Fragment implements SurfaceHolder.Callb
         canvas.drawBitmap(saturnBitmap, (Rect) null, new Rect((int) (sideCenterX - ((saturnRadius * 2) * 1.2d)), (int) (sideCenterY - ((saturnRadius * 2) * 1.2d)), (int) (((saturnRadius + 8) * 1.2d) + sideCenterX), (int) (((saturnRadius + 8) * 1.2d) + sideCenterY)), paint);
         for (int i = 0; i < moonPositions.length; i++) {
             paint.setColor(saturnMoonConstants.moons[i].color);
-            canvas.drawCircle((float) ((moonPositions[i].x * saturnRadius) + sideCenterX), (float) ((moonPositions[i].y * saturnRadius) + sideCenterY), 4.0f * screenScaleFactor, paint);
-            canvas.drawCircle(10.0f + (i * 105 * screenScaleFactor), (float) ((sideHeight + xOffset) - 20.0d), 4.0f * screenScaleFactor, paint);
+            canvas.drawCircle((float) ((moonPositions[i].x * saturnRadius) + sideCenterX), (float) ((moonPositions[i].y * saturnRadius) + sideCenterY), 5.0f * screenScaleFactor, paint);
+            canvas.drawCircle(10.0f + (i * 160 * screenScaleFactor), (float) ((sideHeight + xOffset) - 20.0d), 4.0f * screenScaleFactor, paint);
             paint.setColor(-1);
             paint.setTextSize(20.0f * screenScaleFactor);
-            canvas.drawText(getResources().getString(saturnMoonConstants.moons[i].name), 20.0f + (i * 105 * screenScaleFactor), (float) ((sideHeight + xOffset) - (10.0f * screenScaleFactor)), paint);
+            canvas.drawText(getResources().getString(saturnMoonConstants.moons[i].name), 20.0f + (i * 160 * screenScaleFactor), (float) ((sideHeight + xOffset) - (10.0f * screenScaleFactor)), paint);
         }
         canvas.drawText(Utility.dateTimeFormat.format(currentDate.getTime()), 5.0f, (int) ((20.0f * screenScaleFactor) + xOffset), paint);
         double spiralHeight = (binding.drawingSurfaceView.getHeight() - 350.0d) - xOffset;
