@@ -112,7 +112,7 @@ public class DaylightMapFragment extends Fragment implements SurfaceHolder.Callb
         binding.now.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Calendar currentDate = new GregorianCalendar();
+                currentDate = new GregorianCalendar();
                 utcDate = DateTime.getUTCTime(currentDate);
                 if(drawingHandler != null){
                     drawingHandler.post(drawDaylightMapOnSurface);
@@ -134,27 +134,26 @@ public class DaylightMapFragment extends Fragment implements SurfaceHolder.Callb
 
     private void showDateTimePickerDialog() {
         // Get current date and time components
-        Calendar currentDate = new GregorianCalendar();
-        utcDate = DateTime.getUTCTime(currentDate);
-        int year = utcDate.get(Calendar.YEAR);
-        int month = utcDate.get(Calendar.MONTH);
-        int day = utcDate.get(Calendar.DAY_OF_MONTH);
-        int hour = utcDate.get(Calendar.HOUR_OF_DAY);
-        int minute = utcDate.get(Calendar.MINUTE);
+        currentDate = new GregorianCalendar();
+        int year = currentDate.get(Calendar.YEAR);
+        int month = currentDate.get(Calendar.MONTH);
+        int day = currentDate.get(Calendar.DAY_OF_MONTH);
+        int hour = currentDate.get(Calendar.HOUR_OF_DAY);
+        int minute = currentDate.get(Calendar.MINUTE);
 
         // Create DatePickerDialog
         DatePickerDialog datePickerDialog = new DatePickerDialog(requireActivity(), (view, year1, month1, dayOfMonth) -> {
             // Update utcDate with selected date
-            utcDate.set(Calendar.YEAR, year1);
-            utcDate.set(Calendar.MONTH, month1);
-            utcDate.set(Calendar.DAY_OF_MONTH, dayOfMonth);
+            currentDate.set(Calendar.YEAR, year1);
+            currentDate.set(Calendar.MONTH, month1);
+            currentDate.set(Calendar.DAY_OF_MONTH, dayOfMonth);
 
             // Show TimePickerDialog after DatePickerDialog
             TimePickerDialog timePickerDialog = new TimePickerDialog(requireActivity(), (view1, hourOfDay, minute1) -> {
                 // Update utcDate with selected time
-                utcDate.set(Calendar.HOUR_OF_DAY, hourOfDay);
-                utcDate.set(Calendar.MINUTE, minute1);
-                utcDate = DateTime.getUTCTime(utcDate);
+                currentDate.set(Calendar.HOUR_OF_DAY, hourOfDay);
+                currentDate.set(Calendar.MINUTE, minute1);
+                utcDate = DateTime.getUTCTime(currentDate);
 
                 // Draw planisphere if handler is available
                 if (drawingHandler != null) {
@@ -171,12 +170,16 @@ public class DaylightMapFragment extends Fragment implements SurfaceHolder.Callb
     public void updateDate(){
         if(Objects.equals(speedType, "Hour")){
             utcDate.add(11, direction * speed);
+            currentDate.add(11, direction * speed);
         } else if(Objects.equals(speedType, "Day")){
             utcDate.add(6, direction * speed);
+            currentDate.add(6, direction * speed);
         } else if(Objects.equals(speedType, "Month")){
             utcDate.add(2, direction * speed);
+            currentDate.add(2, direction * speed);
         } else if(Objects.equals(speedType, "Year")){
             utcDate.add(1, direction * speed);
+            currentDate.add(1, direction * speed);
         }
         if(drawingHandler != null){
             drawingHandler.post(drawDaylightMapOnSurface);
