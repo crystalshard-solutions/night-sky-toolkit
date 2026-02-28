@@ -21,6 +21,14 @@
         android:text="@string/update"
         android:textColor="@color/white"/>
 
+    <TextView
+        android:id="@+id/updateDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="20dp"
+        android:text="Last Update: Never"
+        android:textColor="@color/white"/>
+
     <Spinner
         android:id="@+id/categories"
         android:layout_width="match_parent"

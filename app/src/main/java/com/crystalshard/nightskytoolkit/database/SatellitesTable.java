@@ -4,123 +4,134 @@ import static java.util.Map.entry;
 import java.util.Map;
 
 public class SatellitesTable {
-    public static final String COLUMN_ASCENDINGNODE = "RA_OF_ASC_NODE";
-    public static final String COLUMN_BSTAR = "BSTAR";
+
+    // ** CONFIGURAÇÃO DA TABELA ÚNICA **
+    public static final String TABLE_NAME = "satellites";
+
+    // ** COLUNAS (Sincronizadas com o Banco de Dados) **
+    public static final String COLUMN_ID = "_id";
+    public static final String COLUMN_NAME = "name"; // Correção: De OBJECT_NAME para name
+    public static final String COLUMN_NORADID = "norad_id"; // Correção: De NORAD_CAT_ID para norad_id
+    public static final String COLUMN_INTERNATIONALIDENTIFIER = "international_identifier";
+    public static final String COLUMN_CLASSIFICATION_TYPE = "classification_type";
+
+    // Dados orbitais (TLE)
     public static final String COLUMN_CLASS = "class";
     public static final String COLUMN_CLASSIFICATION = "classification";
-    public static final String COLUMN_ECCENTRICITY = "ECCENTRICITY";
-    public static final String COLUMN_EPOCH = "EPOCH";
-    public static final String COLUMN_EPOCHJD = "EPOCH_JD";
-    public static final String COLUMN_EPHEMERIS_TYPE = "EPHEMERIS_TYPE";
-    public static final String COLUMN_EPOCHREVNUMBER = "REV_AT_EPOCH";
-    public static final String COLUMN_FIRSTDERIVATIVEMEANMOTION = "MEAN_MOTION_DOT";
-    public static final String COLUMN_ID = "id";
-    public static final String COLUMN_INCLINATION = "INCLINATION";
-    public static final String COLUMN_INTERNATIONALIDENTIFIER = "OBJECT_ID";
-    public static final String COLUMN_MEANANOMALY = "MEAN_ANOMALY";
-    public static final String COLUMN_MEANMOTION = "MEAN_MOTION";
-    public static final String COLUMN_NAME = "OBJECT_NAME";
-    public static final String COLUMN_NORADID = "NORAD_CAT_ID";
-    public static final String COLUMN_PERIGEELONGITUDE = "ARG_OF_PERICENTER";
-    public static final String COLUMN_SECONDDERIVATIVEMEANMOTION = "MEAN_MOTION_DDOT";
-    public static final String COLUMN_TYPE = "type";
-    public static final String COLUMN_CLASSIFICATION_TYPE = "CLASSIFICATION_TYPE";
-    public static final String COLUMN_ELEMENT_SET_NO = "ELEMENT_SET_NO";
-    public static final String TABLE_ARGOS = "ARGOS";
-    public static final String TABLE_GOES = "GOES";
-    public static final String TABLE_NOAA = "NOAA";
-    public static final String TABLE_TDRSS = "TDRSS";
-    public static final String TABLE_AMATEUR = "amateur";
-    public static final String TABLE_BEIDOU = "beidou";
-    public static final String TABLE_CUBESAT = "cubesat";
-    public static final String TABLE_DISASTER_MONITORING = "disaster_monitoring";
-    public static final String TABLE_EARTH_RESOURCES = "earth_resources";
-    public static final String TABLE_EDUCATION = "education";
-    public static final String TABLE_ENGINEERING = "engineering";
-    public static final String TABLE_EUTELSAT = "eutelsat";
-    public static final String TABLE_GALILEO = "galileo";
-    public static final String TABLE_GEO_PROTECTED = "geo_protected";
-    public static final String TABLE_GEO_PROTECTED_PLUS = "geo_protected_plus";
-    public static final String TABLE_GEODETIC = "geodetic";
-    public static final String TABLE_GEOSYNCHRONOUS = "geosynchronous";
-    public static final String TABLE_GLO_OPS = "glo_ops";
-    public static final String TABLE_GLOBALSTAR = "globalstar";
-    public static final String TABLE_GNSS = "gnss";
-    public static final String TABLE_GPS_OPS = "gps_ops";
-    public static final String TABLE_HULIANWANG_DIGUI = "hulianwang_digui";
-    public static final String TABLE_INTELSAT = "intelsat";
-    public static final String TABLE_IRIDIUM_NEXT = "iridium_next";
-    public static final String TABLE_KUIPER = "kuiper";
-    public static final String TABLE_MILITARY = "military";
-    public static final String TABLE_MUSSON = "musson";
-    public static final String TABLE_NNSS = "nnss";
-    public static final String TABLE_ONEWEB = "oneweb";
-    public static final String TABLE_ORBCOMM = "orbcomm";
-    public static final String TABLE_OTHER = "other";
-    public static final String TABLE_OTHER_COMM = "other_comm";
-    public static final String TABLE_PLANET = "planet";
-    public static final String TABLE_QIANFAN = "qianfan";
-    public static final String TABLE_RADAR = "radar";
-    public static final String TABLE_SARSAT = "sarsat";
-    public static final String TABLE_SATNOGS = "satnogs";
-    public static final String TABLE_SBAS = "sbas";
-    public static final String TABLE_SCIENCE = "science";
-    public static final String TABLE_SES = "ses";
-    public static final String TABLE_SPIRE = "spire";
-    public static final String TABLE_STARLINK = "starlink";
-    public static final String TABLE_STATIONS = "stations";
-    public static final String TABLE_TELESAT = "telesat";
-    public static final String TABLE_WEATHER = "weather";
-    public static final String TABLE_X_COMM = "x_comm";
+    public static final String COLUMN_ASCENDINGNODE = "ascendingNode";
+    public static final String COLUMN_BSTAR = "bstar";
+    public static final String COLUMN_ECCENTRICITY = "eccentricity";
+    public static final String COLUMN_EPOCHJD = "epochJD";
+    public static final String COLUMN_EPOCHREVNUMBER = "epochRevNumber";
+    public static final String COLUMN_FIRSTDERIVATIVEMEANMOTION = "firstDerivativeMeanMotion";
+    public static final String COLUMN_SECONDDERIVATIVEMEANMOTION = "secondDerivativeMeanMotion";
+    public static final String COLUMN_INCLINATION = "inclination";
+    public static final String COLUMN_MEANANOMALY = "meanAnomaly";
+    public static final String COLUMN_MEANMOTION = "meanMotion";
+    public static final String COLUMN_PERIGEELONGITUDE = "perigeeLongitude";
 
-    // TODO: change names to @string
+    // Colunas legadas para manter compatibilidade de compilação
+    public static final String COLUMN_EPOCH = "epoch";
+    public static final String COLUMN_EPHEMERIS_TYPE = "ephemeris_type";
+    public static final String COLUMN_ELEMENT_SET_NO = "element_set_no";
+    public static final String COLUMN_TYPE = "type";
+
+    // ** CATEGORIAS (Antigos nomes de tabelas, agora usados como filtros) **
+    public static final String CATEGORY_ARGOS = "ARGOS";
+    public static final String CATEGORY_GOES = "GOES";
+    public static final String CATEGORY_NOAA = "NOAA";
+    public static final String CATEGORY_TDRSS = "TDRSS";
+    public static final String CATEGORY_AMATEUR = "amateur";
+    public static final String CATEGORY_BEIDOU = "beidou";
+    public static final String CATEGORY_CUBESAT = "cubesat";
+    public static final String CATEGORY_DISASTER_MONITORING = "disaster_monitoring";
+    public static final String CATEGORY_EARTH_RESOURCES = "earth_resources";
+    public static final String CATEGORY_EDUCATION = "education";
+    public static final String CATEGORY_ENGINEERING = "engineering";
+    public static final String CATEGORY_EUTELSAT = "eutelsat";
+    public static final String CATEGORY_GALILEO = "galileo";
+    public static final String CATEGORY_GEO_PROTECTED = "geo_protected";
+    public static final String CATEGORY_GEO_PROTECTED_PLUS = "geo_protected_plus";
+    public static final String CATEGORY_GEODETIC = "geodetic";
+    public static final String CATEGORY_GEOSYNCHRONOUS = "geosynchronous";
+    public static final String CATEGORY_GLO_OPS = "glo_ops";
+    public static final String CATEGORY_GLOBALSTAR = "globalstar";
+    public static final String CATEGORY_GNSS = "gnss";
+    public static final String CATEGORY_GPS_OPS = "gps_ops";
+    public static final String CATEGORY_HULIANWANG_DIGUI = "hulianwang_digui";
+    public static final String CATEGORY_INTELSAT = "intelsat";
+    public static final String CATEGORY_IRIDIUM_NEXT = "iridium_next";
+    public static final String CATEGORY_KUIPER = "kuiper";
+    public static final String CATEGORY_MILITARY = "military";
+    public static final String CATEGORY_MUSSON = "musson";
+    public static final String CATEGORY_NNSS = "nnss";
+    public static final String CATEGORY_ONEWEB = "oneweb";
+    public static final String CATEGORY_ORBCOMM = "orbcomm";
+    public static final String CATEGORY_OTHER = "other";
+    public static final String CATEGORY_OTHER_COMM = "other_comm";
+    public static final String CATEGORY_PLANET = "planet";
+    public static final String CATEGORY_QIANFAN = "qianfan";
+    public static final String CATEGORY_RADAR = "radar";
+    public static final String CATEGORY_SARSAT = "sarsat";
+    public static final String CATEGORY_SATNOGS = "satnogs";
+    public static final String CATEGORY_SBAS = "sbas";
+    public static final String CATEGORY_SCIENCE = "science";
+    public static final String CATEGORY_SES = "ses";
+    public static final String CATEGORY_SPIRE = "spire";
+    public static final String CATEGORY_STARLINK = "starlink";
+    public static final String CATEGORY_STATIONS = "stations";
+    public static final String CATEGORY_TELESAT = "telesat";
+    public static final String CATEGORY_WEATHER = "weather";
+    public static final String CATEGORY_X_COMM = "x_comm";
+
+    // Mapeamento: Nome Exibido -> Valor salvo na coluna 'classification_type'
     public static final Map<String, String> tablesMap = Map.ofEntries(
-        entry("Space Stations", TABLE_STATIONS),
-        entry("Weather", TABLE_WEATHER),
-        entry("NOAA", TABLE_NOAA),
-        entry("GOES", TABLE_GOES),
-        entry("Earth Resources", TABLE_EARTH_RESOURCES),
-        entry("Search & Rescue (SARSAT)", TABLE_SARSAT),
-        entry("Disaster Monitoring", TABLE_DISASTER_MONITORING),
-        entry("Tracking and Data Relay Satellite System (TDRSS)", TABLE_TDRSS),
-        entry("ARGOS Data Collection System", TABLE_ARGOS),
-        entry("Planet", TABLE_PLANET),
-        entry("Spire", TABLE_SPIRE),
-        entry("Active Geosynchronous", TABLE_GEOSYNCHRONOUS),
-        entry("GEO Protected Zone", TABLE_GEO_PROTECTED),
-        entry("GEO Protected Zone Plus", TABLE_GEO_PROTECTED_PLUS),
-        entry("Intelsat", TABLE_INTELSAT),
-        entry("SES", TABLE_SES),
-        entry("Eutelsat", TABLE_EUTELSAT),
-        entry("Telesat", TABLE_TELESAT),
-        entry("Iridium NEXT", TABLE_IRIDIUM_NEXT),
-        entry("Starlink", TABLE_STARLINK),
-        entry("OneWeb", TABLE_ONEWEB),
-        entry("Hulianwang Digui", TABLE_HULIANWANG_DIGUI),
-        entry("Kuiper", TABLE_KUIPER),
-        entry("Qianfan", TABLE_QIANFAN),
-        entry("Orbcomm", TABLE_ORBCOMM),
-        entry("Globalstar", TABLE_GLOBALSTAR),
-        entry("Amateur Radio", TABLE_AMATEUR),
-        entry("SatNOGS", TABLE_SATNOGS),
-        entry("Experimental Comm", TABLE_X_COMM),
-        entry("Other Comm", TABLE_OTHER_COMM),
-        entry("GNSS", TABLE_GNSS),
-        entry("GPS Operational", TABLE_GPS_OPS),
-        entry("GLONASS Operational", TABLE_GLO_OPS),
-        entry("Galileo", TABLE_GALILEO),
-        entry("Beidou", TABLE_BEIDOU),
-        entry("Satellite-Based Augmentation System (WAAS/EGNOS/MSAS)", TABLE_SBAS),
-        entry("Navy Navigation Satellite System (NNSS)", TABLE_NNSS),
-        entry("Russian LEO Navigation", TABLE_MUSSON),
-        entry("Space & Earth Science", TABLE_SCIENCE),
-        entry("Geodetic", TABLE_GEODETIC),
-        entry("Engineering", TABLE_ENGINEERING),
-        entry("Education", TABLE_EDUCATION),
-        entry("Miscellaneous Military", TABLE_MILITARY),
-        entry("Radar Calibration", TABLE_RADAR),
-        entry("CubeSats", TABLE_CUBESAT),
-        entry("Other Satellites", TABLE_OTHER)
+            entry("Space Stations", CATEGORY_STATIONS),
+            entry("Weather", CATEGORY_WEATHER),
+            entry("NOAA", CATEGORY_NOAA),
+            entry("GOES", CATEGORY_GOES),
+            entry("Earth Resources", CATEGORY_EARTH_RESOURCES),
+            entry("Search & Rescue (SARSAT)", CATEGORY_SARSAT),
+            entry("Disaster Monitoring", CATEGORY_DISASTER_MONITORING),
+            entry("Tracking and Data Relay Satellite System (TDRSS)", CATEGORY_TDRSS),
+            entry("ARGOS Data Collection System", CATEGORY_ARGOS),
+            entry("Planet", CATEGORY_PLANET),
+            entry("Spire", CATEGORY_SPIRE),
+            entry("Active Geosynchronous", CATEGORY_GEOSYNCHRONOUS),
+            entry("GEO Protected Zone", CATEGORY_GEO_PROTECTED),
+            entry("GEO Protected Zone Plus", CATEGORY_GEO_PROTECTED_PLUS),
+            entry("Intelsat", CATEGORY_INTELSAT),
+            entry("SES", CATEGORY_SES),
+            entry("Eutelsat", CATEGORY_EUTELSAT),
+            entry("Telesat", CATEGORY_TELESAT),
+            entry("Iridium NEXT", CATEGORY_IRIDIUM_NEXT),
+            entry("Starlink", CATEGORY_STARLINK),
+            entry("OneWeb", CATEGORY_ONEWEB),
+            entry("Hulianwang Digui", CATEGORY_HULIANWANG_DIGUI),
+            entry("Kuiper", CATEGORY_KUIPER),
+            entry("Qianfan", CATEGORY_QIANFAN),
+            entry("Orbcomm", CATEGORY_ORBCOMM),
+            entry("Globalstar", CATEGORY_GLOBALSTAR),
+            entry("Amateur Radio", CATEGORY_AMATEUR),
+            entry("SatNOGS", CATEGORY_SATNOGS),
+            entry("Experimental Comm", CATEGORY_X_COMM),
+            entry("Other Comm", CATEGORY_OTHER_COMM),
+            entry("GNSS", CATEGORY_GNSS),
+            entry("GPS Operational", CATEGORY_GPS_OPS),
+            entry("GLONASS Operational", CATEGORY_GLO_OPS),
+            entry("Galileo", CATEGORY_GALILEO),
+            entry("Beidou", CATEGORY_BEIDOU),
+            entry("Satellite-Based Augmentation System (WAAS/EGNOS/MSAS)", CATEGORY_SBAS),
+            entry("Navy Navigation Satellite System (NNSS)", CATEGORY_NNSS),
+            entry("Russian LEO Navigation", CATEGORY_MUSSON),
+            entry("Space & Earth Science", CATEGORY_SCIENCE),
+            entry("Geodetic", CATEGORY_GEODETIC),
+            entry("Engineering", CATEGORY_ENGINEERING),
+            entry("Education", CATEGORY_EDUCATION),
+            entry("Miscellaneous Military", CATEGORY_MILITARY),
+            entry("Radar Calibration", CATEGORY_RADAR),
+            entry("CubeSats", CATEGORY_CUBESAT),
+            entry("Other Satellites", CATEGORY_OTHER)
     );
 
     public static final Map<String, String> typesMap = Map.ofEntries(
@@ -221,13 +232,13 @@ public class SatellitesTable {
             entry("Other Satellites", "https://celestrak.org/NORAD/elements/gp.php?GROUP=other&FORMAT=tle")
     );
 
-    public static String table;
-
+    // ** MÉTODO FIXO: Sempre retorna a tabela única **
     public static String getTable() {
-        return table;
-    }
-    public static void setTable(String table) {
-        SatellitesTable.table = table;
+        return TABLE_NAME;
     }
 
+    // Método setter mantido apenas para não quebrar compatibilidade, mas não faz nada.
+    public static void setTable(String table) {
+        // No-op
+    }
 }

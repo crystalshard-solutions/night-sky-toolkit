@@ -151,6 +151,18 @@ public class DateTime {
         return cal;
     }
 
+    /**
+     * Converts a Julian Day number to a Calendar object in UTC.
+     * Added for compatibility with Satellites feature.
+     */
+    public static Calendar getCalendarFromJulianDay(double julianDate) {
+        // (JD - 2440587.5) * 86400000 = ms from Unix Epoch (1970-01-01 UTC)
+        long millis = (long) ((julianDate - 2440587.5) * 86400000.0);
+        Calendar cal = new GregorianCalendar(TimeZone.getTimeZone("UTC"));
+        cal.setTimeInMillis(millis);
+        return cal;
+    }
+
     public static double getJulianDayFromModifiedJulianDay(double mjd) {
         return 2400000.5d + mjd;
     }
@@ -287,5 +299,4 @@ public class DateTime {
     public static double getDynamicTimeDelta(Calendar cal) {
         return 7.581018518518518E-4d;
     }
-
 }

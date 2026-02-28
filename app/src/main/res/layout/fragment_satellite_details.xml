@@ -167,11 +167,12 @@
                         android:layout_height="wrap_content"
                         android:text="Current Range Rate"
                         android:textColor="@color/white"/>
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="Last Update"
-                        android:textColor="@color/white"/>
+                        android:textColor="@color/white" />
 
 
                 </LinearLayout>
@@ -357,11 +358,13 @@
                 android:text="Orbit data provided by Celestrak"
                 android:textColor="@color/white"/>
 
-            <SurfaceView
+            <com.crystalshard.utils.DrawSatelliteOrbitView
                 android:id="@+id/drawingSurfaceView"
                 android:layout_width="match_parent"
                 android:layout_height="200dp"
-                android:layout_margin="10dp" />
+                android:layout_margin="10dp"
+                android:src="@drawable/earthmap"
+                android:scaleType="fitXY" />
 
             <TextView
                 android:layout_width="match_parent"
@@ -370,17 +373,16 @@
         </LinearLayout>
     </ScrollView>
 
-
     <TextView
         android:id="@+id/location"
         android:layout_width="match_parent"
         android:layout_height="70dp"
-        android:background="@color/grey"
+        android:background="@drawable/card_gradient_background"
         android:padding="10dp"
-        android:textColor="@color/black"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:textColor="@color/white"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
+        app:layout_constraintBottom_toBottomOf="parent"/>
 
 
 
