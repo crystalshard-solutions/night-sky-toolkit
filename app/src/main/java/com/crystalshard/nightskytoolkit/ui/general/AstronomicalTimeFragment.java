@@ -107,25 +107,25 @@ public class AstronomicalTimeFragment extends Fragment {
     private void updateLocation(Calendar currentTime) {
         if (useCurrentLocation) {
             if (ActivityCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-                // Se as permissões não estiverem OK, saia.
                 return;
             }
 
             fusedLocationProviderClient.getLastLocation().addOnSuccessListener(location -> {
-                // Usar getContext() e verificar nullidade para evitar IllegalStateException.
-                Context context = getContext();
+                // FIX: Check if the fragment is still alive before using Context
+                if (!isAdded() || getContext() == null) {
+                    return;
+                }
 
-                if (context != null && location != null) {
-                    // Usamos context.getSharedPreferences() no lugar de requireActivity().getSharedPreferences()
-                    context.getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", (float) location.getLatitude()).apply();
-                    context.getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", (float) location.getLongitude()).apply();
+                if (location != null) {
+                    // Use getContext() or requireContext() is now safe
+                    requireContext().getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", (float) location.getLatitude()).apply();
+                    requireContext().getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", (float) location.getLongitude()).apply();
 
                     TimeZone userTimeZone = TimeZone.getDefault();
                     String displayName = userTimeZone.getDisplayName(Locale.getDefault());
-
                     for (String fuso : zones) {
                         if (Utility.hasCommonWord(fuso, displayName)) {
-                            context.getSharedPreferences("user_info", MODE_PRIVATE).edit().putString("timezone", fuso).apply();
+                            requireContext().getSharedPreferences("user_info", MODE_PRIVATE).edit().putString("timezone", fuso).apply();
                             break;
                         }
                     }
@@ -133,10 +133,13 @@ public class AstronomicalTimeFragment extends Fragment {
             });
         }
 
-        // Estas linhas síncronas fora do callback continuam a usar o último valor salvo.
-        prefTimezone = DateTime.getTimezone(currentTime);
+        // Note: Ideally, move these reads outside this method or ensure they don't depend on the async result above immediately.
+        // Currently, these lines run *before* the async callback finishes, which might be intended (using cached values),
+        // but just be aware of the race condition.
         latitude = (double) requireContext().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
         longitude = (double) requireContext().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
+
+        prefTimezone = DateTime.getTimezone(currentTime);
     }
 
     @Override
