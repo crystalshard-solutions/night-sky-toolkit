@@ -48,6 +48,24 @@
         android:name="com.crystalshard.nightskytoolkit.ui.general.UpcomingEventsFragment"
         android:label="@string/submenu_upcoming_events"
         tools:layout="@layout/fragment_upcoming_events" >
+        <action
+            android:id="@+id/action_nav_upcoming_events_to_nav_ephemerides"
+            app:destination="@id/nav_ephemerides" />
+        <action
+            android:id="@+id/action_nav_upcoming_events_to_nav_conjunction_opposition"
+            app:destination="@id/nav_conjunction_opposition" />
+        <action
+            android:id="@+id/action_nav_upcoming_events_to_nav_equinoxes"
+            app:destination="@id/nav_equinoxes" />
+        <action
+            android:id="@+id/action_nav_upcoming_events_to_nav_eclipses"
+            app:destination="@id/nav_eclipses" />
+        <action
+            android:id="@+id/action_nav_upcoming_events_to_nav_meteor_showers"
+            app:destination="@id/nav_meteor_showers" />
+        <action
+            android:id="@+id/action_nav_upcoming_events_to_nav_comet_details"
+            app:destination="@id/nav_comet_details" />
     </fragment>
 
     <fragment
