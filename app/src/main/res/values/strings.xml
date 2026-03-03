@@ -272,7 +272,7 @@
 
     <!-- Meteors and Comets -->
     <string name="meteor_shower_is_nearing_peak">meteor shower is nearing peak</string>
-    <string name="comet_at_perihelion">Comet at perihelion</string>
+    <string name="comet_at_perihelion">Comet {0} at perihelion</string>
 
     <!--  Constellations -->
     <string name="aries_name">Aries</string>
