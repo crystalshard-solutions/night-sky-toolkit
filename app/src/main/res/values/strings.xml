@@ -55,6 +55,7 @@
     <string name="submenu_visual_limiting_magnitude">Visual Limiting Magnitude</string>
     <string name="submenu_whats_up_now">What\'s Up Now</string>
     <string name="submenu_whats_up_tonight">What\'s Up Tonight</string>
+    <string name="submenu_comet">Comet</string>
     <string name="submenu_comets">Comets</string>
     <string name="submenu_conjunction_opposition">Conjunction/Opposition</string>
     <string name="submenu_ephemerides">Ephemerides</string>

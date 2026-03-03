@@ -1,66 +1,295 @@
 package com.crystalshard.nightskytoolkit.ui.solar_system;
 
+import static android.content.Context.MODE_PRIVATE;
+
+import android.content.SharedPreferences;
+import android.database.Cursor;
+import android.net.Uri;
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
+import android.os.Handler;
+import android.os.Looper;
+import android.text.Html;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 
-import com.crystalshard.nightskytoolkit.R;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link CometDetailsFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
+import com.crystalshard.nightskytoolkit.R;
+import com.crystalshard.nightskytoolkit.contentprovider.CometsContentProvider;
+import com.crystalshard.nightskytoolkit.data.CometDetailsResult;
+import com.crystalshard.nightskytoolkit.database.CometsTable;
+import com.crystalshard.nightskytoolkit.databinding.FragmentCometDetailsBinding;
+import com.crystalshard.tables.Coordinate;
+import com.crystalshard.tables.DMS;
+import com.crystalshard.tables.DateTime;
+import com.crystalshard.tables.EquatorialCoordinate;
+import com.crystalshard.tables.HMS;
+import com.crystalshard.tables.HorizonCoordinate;
+import com.crystalshard.tables.MinorPlanets;
+import com.crystalshard.utils.Utility;
+
+import java.net.URLEncoder;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.GregorianCalendar;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 public class CometDetailsFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
+    public CometDetailsFragment() {}
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    private FragmentCometDetailsBinding binding;
+    private CometDetailsResult currentComet;
 
-    public CometDetailsFragment() {
-        // Required empty public constructor
-    }
+    private String cometId;
+    private Double latitude, longitude;
+    private double prefTimezone = 0.0d;
+    private double timezone;
+    private boolean suspendUpdate = false;
+    private boolean useDMS;
+    private double DOUBLE_NULL = -99999.0d;
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment CometDetailsFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static CometDetailsFragment newInstance(String param1, String param2) {
-        CometDetailsFragment fragment = new CometDetailsFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final ExecutorService calcExecutor = Executors.newSingleThreadExecutor();
+
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        binding = FragmentCometDetailsBinding.inflate(inflater, container, false);
+
+        SharedPreferences prefs = requireActivity().getSharedPreferences("comet_info", MODE_PRIVATE);
+        cometId = prefs.getString("cometName", null);
+
+        SharedPreferences userPrefs = requireActivity().getSharedPreferences("user_info", MODE_PRIVATE);
+        latitude = (double) userPrefs.getFloat("prefLastKnownLatitude", 0.0F);
+        longitude = (double) userPrefs.getFloat("prefLastKnownLongitude", 0.0F);
+        prefTimezone = (double) userPrefs.getFloat("prefTimezone", 0.0F);
+
+        useDMS = requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("use_dms", true);
+
+        return binding.getRoot();
     }
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        suspendUpdate = false;
+
+        loadCometData();
+
+        if (currentComet == null) return;
+
+        // --- PREENCHIMENTO DOS DADOS ESTÁTICOS ---
+        binding.name.setText(currentComet.getName());
+        binding.type.setText(currentComet.getType());
+        binding.absoluteMag.setText(Utility.decimalShortFormat.format(currentComet.getAbsoluteMagnitude()));
+        binding.slopeParameter.setText(Utility.decimalShortFormat.format(currentComet.getSlopeParameter()));
+
+        binding.nextPerihelionMag.setText(Utility.decimalShortFormat.format(currentComet.getPerihelionDistance()) + " AU");
+        binding.period.setText(currentComet.getPeriod() != DOUBLE_NULL ? Utility.decimalShortFormat.format(currentComet.getPeriod()) + " years" : "Non-periodic");
+
+        if (useDMS) {
+            binding.inclination.setText(new DMS(currentComet.getInclination()).getString(0));
+            binding.ascnode.setText(new DMS(currentComet.getAscendingNode()).getString(0));
+            binding.perihelionLongitude.setText(new DMS(currentComet.getPerihelionLongitude()).getString(0));
+        } else {
+            binding.inclination.setText(Utility.decimalLongFormat.format(currentComet.getInclination()) + "°");
+            binding.ascnode.setText(Utility.decimalLongFormat.format(currentComet.getAscendingNode()) + "°");
+            binding.perihelionLongitude.setText(Utility.decimalLongFormat.format(currentComet.getPerihelionLongitude()) + "°");
+        }
+
+        if (currentComet.getPeriod() != DOUBLE_NULL) {
+            binding.semiMajorAxis.setText(Utility.decimalLongFormat.format(currentComet.getSemiMajorAxis()) + " AU");
+        } else {
+            binding.semiMajorAxis.setText("---");
+        }
+        binding.eccentricity.setText(Utility.decimalLongFormat.format(currentComet.getEccentricity()));
+
+        SharedPreferences updatePrefs = requireActivity().getSharedPreferences("comet_update_prefs", MODE_PRIVATE);
+        long lastUpdateMillis = updatePrefs.getLong("last_update_timestamp", System.currentTimeMillis());
+        Date date = new Date(lastUpdateMillis);
+        SimpleDateFormat sdf = new SimpleDateFormat("dd MMM yyyy", Locale.getDefault());
+        binding.lastUpdate.setText(sdf.format(date));
+
+        // Inicia o loop de cálculos de tempo real
+        handler.post(runnable);
+    }
+
+    private final Runnable runnable = new Runnable() {
+        public void run() {
+            if (!suspendUpdate && getActivity() != null) {
+                calcExecutor.execute(() -> {
+                    try {
+                        Calendar currentTime = new GregorianCalendar();
+                        Calendar utcTime = DateTime.getUTCTime(currentTime);
+                        timezone = DateTime.getTimezone(currentTime);
+
+                        // --- CÁLCULO DA POSIÇÃO EQUATORIAL (RA/DEC) ---
+                        EquatorialCoordinate equPos = null;
+                        if (currentComet.getEccentricity() < 0.98d && currentComet.getPeriod() != DOUBLE_NULL) {
+                            equPos = MinorPlanets.getApparentEquPos(utcTime, currentComet.getPerihelionUTCDate(), currentComet.getPeriod() * 365.2422d, currentComet.getEccentricity(), currentComet.getSemiMajorAxis(), currentComet.getAscendingNode(), currentComet.getPerihelionLongitude(), currentComet.getInclination());
+                        } else if (currentComet.getEccentricity() >= 0.98d && currentComet.getPerihelionDistance() != DOUBLE_NULL) {
+                            equPos = MinorPlanets.getApparentHyperbolicEquPos(utcTime, currentComet.getPerihelionUTCDate(), currentComet.getPerihelionDistance(), currentComet.getAscendingNode(), currentComet.getPerihelionLongitude(), currentComet.getInclination(), currentComet.getEccentricity());
+                        }
+
+                        // --- CÁLCULOS DINÂMICOS RESTANTES ---
+                        final EquatorialCoordinate finalEquPos = equPos;
+                        final String[] riseTime = {"---"};
+                        final String[] transitTime = {"---"};
+                        final String[] setTime = {"---"};
+                        final String[] magApparent = {"---"};
+                        final String[] distEarth = {"---"};
+                        final String[] distSun = {"---"};
+                        final String[] magPerihelion = {"---"};
+
+                        if (currentComet.getEccentricity() < 0.98d) {
+                            magApparent[0] = Utility.decimalShortFormat.format(MinorPlanets.getCometApparentMagnitude(utcTime, currentComet.getPerihelionUTCDate(), currentComet.getPeriod() * 365.2422d, currentComet.getEccentricity(), currentComet.getSemiMajorAxis(), currentComet.getAscendingNode(), currentComet.getPerihelionLongitude(), currentComet.getInclination(), currentComet.getAbsoluteMagnitude(), currentComet.getSlopeParameter()));
+                            distSun[0] = Utility.decimalShortFormat.format(MinorPlanets.getOrbitRadius(utcTime, currentComet.getPerihelionUTCDate(), currentComet.getPeriod() * 365.2422d, currentComet.getEccentricity(), currentComet.getSemiMajorAxis())) + " AU";
+                            distEarth[0] = Utility.decimalShortFormat.format(MinorPlanets.getDistanceToEarth(utcTime, currentComet.getPerihelionUTCDate(), currentComet.getPeriod() * 365.2422d, currentComet.getEccentricity(), currentComet.getSemiMajorAxis(), currentComet.getAscendingNode(), currentComet.getPerihelionLongitude(), currentComet.getInclination())) + " AU";
+                            magPerihelion[0] = Utility.decimalShortFormat.format(MinorPlanets.getCometApparentMagnitude(currentComet.getPerihelionUTCDate(), currentComet.getPerihelionUTCDate(), currentComet.getPeriod() * 365.2422d, currentComet.getEccentricity(), currentComet.getSemiMajorAxis(), currentComet.getAscendingNode(), currentComet.getPerihelionLongitude(), currentComet.getInclination(), currentComet.getAbsoluteMagnitude(), currentComet.getSlopeParameter()));
+
+                            // Rise, Transit, Set para elípticas
+                            riseTime[0] = MinorPlanets.getRise(utcTime, timezone, longitude, latitude, currentComet.getPerihelionUTCDate(), currentComet.getPeriod() * 365.2422d, currentComet.getEccentricity(), currentComet.getSemiMajorAxis(), currentComet.getAscendingNode(), currentComet.getPerihelionLongitude(), currentComet.getInclination());
+                            transitTime[0] = MinorPlanets.getTransit(utcTime, timezone, longitude, latitude, currentComet.getPerihelionUTCDate(), currentComet.getPeriod() * 365.2422d, currentComet.getEccentricity(), currentComet.getSemiMajorAxis(), currentComet.getAscendingNode(), currentComet.getPerihelionLongitude(), currentComet.getInclination());
+                            setTime[0] = MinorPlanets.getSet(utcTime, timezone, longitude, latitude, currentComet.getPerihelionUTCDate(), currentComet.getPeriod() * 365.2422d, currentComet.getEccentricity(), currentComet.getSemiMajorAxis(), currentComet.getAscendingNode(), currentComet.getPerihelionLongitude(), currentComet.getInclination());
+
+                        } else {
+                            double appMagnitude = MinorPlanets.getHyperbolicCometApparentMagnitude(utcTime, currentComet.getPerihelionUTCDate(), currentComet.getPerihelionDistance(), currentComet.getAscendingNode(), currentComet.getPerihelionLongitude(), currentComet.getInclination(), currentComet.getAbsoluteMagnitude(), currentComet.getSlopeParameter(), currentComet.getEccentricity());
+                            if (appMagnitude != DOUBLE_NULL) magApparent[0] = Utility.decimalShortFormat.format(appMagnitude);
+
+                            double sunDist = MinorPlanets.getHyperbolicOrbitRadius(utcTime, currentComet.getPerihelionUTCDate(), currentComet.getPerihelionDistance(), currentComet.getEccentricity());
+                            if (sunDist != DOUBLE_NULL) distSun[0] = Utility.decimalShortFormat.format(sunDist) + " AU";
+
+                            double earthDist = MinorPlanets.getHyperbolicDistanceToEarth(utcTime, currentComet.getPerihelionUTCDate(), currentComet.getPerihelionDistance(), currentComet.getAscendingNode(), currentComet.getPerihelionLongitude(), currentComet.getInclination(), currentComet.getEccentricity());
+                            if (earthDist != DOUBLE_NULL) distEarth[0] = Utility.decimalShortFormat.format(earthDist) + " AU";
+
+                            magPerihelion[0] = Utility.decimalShortFormat.format(MinorPlanets.getHyperbolicCometApparentMagnitude(currentComet.getPerihelionUTCDate(), currentComet.getPerihelionUTCDate(), currentComet.getPerihelionDistance(), currentComet.getAscendingNode(), currentComet.getPerihelionLongitude(), currentComet.getInclination(), currentComet.getAbsoluteMagnitude(), currentComet.getSlopeParameter(), currentComet.getEccentricity()));
+
+                            // Rise, Transit, Set para hiperbólicas
+                            riseTime[0] = MinorPlanets.getHyperbolicRise(utcTime, timezone, longitude, latitude, currentComet.getPerihelionUTCDate(), currentComet.getPerihelionDistance(), currentComet.getAscendingNode(), currentComet.getPerihelionLongitude(), currentComet.getInclination(), currentComet.getEccentricity());
+                            transitTime[0] = MinorPlanets.getHyperbolicTransit(utcTime, timezone, longitude, latitude, currentComet.getPerihelionUTCDate(), currentComet.getPerihelionDistance(), currentComet.getAscendingNode(), currentComet.getPerihelionLongitude(), currentComet.getInclination(), currentComet.getEccentricity());
+                            setTime[0] = MinorPlanets.getHyperbolicSet(utcTime, timezone, longitude, latitude, currentComet.getPerihelionUTCDate(), currentComet.getPerihelionDistance(), currentComet.getAscendingNode(), currentComet.getPerihelionLongitude(), currentComet.getInclination(), currentComet.getEccentricity());
+                        }
+
+                        // Formatação dos horários
+                        riseTime[0] = formatRiseSetTransit(utcTime, riseTime[0], finalEquPos);
+                        transitTime[0] = formatRiseSetTransit(utcTime, transitTime[0], finalEquPos);
+                        setTime[0] = formatRiseSetTransit(utcTime, setTime[0], finalEquPos);
+
+                        if (getActivity() != null) {
+                            getActivity().runOnUiThread(() -> {
+                                if (binding == null) return;
+
+                                // Rodapé
+                                String latLongText = getResources().getString(R.string.latlong) + " " + Utility.coordDecimalFormat.format(latitude) + "," + Utility.coordDecimalFormat.format(longitude);
+                                binding.location.setText(latLongText + "\n" + Utility.dateTimeFormatZoned.format(currentTime.getTime()));
+
+                                binding.apparentMag.setText(magApparent[0]);
+                                binding.distanceFromEarth.setText(distEarth[0]);
+                                binding.distanceToSun.setText(distSun[0]);
+                                binding.predictedPerihelionMag.setText(magPerihelion[0]);
+
+                                binding.rise.setText(Html.fromHtml(riseTime[0], Html.FROM_HTML_MODE_COMPACT));
+                                binding.transit.setText(Html.fromHtml(transitTime[0], Html.FROM_HTML_MODE_COMPACT));
+                                binding.set.setText(Html.fromHtml(setTime[0], Html.FROM_HTML_MODE_COMPACT));
+
+                                if (finalEquPos != null) {
+                                    if (useDMS) {
+                                        binding.rightAscention.setText(new HMS(finalEquPos.rightAscension).getString(0));
+                                        binding.declination.setText(new DMS(finalEquPos.declination).getString(0));
+                                    } else {
+                                        binding.rightAscention.setText(Utility.decimalLongFormat.format(finalEquPos.rightAscension) + "h");
+                                        binding.declination.setText(Utility.decimalLongFormat.format(finalEquPos.declination) + "°");
+                                    }
+
+                                    // Converter Posição Equatorial para Horizontal (Alt/Az)
+                                    HorizonCoordinate horPos = Coordinate.convertEquToHor(utcTime, longitude, latitude, finalEquPos);
+                                    if (useDMS) {
+                                        binding.currentAlt.setText(horPos.getAltitudeDMS().getString(2));
+                                        binding.currentAzi.setText(horPos.getAzimuthDMS().getString(2));
+                                    } else {
+                                        binding.currentAlt.setText(Utility.decimalLongFormat.format(horPos.altitude) + "°");
+                                        binding.currentAzi.setText(Utility.decimalLongFormat.format(horPos.azimuth) + "°");
+                                    }
+                                }
+                            });
+                        }
+                    } catch (Exception ignored) {}
+                });
+            }
+            handler.postDelayed(this, 1000); // Atualiza a cada segundo
+        }
+    };
+
+    // Método auxiliar para processar e embutir Alt/Az no Rise, Transit e Set
+    private String formatRiseSetTransit(Calendar utcTime, String timeStr, EquatorialCoordinate equPos) {
+        if (timeStr == null || timeStr.equals("---") || equPos == null) return timeStr;
+
+        Calendar eventTime = DateTime.getUTCTimeFromString(utcTime, timeStr, prefTimezone);
+        if (eventTime != null) {
+            HorizonCoordinate coords = Coordinate.convertEquToHor(eventTime, longitude, latitude, equPos);
+            String coordStr;
+            if (useDMS) {
+                // Simplificado: Assumindo Azimute para Rise/Set e Altitude para Transit baseado no seu código antigo
+                coordStr = coords.getAzimuthDMS().getString(2);
+            } else {
+                coordStr = Utility.decimalLongFormat.format(coords.azimuth) + "°";
+            }
+            return timeStr + "<br/>(" + coordStr + ")";
+        }
+        return timeStr;
+    }
+
+    private void loadCometData() {
+        if (cometId == null) return;
+
+        Uri uri;
+        String str = "";
+        try { str = URLEncoder.encode(cometId, "utf-8"); } catch (Exception ignored) {}
+
+        uri = Uri.parse(CometsContentProvider.SEARCH_URI + str);
+
+        // Projeção fiel às colunas disponíveis no Cursor original (mantive a coluna id para alimentar o construtor, e removi o prefixo da constante em id, name, etc. para replicar a linha exata)
+        String[] projection = {"id", "name", CometsTable.COLUMN_COMETTYPE, "perihelionJD", "perihelionDistance", "perihelionLongitude", "eccentricity", "ascendingNode", "inclination", "period", CometsTable.COLUMN_PERTURBEDEPOCHJD, "absoluteMagnitude", "slopeParameter"};
+
+        Cursor cursor = requireActivity().getContentResolver().query(uri, projection, null, null, null);
+
+        if (cursor != null && cursor.moveToFirst()) {
+
+            String id = String.valueOf(cursor.getInt(cursor.getColumnIndexOrThrow("id")));
+            String name = cursor.getString(cursor.getColumnIndexOrThrow("name"));
+            double perihelionJD = cursor.isNull(cursor.getColumnIndexOrThrow("perihelionJD")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("perihelionJD"));
+            double perihelionDist = cursor.isNull(cursor.getColumnIndexOrThrow("perihelionDistance")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("perihelionDistance"));
+            double perihelionLong = cursor.isNull(cursor.getColumnIndexOrThrow("perihelionLongitude")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("perihelionLongitude"));
+            double ascNode = cursor.isNull(cursor.getColumnIndexOrThrow("ascendingNode")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("ascendingNode"));
+            double inc = cursor.isNull(cursor.getColumnIndexOrThrow("inclination")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("inclination"));
+            double period = cursor.isNull(cursor.getColumnIndexOrThrow("period")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("period"));
+            double absMag = cursor.isNull(cursor.getColumnIndexOrThrow("absoluteMagnitude")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("absoluteMagnitude"));
+            double slope = cursor.isNull(cursor.getColumnIndexOrThrow("slopeParameter")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("slopeParameter"));
+            double ecc = cursor.isNull(cursor.getColumnIndexOrThrow("eccentricity")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("eccentricity"));
+            double epochJD = cursor.isNull(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERTURBEDEPOCHJD)) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERTURBEDEPOCHJD));
+            String type = cursor.getString(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_COMETTYPE));
+
+            this.currentComet = new CometDetailsResult(
+                    id, name, perihelionJD, perihelionDist, perihelionLong,
+                    ascNode, inc, period, absMag, slope, ecc, epochJD, type
+            );
+
+            cursor.close();
         }
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_comet_details, container, false);
+    public void onDestroyView() {
+        super.onDestroyView();
+        suspendUpdate = true;
+        handler.removeCallbacks(runnable);
+        calcExecutor.shutdownNow();
+        binding = null;
     }
 }

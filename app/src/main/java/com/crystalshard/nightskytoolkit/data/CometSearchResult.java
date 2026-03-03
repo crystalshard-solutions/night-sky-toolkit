@@ -19,7 +19,10 @@ public class CometSearchResult {
     private double slopeParameter;
     private String type;
 
-    public CometSearchResult() {
+    public CometSearchResult(String name1, String type1, String id1) {
+        this.id = id1;
+        this.name = name1;
+        this.type = type1;
     }
 
     public CometSearchResult(String id2, String name2, double perihelionJD2, double perihelionDistance2, double perihelionLongitude2, double ascendingNode2, double inclination2, double period2, double absoluteMagnitude2, double slopeParameter2, double eccentricity2, double perturbedEpochJD2, String type2) {

@@ -210,8 +210,6 @@ public class SatelliteDetailsFragment extends Fragment {
 
                                 String latLongText = getResources().getString(R.string.latlong) + " " + Utility.coordDecimalFormat.format(latitude) + "," + Utility.coordDecimalFormat.format(longitude);
 
-                                // ATENÇÃO: removi a linha que atualizava lastUpdate aqui.
-                                // Se você quiser mostrar a hora atual em OUTRO lugar, crie um novo TextView.
                                 binding.location.setText(latLongText + "\n" + Utility.dateTimeFormatZoned.format(currentTime.getTime()));
 
                                 binding.eciPosition.setText("(" + Utility.decimalShortFormat.format(eciTime.position.X) + ", " +

@@ -308,7 +308,9 @@ public class SatellitesSearchFragment extends Fragment {
                         urlConnection.setConnectTimeout(15000);
                         urlConnection.setReadTimeout(15000);
 
-                        if (urlConnection.getResponseCode() != HttpURLConnection.HTTP_OK) continue;
+                        if (urlConnection.getResponseCode() != HttpURLConnection.HTTP_OK) {
+                            continue;
+                        }
 
                         InputStream inputStream = new BufferedInputStream(urlConnection.getInputStream());
                         BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8));

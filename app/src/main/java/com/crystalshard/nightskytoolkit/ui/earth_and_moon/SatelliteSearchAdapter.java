@@ -14,7 +14,11 @@ import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.RecyclerView;
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.data.SatelliteSearchResult;
+import com.crystalshard.nightskytoolkit.database.SatellitesTable;
+import com.crystalshard.tables.Satellites;
+
 import java.util.ArrayList;
+import java.util.Map;
 
 public class SatelliteSearchAdapter extends RecyclerView.Adapter<SatelliteSearchAdapter.MyViewHolder> {
     ArrayList<SatelliteSearchResult> dm;
@@ -38,7 +42,13 @@ public class SatelliteSearchAdapter extends RecyclerView.Adapter<SatelliteSearch
 
         SatelliteSearchResult event = dm.get(position);
         holder.name.setText(event.getName());
-        holder.noradId.setText(event.getNoradId() + event.getClassification());
+        String classification = event.getClassification();
+        String key = SatellitesTable.tablesMap.entrySet().stream()
+                .filter(entry -> classification.equals(entry.getValue()))
+                .map(Map.Entry::getKey)
+                .findFirst()
+                .orElse("Não encontrado");
+        holder.noradId.setText(event.getNoradId() + " "  + key);
         holder.satellite.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

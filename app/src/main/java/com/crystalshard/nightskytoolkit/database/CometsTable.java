@@ -1,5 +1,9 @@
 package com.crystalshard.nightskytoolkit.database;
 
+import static java.util.Map.entry;
+
+import java.util.Map;
+
 public class CometsTable {
     public static final String COLUMN_ABSOLUTEMAGNITUDE = "absoluteMagnitude";
     public static final String COLUMN_ASCENDINGNODE = "ascendingNode";
@@ -15,4 +19,12 @@ public class CometsTable {
     public static final String COLUMN_PERTURBEDEPOCHJD = "perturbedEpochJD";
     public static final String COLUMN_SLOPEPARAMETER = "slopeParameter";
     public static final String TABLE_COMETS = "Comets";
+
+    public static final Map<String, String> typesMap = Map.ofEntries(
+            entry("C", "Non-periodic"),
+            entry("D", "Disappeared"),
+            entry("P", "Periodic")
+    );
+
 }
+
