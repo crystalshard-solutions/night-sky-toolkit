@@ -244,6 +244,9 @@
         <action
             android:id="@+id/action_nav_solar_system_to_nav_comets_search"
             app:destination="@id/nav_comets_search" />
+        <action
+            android:id="@+id/action_nav_solar_system_to_nav_nea_search"
+            app:destination="@id/nav_nea_search" />
     </fragment>
 
     <fragment
@@ -291,6 +294,22 @@
         android:name="com.crystalshard.nightskytoolkit.ui.solar_system.CometDetailsFragment"
         android:label="@string/submenu_comet"
         tools:layout="@layout/fragment_comet_details" />
+
+    <fragment
+        android:id="@+id/nav_nea_search"
+        android:name="com.crystalshard.nightskytoolkit.ui.solar_system.NearEarthAsteroidsSearchFragment"
+        android:label="@string/submenu_near_earth_asteroids"
+        tools:layout="@layout/fragment_near_earth_asteroids_search" >
+        <action
+            android:id="@+id/action_nav_nea_search_to_nav_nea_details"
+            app:destination="@id/nav_nea_details" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_nea_details"
+        android:name="com.crystalshard.nightskytoolkit.ui.solar_system.NearEarthAsteroidDetailsFragment"
+        android:label="@string/submenu_near_earth_asteroid"
+        tools:layout="@layout/fragment_near_earth_asteroid_details" />
 
     <!-- Stars -->
     <fragment

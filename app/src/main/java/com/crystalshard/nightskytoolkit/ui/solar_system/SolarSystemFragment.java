@@ -78,6 +78,14 @@ public class SolarSystemFragment extends Fragment {
             }
         });
 
+        binding.nearEarthAsteroids.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                NavController navController = Navigation.findNavController(view);
+                navController.navigate(R.id.action_nav_solar_system_to_nav_nea_search);
+            }
+        });
+
     }
 
     @Override

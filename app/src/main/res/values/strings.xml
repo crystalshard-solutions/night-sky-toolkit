@@ -60,6 +60,7 @@
     <string name="submenu_conjunction_opposition">Conjunction/Opposition</string>
     <string name="submenu_ephemerides">Ephemerides</string>
     <string name="submenu_jupiter_moons">Jupiter\'s Moons</string>
+    <string name="submenu_near_earth_asteroid">Near-Earth Asteroid</string>
     <string name="submenu_near_earth_asteroids">Near-Earth Asteroids</string>
     <string name="submenu_planetary_orbits">Planetary Orbits</string>
     <string name="submenu_saturns_moons">Saturn\'s Moons</string>
