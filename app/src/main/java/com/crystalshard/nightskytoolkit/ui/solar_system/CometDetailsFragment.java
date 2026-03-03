@@ -9,6 +9,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.Html;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -31,6 +32,7 @@ import com.crystalshard.tables.HorizonCoordinate;
 import com.crystalshard.tables.MinorPlanets;
 import com.crystalshard.utils.Utility;
 
+import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -64,6 +66,7 @@ public class CometDetailsFragment extends Fragment {
 
         SharedPreferences prefs = requireActivity().getSharedPreferences("comet_info", MODE_PRIVATE);
         cometId = prefs.getString("cometName", null);
+        Log.d("Colecting", cometId);
 
         SharedPreferences userPrefs = requireActivity().getSharedPreferences("user_info", MODE_PRIVATE);
         latitude = (double) userPrefs.getFloat("prefLastKnownLatitude", 0.0F);
@@ -248,30 +251,38 @@ public class CometDetailsFragment extends Fragment {
     private void loadCometData() {
         if (cometId == null) return;
 
-        Uri uri;
-        String str = "";
-        try { str = URLEncoder.encode(cometId, "utf-8"); } catch (Exception ignored) {}
+        String str = Uri.encode(cometId);
+        Uri uri = Uri.parse(CometsContentProvider.SEARCH_URI + str);
 
-        uri = Uri.parse(CometsContentProvider.SEARCH_URI + str);
-
-        // Projeção fiel às colunas disponíveis no Cursor original (mantive a coluna id para alimentar o construtor, e removi o prefixo da constante em id, name, etc. para replicar a linha exata)
-        String[] projection = {"id", "name", CometsTable.COLUMN_COMETTYPE, "perihelionJD", "perihelionDistance", "perihelionLongitude", "eccentricity", "ascendingNode", "inclination", "period", CometsTable.COLUMN_PERTURBEDEPOCHJD, "absoluteMagnitude", "slopeParameter"};
+        String[] projection = {CometsTable.COLUMN_ID,
+                CometsTable.COLUMN_NAME,
+                CometsTable.COLUMN_COMETTYPE,
+                CometsTable.COLUMN_PERIHELIONJD,
+                CometsTable.COLUMN_PERIHELIONDISTANCE,
+                CometsTable.COLUMN_PERIHELIONLONGITUDE,
+                CometsTable.COLUMN_ECCENTRICITY,
+                CometsTable.COLUMN_ASCENDINGNODE,
+                CometsTable.COLUMN_INCLINATION,
+                CometsTable.COLUMN_PERIOD,
+                CometsTable.COLUMN_PERTURBEDEPOCHJD,
+                CometsTable.COLUMN_ABSOLUTEMAGNITUDE,
+                CometsTable.COLUMN_SLOPEPARAMETER};
 
         Cursor cursor = requireActivity().getContentResolver().query(uri, projection, null, null, null);
 
         if (cursor != null && cursor.moveToFirst()) {
 
-            String id = String.valueOf(cursor.getInt(cursor.getColumnIndexOrThrow("id")));
-            String name = cursor.getString(cursor.getColumnIndexOrThrow("name"));
-            double perihelionJD = cursor.isNull(cursor.getColumnIndexOrThrow("perihelionJD")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("perihelionJD"));
-            double perihelionDist = cursor.isNull(cursor.getColumnIndexOrThrow("perihelionDistance")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("perihelionDistance"));
-            double perihelionLong = cursor.isNull(cursor.getColumnIndexOrThrow("perihelionLongitude")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("perihelionLongitude"));
-            double ascNode = cursor.isNull(cursor.getColumnIndexOrThrow("ascendingNode")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("ascendingNode"));
-            double inc = cursor.isNull(cursor.getColumnIndexOrThrow("inclination")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("inclination"));
-            double period = cursor.isNull(cursor.getColumnIndexOrThrow("period")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("period"));
-            double absMag = cursor.isNull(cursor.getColumnIndexOrThrow("absoluteMagnitude")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("absoluteMagnitude"));
-            double slope = cursor.isNull(cursor.getColumnIndexOrThrow("slopeParameter")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("slopeParameter"));
-            double ecc = cursor.isNull(cursor.getColumnIndexOrThrow("eccentricity")) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow("eccentricity"));
+            String id = String.valueOf(cursor.getInt(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_ID)));
+            String name = cursor.getString(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_NAME));
+            double perihelionJD = cursor.isNull(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERIHELIONJD)) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERIHELIONJD));
+            double perihelionDist = cursor.isNull(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERIHELIONDISTANCE)) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERIHELIONDISTANCE));
+            double perihelionLong = cursor.isNull(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERIHELIONLONGITUDE)) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERIHELIONLONGITUDE));
+            double ascNode = cursor.isNull(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_ASCENDINGNODE)) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_ASCENDINGNODE));
+            double inc = cursor.isNull(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_INCLINATION)) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_INCLINATION));
+            double period = cursor.isNull(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERIOD)) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERIOD));
+            double absMag = cursor.isNull(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_ABSOLUTEMAGNITUDE)) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_ABSOLUTEMAGNITUDE));
+            double slope = cursor.isNull(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_SLOPEPARAMETER)) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_SLOPEPARAMETER));
+            double ecc = cursor.isNull(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_ECCENTRICITY)) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_ECCENTRICITY));
             double epochJD = cursor.isNull(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERTURBEDEPOCHJD)) ? DOUBLE_NULL : cursor.getDouble(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERTURBEDEPOCHJD));
             String type = cursor.getString(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_COMETTYPE));
 

@@ -3,6 +3,7 @@ package com.crystalshard.nightskytoolkit.ui.solar_system;
 import static android.content.Context.MODE_PRIVATE;
 
 import android.app.Activity;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -38,12 +39,13 @@ public class CometsSearchAdapter extends RecyclerView.Adapter<CometsSearchAdapte
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
 
         CometSearchResult event = dm.get(position);
-        holder.name.setText(event.getName());
+        String name2 = event.getName();
+        holder.name.setText(name2);
         holder.noradId.setText(event.getType());
         holder.satellite.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                activity.getSharedPreferences("comet_info", MODE_PRIVATE).edit().putString("cometName", event.getName()).apply();
+                activity.getSharedPreferences("comet_info", MODE_PRIVATE).edit().putString("cometName", name2).apply();
                 NavController navController = Navigation.findNavController(v);
                 navController.navigate(R.id.action_nav_comets_search_to_nav_comet_details);
             }

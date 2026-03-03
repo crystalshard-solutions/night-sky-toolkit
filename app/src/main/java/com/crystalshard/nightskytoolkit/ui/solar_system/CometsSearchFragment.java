@@ -169,12 +169,10 @@ public class CometsSearchFragment extends Fragment {
         }
 
         String[] projection = {CometsTable.COLUMN_NAME, CometsTable.COLUMN_COMETTYPE, CometsTable.COLUMN_ID};
-        String selection = null;
-        String[] selectionArgs = null;
 
         try {
             Cursor cursor = requireActivity().getContentResolver().query(
-                    uri, projection, selection, selectionArgs, CometsTable.COLUMN_NAME + " ASC"
+                    uri, projection, null, null, CometsTable.COLUMN_NAME + " ASC"
             );
 
             if (cursor != null && cursor.moveToFirst()) {
