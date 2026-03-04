@@ -189,6 +189,11 @@ public class CaldwellDetailsFragment extends Fragment {
                 return;
             }
             fusedLocationProviderClient.getLastLocation().addOnSuccessListener(location -> {
+                // FIX: Check if the fragment is still alive before using Context
+                if (!isAdded() || getContext() == null) {
+                    return;
+                }
+
                 if(location != null){
                     requireContext().getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", (float) location.getLatitude()).apply();
                     requireContext().getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", (float) location.getLongitude()).apply();

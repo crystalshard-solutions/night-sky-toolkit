@@ -82,9 +82,6 @@ public class EphemeridesFragment extends Fragment {
     public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        //RecyclerView recyclerView = binding.rv;
-        //recyclerView.setNestedScrollingEnabled(false);
-
         suspendUpdate = false;
         useCurrentLocation = requireContext().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("location_permission_granted", false);
         useDMS = requireContext().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("use_dms", true);
@@ -684,7 +681,7 @@ public class EphemeridesFragment extends Fragment {
                 convertedEscapeVelocity = Utility.decimalShortFormat.format(Length.KMToMiles(planetConstants.planets[planet.ordinal()].escapeVelocity)) + " mi/s";
             }
             items.add(new TableItem(getResources().getString(R.string.escape_velocity), convertedEscapeVelocity, false));
-            items.add(new TableItem(getResources().getString(R.string.avg_density), Utility.decimalShortFormat.format(planetConstants.planets[planet.ordinal()].avgDensity) + " g/cm<sup><small>3</sup></small>", false));
+            items.add(new TableItem(getResources().getString(R.string.avg_density), Utility.decimalShortFormat.format(planetConstants.planets[planet.ordinal()].avgDensity) + " g/cm" + toSuperscript(3), false));
             items.add(new TableItem(getResources().getString(R.string.oblateness), Utility.decimalShortFormat.format(planetConstants.planets[planet.ordinal()].oblateness), false));
             items.add(new TableItem(getResources().getString(R.string.rotational_period), Utility.decimalShortFormat.format(planetConstants.planets[planet.ordinal()].rotationPeriod) + " hours", false));
             items.add(new TableItem(getResources().getString(R.string.sidereal_period), Utility.decimalShortFormat.format(planetConstants.planets[planet.ordinal()].siderealPeriod) + " hours", false));
@@ -832,7 +829,7 @@ public class EphemeridesFragment extends Fragment {
                 convertedEscapeVelocity2 = Utility.decimalShortFormat.format(Length.KMToMiles(dwarfPlanetConstants.planets[dwarfPlanet.ordinal()].escapeVelocity)) + " mi/s";
             }
             items.add(new TableItem(getResources().getString(R.string.escape_velocity), convertedEscapeVelocity2, false));
-            items.add(new TableItem(getResources().getString(R.string.avg_density), Utility.decimalShortFormat.format(dwarfPlanetConstants.planets[dwarfPlanet.ordinal()].avgDensity) + " g/cm<sup><small>3</sup></small>", false));
+            items.add(new TableItem(getResources().getString(R.string.avg_density), Utility.decimalShortFormat.format(dwarfPlanetConstants.planets[dwarfPlanet.ordinal()].avgDensity) + " g/cm" + toSuperscript(3), false));
             items.add(new TableItem(getResources().getString(R.string.rotational_period), Utility.decimalShortFormat.format(dwarfPlanetConstants.planets[dwarfPlanet.ordinal()].rotationPeriod) + " hours", false));
             items.add(new TableItem(getResources().getString(R.string.sidereal_period), Utility.decimalShortFormat.format(dwarfPlanetConstants.planets[dwarfPlanet.ordinal()].siderealPeriod) + " hours", false));
             if (MathExt.round(dwarfPlanetConstants.planets[dwarfPlanet.ordinal()].surfaceGravity, 4) != -1.0d) {
@@ -843,7 +840,6 @@ public class EphemeridesFragment extends Fragment {
 
         // Result on RecycleView
         RecyclerView recyclerView = binding.rv;
-        //recyclerView.setNestedScrollingEnabled(false);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         EphemeridesAdapter adapter = new EphemeridesAdapter(items);
         recyclerView.setAdapter(adapter);
@@ -855,6 +851,11 @@ public class EphemeridesFragment extends Fragment {
                 return;
             }
             fusedLocationProviderClient.getLastLocation().addOnSuccessListener(location -> {
+                // FIX: Check if the fragment is still alive before using Context
+                if (!isAdded() || getContext() == null) {
+                    return;
+                }
+
                 if(location != null){
                     requireContext().getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLatitude", (float) location.getLatitude()).apply();
                     requireContext().getSharedPreferences("user_info", MODE_PRIVATE).edit().putFloat("prefLastKnownLongitude", (float) location.getLongitude()).apply();
