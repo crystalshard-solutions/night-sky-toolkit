@@ -19,47 +19,6 @@
     </fragment>
 
     <fragment
-        android:id="@+id/nav_tools_2"
-        android:name="com.crystalshard.nightskytoolkit.ui.general.GeneralFragment"
-        android:label="Ferramentas"
-        tools:layout="@layout/fragment_general">
-        <action
-            android:id="@+id/action_nav_tools_to_nav_earth_and_moon"
-            app:destination="@id/nav_earth_and_moon" />
-        <action
-            android:id="@+id/action_nav_tools_to_nav_telescope"
-            app:destination="@id/nav_telescope" />
-        <action
-            android:id="@+id/action_nav_tools_to_nav_astrophotography"
-            app:destination="@id/nav_astrophotography" />
-
-        <action
-            android:id="@+id/action_nav_general_to_nav_upcoming_events"
-            app:destination="@id/nav_upcoming_events" />
-        <action
-            android:id="@+id/action_nav_general_to_nav_whats_up_now"
-            app:destination="@id/nav_whats_up_now" />
-        <action
-            android:id="@+id/action_nav_general_to_nav_whats_up_tonight"
-            app:destination="@id/nav_whats_up_tonight" />
-        <action
-            android:id="@+id/action_nav_general_to_nav_astronomical_time"
-            app:destination="@id/nav_astronomical_time" />
-        <action
-            android:id="@+id/action_nav_general_to_nav_clinometer_compass"
-            app:destination="@id/nav_clinometer_compass" />
-        <action
-            android:id="@+id/action_nav_general_to_nav_planisphere"
-            app:destination="@id/nav_planisphere" />
-        <action
-            android:id="@+id/action_nav_general_to_nav_polar_finder"
-            app:destination="@id/nav_polar_finder" />
-        <action
-            android:id="@+id/action_nav_general_to_nav_visual_limiting_magnitude"
-            app:destination="@id/nav_visual_limiting_magnitude" />
-    </fragment>
-
-    <fragment
         android:id="@+id/nav_catalog"
         android:name="com.crystalshard.nightskytoolkit.ui.home.ExploreFragment"
         android:label="Explorar"
@@ -130,9 +89,9 @@
 
     <fragment
         android:id="@+id/nav_log"
-        android:name="com.crystalshard.nightskytoolkit.ui.observation_log.ObservationLogFragment"
+        android:name="com.crystalshard.nightskytoolkit.ui.home.LogFragment"
         android:label="@string/menu_observation_log"
-        tools:layout="@layout/fragment_observation_log" />
+        tools:layout="@layout/fragment_log" />
 
     <fragment
         android:id="@+id/nav_settings"
