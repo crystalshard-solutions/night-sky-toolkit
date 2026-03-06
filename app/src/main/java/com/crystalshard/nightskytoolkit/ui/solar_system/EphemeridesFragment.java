@@ -681,7 +681,7 @@ public class EphemeridesFragment extends Fragment {
                 convertedEscapeVelocity = Utility.decimalShortFormat.format(Length.KMToMiles(planetConstants.planets[planet.ordinal()].escapeVelocity)) + " mi/s";
             }
             items.add(new TableItem(getResources().getString(R.string.escape_velocity), convertedEscapeVelocity, false));
-            items.add(new TableItem(getResources().getString(R.string.avg_density), Utility.decimalShortFormat.format(planetConstants.planets[planet.ordinal()].avgDensity) + " g/cm" + toSuperscript(3), false));
+            items.add(new TableItem(getResources().getString(R.string.avg_density), Utility.decimalShortFormat.format(planetConstants.planets[planet.ordinal()].avgDensity) + " g/cm" + Utility.toSuperscript(3), false));
             items.add(new TableItem(getResources().getString(R.string.oblateness), Utility.decimalShortFormat.format(planetConstants.planets[planet.ordinal()].oblateness), false));
             items.add(new TableItem(getResources().getString(R.string.rotational_period), Utility.decimalShortFormat.format(planetConstants.planets[planet.ordinal()].rotationPeriod) + " hours", false));
             items.add(new TableItem(getResources().getString(R.string.sidereal_period), Utility.decimalShortFormat.format(planetConstants.planets[planet.ordinal()].siderealPeriod) + " hours", false));
@@ -829,7 +829,7 @@ public class EphemeridesFragment extends Fragment {
                 convertedEscapeVelocity2 = Utility.decimalShortFormat.format(Length.KMToMiles(dwarfPlanetConstants.planets[dwarfPlanet.ordinal()].escapeVelocity)) + " mi/s";
             }
             items.add(new TableItem(getResources().getString(R.string.escape_velocity), convertedEscapeVelocity2, false));
-            items.add(new TableItem(getResources().getString(R.string.avg_density), Utility.decimalShortFormat.format(dwarfPlanetConstants.planets[dwarfPlanet.ordinal()].avgDensity) + " g/cm" + toSuperscript(3), false));
+            items.add(new TableItem(getResources().getString(R.string.avg_density), Utility.decimalShortFormat.format(dwarfPlanetConstants.planets[dwarfPlanet.ordinal()].avgDensity) + " g/cm" + Utility.toSuperscript(3), false));
             items.add(new TableItem(getResources().getString(R.string.rotational_period), Utility.decimalShortFormat.format(dwarfPlanetConstants.planets[dwarfPlanet.ordinal()].rotationPeriod) + " hours", false));
             items.add(new TableItem(getResources().getString(R.string.sidereal_period), Utility.decimalShortFormat.format(dwarfPlanetConstants.planets[dwarfPlanet.ordinal()].siderealPeriod) + " hours", false));
             if (MathExt.round(dwarfPlanetConstants.planets[dwarfPlanet.ordinal()].surfaceGravity, 4) != -1.0d) {
@@ -919,29 +919,6 @@ public class EphemeridesFragment extends Fragment {
             sb.append(dateFormat.format(DateTime.getZoneTime(item, this.prefTimezone).getTime()));
         }
         return sb.toString();
-    }
-
-    private String toSuperscript(int exponent) {
-        String normalDigits = String.valueOf(exponent);
-        StringBuilder builder = new StringBuilder();
-
-        for (char c : normalDigits.toCharArray()) {
-            switch (c) {
-                case '0': builder.append('\u2070'); break;
-                case '1': builder.append('\u00B9'); break;
-                case '2': builder.append('\u00B2'); break;
-                case '3': builder.append('\u00B3'); break;
-                case '4': builder.append('\u2074'); break;
-                case '5': builder.append('\u2075'); break;
-                case '6': builder.append('\u2076'); break;
-                case '7': builder.append('\u2077'); break;
-                case '8': builder.append('\u2078'); break;
-                case '9': builder.append('\u2079'); break;
-                case '-': builder.append('\u207B'); break; // Handle negative exponents
-                default:  builder.append(c); break;
-            }
-        }
-        return builder.toString();
     }
 
     @Override

@@ -3,7 +3,95 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_navigation"
-    app:startDestination="@+id/nav_general">
+    app:startDestination="@+id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.crystalshard.nightskytoolkit.ui.home.HomeFragment"
+        android:label="Dashboard"
+        tools:layout="@layout/fragment_home">
+        <action
+            android:id="@+id/action_nav_home_to_nav_whats_up_now"
+            app:destination="@id/nav_whats_up_now" />
+        <action
+            android:id="@+id/action_nav_home_to_nav_whats_up_tonight"
+            app:destination="@id/nav_whats_up_tonight" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_tools"
+        android:name="com.crystalshard.nightskytoolkit.ui.general.GeneralFragment"
+        android:label="Ferramentas"
+        tools:layout="@layout/fragment_general">
+        <action
+            android:id="@+id/action_nav_tools_to_nav_earth_and_moon"
+            app:destination="@id/nav_earth_and_moon" />
+        <action
+            android:id="@+id/action_nav_tools_to_nav_telescope"
+            app:destination="@id/nav_telescope" />
+        <action
+            android:id="@+id/action_nav_tools_to_nav_astrophotography"
+            app:destination="@id/nav_astrophotography" />
+
+        <action
+            android:id="@+id/action_nav_general_to_nav_upcoming_events"
+            app:destination="@id/nav_upcoming_events" />
+        <action
+            android:id="@+id/action_nav_general_to_nav_whats_up_now"
+            app:destination="@id/nav_whats_up_now" />
+        <action
+            android:id="@+id/action_nav_general_to_nav_whats_up_tonight"
+            app:destination="@id/nav_whats_up_tonight" />
+        <action
+            android:id="@+id/action_nav_general_to_nav_astronomical_time"
+            app:destination="@id/nav_astronomical_time" />
+        <action
+            android:id="@+id/action_nav_general_to_nav_clinometer_compass"
+            app:destination="@id/nav_clinometer_compass" />
+        <action
+            android:id="@+id/action_nav_general_to_nav_planisphere"
+            app:destination="@id/nav_planisphere" />
+        <action
+            android:id="@+id/action_nav_general_to_nav_polar_finder"
+            app:destination="@id/nav_polar_finder" />
+        <action
+            android:id="@+id/action_nav_general_to_nav_visual_limiting_magnitude"
+            app:destination="@id/nav_visual_limiting_magnitude" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_catalog"
+        android:name="com.crystalshard.nightskytoolkit.ui.deep_sky.DeepSkyFragment"
+        android:label="Catálogos"
+        tools:layout="@layout/fragment_deep_sky">
+        <action
+            android:id="@+id/action_nav_catalog_to_nav_messier_catalog"
+            app:destination="@id/nav_messier_catalog" />
+        <action
+            android:id="@+id/action_nav_catalog_to_nav_caldwell_catalog"
+            app:destination="@id/nav_caldwell_catalog" />
+
+        <action
+            android:id="@+id/action_nav_deep_sky_to_nav_caldwell_catalog"
+            app:destination="@id/nav_caldwell_catalog" />
+        <action
+            android:id="@+id/action_nav_deep_sky_to_nav_messier_catalog"
+            app:destination="@id/nav_messier_catalog" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_log"
+        android:name="com.crystalshard.nightskytoolkit.ui.observation_log.ObservationLogFragment"
+        android:label="@string/menu_observation_log"
+        tools:layout="@layout/fragment_observation_log" />
+
+    <fragment
+        android:id="@+id/nav_clinometer"
+        android:name="com.crystalshard.nightskytoolkit.ui.general.ClinometerCompassFragment"
+        android:label="@string/submenu_compass" />
+
+
+
 
     <fragment
         android:id="@+id/nav_settings"
@@ -336,14 +424,14 @@
         tools:layout="@layout/fragment_deep_sky">
         <action
             android:id="@+id/action_nav_deep_sky_to_nav_caldwell_catalog"
-            app:destination="@id/nav_nav_caldwell_catalog" />
+            app:destination="@id/nav_caldwell_catalog" />
         <action
             android:id="@+id/action_nav_deep_sky_to_nav_messier_catalog"
-            app:destination="@id/nav_nav_messier_catalog" />
+            app:destination="@id/nav_messier_catalog" />
     </fragment>
 
     <fragment
-        android:id="@+id/nav_nav_caldwell_catalog"
+        android:id="@+id/nav_caldwell_catalog"
         android:name="com.crystalshard.nightskytoolkit.ui.deep_sky.CaldwellCatalogFragment"
         android:label="@string/submenu_caldwell_catalog"
         tools:layout="@layout/fragment_caldwell_catalog">
@@ -359,7 +447,7 @@
         tools:layout="@layout/fragment_satellites_search" />
 
     <fragment
-        android:id="@+id/nav_nav_messier_catalog"
+        android:id="@+id/nav_messier_catalog"
         android:name="com.crystalshard.nightskytoolkit.ui.deep_sky.MessierCatalogFragment"
         android:label="@string/submenu_messier_catalog"
         tools:layout="@layout/fragment_messier_catalog">

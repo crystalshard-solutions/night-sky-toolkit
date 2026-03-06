@@ -87,7 +87,7 @@ public class WhatsUpTonightAdapter extends RecyclerView.Adapter<WhatsUpTonightAd
                     String object = event.getEventType().replace("Ephemerides-", "");
                     activity.getSharedPreferences("Ephemerides", MODE_PRIVATE).edit().putString("object", object).apply();
                     NavController navController = Navigation.findNavController(v);
-                    navController.navigate(R.id.action_nav_whats_up_tonight_to_nav_ephemerides);
+                    navController.navigate(R.id.nav_ephemerides);
                 }
 
             }

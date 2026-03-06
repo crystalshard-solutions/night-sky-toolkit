@@ -20,8 +20,10 @@ import android.widget.ListAdapter;
 import android.widget.ListView;
 
 
+import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.database.OLLogItemTable;
 import com.crystalshard.tables.DateTime;
+import com.crystalshard.tables.PlanetEnum;
 
 import java.text.DateFormat;
 import java.text.DecimalFormat;
@@ -59,6 +61,29 @@ public class Utility {
     public static DecimalFormat decimalShortFormat = new DecimalFormat("#0.##");
     public static DateFormat timeFormat = new SimpleDateFormat("HH:mm:ss");
     public static DateFormat timeShortFormat = new SimpleDateFormat("HH:mm");
+
+    public static String toSuperscript(int exponent) {
+        String normalDigits = String.valueOf(exponent);
+        StringBuilder builder = new StringBuilder();
+
+        for (char c : normalDigits.toCharArray()) {
+            switch (c) {
+                case '0': builder.append('\u2070'); break;
+                case '1': builder.append('\u00B9'); break;
+                case '2': builder.append('\u00B2'); break;
+                case '3': builder.append('\u00B3'); break;
+                case '4': builder.append('\u2074'); break;
+                case '5': builder.append('\u2075'); break;
+                case '6': builder.append('\u2076'); break;
+                case '7': builder.append('\u2077'); break;
+                case '8': builder.append('\u2078'); break;
+                case '9': builder.append('\u2079'); break;
+                case '-': builder.append('\u207B'); break; // Handle negative exponents
+                default:  builder.append(c); break;
+            }
+        }
+        return builder.toString();
+    }
 
     public static boolean isNetworkAvailable(Context context) {
         ConnectivityManager connectivityManager = (ConnectivityManager) context.getSystemService(Context.CONNECTIVITY_SERVICE);
@@ -110,7 +135,7 @@ public class Utility {
             return value;
         }
         String[] components = value.split("E");
-        return components[0] + "x10<sup><small>" + components[1] + "</small></sup>";
+        return components[0] + "x10" + toSuperscript(Integer.parseInt(components[1]));
     }
 
     public static boolean stringContains(String str, String[] strArr) {
@@ -153,7 +178,6 @@ public class Utility {
             return "en";
         }
     }
-
     public static Bitmap rotateImage(Bitmap src, float degree) {
         Matrix matrix = new Matrix();
         matrix.postRotate(degree);
@@ -255,6 +279,28 @@ public class Utility {
             System.err.println("Error parsing date string: " + e.getMessage());
             return null;
         }
+    }
+
+    public static int getPlanetIcon(PlanetEnum planet) {
+        switch (planet) {
+            case Mercury:
+                return R.drawable.mercury;
+            case Venus:
+                return R.drawable.venus;
+            case Mars:
+                return R.drawable.mars;
+            case Jupiter:
+                return R.drawable.jupiter;
+            case Saturn:
+                return R.drawable.saturn;
+            case Uranus:
+                return R.drawable.uranus;
+            case Neptune:
+                return R.drawable.neptune;
+            case Earth:
+            default:
+                return R.drawable.earth;
         }
+    }
 
 }

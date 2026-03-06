@@ -51,8 +51,6 @@ public class MeteorShowersFragment extends Fragment {
         String line = null;
         String velocity;
         List<TableArrayItem> items = new ArrayList<>();
-        // items.add(new TableArrayItem(new String[]{getResources().getString(R.string.shower_name), getResources().getString(R.string.start_date), getResources().getString(R.string.peak), getResources().getString(R.string.end_date), getResources().getString(R.string.ra), getResources().getString(R.string.decl), getResources().getString(R.string.zenith_hourly), getResources().getString(R.string.velocity), getResources().getString(R.string.moon_phase)}, true));
-        // items.add(new TableArrayItem(new String[]{"", "", "", "", "", "", getResources().getString(R.string.rate), "(km/s)", ""}, true));
         if (Utility.GetLanguage(requireContext()).equals("en")) {
             file = R.raw.meteorshowers_en;
         } else {

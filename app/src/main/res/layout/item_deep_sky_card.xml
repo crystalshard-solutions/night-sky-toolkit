@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardCornerRadius="20dp"
+    app:cardBackgroundColor="#1C1F33"
+    app:strokeWidth="0dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/imgObjectThumbnail"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:scaleType="centerCrop"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.SmallComponent"
+            app:srcCompat="@android:drawable/ic_menu_gallery" />
+
+        <TextView
+            android:id="@+id/txtObjectName"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:textColor="@color/white"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@+id/txtObjectMag"
+            app:layout_constraintStart_toEndOf="@id/imgObjectThumbnail"
+            app:layout_constraintTop_toTopOf="@id/imgObjectThumbnail"
+            tools:text="M42 - Nebulosa de Órion" />
+
+        <TextView
+            android:id="@+id/txtObjectType"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:textColor="#B0B3C1"
+            android:textSize="14sp"
+            app:layout_constraintEnd_toEndOf="@id/txtObjectName"
+            app:layout_constraintStart_toStartOf="@id/txtObjectName"
+            app:layout_constraintTop_toBottomOf="@id/txtObjectName"
+            tools:text="Nebulosa Difusa • Orion" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/chipDifficulty"
+            style="@style/Widget.Material3.Chip.Assist"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:layout_marginTop="8dp"
+            android:textColor="@color/white"
+            app:chipBackgroundColor="#2E7D32"
+            app:chipStrokeWidth="0dp"
+            app:layout_constraintStart_toStartOf="@id/txtObjectName"
+            app:layout_constraintTop_toBottomOf="@id/txtObjectType"
+            tools:text="Fácil - Binóculos" />
+
+        <TextView
+            android:id="@+id/txtObjectMag"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FFD700"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/txtObjectName"
+            tools:text="MAG 4.0" />
+
+        <TextView
+            android:id="@+id/txtObjectAlt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="#8E94B2"
+            android:textSize="12sp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txtObjectMag"
+            tools:text="Alt: 62°" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>
