@@ -57,7 +57,7 @@ public class ConceptsFragment extends Fragment {
         tools.add(new ConceptsAdapter.ToolModel("Constellations", android.R.drawable.ic_menu_edit, R.id.nav_constellations));
         tools.add(new ConceptsAdapter.ToolModel("Classification", android.R.drawable.ic_menu_sort_alphabetically, R.id.nav_stellar_classification));
         tools.add(new ConceptsAdapter.ToolModel("H-R Diagram", android.R.drawable.ic_menu_gallery, R.id.nav_hertzsprung_russel_diagram));
-        tools.add(new ConceptsAdapter.ToolModel("Magnitude", android.R.drawable.ic_menu_send, R.id.nav_visual_limiting_magnitude));
+        tools.add(new ConceptsAdapter.ToolModel("Magnitude", android.R.drawable.ic_menu_send, R.id.nav_magnitude));
 
         binding.rvStarsPhysics.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvStarsPhysics.setAdapter(new ConceptsAdapter(tools));

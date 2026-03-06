@@ -1,66 +1,71 @@
 package com.crystalshard.nightskytoolkit.ui.home;
 
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.GridLayoutManager;
 import com.crystalshard.nightskytoolkit.R;
+import com.crystalshard.nightskytoolkit.databinding.FragmentNavigationBinding;
+import java.util.ArrayList;
+import java.util.List;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link NavigationFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
 public class NavigationFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
+    private FragmentNavigationBinding binding;
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
-
-    public NavigationFragment() {
-        // Required empty public constructor
-    }
-
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment NavigationFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static NavigationFragment newInstance(String param1, String param2) {
-        NavigationFragment fragment = new NavigationFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
+    @Nullable
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
+        binding = FragmentNavigationBinding.inflate(inflater, container, false);
+        return binding.getRoot();
     }
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        setupAlignmentTools();   // Bloco 1: Alinhamento
+        setupFieldData();        // Bloco 2: Dados de Campo
+        setupCelestialMath();    // Bloco 3: Geometria
+    }
+
+    private void setupAlignmentTools() {
+        List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
+        tools.add(new ConceptsAdapter.ToolModel("Polar Finder", android.R.drawable.ic_menu_compass, R.id.nav_polar_finder));
+        tools.add(new ConceptsAdapter.ToolModel("Satellites", android.R.drawable.ic_menu_send, R.id.nav_satellites_search));
+
+        binding.rvAlignmentTools.setLayoutManager(new GridLayoutManager(getContext(), 2));
+        binding.rvAlignmentTools.setAdapter(new ConceptsAdapter(tools));
+    }
+
+    private void setupFieldData() {
+        List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
+        tools.add(new ConceptsAdapter.ToolModel("Ephemerides", android.R.drawable.ic_menu_mylocation, R.id.nav_ephemerides));
+        tools.add(new ConceptsAdapter.ToolModel("Jupiter Moons", android.R.drawable.ic_menu_view, R.id.nav_jupiter_moons));
+        tools.add(new ConceptsAdapter.ToolModel("Saturn Moons", android.R.drawable.ic_menu_view, R.id.nav_saturn_moons));
+        tools.add(new ConceptsAdapter.ToolModel("Comets", android.R.drawable.ic_menu_search, R.id.nav_comets_search));
+
+        binding.rvFieldData.setLayoutManager(new GridLayoutManager(getContext(), 2));
+        binding.rvFieldData.setAdapter(new ConceptsAdapter(tools));
+    }
+
+    private void setupCelestialMath() {
+        List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
+        tools.add(new ConceptsAdapter.ToolModel("Coord. Conv.", android.R.drawable.ic_menu_rotate, R.id.nav_coord_conv));
+        tools.add(new ConceptsAdapter.ToolModel("Ang. Separation", android.R.drawable.ic_menu_sort_by_size, R.id.nav_angular_sep));
+        tools.add(new ConceptsAdapter.ToolModel("Atm. Extinction", android.R.drawable.ic_menu_info_details, R.id.nav_extinction));
+
+        binding.rvCelestialMath.setLayoutManager(new GridLayoutManager(getContext(), 2));
+        binding.rvCelestialMath.setAdapter(new ConceptsAdapter(tools));
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_navigation, container, false);
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }

@@ -37,17 +37,4 @@
         app:itemIconTint="@color/grey"
         app:itemTextColor="@color/grey" />
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/fabQuickTools"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginVertical="95dp"
-        android:contentDescription="Ferramentas Rápidas"
-        app:backgroundTint="@color/maroon"
-        app:layout_anchor="@id/nav_host_fragment_content_main"
-        app:layout_anchorGravity="bottom|end"
-        app:srcCompat="@android:drawable/ic_menu_compass"
-        app:tint="@color/white" />
-
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

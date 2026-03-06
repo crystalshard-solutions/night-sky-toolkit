@@ -30,37 +30,26 @@ public class OpticsFragment extends Fragment {
 
         // Ativa os três blocos específicos
         setupTelescopeCalculations();
-        setupSensorInterface();
         setupManagementAndLimits();
     }
 
     // 1. Cálculos de Telescópio
     private void setupTelescopeCalculations() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
-        tools.add(new ConceptsAdapter.ToolModel("Magnification", android.R.drawable.ic_menu_add, R.id.nav_magnification));
-        tools.add(new ConceptsAdapter.ToolModel("F-Ratio", android.R.drawable.ic_menu_sort_by_size, R.id.nav_fratio));
-        tools.add(new ConceptsAdapter.ToolModel("Resolving Power", android.R.drawable.ic_menu_zoom, R.id.nav_resolving));
-        tools.add(new ConceptsAdapter.ToolModel("Telescope Calc", android.R.drawable.ic_menu_manage, R.id.nav_optic_calc));
+        tools.add(new ConceptsAdapter.ToolModel("Magnification", android.R.drawable.ic_menu_add, R.id.nav_telescope_magnification));
+        tools.add(new ConceptsAdapter.ToolModel("F-Ratio", android.R.drawable.ic_menu_sort_by_size, R.id.nav_telescope_fratio));
+        tools.add(new ConceptsAdapter.ToolModel("Resolving Power", android.R.drawable.ic_menu_zoom, R.id.nav_telescope_resolving_power));
+        tools.add(new ConceptsAdapter.ToolModel("Telescope Calc", android.R.drawable.ic_menu_manage, R.id.nav_telescope_calculator));
 
         binding.rvTelescopeCalculations.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvTelescopeCalculations.setAdapter(new ConceptsAdapter(tools));
     }
 
-    // 2. Interface com Sensores
-    private void setupSensorInterface() {
-        List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
-        tools.add(new ConceptsAdapter.ToolModel("CCD Resolution", android.R.drawable.ic_menu_camera, R.id.nav_ccd_res));
-        tools.add(new ConceptsAdapter.ToolModel("Optimal Ratio", android.R.drawable.ic_menu_preferences, R.id.nav_optimal_ratio));
-
-        binding.rvSensorInterface.setLayoutManager(new GridLayoutManager(getContext(), 2));
-        binding.rvSensorInterface.setAdapter(new ConceptsAdapter(tools));
-    }
-
-    // 3. Gestão e Limites
+    // 2. Gestão e Limites
     private void setupManagementAndLimits() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
         tools.add(new ConceptsAdapter.ToolModel("Manage Gear", android.R.drawable.ic_menu_myplaces, R.id.nav_manage_equipment));
-        tools.add(new ConceptsAdapter.ToolModel("Limiting Mag", android.R.drawable.ic_menu_view, R.id.nav_limiting_mag));
+        tools.add(new ConceptsAdapter.ToolModel("Limiting Mag", android.R.drawable.ic_menu_view, R.id.nav_visual_limiting_magnitude));
 
         binding.rvManagementLimits.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvManagementLimits.setAdapter(new ConceptsAdapter(tools));

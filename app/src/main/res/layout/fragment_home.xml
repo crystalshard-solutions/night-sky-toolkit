@@ -171,7 +171,6 @@
                 android:textSize="11sp"
                 android:textStyle="bold" />
 
-
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvDeepSkyHighlights"
                 android:layout_width="match_parent"

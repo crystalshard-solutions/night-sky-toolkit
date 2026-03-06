@@ -21,10 +21,15 @@
     <string name="menu_earth_and_moon">Earth and Moon</string>
     <string name="menu_general">General</string>
     <string name="menu_observation_log">Observation Log</string>
+    <string name="menu_manage_equipment">Manage Equipment</string>
     <string name="menu_references">References</string>
     <string name="menu_solar_system">Solar System</string>
     <string name="menu_stars">Stars</string>
     <string name="menu_telescope">Telescope</string>
+    <string name="menu_telescope_calculator">Telescope Calculator</string>
+    <string name="menu_telescope_magnification">Telescope Magnification</string>
+    <string name="menu_telescope_resolving_power">Telescope Resolving Power</string>
+    <string name="menu_telescope_fratio">Telescope F-Ratio</string>
     <string name="menu_symbols">Astronomical Symbols</string>
     <string name="menu_constants">Astronomical Constants</string>
     <string name="menu_glossary">Glossary</string>

@@ -70,11 +70,6 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
         NavigationUI.setupWithNavController(binding.bottomNavigation, navController);
 
-        // Lógica do FAB (Exemplo: Abre a bússola/clinômetro)
-        binding.fabQuickTools.setOnClickListener(v -> {
-            navController.navigate(R.id.nav_clinometer);
-        });
-
         fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
         checkLocationPermission();
     }

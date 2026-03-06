@@ -482,6 +482,12 @@
         android:label="@string/submenu_stellar_classification"
         tools:layout="@layout/fragment_stellar_classification" />
 
+    <fragment
+        android:id="@+id/nav_magnitude"
+        android:name="com.crystalshard.nightskytoolkit.ui.stars.MagnitudeFragment"
+        android:label="@string/submenu_magnitude"
+        tools:layout="@layout/fragment_magnitude" />
+
     <!-- Deep Sky -->
     <fragment
         android:id="@+id/nav_deep_sky"
@@ -542,6 +548,32 @@
         android:label="@string/menu_telescope"
         tools:layout="@layout/fragment_telescope" />
 
+    <fragment
+        android:id="@+id/nav_telescope_calculator"
+        android:name="com.crystalshard.nightskytoolkit.ui.telescope.TelescopeCalculatorFragment"
+        android:label="@string/menu_telescope_calculator"
+        tools:layout="@layout/fragment_telescope_calculator" />
+
+    <fragment
+        android:id="@+id/nav_telescope_magnification"
+        android:name="com.crystalshard.nightskytoolkit.ui.telescope.TelescopeMagnificationFragment"
+        android:label="@string/menu_telescope_magnification"
+        tools:layout="@layout/fragment_telescope_magnification" />
+
+    <fragment
+        android:id="@+id/nav_telescope_resolving_power"
+        android:name="com.crystalshard.nightskytoolkit.ui.telescope.TelescopeResolvingPowerFragment"
+        android:label="@string/menu_telescope_resolving_power"
+        tools:layout="@layout/fragment_telescope_resolving_power" />
+
+    <fragment
+        android:id="@+id/nav_telescope_fratio"
+        android:name="com.crystalshard.nightskytoolkit.ui.telescope.TelescopeFratioFragment"
+        android:label="@string/menu_telescope_fratio"
+        tools:layout="@layout/fragment_telescope_fratio" />
+
+
+
     <!-- Astrophotography -->
     <fragment
         android:id="@+id/nav_astrophotography"
@@ -555,6 +587,12 @@
         android:name="com.crystalshard.nightskytoolkit.ui.observation_log.ObservationLogFragment"
         android:label="@string/menu_observation_log"
         tools:layout="@layout/fragment_observation_log" />
+
+    <fragment
+        android:id="@+id/nav_manage_equipment"
+        android:name="com.crystalshard.nightskytoolkit.ui.observation_log.ManageEquipmentFragment"
+        android:label="@string/menu_manage_equipment"
+        tools:layout="@layout/fragment_manage_equipment" />
 
     <!-- References -->
     <fragment
