@@ -8,7 +8,7 @@
     <fragment
         android:id="@+id/nav_home"
         android:name="com.crystalshard.nightskytoolkit.ui.home.HomeFragment"
-        android:label="Dashboard"
+        android:label="@string/app_name"
         tools:layout="@layout/fragment_home">
         <action
             android:id="@+id/action_nav_home_to_nav_whats_up_now"
@@ -61,9 +61,9 @@
 
     <fragment
         android:id="@+id/nav_catalog"
-        android:name="com.crystalshard.nightskytoolkit.ui.deep_sky.DeepSkyFragment"
-        android:label="Catálogos"
-        tools:layout="@layout/fragment_deep_sky">
+        android:name="com.crystalshard.nightskytoolkit.ui.home.ExploreFragment"
+        android:label="Explorar"
+        tools:layout="@layout/fragment_explore">
         <action
             android:id="@+id/action_nav_catalog_to_nav_messier_catalog"
             app:destination="@id/nav_messier_catalog" />
@@ -128,24 +128,11 @@
         android:label="Astrofotografia"
         tools:layout="@layout/fragment_astro_photo" />
 
-
-
-
-
-
     <fragment
         android:id="@+id/nav_log"
         android:name="com.crystalshard.nightskytoolkit.ui.observation_log.ObservationLogFragment"
         android:label="@string/menu_observation_log"
         tools:layout="@layout/fragment_observation_log" />
-
-    <fragment
-        android:id="@+id/nav_clinometer"
-        android:name="com.crystalshard.nightskytoolkit.ui.general.ClinometerCompassFragment"
-        android:label="@string/submenu_compass" />
-
-
-
 
     <fragment
         android:id="@+id/nav_settings"
@@ -488,6 +475,24 @@
         android:label="@string/submenu_magnitude"
         tools:layout="@layout/fragment_magnitude" />
 
+    <fragment
+        android:id="@+id/nav_brightest_stars"
+        android:name="com.crystalshard.nightskytoolkit.ui.stars.BrightestStarsFragment"
+        android:label="@string/submenu_brightest_stars"
+        tools:layout="@layout/fragment_brightest_stars" />
+
+    <fragment
+        android:id="@+id/nav_variable_stars"
+        android:name="com.crystalshard.nightskytoolkit.ui.stars.VariableStarsFragment"
+        android:label="@string/submenu_variable_stars"
+        tools:layout="@layout/fragment_variable_stars" />
+
+    <fragment
+        android:id="@+id/nav_visual_binary_stars"
+        android:name="com.crystalshard.nightskytoolkit.ui.stars.VisualBinaryStarsFragment"
+        android:label="@string/submenu_visual_binary_stars"
+        tools:layout="@layout/fragment_visual_binary_stars" />
+
     <!-- Deep Sky -->
     <fragment
         android:id="@+id/nav_deep_sky"
@@ -534,12 +539,60 @@
         android:label="@string/submenu_messier_details"
         tools:layout="@layout/fragment_satellites_search" />
 
+    <fragment
+        android:id="@+id/nav_ngc_ic_catalog_search"
+        android:name="com.crystalshard.nightskytoolkit.ui.deep_sky.NgcIcCatalogFragment"
+        android:label="@string/submenu_ngc_ic_catalog"
+        tools:layout="@layout/fragment_ngc_ic_catalog" />
+
+    <fragment
+        android:id="@+id/nav_simbad_object_search"
+        android:name="com.crystalshard.nightskytoolkit.ui.deep_sky.SimbadObjectSearchFragment"
+        android:label="@string/submenu_simbad_object_search"
+        tools:layout="@layout/fragment_simbad_object_search" />
+
+    <fragment
+        android:id="@+id/nav_cosmological_redshift"
+        android:name="com.crystalshard.nightskytoolkit.ui.deep_sky.CosmologicalRedshiftFragment"
+        android:label="@string/submenu_cosmological_redshift"
+        tools:layout="@layout/fragment_cosmological_redshift" />
+
     <!-- Coordinates -->
     <fragment
         android:id="@+id/nav_coordinates"
         android:name="com.crystalshard.nightskytoolkit.ui.coordinates.CoordinatesFragment"
         android:label="@string/menu_coordinates"
         tools:layout="@layout/fragment_coordinates" />
+
+    <fragment
+        android:id="@+id/nav_angular_separation"
+        android:name="com.crystalshard.nightskytoolkit.ui.coordinates.AngularSeparationFragment"
+        android:label="@string/menu_angular_separation"
+        tools:layout="@layout/fragment_angular_separation" />
+
+    <fragment
+        android:id="@+id/nav_atmospheric_extinction"
+        android:name="com.crystalshard.nightskytoolkit.ui.coordinates.AtmosphericExtinctionFragment"
+        android:label="@string/menu_atmospheric_extinction"
+        tools:layout="@layout/fragment_atmospheric_extinction" />
+
+    <fragment
+        android:id="@+id/nav_coordinate_conversion"
+        android:name="com.crystalshard.nightskytoolkit.ui.coordinates.CoordinateConversionFragment"
+        android:label="@string/menu_coordinate_conversion"
+        tools:layout="@layout/fragment_coordinate_conversion" />
+
+    <fragment
+        android:id="@+id/nav_dms_to_decimal"
+        android:name="com.crystalshard.nightskytoolkit.ui.coordinates.DmsToDecimalFragment"
+        android:label="@string/menu_dms_to_decimal"
+        tools:layout="@layout/fragment_dms_to_decimal" />
+
+    <fragment
+        android:id="@+id/nav_precession"
+        android:name="com.crystalshard.nightskytoolkit.ui.coordinates.PrecessionFragment"
+        android:label="@string/menu_precession"
+        tools:layout="@layout/fragment_precession" />
 
     <!-- Telescope -->
     <fragment
@@ -572,14 +625,36 @@
         android:label="@string/menu_telescope_fratio"
         tools:layout="@layout/fragment_telescope_fratio" />
 
-
-
     <!-- Astrophotography -->
     <fragment
         android:id="@+id/nav_astrophotography"
         android:name="com.crystalshard.nightskytoolkit.ui.astrophotography.AstrophotographyFragment"
         android:label="@string/menu_astrophotography"
         tools:layout="@layout/fragment_astrophotography" />
+
+    <fragment
+        android:id="@+id/nav_exposure_time"
+        android:name="com.crystalshard.nightskytoolkit.ui.astrophotography.ExposureTimeFragment"
+        android:label="@string/menu_exposure_time"
+        tools:layout="@layout/fragment_exposure_time" />
+
+    <fragment
+        android:id="@+id/nav_max_untracked_exposure_time"
+        android:name="com.crystalshard.nightskytoolkit.ui.astrophotography.MaxUntrackedExposureTimeFragment"
+        android:label="@string/menu_max_untracked_exposure_time"
+        tools:layout="@layout/fragment_max_untracked_exposure_time" />
+
+    <fragment
+        android:id="@+id/nav_optimal_focal_ratio"
+        android:name="com.crystalshard.nightskytoolkit.ui.astrophotography.OptimalFocalRatioFragment"
+        android:label="@string/menu_optimal_focal_ratio"
+        tools:layout="@layout/fragment_optimal_focal_ratio" />
+
+    <fragment
+        android:id="@+id/nav_ccd_resolution"
+        android:name="com.crystalshard.nightskytoolkit.ui.astrophotography.CcdResolutionFragment"
+        android:label="@string/menu_ccd_resolution"
+        tools:layout="@layout/fragment_ccd_resolution" />
 
     <!-- Observation Log -->
     <fragment
@@ -593,6 +668,24 @@
         android:name="com.crystalshard.nightskytoolkit.ui.observation_log.ManageEquipmentFragment"
         android:label="@string/menu_manage_equipment"
         tools:layout="@layout/fragment_manage_equipment" />
+
+    <fragment
+        android:id="@+id/nav_export_log"
+        android:name="com.crystalshard.nightskytoolkit.ui.observation_log.ExportLogFragment"
+        android:label="@string/menu_export_log"
+        tools:layout="@layout/fragment_export_log" />
+
+    <fragment
+        android:id="@+id/nav_log_entry"
+        android:name="com.crystalshard.nightskytoolkit.ui.observation_log.LogEntryFragment"
+        android:label="@string/menu_log_entry"
+        tools:layout="@layout/fragment_log_entry" />
+
+    <fragment
+        android:id="@+id/nav_view_log_entries"
+        android:name="com.crystalshard.nightskytoolkit.ui.observation_log.ViewLogEntriesFragment"
+        android:label="@string/menu_view_log_entries"
+        tools:layout="@layout/fragment_view_log_entries" />
 
     <!-- References -->
     <fragment

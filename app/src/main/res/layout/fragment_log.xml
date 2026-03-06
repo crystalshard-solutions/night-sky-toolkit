@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0D17">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="28dp"
+                app:cardBackgroundColor="#111421"
+                app:strokeWidth="1.5dp"
+                app:strokeColor="#1E2235">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="24dp">
+
+                    <View
+                        android:id="@+id/themeIndicatorLog"
+                        android:layout_width="4dp"
+                        android:layout_height="45dp"
+                        android:background="#D32F2F"
+                        app:layout_constraintBottom_toBottomOf="@id/txtLogTitle"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/txtLogTitle" />
+
+                    <ImageView
+                        android:id="@+id/imgLogHeader"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:alpha="0.8"
+                        android:src="@android:drawable/ic_menu_edit"
+                        app:tint="#D32F2F"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
+                    <TextView
+                        android:id="@+id/txtLogTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:text="Diário de Bordo"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toStartOf="@id/imgLogHeader"
+                        app:layout_constraintStart_toEndOf="@id/themeIndicatorLog"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Registre suas sessões, anote detalhes atmosféricos e preserve suas memórias sob as estrelas."
+                        android:textColor="#A0A5BB"
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="3dp"
+                        app:layout_constraintEnd_toStartOf="@id/imgLogHeader"
+                        app:layout_constraintStart_toStartOf="@id/txtLogTitle"
+                        app:layout_constraintTop_toBottomOf="@id/txtLogTitle" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_marginTop="24dp"
+                android:text="Gestão de Sessões" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvLogActions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="100dp"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:spanCount="2"
+                tools:listitem="@layout/item_tool_card"
+                tools:itemCount="3" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

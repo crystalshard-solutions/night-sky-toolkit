@@ -55,9 +55,9 @@ public class NavigationFragment extends Fragment {
 
     private void setupCelestialMath() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
-        tools.add(new ConceptsAdapter.ToolModel("Coord. Conv.", android.R.drawable.ic_menu_rotate, R.id.nav_coord_conv));
-        tools.add(new ConceptsAdapter.ToolModel("Ang. Separation", android.R.drawable.ic_menu_sort_by_size, R.id.nav_angular_sep));
-        tools.add(new ConceptsAdapter.ToolModel("Atm. Extinction", android.R.drawable.ic_menu_info_details, R.id.nav_extinction));
+        tools.add(new ConceptsAdapter.ToolModel("Coord. Conv.", android.R.drawable.ic_menu_rotate, R.id.nav_coordinate_conversion));
+        tools.add(new ConceptsAdapter.ToolModel("Ang. Separation", android.R.drawable.ic_menu_sort_by_size, R.id.nav_angular_separation));
+        tools.add(new ConceptsAdapter.ToolModel("Atm. Extinction", android.R.drawable.ic_menu_info_details, R.id.nav_atmospheric_extinction));
 
         binding.rvCelestialMath.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvCelestialMath.setAdapter(new ConceptsAdapter(tools));
