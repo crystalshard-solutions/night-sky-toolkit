@@ -1,4 +1,4 @@
-package com.crystalshard.nightskytoolkit.ui.stars;
+package com.crystalshard.nightskytoolkit.ui.references;
 
 import android.os.Bundle;
 
@@ -12,10 +12,10 @@ import com.crystalshard.nightskytoolkit.R;
 
 /**
  * A simple {@link Fragment} subclass.
- * Use the {@link ConstelationsFragment#newInstance} factory method to
+ * Use the {@link AstronomicalSymbolsFragment#newInstance} factory method to
  * create an instance of this fragment.
  */
-public class ConstelationsFragment extends Fragment {
+public class AstronomicalSymbolsFragment extends Fragment {
 
     // TODO: Rename parameter arguments, choose names that match
     // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
@@ -26,7 +26,7 @@ public class ConstelationsFragment extends Fragment {
     private String mParam1;
     private String mParam2;
 
-    public ConstelationsFragment() {
+    public AstronomicalSymbolsFragment() {
         // Required empty public constructor
     }
 
@@ -36,11 +36,11 @@ public class ConstelationsFragment extends Fragment {
      *
      * @param param1 Parameter 1.
      * @param param2 Parameter 2.
-     * @return A new instance of fragment ConstelationsFragment.
+     * @return A new instance of fragment AstronomicalSymbolsFragment.
      */
     // TODO: Rename and change types and number of parameters
-    public static ConstelationsFragment newInstance(String param1, String param2) {
-        ConstelationsFragment fragment = new ConstelationsFragment();
+    public static AstronomicalSymbolsFragment newInstance(String param1, String param2) {
+        AstronomicalSymbolsFragment fragment = new AstronomicalSymbolsFragment();
         Bundle args = new Bundle();
         args.putString(ARG_PARAM1, param1);
         args.putString(ARG_PARAM2, param2);
@@ -61,6 +61,6 @@ public class ConstelationsFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_constelations, container, false);
+        return inflater.inflate(R.layout.fragment_astronomical_symbols, container, false);
     }
 }

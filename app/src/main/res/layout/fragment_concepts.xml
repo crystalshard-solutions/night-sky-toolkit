@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0D17">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="28dp"
+                app:cardBackgroundColor="#111421"
+                app:strokeWidth="1.5dp"
+                app:strokeColor="#1E2235"
+                android:clickable="false"
+                android:focusable="false">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="24dp">
+
+                    <View
+                        android:id="@+id/themeIndicator"
+                        android:layout_width="4dp"
+                        android:layout_height="45dp"
+                        android:background="@android:color/holo_green_dark"
+                        app:layout_constraintBottom_toBottomOf="@id/txtConceptTitle"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/txtConceptTitle" />
+
+                    <ImageView
+                        android:id="@+id/imgConceptHeader"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:alpha="0.8"
+                        android:src="@android:drawable/ic_menu_compass"
+                        app:tint="@android:color/holo_green_dark"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
+                    <TextView
+                        android:id="@+id/txtConceptTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:text="Entender o Céu"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toStartOf="@id/imgConceptHeader"
+                        app:layout_constraintStart_toEndOf="@id/themeIndicator"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:id="@+id/txtConceptSubtitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Desvende os segredos das estrelas e aprenda a ler os mapas que guiam os navegadores do cosmos."
+                        android:textColor="#A0A5BB"
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="3dp"
+                        app:layout_constraintEnd_toStartOf="@id/imgConceptHeader"
+                        app:layout_constraintStart_toStartOf="@id/txtConceptTitle"
+                        app:layout_constraintTop_toBottomOf="@id/txtConceptTitle" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_marginTop="24dp"
+                android:text="Mecânica e Mapas Celestes" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvCelestialMechanics"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:spanCount="2"
+                tools:listitem="@layout/item_tool_card"
+                tools:itemCount="4" />
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_marginTop="24dp"
+                android:text="Estrelas e Astrofísica" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvStarsPhysics"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:spanCount="2"
+                tools:listitem="@layout/item_tool_card"
+                tools:itemCount="4" />
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_marginTop="24dp"
+                android:text="Sistema Solar" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvSolarSystemConcepts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:spanCount="2"
+                tools:listitem="@layout/item_tool_card"
+                tools:itemCount="3" />
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_marginTop="24dp"
+                android:text="Referências e Linguagem" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvReferences"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="100dp"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:spanCount="2"
+                tools:listitem="@layout/item_tool_card"
+                tools:itemCount="4" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

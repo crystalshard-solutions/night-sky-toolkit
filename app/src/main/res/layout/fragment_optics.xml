@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0D17">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="28dp"
+                app:cardBackgroundColor="#111421"
+                app:strokeWidth="1.5dp"
+                app:strokeColor="#1E2235"
+                android:clickable="false"
+                android:focusable="false">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="24dp">
+
+                    <View
+                        android:id="@+id/themeIndicatorOptics"
+                        android:layout_width="4dp"
+                        android:layout_height="45dp"
+                        android:background="@android:color/holo_blue_dark"
+                        app:layout_constraintBottom_toBottomOf="@id/txtOpticsTitle"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/txtOpticsTitle" />
+
+                    <ImageView
+                        android:id="@+id/imgOpticsHeader"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:alpha="0.8"
+                        android:src="@android:drawable/ic_menu_camera"
+                        app:tint="@android:color/holo_blue_dark"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
+                    <TextView
+                        android:id="@+id/txtOpticsTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:text="Equipamento"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toStartOf="@id/imgOpticsHeader"
+                        app:layout_constraintStart_toEndOf="@id/themeIndicatorOptics"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Configure sua ótica e sensores. Domine os limites do seu telescópio para obter a imagem perfeita."
+                        android:textColor="#A0A5BB"
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="3dp"
+                        app:layout_constraintEnd_toStartOf="@id/imgOpticsHeader"
+                        app:layout_constraintStart_toStartOf="@id/txtOpticsTitle"
+                        app:layout_constraintTop_toBottomOf="@id/txtOpticsTitle" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_marginTop="24dp"
+                android:text="Cálculos de Telescópio" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvTelescopeCalculations"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:spanCount="2"
+                tools:listitem="@layout/item_tool_card"
+                tools:itemCount="4" />
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_marginTop="24dp"
+                android:text="Interface com Sensores" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvSensorInterface"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:spanCount="2"
+                tools:listitem="@layout/item_tool_card"
+                tools:itemCount="4" />
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_marginTop="24dp"
+                android:text="Gestão e Limites" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvManagementLimits"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:spanCount="2"
+                tools:listitem="@layout/item_tool_card"
+                tools:itemCount="3" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

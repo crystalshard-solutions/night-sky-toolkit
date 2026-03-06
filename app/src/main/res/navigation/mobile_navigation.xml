@@ -19,7 +19,7 @@
     </fragment>
 
     <fragment
-        android:id="@+id/nav_tools"
+        android:id="@+id/nav_tools_2"
         android:name="com.crystalshard.nightskytoolkit.ui.general.GeneralFragment"
         android:label="Ferramentas"
         tools:layout="@layout/fragment_general">
@@ -78,6 +78,60 @@
             android:id="@+id/action_nav_deep_sky_to_nav_messier_catalog"
             app:destination="@id/nav_messier_catalog" />
     </fragment>
+
+    <fragment
+        android:id="@+id/nav_tools"
+        android:name="com.crystalshard.nightskytoolkit.ui.home.ToolsFragment"
+        android:label="Ferramentas"
+        tools:layout="@layout/fragment_tools">
+
+        <action
+            android:id="@+id/action_nav_tools_to_fragment_concepts"
+            app:destination="@id/nav_concepts"
+            app:enterAnim="@anim/nav_default_enter_anim"
+            app:exitAnim="@anim/nav_default_exit_anim" />
+
+        <action
+            android:id="@+id/action_nav_tools_to_fragment_optics"
+            app:destination="@id/nav_optics" />
+
+        <action
+            android:id="@+id/action_nav_tools_to_fragment_navigation"
+            app:destination="@id/nav_navigation" />
+
+        <action
+            android:id="@+id/action_nav_tools_to_fragment_astro_photo"
+            app:destination="@id/nav_astro_photo" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_concepts"
+        android:name="com.crystalshard.nightskytoolkit.ui.home.ConceptsFragment"
+        android:label="Entender o Céu"
+        tools:layout="@layout/fragment_concepts" />
+
+    <fragment
+        android:id="@+id/nav_optics"
+        android:name="com.crystalshard.nightskytoolkit.ui.home.OpticsFragment"
+        android:label="Equipamento"
+        tools:layout="@layout/fragment_optics" />
+
+    <fragment
+        android:id="@+id/nav_navigation"
+        android:name="com.crystalshard.nightskytoolkit.ui.home.NavigationFragment"
+        android:label="No Campo"
+        tools:layout="@layout/fragment_navigation" />
+
+    <fragment
+        android:id="@+id/nav_astro_photo"
+        android:name="com.crystalshard.nightskytoolkit.ui.home.AstroPhotoFragment"
+        android:label="Astrofotografia"
+        tools:layout="@layout/fragment_astro_photo" />
+
+
+
+
+
 
     <fragment
         android:id="@+id/nav_log"
@@ -416,6 +470,18 @@
         android:label="@string/submenu_hertzsprung_russel_diagram"
         tools:layout="@layout/fragment_hertzsprung_russell_diagram" />
 
+    <fragment
+        android:id="@+id/nav_constellations"
+        android:name="com.crystalshard.nightskytoolkit.ui.stars.ConstellationsFragment"
+        android:label="@string/submenu_constellations"
+        tools:layout="@layout/fragment_constellations" />
+
+    <fragment
+        android:id="@+id/nav_stellar_classification"
+        android:name="com.crystalshard.nightskytoolkit.ui.stars.StellarClassificationFragment"
+        android:label="@string/submenu_stellar_classification"
+        tools:layout="@layout/fragment_stellar_classification" />
+
     <!-- Deep Sky -->
     <fragment
         android:id="@+id/nav_deep_sky"
@@ -496,5 +562,29 @@
         android:name="com.crystalshard.nightskytoolkit.ui.references.ReferencesFragment"
         android:label="@string/menu_references"
         tools:layout="@layout/fragment_references" />
+
+    <fragment
+        android:id="@+id/nav_astronomical_constants"
+        android:name="com.crystalshard.nightskytoolkit.ui.references.AstronomicalConstantsFragment"
+        android:label="@string/menu_constants"
+        tools:layout="@layout/fragment_astronomical_constants" />
+
+    <fragment
+        android:id="@+id/nav_astronomical_symbols"
+        android:name="com.crystalshard.nightskytoolkit.ui.references.AstronomicalSymbolsFragment"
+        android:label="@string/menu_symbols"
+        tools:layout="@layout/fragment_astronomical_symbols" />
+
+    <fragment
+        android:id="@+id/nav_glossary"
+        android:name="com.crystalshard.nightskytoolkit.ui.references.GlossaryFragment"
+        android:label="@string/menu_glossary"
+        tools:layout="@layout/fragment_glossary" />
+
+    <fragment
+        android:id="@+id/nav_si_units"
+        android:name="com.crystalshard.nightskytoolkit.ui.references.SiUnitsFragment"
+        android:label="@string/menu_units"
+        tools:layout="@layout/fragment_si_units" />
 
 </navigation>
