@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.data.NEASearchResult;
+import com.google.android.material.card.MaterialCardView;
 
 import java.util.ArrayList;
 
@@ -61,7 +62,7 @@ public class NearEarthAsteroidsSearchAdapter extends RecyclerView.Adapter<NearEa
 
     public class MyViewHolder extends RecyclerView.ViewHolder {
         TextView name, noradId;
-        LinearLayout satellite;
+        MaterialCardView satellite;
 
         public MyViewHolder(@NonNull View itemView) {
             super(itemView);

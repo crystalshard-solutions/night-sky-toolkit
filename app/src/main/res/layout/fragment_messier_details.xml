@@ -90,7 +90,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <TextView style="@style/ToolGroupTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Dados Físicos e Catálogo" />
+            <TextView style="@style/ToolGroupTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Propriedades e Identificação" />
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

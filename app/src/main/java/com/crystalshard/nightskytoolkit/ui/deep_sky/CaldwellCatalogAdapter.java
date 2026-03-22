@@ -13,6 +13,7 @@ import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.RecyclerView;
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.data.CaldwellSearchResult;
+import com.google.android.material.card.MaterialCardView;
 
 import java.util.ArrayList;
 
@@ -63,7 +64,7 @@ public class CaldwellCatalogAdapter extends RecyclerView.Adapter<CaldwellCatalog
     public class MyViewHolder extends RecyclerView.ViewHolder{
         TextView row1, row2, row3;
         ImageView image;
-        LinearLayout eventLayout;
+        MaterialCardView eventLayout;
         public MyViewHolder(@NonNull View itemView) {
             super(itemView);
             row1 = itemView.findViewById(R.id.row1);
