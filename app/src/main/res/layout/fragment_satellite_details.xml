@@ -1,389 +1,245 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    tools:context=".ui.earth_and_moon.SatelliteDetailsFragment"
-    android:background="@color/black">
+    android:background="#0B0D17">
 
-    <ScrollView
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        android:fillViewport="true"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="5dp"
-                android:orientation="horizontal">
+                android:orientation="vertical"
+                android:layout_marginBottom="16dp">
 
-                <LinearLayout
-                    android:layout_width="200dp"
+                <TextView
+                    android:id="@+id/name"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Name"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Type"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="20dp"
-                        android:text="Class"
-                        android:textColor="@color/white"/>
+                    android:textColor="@color/white"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    tools:text="ISS (ZARYA)" />
 
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Norad ID"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="20dp"
-                        android:text="International Identifier"
-                        android:textColor="@color/white"/>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Epoch (UTC)"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Inclination"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Ascending Node"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Argument of Perigee"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Mean Anomaly"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Semi-Major Axis"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Peregee"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Eccentricity"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Mean Motion"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Period"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="20dp"
-                        android:text="Estimated max Magnitude"
-                        android:textColor="@color/white"/>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Current ECI Position"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="20dp"
-                        android:text="Current ECI Velocity"
-                        android:textColor="@color/white"/>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Current Geocentric Latitude"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Current Geocentric Longitude"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="20dp"
-                        android:text="Current Geocentric Altitude"
-                        android:textColor="@color/white"/>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Current Azimuth"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Current Elevation"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Current Range"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Current Range Rate"
-                        android:textColor="@color/white"/>
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="Last Update"
-                        android:textColor="@color/white" />
-
-
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
+                <TextView
+                    android:id="@+id/type"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
-                    <TextView
-                        android:id="@+id/name"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:id="@+id/type"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:id="@+id/classification"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="20dp"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-
-                    <TextView
-                        android:id="@+id/noradId"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:id="@+id/identifier"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="20dp"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-
-                    <TextView
-                        android:id="@+id/epoch"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:id="@+id/inclination"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:id="@+id/ascnode"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:id="@+id/agrperigee"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:id="@+id/meanAnomaly"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:id="@+id/sma"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:id="@+id/peregee"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:id="@+id/eccentricity"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:id="@+id/meanMotion"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:id="@+id/period"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:id="@+id/maxMag"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="20dp"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-
-                    <TextView
-                        android:id="@+id/eciPosition"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:id="@+id/eciValocity"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="20dp"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-
-                    <TextView
-                        android:id="@+id/geoLatitude"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:id="@+id/geoLongitude"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:id="@+id/geoAltitude"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginBottom="20dp"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-
-                    <TextView
-                        android:id="@+id/azimuth"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:id="@+id/elevation"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:id="@+id/range"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:id="@+id/rangeRate"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-                    <TextView
-                        android:id="@+id/lastUpdate"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="---"
-                        android:textColor="@color/white"/>
-
-                </LinearLayout>
-
+                    android:textColor="#8E94B2"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textAllCaps="true"
+                    android:letterSpacing="0.1"
+                    tools:text="SPACE STATION" />
             </LinearLayout>
-            <TextView
+
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:text="Orbit data provided by Celestrak"
-                android:textColor="@color/white"/>
+                app:cardCornerRadius="16dp"
+                app:cardBackgroundColor="#111421"
+                app:strokeWidth="1dp"
+                app:strokeColor="#1E2235">
 
-            <com.crystalshard.utils.DrawSatelliteOrbitView
-                android:id="@+id/drawingSurfaceView"
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <GridLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:columnCount="3">
+
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NORAD ID" android:textColor="#454A66" android:textSize="9sp" android:textStyle="bold"/>
+                            <TextView android:id="@+id/noradId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="13sp" tools:text="25544"/>
+                        </LinearLayout>
+
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1.2" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="INTL ID" android:textColor="#454A66" android:textSize="9sp" android:textStyle="bold"/>
+                            <TextView android:id="@+id/identifier" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="13sp" tools:text="1998-067A"/>
+                        </LinearLayout>
+
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CLASS" android:textColor="#454A66" android:textSize="9sp" android:textStyle="bold" android:gravity="end"/>
+                            <TextView android:id="@+id/classification" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="13sp" android:gravity="end" tools:text="U"/>
+                        </LinearLayout>
+                    </GridLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" android:layout_marginVertical="12dp"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TLE EPOCH (UTC)" android:textColor="#454A66" android:textSize="9sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/epoch" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/gold_stellar" android:textSize="14sp" android:textStyle="bold" tools:text="2026-03-22 14:00:00"/>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView style="@style/ToolGroupTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Elementos Orbitais" />
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="200dp"
-                android:layout_margin="10dp"
-                android:src="@drawable/earthmap"
-                android:scaleType="fitXY" />
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardBackgroundColor="#0B0D17"
+                app:strokeWidth="1dp"
+                app:strokeColor="#1E2235">
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp"
+                    android:columnCount="3">
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="INCLIN." android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold"/>
+                        <TextView android:id="@+id/inclination" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="13sp" tools:text="51.6°"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ECCENT." android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold"/>
+                        <TextView android:id="@+id/eccentricity" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="13sp" tools:text="0.0001"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="MM (REV)" android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold" android:gravity="end"/>
+                        <TextView android:id="@+id/meanMotion" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="13sp" android:gravity="end" tools:text="15.5"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PERIOD" android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold"/>
+                        <TextView android:id="@+id/period" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/gold_stellar" android:textSize="13sp" android:textStyle="bold" tools:text="92.8m"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MAG." android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold"/>
+                        <TextView android:id="@+id/maxMag" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="13sp" tools:text="-3.8"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="SMA" android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold" android:gravity="end"/>
+                        <TextView android:id="@+id/sma" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="13sp" android:gravity="end" tools:text="6790km"/>
+                    </LinearLayout>
+                </GridLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView style="@style/ToolGroupTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Posicionamento e Vetores" />
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardBackgroundColor="#1C1F33">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+
+                    <GridLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="2">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LATITUDE" android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold"/>
+                            <TextView android:id="@+id/geoLatitude" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="16sp" android:textStyle="bold" tools:text="14.8° S"/>
+                        </LinearLayout>
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="LONGITUDE" android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold" android:gravity="end"/>
+                            <TextView android:id="@+id/geoLongitude" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="16sp" android:textStyle="bold" android:gravity="end" tools:text="40.8° W"/>
+                        </LinearLayout>
+                    </GridLayout>
+
+                    <TextView android:id="@+id/geoAltitude" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/gold_stellar" android:textSize="12sp" android:gravity="center" tools:text="ALTITUDE: 420.5 km"/>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2D314A" android:layout_marginVertical="12dp"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="POSITION ECI (X, Y, Z)" android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/eciPosition" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="11sp" android:fontFamily="monospace" tools:text="(6500, -1200, 2500)"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="VELOCITY ECI (Vx, Vy, Vz)" android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/eciValocity" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="11sp" android:fontFamily="monospace" tools:text="(7.5, 0.2, -1.1)"/>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView style="@style/ToolGroupTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Observação Local" />
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardBackgroundColor="#111421"
+                app:strokeWidth="1dp"
+                app:strokeColor="#1E2235">
+
+                <GridLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:columnCount="2">
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AZIMUTE" android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold"/>
+                        <TextView android:id="@+id/azimuth" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="20sp" android:textStyle="bold" tools:text="180° S"/>
+                    </LinearLayout>
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ELEVAÇÃO" android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold" android:gravity="end"/>
+                        <TextView android:id="@+id/elevation" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="20sp" android:textStyle="bold" android:gravity="end" tools:text="+45°"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_columnSpan="2"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center">
+                        <TextView android:id="@+id/range" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="12sp" tools:text="850 km"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" • " android:textColor="#454A66"/>
+                        <TextView android:id="@+id/rangeRate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="12sp" tools:text="-5.2 km/s"/>
+                    </LinearLayout>
+                </GridLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView style="@style/ToolGroupTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Projeção Orbital" />
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="24dp"
+                app:cardBackgroundColor="#000000"
+                app:strokeWidth="1.5dp"
+                app:strokeColor="#1C1F33">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                    <com.crystalshard.utils.DrawSatelliteOrbitView
+                        android:id="@+id/drawingSurfaceView"
+                        android:layout_width="match_parent"
+                        android:layout_height="220dp"
+                        android:src="@drawable/earthmap"
+                        android:scaleType="fitXY" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView android:id="@+id/lastUpdate" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:gravity="center" android:textColor="#454A66" android:textSize="10sp" tools:text="DATABASE SYNC: 2026-03-22"/>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone">
+                <TextView android:id="@+id/ascnode" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/agrperigee" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/meanAnomaly" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                <TextView android:id="@+id/peregee" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            </LinearLayout>
 
             <TextView
+                android:id="@+id/location"
                 android:layout_width="match_parent"
-                android:layout_height="80dp"/>
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:layout_marginBottom="100dp"
+                android:gravity="center"
+                android:textColor="#454A66"
+                android:textSize="12sp"
+                tools:text="Localização: Vitória da Conquista, BA" />
 
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 
-    <TextView
-        android:id="@+id/location"
-        android:layout_width="match_parent"
-        android:layout_height="70dp"
-        android:background="@drawable/card_gradient_background"
-        android:padding="10dp"
-        android:textColor="@color/white"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"/>
-
-
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

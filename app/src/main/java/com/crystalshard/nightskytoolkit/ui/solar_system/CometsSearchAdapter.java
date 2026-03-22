@@ -3,7 +3,6 @@ package com.crystalshard.nightskytoolkit.ui.solar_system;
 import static android.content.Context.MODE_PRIVATE;
 
 import android.app.Activity;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,7 +14,7 @@ import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.RecyclerView;
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.data.CometSearchResult;
-import com.crystalshard.nightskytoolkit.data.SatelliteSearchResult;
+import com.google.android.material.card.MaterialCardView;
 import java.util.ArrayList;
 
 public class CometsSearchAdapter extends RecyclerView.Adapter<CometsSearchAdapter.MyViewHolder> {
@@ -60,7 +59,7 @@ public class CometsSearchAdapter extends RecyclerView.Adapter<CometsSearchAdapte
 
     public class MyViewHolder extends RecyclerView.ViewHolder{
         TextView name, noradId;
-        LinearLayout satellite;
+        MaterialCardView satellite;
         public MyViewHolder(@NonNull View itemView) {
             super(itemView);
             name = itemView.findViewById(R.id.name);

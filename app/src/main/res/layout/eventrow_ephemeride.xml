@@ -1,44 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/black">
+    android:background="@android:color/transparent">
 
     <TextView
         android:id="@+id/header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:visibility="visible"
-        android:paddingStart="5dp"
-        android:layout_marginBottom="5dp"
-        android:background="@color/grey"
-        android:text="Header"
+        android:paddingVertical="8dp"
+        android:paddingHorizontal="4dp"
+        android:layout_marginTop="16dp"
+        android:textColor="#8E94B2"
+        android:textSize="10sp"
         android:textStyle="bold"
-        android:textColor="@color/black"/>
+        android:textAllCaps="true"
+        android:letterSpacing="0.1"
+        tools:text="PROPRIEDADES FÍSICAS" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="horizontal">
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingVertical="12dp"
+        android:paddingHorizontal="4dp"
+        android:weightSum="10">
+
         <TextView
             android:id="@+id/column1"
-            android:text="Label"
-            android:layout_width="200dp"
-            android:layout_marginBottom="5dp"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:visibility="visible"
-            android:textColor="@color/white"/>
+            android:layout_weight="4.5"
+            android:textColor="#8E94B2"
+            android:textSize="13sp"
+            tools:text="Distância" />
+
         <TextView
             android:id="@+id/column2"
-            android:layout_marginBottom="5dp"
-            android:text="Text\nText"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:visibility="visible"
-            android:textColor="@color/white"/>
+            android:layout_weight="5.5"
+            android:textColor="@color/white"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            android:gravity="end"
+            tools:text="1.496e+8 km\n(1.00 AU)" />
     </LinearLayout>
 
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#1E2235"
+        android:layout_marginHorizontal="4dp" />
 
 </LinearLayout>

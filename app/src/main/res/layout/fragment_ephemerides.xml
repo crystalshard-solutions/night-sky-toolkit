@@ -1,127 +1,171 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="vertical"
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    tools:context=".ui.solar_system.EphemeridesFragment"
-    android:background="@color/black">
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0D17">
+
+    <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll"
-        android:orientation="vertical"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toTopOf="@+id/location">
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
-            <LinearLayout
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:orientation="vertical">
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:paddingStart="5dp"
-                    android:background="@color/grey"
-                    android:text="@string/object"
-                    android:textStyle="bold"
-                    android:textColor="@color/black"/>
+                style="@style/ToolCategoryCard"
+                app:cardBackgroundColor="#111421"
+                app:strokeWidth="1.5dp"
+                app:strokeColor="#1E2235">
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
-                    <Spinner
-                        android:id="@+id/objectSpinner"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/object"
+                        android:textColor="#8E94B2"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textAllCaps="true"
+                        android:letterSpacing="0.1" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="50dp"/>
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/button_background"
+                        android:padding="4dp">
+
+                        <Spinner
+                            android:id="@+id/objectSpinner"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:backgroundTint="#B0B3C1" />
+                    </LinearLayout>
+
                     <com.crystalshard.utils.DrawPhaseImageView
                         android:id="@+id/objectImageView"
                         android:layout_width="match_parent"
-                        android:layout_height="100dp"
-                        android:src="@drawable/ic_galaxy"
-                        android:layout_gravity="center_vertical"/>
+                        android:layout_height="120dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_gravity="center" />
                 </LinearLayout>
-            </LinearLayout>
-            <LinearLayout
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/ToolGroupTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="10dp"
-                android:orientation="vertical">
-                <TextView
+                android:text="@string/observational_data" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="24dp"
+                app:cardBackgroundColor="#1C1F33"
+                app:strokeWidth="0dp">
+
+                <GridLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:paddingStart="5dp"
-                    android:layout_marginBottom="5dp"
-                    android:background="@color/grey"
-                    android:text="@string/observational_data"
-                    android:textStyle="bold"
-                    android:textColor="@color/black"/>
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:padding="20dp"
+                    android:columnCount="2">
+
                     <LinearLayout
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_columnWeight="1"
                         android:orientation="vertical">
                         <TextView
-                            android:layout_width="200dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="5dp"
-                            android:text="@string/current_altitude"
-                            android:textColor="@color/white"/>
-                        <TextView
-                            android:layout_width="200dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="5dp"
-                            android:text="@string/current_azimuth"
-                            android:textColor="@color/white"/>
-                    </LinearLayout>
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
-                        <TextView
-                            android:id="@+id/currentAlt"
-                            android:layout_marginBottom="5dp"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="---"
-                            android:textColor="@color/white"/>
+                            android:text="@string/current_altitude"
+                            android:textColor="#8E94B2"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.1"
+                            android:textAllCaps="true"/>
+                        <TextView
+                            android:id="@+id/currentAlt"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/white"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            tools:text="+45° 12' 04&quot;"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_columnWeight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/current_azimuth"
+                            android:textColor="#8E94B2"
+                            android:textSize="10sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.1"
+                            android:textAllCaps="true"
+                            android:layout_gravity="end"/>
                         <TextView
                             android:id="@+id/currentAzi"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginBottom="5dp"
-                            android:text="---"
-                            android:textColor="@color/white"/>
+                            android:textColor="@color/white"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:layout_gravity="end"
+                            tools:text="180° 00' 00&quot;"/>
                     </LinearLayout>
-                </LinearLayout>
-            </LinearLayout>
-            <androidx.recyclerview.widget.RecyclerView
+                </GridLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/ToolGroupTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:text="Dados Efemérides" />
+
+            <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rv"
-                android:layout_marginHorizontal="10dp"/>
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:paddingBottom="120dp"
+                android:clipToPadding="false"
+                tools:listitem="@layout/eventrow_ephemeride" />
+
         </LinearLayout>
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 
     <TextView
         android:id="@+id/location"
         android:layout_width="match_parent"
-        android:layout_height="70dp"
-        android:background="@drawable/card_gradient_background"
-        android:padding="10dp"
-        android:textColor="@color/white"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"/>
-</androidx.constraintlayout.widget.ConstraintLayout>
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:padding="20dp"
+        android:gravity="center"
+        android:textColor="#454A66"
+        android:textSize="12sp"
+        android:background="#0B0D17"
+        tools:text="Latitude: 0.0, Longitude: 0.0\n22/03/2026 16:45" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
