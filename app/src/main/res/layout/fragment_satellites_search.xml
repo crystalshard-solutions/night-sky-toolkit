@@ -1,91 +1,168 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    tools:context=".ui.earth_and_moon.SatellitesSearchFragment"
-    android:background="@color/black">
+    android:background="#0B0D17">
 
-    <TextView
-        android:id="@+id/updateBtn"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:background="@drawable/button_background"
-        android:layout_margin="10dp"
-        android:paddingHorizontal="20dp"
-        android:gravity="center"
-        android:textSize="20sp"
-        android:text="@string/update"
-        android:textColor="@color/white"/>
-
-    <TextView
-        android:id="@+id/updateDate"
+    <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingHorizontal="20dp"
-        android:text="Last Update: Never"
-        android:textColor="@color/white"/>
-
-    <Spinner
-        android:id="@+id/categories"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginHorizontal="10dp"
-        android:layout_marginBottom="10dp"/>
-
-    <EditText
-        android:id="@+id/searchInput"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_marginHorizontal="10dp"
-        android:inputType="text"
-        android:textColor="@color/white"
-        />
-
-    <TextView
-        android:id="@+id/searchBtn"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:background="@drawable/button_background"
-        android:layout_margin="10dp"
-        android:paddingHorizontal="20dp"
-        android:gravity="center"
-        android:textSize="20sp"
-        android:text="@string/search"
-        android:textColor="@color/white"/>
-
-    <ScrollView
-        android:id="@+id/scroll"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/menu">
+        android:background="@android:color/transparent"
+        app:elevation="0dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rv"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+            android:orientation="vertical"
+            android:padding="16dp"
+            app:layout_scrollFlags="scroll|enterAlways">
 
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/ToolCategoryCard"
+                app:cardBackgroundColor="#111421"
+                app:strokeWidth="1.5dp"
+                app:strokeColor="#1E2235">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/updateDate"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:text="Last Update: Never"
+                        android:textColor="#8E94B2"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textAllCaps="true"
+                        android:letterSpacing="0.1"
+                        app:layout_constraintTop_toTopOf="@id/updateBtn"
+                        app:layout_constraintBottom_toBottomOf="@id/updateBtn"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toStartOf="@id/updateBtn" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/updateBtn"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/update"
+                        android:textSize="12sp"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:text="Filtros de Busca" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/ToolCategoryCard"
+                app:cardBackgroundColor="#111421"
+                app:strokeWidth="1dp"
+                app:strokeColor="#1E2235">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Categoria de Satélite"
+                        android:textColor="#8E94B2"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textAllCaps="true" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/button_background"
+                        android:padding="4dp">
+
+                        <Spinner
+                            android:id="@+id/categories"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:backgroundTint="#B0B3C1" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:text="Nome ou ID NORAD"
+                        android:textColor="#8E94B2"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textAllCaps="true" />
+
+                    <EditText
+                        android:id="@+id/searchInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/button_background"
+                        android:paddingHorizontal="16dp"
+                        android:inputType="text"
+                        android:hint="Ex: ISS, STARLINK..."
+                        android:textColorHint="#454A66"
+                        android:textColor="@color/white" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/searchBtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="60dp"
+                        android:layout_marginTop="24dp"
+                        android:text="@string/search"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/gold_stellar"
+                        android:textColor="@color/black"
+                        app:cornerRadius="16dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:text="Satélites Encontrados" />
 
         </LinearLayout>
+    </com.google.android.material.appbar.AppBarLayout>
 
-    </ScrollView>
-
-    <LinearLayout
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:clipToPadding="false"
+        android:paddingBottom="120dp"
+        android:paddingHorizontal="16dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior"
+        tools:listitem="@android:layout/simple_list_item_2" />
 
+    <TextView
+        android:id="@+id/location"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:padding="24dp"
+        android:gravity="center"
+        android:textColor="#454A66"
+        android:textSize="12sp"
+        android:background="#0B0D17"
+        tools:text="Latitude: 0.0, Longitude: 0.0\n22/03/2026 15:51" />
 
-
-    </LinearLayout>
-
-</LinearLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

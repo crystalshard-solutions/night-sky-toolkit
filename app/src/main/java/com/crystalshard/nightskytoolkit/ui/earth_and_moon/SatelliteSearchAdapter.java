@@ -15,7 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.data.SatelliteSearchResult;
 import com.crystalshard.nightskytoolkit.database.SatellitesTable;
-import com.crystalshard.tables.Satellites;
+import com.google.android.material.card.MaterialCardView;
 
 import java.util.ArrayList;
 import java.util.Map;
@@ -68,7 +68,7 @@ public class SatelliteSearchAdapter extends RecyclerView.Adapter<SatelliteSearch
 
     public class MyViewHolder extends RecyclerView.ViewHolder{
         TextView name, noradId;
-        LinearLayout satellite;
+        MaterialCardView satellite;
         public MyViewHolder(@NonNull View itemView) {
             super(itemView);
             name = itemView.findViewById(R.id.name);
