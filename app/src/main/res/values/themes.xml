@@ -79,4 +79,26 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <style name="PlanisphereControlButton" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:layout_width">56dp</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">0dp</item>
+        <item name="iconSize">24dp</item>
+        <item name="cornerRadius">16dp</item> <item name="backgroundTint">#2D314A</item>
+        <item name="iconTint">#B0B3C1</item>
+    </style>
+
+    <style name="PlanisphereControlButton.Primary">
+        <item name="android:layout_width">64dp</item>
+        <item name="android:layout_height">64dp</item>
+        <item name="backgroundTint">@color/gold_stellar</item>
+        <item name="iconTint">@color/black</item>
+        <item name="iconSize">28dp</item>
+        <item name="android:elevation">4dp</item>
+    </style>
+
 </resources>

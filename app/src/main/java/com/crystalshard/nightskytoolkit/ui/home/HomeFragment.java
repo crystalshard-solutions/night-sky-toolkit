@@ -107,7 +107,7 @@ public class HomeFragment extends Fragment {
     private void updateFeaturedEventsList(Calendar currentDate) {
         List<FeaturedEventModel> allEvents = new ArrayList<>();
         allEvents.addAll(getUpcomingMeteors(currentDate, 30));
-        allEvents.addAll(getUpcomingComets(currentDate, 60));
+        allEvents.addAll(getUpcomingComets(currentDate, 30)); // Alterado de 60 para 30
 
         // Ordena cronologicamente
         allEvents.sort((e1, e2) -> e1.date.compareTo(e2.date));

@@ -44,7 +44,6 @@ public class ExploreFragment extends Fragment {
         tools.add(new ConceptsAdapter.ToolModel("Solar Calendar", android.R.drawable.ic_menu_today, R.id.nav_solar_calendar));
         tools.add(new ConceptsAdapter.ToolModel("Moon Calendar", android.R.drawable.ic_menu_month, R.id.nav_moon_calendar));
         tools.add(new ConceptsAdapter.ToolModel("Daylight Map", android.R.drawable.ic_menu_mapmode, R.id.nav_daylight_map));
-        tools.add(new ConceptsAdapter.ToolModel("Planetary Orbits", android.R.drawable.ic_menu_rotate, R.id.nav_planetary_orbits));
         tools.add(new ConceptsAdapter.ToolModel("Conjunctions/Oppositions", android.R.drawable.ic_menu_share, R.id.nav_conjunction_opposition));
         tools.add(new ConceptsAdapter.ToolModel("N.E. Asteroids", android.R.drawable.ic_menu_help, R.id.nav_nea_search));
 

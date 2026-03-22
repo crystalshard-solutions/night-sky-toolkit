@@ -9,31 +9,19 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.app.ActivityCompat;
-import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentManager;
 import androidx.navigation.NavController;
+import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 import com.crystalshard.nightskytoolkit.database.ZonesTable;
 import com.crystalshard.nightskytoolkit.databinding.ActivityMainBinding;
 import com.crystalshard.nightskytoolkit.ui.HelpDialogFragment;
-import com.crystalshard.nightskytoolkit.ui.SettingsFragment;
-import com.crystalshard.nightskytoolkit.ui.astrophotography.AstrophotographyFragment;
-import com.crystalshard.nightskytoolkit.ui.coordinates.CoordinatesFragment;
-import com.crystalshard.nightskytoolkit.ui.deep_sky.DeepSkyFragment;
-import com.crystalshard.nightskytoolkit.ui.earth_and_moon.EarthandMoonFragment;
 import com.crystalshard.nightskytoolkit.ui.general.*;
-import com.crystalshard.nightskytoolkit.ui.observation_log.ObservationLogFragment;
-import com.crystalshard.nightskytoolkit.ui.references.ReferencesFragment;
-import com.crystalshard.nightskytoolkit.ui.solar_system.SolarSystemFragment;
-import com.crystalshard.nightskytoolkit.ui.stars.StarsFragment;
-import com.crystalshard.nightskytoolkit.ui.telescope.TelescopeFragment;
 import com.crystalshard.utils.Utility;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
-import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
 
@@ -46,29 +34,38 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        // Força o modo noturno para manter a UX de astronomia
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
         super.onCreate(savedInstanceState);
 
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // Toolbar
         setSupportActionBar(binding.toolbar);
 
-        // Navigation Controller
         NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()
                 .findFragmentById(R.id.nav_host_fragment_content_main);
         NavController navController = navHostFragment.getNavController();
 
-        // Definimos quais destinos NÃO mostram a seta de voltar (os da BottomNav)
         mAppBarConfiguration = new AppBarConfiguration.Builder(
                 R.id.nav_home, R.id.nav_tools, R.id.nav_catalog, R.id.nav_log)
                 .build();
 
-        // Configura a Toolbar e a BottomNavigationView com o NavController
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
+
+        // Mantém a sincronia visual da barra inferior
         NavigationUI.setupWithNavController(binding.bottomNavigation, navController);
+
+        // Substitui o comportamento padrão de navegação para limpar a pilha (Back Stack)
+        binding.bottomNavigation.setOnItemSelectedListener(item -> {
+            NavOptions options = new NavOptions.Builder()
+                    .setLaunchSingleTop(true)
+                    .setRestoreState(false) // Desliga a memória da aba
+                    .setPopUpTo(navController.getGraph().getStartDestinationId(), false)
+                    .build();
+
+            navController.navigate(item.getItemId(), null, options);
+            return true;
+        });
 
         fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
         checkLocationPermission();
