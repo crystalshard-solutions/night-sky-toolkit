@@ -33,33 +33,27 @@
                     android:padding="16dp">
 
                     <LinearLayout
-                        android:id="@+id/speedContainer"
+                        android:id="@+id/spinnersContainer"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:background="@drawable/button_background"
-                        android:gravity="center"
-                        android:padding="8dp"
+                        android:orientation="horizontal"
+                        android:padding="4dp"
                         app:layout_constraintTop_toTopOf="parent">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/speed"
-                            android:textColor="#8E94B2"
-                            android:textSize="12sp"
-                            android:textAllCaps="true"
-                            android:textStyle="bold"
-                            android:letterSpacing="0.1" />
-
-                        <TextView
+                        <Spinner
                             android:id="@+id/quantity"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
-                            android:textColor="@color/white"
-                            android:textSize="16sp"
-                            android:textStyle="bold"
-                            tools:text="@string/pause" />
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:backgroundTint="#B0B3C1" />
+
+                        <Spinner
+                            android:id="@+id/kind"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1.5"
+                            android:backgroundTint="#B0B3C1" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -68,7 +62,7 @@
                         android:layout_marginTop="20dp"
                         android:gravity="center"
                         android:orientation="horizontal"
-                        app:layout_constraintTop_toBottomOf="@id/speedContainer">
+                        app:layout_constraintTop_toBottomOf="@id/spinnersContainer">
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/reverse"
@@ -76,15 +70,9 @@
                             app:icon="@drawable/arrow_left" />
 
                         <com.google.android.material.button.MaterialButton
-                            android:id="@+id/pause"
-                            style="@style/PlanisphereControlButton"
-                            android:layout_marginStart="8dp"
-                            app:icon="@drawable/pause_button" />
-
-                        <com.google.android.material.button.MaterialButton
                             android:id="@+id/forward"
                             style="@style/PlanisphereControlButton"
-                            android:layout_marginStart="8dp"
+                            android:layout_marginStart="12dp"
                             app:icon="@drawable/arrow_right" />
 
                         <com.google.android.material.button.MaterialButton
@@ -106,7 +94,9 @@
 
             <TextView
                 style="@style/ToolGroupTitle"
-                android:text="Órbitas Planetárias" />
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Mapa Estelar" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
@@ -116,97 +106,23 @@
                 app:strokeWidth="2dp"
                 app:strokeColor="#1C1F33">
 
-                <androidx.constraintlayout.widget.ConstraintLayout
+                <SurfaceView
+                    android:id="@+id/drawingSurfaceView"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                    android:layout_height="450dp" />
 
-                    <SurfaceView
-                        android:id="@+id/drawingSurfaceView"
-                        android:layout_width="match_parent"
-                        android:layout_height="400dp"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <TextView
-                        android:id="@+id/date_text"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_margin="16dp"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="4dp"
-                        android:background="@drawable/button_background"
-                        android:textColor="@color/white"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        tools:text="22 Mar 2026" />
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <TextView
-                style="@style/ToolGroupTitle"
-                android:text="Legenda do Sistema Solar" />
-
-            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/location"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="24dp"
-                app:cardBackgroundColor="#111421"
-                app:strokeWidth="1dp"
-                app:strokeColor="#1E2235">
-
-                <GridLayout
-                    android:id="@+id/planets_legend"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="20dp"
-                    android:columnCount="2"
-                    android:alignmentMode="alignMargins">
-
-                    <LinearLayout android:orientation="vertical" android:layout_columnWeight="1">
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
-                            <ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/mercury" />
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/mercury" android:textColor="@color/white" android:textSize="12sp" />
-                        </LinearLayout>
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
-                            <ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/venus" />
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/venus" android:textColor="@color/white" android:textSize="12sp" />
-                        </LinearLayout>
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
-                            <ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/earth" />
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/earth" android:textColor="@color/white" android:textSize="12sp" />
-                        </LinearLayout>
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-                            <ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/mars" />
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/mars" android:textColor="@color/white" android:textSize="12sp" />
-                        </LinearLayout>
-                    </LinearLayout>
-
-                    <LinearLayout android:orientation="vertical" android:layout_columnWeight="1">
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
-                            <ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/jupiter" />
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/jupiter" android:textColor="@color/white" android:textSize="12sp" />
-                        </LinearLayout>
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
-                            <ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/saturn" />
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/saturn" android:textColor="@color/white" android:textSize="12sp" />
-                        </LinearLayout>
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
-                            <ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/uranus" />
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/uranus" android:textColor="@color/white" android:textSize="12sp" />
-                        </LinearLayout>
-                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-                            <ImageView android:layout_width="12dp" android:layout_height="12dp" android:src="@drawable/neptune" />
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="@string/neptune" android:textColor="@color/white" android:textSize="12sp" />
-                        </LinearLayout>
-                    </LinearLayout>
-                </GridLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="100dp" />
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="100dp"
+                android:gravity="center"
+                android:textColor="#454A66"
+                android:textSize="12sp"
+                tools:text="Localização: Vitória da Conquista, BA" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

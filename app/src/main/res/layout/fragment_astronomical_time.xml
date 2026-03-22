@@ -1,140 +1,209 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:tools="http://schemas.android.com/tools"
-    tools:context=".ui.general.AstronomicalTimeFragment"
-    android:background="@color/black">
+    android:background="?android:attr/windowBackground">
 
-    <LinearLayout
-        android:id="@+id/mainpanel"
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:layout_marginVertical="5dp">
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginHorizontal="10dp">
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="10dp"
-                android:orientation="vertical">
-                <TextView android:textColor="@color/white" android:id="@+id/localtime_label_textview" android:textStyle="bold" android:text="@string/local_time" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/localtime_textview" android:text="00:00:00" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/localmeantime_label_textview" android:textStyle="bold" android:text="@string/local_mean_time" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/localmeantime_textview" android:text="00:00:00" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/localapparenttime_label_textview" android:textStyle="bold" android:text="@string/local_apparent_time" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/localapparenttime_textview" android:text="00:00:00" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/greenwichmeansiderealtime_label_textview" android:textStyle="bold" android:text="@string/greenwich_mean_sidereal_time" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/greenwichmeansiderealtime_textview" android:text="00:00:00" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/juliandate_label_textview" android:textStyle="bold" android:text="@string/julian_date" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/juliandate_textview" android:text="2460000.00000" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/latitude_label_textview" android:textStyle="bold" android:text="@string/latitude" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/latitudeTextview" android:text="-000º 00' 00.00''" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            android:orientation="vertical"
+            android:padding="16dp">
 
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="wrap_content"
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
-                <TextView android:textColor="@color/white" android:id="@+id/currentdate_label_textview" android:textStyle="bold" android:text="@string/current_date" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/currentdate_textview" android:text="14 Jan 2025" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/utctime_label_textview" android:textStyle="bold" android:text="@string/utc_time" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/utctime_textview" android:text="00:00:00" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/eot_label_textview" android:textStyle="bold" android:text="@string/eot" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/eot_textview" android:text="1400:00" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/localmeansiderealtime_label_textview" android:textStyle="bold" android:text="@string/local_mean_sidereal_time" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/localmeansiderealtime_textview" android:text="00:00:00" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/modifiedjuliandate_label_textview" android:textStyle="bold" android:text="@string/modified_julian_date" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/modifiedjuliandate_textview" android:text="60689.13075" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/longitude_label_textview" android:textStyle="bold" android:text="@string/longitude" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                <TextView android:textColor="@color/white" android:id="@+id/longitudeTextview" android:text="-000º 00' 00.00''" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-            </LinearLayout>
-        </LinearLayout>
+                android:text="Sistemas de Tempo e Posição" />
 
-        <TextView android:layout_width="match_parent" android:layout_height="1dp" android:layout_margin="10dp" android:layout_marginTop="10dp" android:background="@color/grey"/>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginHorizontal="10dp">
-            <LinearLayout
-                android:layout_width="180dp"
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                style="@style/ToolCategoryCard"
+                app:cardBackgroundColor="?attr/colorSurface"
+                app:strokeWidth="1dp"
+                app:strokeColor="?attr/colorSurfaceVariant">
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="20dp"
+                    android:columnCount="2"
+                    android:alignmentMode="alignMargins">
+
+                    <LinearLayout android:orientation="vertical" android:layout_columnWeight="1" android:layout_marginEnd="8dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/local_time" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="11sp" android:textStyle="bold" android:textAllCaps="true"/>
+                        <TextView android:id="@+id/localtime_textview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00:00" android:textColor="?attr/colorOnSurface" android:textSize="18sp" android:layout_marginBottom="12dp" />
+
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/local_mean_time" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="11sp" android:textStyle="bold" android:textAllCaps="true"/>
+                        <TextView android:id="@+id/localmeantime_textview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00:00" android:textColor="?attr/colorOnSurface" android:textSize="16sp" android:layout_marginBottom="12dp" />
+
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/julian_date" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="11sp" android:textStyle="bold" android:textAllCaps="true"/>
+                        <TextView android:id="@+id/juliandate_textview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="2460000.00" android:textColor="?attr/colorPrimary" android:textSize="16sp" android:layout_marginBottom="12dp"/>
+
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/latitude" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="11sp" android:textStyle="bold" android:textAllCaps="true"/>
+                        <TextView android:id="@+id/latitudeTextview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00° 00' 00″" android:textColor="?attr/colorOnSurface" android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <LinearLayout android:orientation="vertical" android:layout_columnWeight="1">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/current_date" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="11sp" android:textStyle="bold" android:textAllCaps="true"/>
+                        <TextView android:id="@+id/currentdate_textview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="22 Mar 2026" android:textColor="?attr/colorOnSurface" android:textSize="18sp" android:layout_marginBottom="12dp" />
+
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/utc_time" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="11sp" android:textStyle="bold" android:textAllCaps="true"/>
+                        <TextView android:id="@+id/utctime_textview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00:00" android:textColor="?attr/colorOnSurface" android:textSize="16sp" android:layout_marginBottom="12dp" />
+
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/modified_julian_date" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="11sp" android:textStyle="bold" android:textAllCaps="true"/>
+                        <TextView android:id="@+id/modifiedjuliandate_textview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="60689.13" android:textColor="?attr/colorPrimary" android:textSize="16sp" android:layout_marginBottom="12dp"/>
+
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/longitude" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="11sp" android:textStyle="bold" android:textAllCaps="true"/>
+                        <TextView android:id="@+id/longitudeTextview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00° 00' 00″" android:textColor="?attr/colorOnSurface" android:textSize="14sp" />
+                    </LinearLayout>
+                </GridLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Sideral e Efemérides" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                style="@style/ToolCategoryCard"
+                app:cardBackgroundColor="?attr/colorSurface"
+                app:strokeWidth="1dp"
+                app:strokeColor="?attr/colorSurfaceVariant">
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="20dp"
+                    android:columnCount="2"
+                    android:alignmentMode="alignMargins">
+
+                    <LinearLayout android:orientation="vertical" android:layout_columnWeight="1" android:layout_marginEnd="8dp">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/greenwich_mean_sidereal_time" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="11sp" android:textAllCaps="true"/>
+                        <TextView android:id="@+id/greenwichmeansiderealtime_textview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00:00" android:textColor="?attr/colorOnSurface" android:textSize="15sp" android:layout_marginBottom="12dp" />
+
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/local_apparent_time" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="11sp" android:textAllCaps="true"/>
+                        <TextView android:id="@+id/localapparenttime_textview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00:00" android:textColor="?attr/colorOnSurface" android:textSize="15sp" />
+                    </LinearLayout>
+
+                    <LinearLayout android:orientation="vertical" android:layout_columnWeight="1">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/local_mean_sidereal_time" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="11sp" android:textAllCaps="true"/>
+                        <TextView android:id="@+id/localmeansiderealtime_textview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00:00" android:textColor="?attr/colorOnSurface" android:textSize="15sp" android:layout_marginBottom="12dp" />
+
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/eot" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="11sp" android:textAllCaps="true"/>
+                        <TextView android:id="@+id/eot_textview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00" android:textColor="?attr/colorOnSurface" android:textSize="15sp" />
+                    </LinearLayout>
+                </GridLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Eventos de Hoje" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="24dp"
+                app:cardBackgroundColor="?attr/colorSurface"
+                app:strokeWidth="1dp"
+                app:strokeColor="?attr/colorSurfaceVariant">
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="20dp"
+                    android:columnCount="2"
+                    android:alignmentMode="alignMargins">
+
+                    <LinearLayout android:orientation="vertical" android:layout_columnWeight="1">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sunrise" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="11sp" android:textAllCaps="true"/>
+                        <TextView android:id="@+id/sunrise_textview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00" android:textColor="?attr/colorOnSurface" android:textSize="16sp" android:layout_marginBottom="8dp"/>
+
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/sunset" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="11sp" android:textAllCaps="true"/>
+                        <TextView android:id="@+id/sunset_textview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00" android:textColor="?attr/colorOnSurface" android:textSize="16sp" android:layout_marginBottom="8dp"/>
+
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/noon" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="11sp" android:textAllCaps="true"/>
+                        <TextView android:id="@+id/noon_textview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00" android:textColor="?attr/colorOnSurface" android:textSize="16sp" />
+                    </LinearLayout>
+
+                    <LinearLayout android:orientation="vertical" android:layout_columnWeight="1">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/moonrise" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="11sp" android:textAllCaps="true"/>
+                        <TextView android:id="@+id/moonrise_textview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00" android:textColor="?attr/colorOnSurface" android:textSize="16sp" android:layout_marginBottom="8dp"/>
+
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/moonset" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="11sp" android:textAllCaps="true"/>
+                        <TextView android:id="@+id/moonset_textview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="00:00" android:textColor="?attr/colorOnSurface" android:textSize="16sp" android:layout_marginBottom="8dp"/>
+
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/moon_phase" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="11sp" android:textAllCaps="true"/>
+                        <TextView android:id="@+id/moonphase_textview" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="100% Full" android:textColor="?attr/colorOnSurface" android:textSize="16sp" />
+                    </LinearLayout>
+                </GridLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Janelas de Escuridão" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="24dp"
+                app:cardBackgroundColor="#1C1F33"
+                app:strokeWidth="0dp">
+
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:layout_marginEnd="10dp">
-                    <TextView android:textColor="@color/white" android:id="@+id/moonrise_label_textview" android:textStyle="bold" android:text="@string/moonrise" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    <TextView android:textColor="@color/white" android:id="@+id/moonrise_textview" android:text="00:00" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    <TextView android:textColor="@color/white" android:id="@+id/sunrise_label_textview" android:textStyle="bold" android:text="@string/sunrise" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    <TextView android:textColor="@color/white" android:id="@+id/sunrise_textview" android:text="00:00" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    <TextView android:textColor="@color/white" android:id="@+id/noon_label_textview" android:textStyle="bold" android:text="@string/noon" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    <TextView android:textColor="@color/white" android:id="@+id/noon_textview" android:text="00:00" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                </LinearLayout>
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-                    <TextView android:textColor="@color/white" android:id="@+id/moonset_label_textview" android:textStyle="bold" android:text="@string/moonset" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    <TextView android:textColor="@color/white" android:id="@+id/moonset_textview" android:text="00:00" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    <TextView android:textColor="@color/white" android:id="@+id/sunset_label_textview" android:textStyle="bold" android:text="@string/sunset" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    <TextView android:textColor="@color/white" android:id="@+id/sunset_textview" android:text="00:00" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    <TextView android:textColor="@color/white" android:id="@+id/moonphase_label_textview" android:textStyle="bold" android:text="@string/moon_phase" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    <TextView android:textColor="@color/white" android:id="@+id/moonphase_textview" android:text="100% Full" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                </LinearLayout>
-            </LinearLayout>
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-                    <TextView android:textColor="@color/white" android:id="@+id/astronomical_twilight_start_label_textview" android:textStyle="bold" android:text="@string/twilight_start" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="5dp"/>
-                    <TextView android:textColor="@color/white" android:id="@+id/nautical_twilight_start_label_textview" android:textStyle="bold" android:text="@string/cna" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                </LinearLayout>
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-                    <TextView android:textColor="@color/white" android:id="@+id/civil_twilight_start_textview" android:text="00:00" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    <TextView android:textColor="@color/white" android:id="@+id/nautical_twilight_start_textview" android:text="00:00" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginHorizontal="10dp"/>
-                    <TextView android:textColor="@color/white" android:id="@+id/astronomical_twilight_start_textview" android:text="00:00" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                    android:padding="20dp">
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:weightSum="3">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="TIPO" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="10sp" android:textStyle="bold"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="INÍCIO" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="10sp" android:textStyle="bold" android:gravity="center"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="FIM" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="10sp" android:textStyle="bold" android:gravity="end"/>
+                    </LinearLayout>
+
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorSurfaceVariant" android:layout_marginVertical="8dp"/>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:weightSum="3">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Civil" android:textColor="?attr/colorOnSurface" />
+                        <TextView android:id="@+id/civil_twilight_start_textview" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="00:00" android:textColor="?attr/colorOnSurface" android:gravity="center"/>
+                        <TextView android:id="@+id/civil_twilight_end_textview" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="00:00" android:textColor="?attr/colorOnSurface" android:gravity="end"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:weightSum="3" android:layout_marginTop="8dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Náutico" android:textColor="?attr/colorOnSurface" />
+                        <TextView android:id="@+id/nautical_twilight_start_textview" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="00:00" android:textColor="?attr/colorOnSurface" android:gravity="center"/>
+                        <TextView android:id="@+id/nautical_twilight_end_textview" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="00:00" android:textColor="?attr/colorOnSurface" android:gravity="end"/>
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:weightSum="3" android:layout_marginTop="8dp">
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Astronômico" android:textColor="?attr/colorPrimary" android:textStyle="bold" />
+                        <TextView android:id="@+id/astronomical_twilight_start_textview" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="00:00" android:textColor="?attr/colorPrimary" android:gravity="center"/>
+                        <TextView android:id="@+id/astronomical_twilight_end_textview" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="00:00" android:textColor="?attr/colorPrimary" android:gravity="end"/>
+                    </LinearLayout>
 
                 </LinearLayout>
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-                    <TextView android:textColor="@color/white" android:id="@+id/astronomical_twilight_end_label_textview" android:textStyle="bold" android:text="@string/twilight_end" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="5dp"/>
-                    <TextView android:textColor="@color/white" android:id="@+id/nautical_twilight_end_label_textview" android:textStyle="bold" android:text="@string/anc" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+            </com.google.android.material.card.MaterialCardView>
 
-                </LinearLayout>
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-                    <TextView android:textColor="@color/white" android:id="@+id/astronomical_twilight_end_textview" android:text="00:00" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-                    <TextView android:textColor="@color/white" android:id="@+id/nautical_twilight_end_textview" android:text="00:00" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginHorizontal="10dp"/>
-                    <TextView android:textColor="@color/white" android:id="@+id/civil_twilight_end_textview" android:text="11:11" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
-
-                </LinearLayout>
-
-            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="100dp" />
 
         </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
-        <TextView android:layout_width="match_parent" android:layout_height="1dp" android:layout_margin="10dp" android:layout_marginTop="10dp" android:background="@color/grey"/>
-
-    </LinearLayout>
-
-</FrameLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
