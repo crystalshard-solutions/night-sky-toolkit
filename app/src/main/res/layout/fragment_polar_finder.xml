@@ -98,7 +98,6 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="28dp"
                 app:cardBackgroundColor="#000000"
                 app:strokeWidth="2dp"
                 app:strokeColor="#1C1F33">
