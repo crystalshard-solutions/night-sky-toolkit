@@ -1,160 +1,234 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.SettingsFragment"
-    android:background="@color/black">
+    android:background="#0B0D17"
+    android:fillViewport="true"
+    tools:context=".ui.SettingsFragment">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
-
-        <CheckBox
-            android:id="@+id/dms"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:checked="true"
-            android:layoutDirection="rtl"
-            android:layout_marginHorizontal="20dp"
-            android:layout_marginVertical="10dp"
-            android:gravity="start|center_vertical"
-            android:textSize="20sp"
-            android:text="@string/use_dms"
-            android:textColor="@color/white"/>
+        android:orientation="vertical"
+        android:padding="16dp">
 
         <TextView
             android:layout_width="match_parent"
-            android:layout_height="2dp"
-            android:layout_marginHorizontal="10dp"
-            android:background="@color/grey"/>
+            android:layout_height="wrap_content"
+            android:text="Unidades e Formatos"
+            android:textColor="#8E94B2"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:textAllCaps="true"
+            android:letterSpacing="0.1"
+            android:layout_marginBottom="8dp"
+            android:layout_marginStart="4dp"/>
 
-        <CheckBox
-            android:id="@+id/metric"
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:checked="true"
-            android:layoutDirection="rtl"
-            android:layout_marginHorizontal="20dp"
-            android:layout_marginVertical="10dp"
-            android:gravity="start|center_vertical"
-            android:textSize="20sp"
-            android:text="@string/use_metric"
-            android:textColor="@color/white"/>
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp"
+            app:cardBackgroundColor="#111421"
+            app:strokeWidth="1dp"
+            app:strokeColor="#1E2235">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="2dp"
-            android:layout_marginHorizontal="10dp"
-            android:background="@color/grey"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="8dp">
 
-        <CheckBox
-            android:id="@+id/location"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:checked="false"
-            android:layoutDirection="rtl"
-            android:layout_marginHorizontal="20dp"
-            android:layout_marginVertical="10dp"
-            android:gravity="start|center_vertical"
-            android:textSize="20sp"
-            android:text="@string/use_current_location"
-            android:textColor="@color/white"/>
+                <CheckBox
+                    android:id="@+id/dms"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginHorizontal="16dp"
+                    android:checked="true"
+                    android:gravity="start|center_vertical"
+                    android:layoutDirection="rtl"
+                    android:text="@string/use_dms"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    app:buttonTint="@color/gold_stellar" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="2dp"
-            android:layout_marginHorizontal="10dp"
-            android:background="@color/grey"/>
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginHorizontal="16dp"
+                    android:background="#1E2235" />
 
-        <TextView
-            android:id="@+id/latitudetxt"
-            android:layout_width="match_parent"
-            android:layout_height="25dp"
-            android:layout_marginTop="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="20sp"
-            android:text="@string/latitude"
-            android:textColor="@color/white"/>
-
-        <EditText
-            android:id="@+id/latitudenum"
-            android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:layout_marginBottom="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="15sp"
-            android:hint="@string/only_decimal"
-            android:textColorHint="@color/grey"
-            android:inputType="numberSigned|numberDecimal"
-            android:digits="0123456789.-"
-            android:textColor="@color/white"/>
+                <CheckBox
+                    android:id="@+id/metric"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginHorizontal="16dp"
+                    android:checked="true"
+                    android:gravity="start|center_vertical"
+                    android:layoutDirection="rtl"
+                    android:text="@string/use_metric"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    app:buttonTint="@color/gold_stellar" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
             android:layout_width="match_parent"
-            android:layout_height="2dp"
-            android:layout_marginHorizontal="10dp"
-            android:background="@color/grey"/>
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Posicionamento Global"
+            android:textColor="#8E94B2"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:textAllCaps="true"
+            android:letterSpacing="0.1"
+            android:layout_marginBottom="8dp"
+            android:layout_marginStart="4dp"/>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="16dp"
+            app:cardBackgroundColor="#111421"
+            app:strokeWidth="1dp"
+            app:strokeColor="#1E2235">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingVertical="8dp"
+                android:paddingHorizontal="16dp">
+
+                <CheckBox
+                    android:id="@+id/location"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:checked="false"
+                    android:gravity="start|center_vertical"
+                    android:layoutDirection="rtl"
+                    android:text="@string/use_current_location"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    app:buttonTint="@color/gold_stellar" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="8dp"
+                    android:background="#1E2235" />
+
+                <TextView
+                    android:id="@+id/latitudetxt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/latitude"
+                    android:textColor="#8E94B2"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/latitudenum"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/button_background"
+                    android:backgroundTint="#1C1F33"
+                    android:digits="0123456789.-"
+                    android:gravity="center_vertical"
+                    android:hint="@string/only_decimal"
+                    android:inputType="numberSigned|numberDecimal"
+                    android:paddingHorizontal="16dp"
+                    android:textColor="@color/white"
+                    android:textColorHint="#454A66"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/longitudetxt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/longitude"
+                    android:textColor="#8E94B2"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/longitudenum"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/button_background"
+                    android:backgroundTint="#1C1F33"
+                    android:digits="0123456789.-"
+                    android:gravity="center_vertical"
+                    android:hint="@string/only_decimal"
+                    android:inputType="numberSigned|numberDecimal"
+                    android:paddingHorizontal="16dp"
+                    android:textColor="@color/white"
+                    android:textColorHint="#454A66"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
-            android:id="@+id/longitudetxt"
             android:layout_width="match_parent"
-            android:layout_height="25dp"
-            android:layout_marginTop="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="20sp"
-            android:text="@string/longitude"
-            android:textColor="@color/white"/>
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Sincronização"
+            android:textColor="#8E94B2"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:textAllCaps="true"
+            android:letterSpacing="0.1"
+            android:layout_marginBottom="8dp"
+            android:layout_marginStart="4dp"/>
 
-        <EditText
-            android:id="@+id/longitudenum"
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:layout_marginBottom="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="15sp"
-            android:hint="@string/only_decimal"
-            android:textColorHint="@color/grey"
-            android:inputType="numberSigned|numberDecimal"
-            android:digits="0123456789.-"
-            android:textColor="@color/white"/>
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="40dp"
+            app:cardCornerRadius="16dp"
+            app:cardBackgroundColor="#111421"
+            app:strokeWidth="1dp"
+            app:strokeColor="#1E2235">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="2dp"
-            android:layout_marginHorizontal="10dp"
-            android:background="@color/grey"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-        <TextView
-            android:id="@+id/timezonetxt"
-            android:layout_width="match_parent"
-            android:layout_height="25dp"
-            android:layout_marginTop="10dp"
-            android:paddingHorizontal="20dp"
-            android:gravity="start|center_vertical"
-            android:textSize="20sp"
-            android:text="@string/timezone"
-            android:textColor="@color/white"/>
+                <TextView
+                    android:id="@+id/timezonetxt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/timezone"
+                    android:textColor="#8E94B2"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
 
-        <Spinner
-            android:id="@+id/timezonenum"
-            android:layout_width="match_parent"
-            android:layout_height="40dp"
-            android:layout_marginBottom="10dp"
-            android:paddingHorizontal="20dp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/button_background"
+                    android:backgroundTint="#1C1F33"
+                    android:padding="4dp">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="2dp"
-            android:layout_marginHorizontal="10dp"
-            android:background="@color/grey"/>
+                    <Spinner
+                        android:id="@+id/timezonenum"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:backgroundTint="#B0B3C1" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
     </LinearLayout>
-
-</ScrollView>
+</androidx.core.widget.NestedScrollView>
