@@ -34,6 +34,7 @@
     <string name="menu_home">Home</string>
     <string name="menu_observation_log">Observation Log</string>
     <string name="menu_manage_equipment">Manage Equipment</string>
+    <string name="menu_navigation">In The Field (Navigation)</string>
     <string name="menu_export_log">Export Log</string>
     <string name="menu_log_entry">Log Entry</string>
     <string name="menu_view_log_entries">View Log Entries</string>
@@ -148,7 +149,9 @@
     <string name="in">In</string>
     <string name="easy">Easy - Naked Eye</string>
     <string name="medium">Intermediate - Telescope</string>
-    <string name="hard">"Hard - On Dark Sky"</string>
+    <string name="hard">Hard - On Dark Sky</string>
+    <string name="catalogs">Catalogs</string>
+
 
 
     <!-- Coordinates -->
@@ -472,6 +475,12 @@
     <string name="surface_gravity">Surface Gravity</string>
     <string name="number_of_satellites">Number of Satellites</string>
 
+
+    <!-- Subtexts -->
+    <string name="subtext_concepts">Maps, Stars, Orbits and References.</string>
+    <string name="subtext_equipment">Magnification, F-ratio and CCD Resolution.</string>
+    <string name="subtext_navigation">Aligment, Ephemerides and Celestial Geometry.</string>
+    <string name="subtext_astrophotograpy">Capture and Precision.</string>
 
     <!-- Help -->
     <string name="help_concepts">Desvende os segredos das estrelas e aprenda a ler os mapas que guiam os navegadores do cosmos.</string>

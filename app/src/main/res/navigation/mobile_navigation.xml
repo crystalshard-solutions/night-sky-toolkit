@@ -21,7 +21,7 @@
     <fragment
         android:id="@+id/nav_catalog"
         android:name="com.crystalshard.nightskytoolkit.ui.home.CatalogsFragment"
-        android:label="Catálogos"
+        android:label="@string/catalogs"
         tools:layout="@layout/fragment_catalogs">
         <action
             android:id="@+id/action_nav_catalog_to_nav_messier_catalog"
@@ -41,7 +41,7 @@
     <fragment
         android:id="@+id/nav_tools"
         android:name="com.crystalshard.nightskytoolkit.ui.home.ToolsFragment"
-        android:label="Ferramentas"
+        android:label="@string/menu_tools"
         tools:layout="@layout/fragment_tools">
 
         <action
@@ -64,7 +64,7 @@
     <fragment
         android:id="@+id/nav_exploring"
         android:name="com.crystalshard.nightskytoolkit.ui.home.ExploringFragment"
-        android:label="Explorar"
+        android:label="@string/menu_exploring"
         tools:layout="@layout/fragment_exploring">
 
         <action
@@ -79,25 +79,25 @@
     <fragment
         android:id="@+id/nav_concepts"
         android:name="com.crystalshard.nightskytoolkit.ui.home.ConceptsFragment"
-        android:label="Entender o Céu"
+        android:label="@string/menu_concepts"
         tools:layout="@layout/fragment_concepts" />
 
     <fragment
         android:id="@+id/nav_optics"
         android:name="com.crystalshard.nightskytoolkit.ui.home.OpticsFragment"
-        android:label="Equipamento"
+        android:label="@string/menu_manage_equipment"
         tools:layout="@layout/fragment_optics" />
 
     <fragment
         android:id="@+id/nav_navigation"
         android:name="com.crystalshard.nightskytoolkit.ui.home.NavigationFragment"
-        android:label="No Campo"
+        android:label="@string/menu_navigation"
         tools:layout="@layout/fragment_navigation" />
 
     <fragment
         android:id="@+id/nav_astro_photo"
         android:name="com.crystalshard.nightskytoolkit.ui.home.AstroPhotoFragment"
-        android:label="Astrofotografia"
+        android:label="@string/menu_astrophotography"
         tools:layout="@layout/fragment_astro_photo" />
 
     <fragment

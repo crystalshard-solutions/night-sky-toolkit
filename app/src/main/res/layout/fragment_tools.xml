@@ -34,14 +34,14 @@
                     <TextView
                         android:id="@+id/title1"
                         style="@style/ToolCategoryTitle"
-                        android:text="Entender o Céu"
+                        android:text="@string/menu_concepts"
                         app:layout_constraintStart_toEndOf="@id/imgIcon1"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintEnd_toEndOf="parent" />
 
                     <TextView
                         style="@style/ToolCategorySubtitle"
-                        android:text="Fundamentos, Classificação Estelar e Planisfério."
+                        android:text="@string/subtext_concepts"
                         app:layout_constraintStart_toStartOf="@id/title1"
                         app:layout_constraintTop_toBottomOf="@id/title1"
                         app:layout_constraintEnd_toEndOf="parent" />
@@ -65,14 +65,14 @@
                     <TextView
                         android:id="@+id/title2"
                         style="@style/ToolCategoryTitle"
-                        android:text="Preparar o Equipamento"
+                        android:text="@string/menu_manage_equipment"
                         app:layout_constraintStart_toEndOf="@id/imgIcon2"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintEnd_toEndOf="parent" />
 
                     <TextView
                         style="@style/ToolCategorySubtitle"
-                        android:text="Magnificação, F-Ratio e Resolução CCD."
+                        android:text="@string/subtext_equipment"
                         app:layout_constraintStart_toStartOf="@id/title2"
                         app:layout_constraintTop_toBottomOf="@id/title2"
                         app:layout_constraintEnd_toEndOf="parent" />
@@ -96,14 +96,14 @@
                     <TextView
                         android:id="@+id/title3"
                         style="@style/ToolCategoryTitle"
-                        android:text="No Campo (Navegação)"
+                        android:text="@string/menu_navigation"
                         app:layout_constraintStart_toEndOf="@id/imgIcon3"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintEnd_toEndOf="parent" />
 
                     <TextView
                         style="@style/ToolCategorySubtitle"
-                        android:text="Clinômetro, Alinhamento Polar e Coordenadas."
+                        android:text="@string/subtext_navigation"
                         app:layout_constraintStart_toStartOf="@id/title3"
                         app:layout_constraintTop_toBottomOf="@id/title3"
                         app:layout_constraintEnd_toEndOf="parent" />
@@ -127,14 +127,14 @@
                     <TextView
                         android:id="@+id/title4"
                         style="@style/ToolCategoryTitle"
-                        android:text="Astrofotografia Avançada"
+                        android:text="@string/menu_astrophotography"
                         app:layout_constraintStart_toEndOf="@id/imgIcon4"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintEnd_toEndOf="parent" />
 
                     <TextView
                         style="@style/ToolCategorySubtitle"
-                        android:text="Tempo de Exposição, Rastro Estelar e F-Ratio Ideal."
+                        android:text="@string/subtext_astrophotograpy"
                         app:layout_constraintStart_toStartOf="@id/title4"
                         app:layout_constraintTop_toBottomOf="@id/title4"
                         app:layout_constraintEnd_toEndOf="parent" />
