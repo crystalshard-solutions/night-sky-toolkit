@@ -1,7 +1,6 @@
 package com.crystalshard.nightskytoolkit.ui.general;
 
 import static android.content.Context.MODE_PRIVATE;
-import static java.lang.Math.abs;
 
 import android.Manifest;
 import android.content.Context;
@@ -21,17 +20,16 @@ import androidx.camera.lifecycle.ProcessCameraProvider;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.SeekBar;
 
 import com.crystalshard.tables.Coordinate;
 import com.crystalshard.tables.DateTime;
 import com.crystalshard.tables.EquatorialCoordinate;
 import com.crystalshard.tables.HorizonCoordinate;
 import com.crystalshard.utils.Utility;
-import android.widget.SeekBar;
 import com.crystalshard.nightskytoolkit.databinding.FragmentClinometerCompassBinding;
 import com.google.common.util.concurrent.ListenableFuture;
 
@@ -52,12 +50,16 @@ public class ClinometerCompassFragment extends Fragment implements Utility.Senso
     private SensorManager sensorManager;
     private Sensor magnetometerSensor;
     private Sensor accelerometerSensor;
-    private float[] accelerometerValues = new float[3];
-    private float[] magnetometerValues = new float[3];
+
+    // Matrizes para o Filtro Passa-Baixa
+    private float[] accelerometerValues = null;
+    private float[] magnetometerValues = null;
+
     private float altitude;
-    private float lastAlt = 0f;
     private float azimuth;
-    private float lastAzi = 0f;
+
+    private long lastRadeUpdate = 0;
+    private static final float ALPHA = 0.15f;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -81,14 +83,11 @@ public class ClinometerCompassFragment extends Fragment implements Utility.Senso
         cameraExecutor = Executors.newSingleThreadExecutor();
         setupZoomSeekBar();
         checkCameraPermission();
-
     }
 
     private void checkCameraPermission() {
         if (ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
             startCamera();
-        } else {
-            return;
         }
     }
 
@@ -141,8 +140,9 @@ public class ClinometerCompassFragment extends Fragment implements Utility.Senso
         binding.zoomSeekBar.setProgress(0);
         sensorHandler.start();
         if (magnetometerSensor != null && accelerometerSensor != null) {
-            sensorManager.registerListener(this, magnetometerSensor, SensorManager.SENSOR_DELAY_NORMAL);
-            sensorManager.registerListener(this, accelerometerSensor, SensorManager.SENSOR_DELAY_NORMAL);
+            // SENSOR_DELAY_UI poupa bateria e calibra a taxa de atualização com os quadros da tela
+            sensorManager.registerListener(this, magnetometerSensor, SensorManager.SENSOR_DELAY_UI);
+            sensorManager.registerListener(this, accelerometerSensor, SensorManager.SENSOR_DELAY_UI);
         }
     }
 
@@ -156,50 +156,73 @@ public class ClinometerCompassFragment extends Fragment implements Utility.Senso
         }
     }
 
+    // --- FILTRO PASSA-BAIXA (Cria a média móvel dos sensores) ---
+    private float[] applyLowPassFilter(float[] input, float[] output) {
+        if (output == null) return input.clone();
+        for (int i = 0; i < input.length; i++) {
+            output[i] = output[i] + ALPHA * (input[i] - output[i]);
+        }
+        return output;
+    }
+
     @Override
     public void onSensorChanged(float x, float y, float z) {}
 
     @Override
     public void onSensorChanged(SensorEvent event) {
         if (event.sensor.getType() == Sensor.TYPE_ACCELEROMETER) {
-            float x = event.values[0];
-            float y = event.values[1];
-            float z = event.values[2];
-            float pitch = (float) (Math.atan2(y, Math.sqrt(x*x + z*z))*180/Math.PI);
+            accelerometerValues = applyLowPassFilter(event.values, accelerometerValues);
+
+            float x = accelerometerValues[0];
+            float y = accelerometerValues[1];
+            float z = accelerometerValues[2];
+
+            float norm = (float) Math.sqrt(x*x + y*y + z*z);
+            float zRatio = -z / norm;
+            zRatio = Math.max(-1f, Math.min(1f, zRatio));
+
+            altitude = (float) Math.toDegrees(Math.asin(zRatio));
+
             float density = requireContext().getResources().getDisplayMetrics().density;
             float p = 256f * density;
-            if(z < 0){
-                altitude = (90f - pitch);
-            } else{
-                altitude = (pitch - 90f);
-            }
 
-            if(abs(altitude - lastAlt) >= 1) {
-                lastAlt = altitude;
-            }
+            float cl = (-p * altitude) / 180f;
+            binding.crossAlt.setTranslationY(cl);
 
-            float cl = (-p*lastAlt)/(180f);
-            int alt = (int) lastAlt;
-            binding.crossAlt.setTranslationY((int) cl);
-            binding.altitudetext.setText(alt + "º");
+            binding.altitudetext.setText((int) altitude + "º");
 
-            accelerometerValues = event.values.clone();
         } else if (event.sensor.getType() == Sensor.TYPE_MAGNETIC_FIELD) {
-            magnetometerValues = event.values.clone();
+            magnetometerValues = applyLowPassFilter(event.values, magnetometerValues);
         }
+
         if (accelerometerValues != null && magnetometerValues != null) {
             updateCompassTextView();
         }
 
-        double latitude = requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
-        double longitude = requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
-        GregorianCalendar currentTime = new GregorianCalendar();
-        Calendar utcDate = DateTime.getUTCTime(currentTime);
-        HorizonCoordinate horCoord = new HorizonCoordinate();
-        horCoord.altitude = altitude;
-        horCoord.azimuth = azimuth;
-        EquatorialCoordinate rade = Coordinate.convertHorToEqu(utcDate, longitude, latitude, horCoord);
-        binding.rade.setText(rade.getRightAscensionHMS().getString(1) + ", " + rade.getDeclinationDMS().getString(1));
+        long nowMillis = System.currentTimeMillis();
+        if (nowMillis - lastRadeUpdate > 500) {
+            lastRadeUpdate = nowMillis;
+
+            double latitude = requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
+            double longitude = requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
+
+            GregorianCalendar currentTime = new GregorianCalendar();
+            Calendar utcDate = DateTime.getUTCTime(currentTime);
+
+            HorizonCoordinate horCoord = new HorizonCoordinate();
+            horCoord.altitude = altitude;
+            horCoord.azimuth = azimuth;
+
+            EquatorialCoordinate rade = Coordinate.convertHorToEqu(utcDate, longitude, latitude, horCoord);
+
+            String raStr = rade.getRightAscensionHMS().getString(1);
+            String decStr = rade.getDeclinationDMS().getString(1);
+
+            raStr = raStr.replaceAll("\\.\\d+s", "s");
+            decStr = decStr.replaceAll("\\.\\d+''", "''");
+
+            binding.rade.setText(raStr + ", " + decStr);
+        }
     }
 
     @Override
@@ -207,40 +230,46 @@ public class ClinometerCompassFragment extends Fragment implements Utility.Senso
 
     private void updateCompassTextView() {
         float[] rotationMatrix = new float[9];
-        float[] orientationValues = new float[3];
 
         if (SensorManager.getRotationMatrix(rotationMatrix, null, accelerometerValues, magnetometerValues)) {
-            SensorManager.getOrientation(rotationMatrix, orientationValues);
-            azimuth = (float) Math.toDegrees(orientationValues[0]);
-            if(altitude < 0){
-                azimuth = (azimuth + 360f) % 360f;
-            } else{
-                azimuth = (azimuth + 360f + 180f) % 360f;
-            }
-            if(abs(azimuth - lastAzi) >= 1){
-                lastAzi = azimuth;
-            }
+
+            // CORREÇÃO DA SINGULARIDADE DE 45º
+            // Usando o negativo no seno, o vetor flui da Câmera (-Z) para a Base (-Y),
+            // garantindo que os vetores se somem em vez de se anularem.
+            float altRad = (float) Math.toRadians(altitude);
+            float vy = (float) -Math.sin(altRad);
+            float vz = (float) -Math.cos(altRad);
+
+            // Projeta esse vetor na malha magnética da terra
+            float east  = rotationMatrix[1] * vy + rotationMatrix[2] * vz;
+            float north = rotationMatrix[4] * vy + rotationMatrix[5] * vz;
+
+            azimuth = (float) Math.toDegrees(Math.atan2(east, north));
+            azimuth = (azimuth + 360f) % 360f;
 
             float density = requireContext().getResources().getDisplayMetrics().density;
-            if(lastAzi >= 10 && lastAzi < 190){
-                binding.azimuthLeft.setX((-2*(lastAzi-10f)+128f)*density);
-                if(lastAzi <= 100){
-                    binding.azimuthRight.setX((-2*(lastAzi-10f)-232f)*density);
-                } else{
-                    binding.azimuthRight.setX((-2*(lastAzi-10f)+488f)*density);
+
+            // Movimentação Fluida da Régua
+            if (azimuth >= 10 && azimuth < 190) {
+                binding.azimuthLeft.setX((-2 * (azimuth - 10f) + 128f) * density);
+                if (azimuth <= 100) {
+                    binding.azimuthRight.setX((-2 * (azimuth - 10f) - 232f) * density);
+                } else {
+                    binding.azimuthRight.setX((-2 * (azimuth - 10f) + 488f) * density);
                 }
-            } else if (lastAzi >= 190){
-                binding.azimuthRight.setX((-2*(lastAzi-190f)+128f)*density);
-                if(lastAzi <= 280){
-                    binding.azimuthLeft.setX((-2*(lastAzi-190f)-232f)*density);
-                } else{
-                    binding.azimuthLeft.setX((-2*(lastAzi-190f)+488f)*density);
+            } else if (azimuth >= 190) {
+                binding.azimuthRight.setX((-2 * (azimuth - 190f) + 128f) * density);
+                if (azimuth <= 280) {
+                    binding.azimuthLeft.setX((-2 * (azimuth - 190f) - 232f) * density);
+                } else {
+                    binding.azimuthLeft.setX((-2 * (azimuth - 190f) + 488f) * density);
                 }
-            } else{
-                binding.azimuthRight.setX((-2*lastAzi-212f)*density);
-                binding.azimuthLeft.setX((-2*lastAzi+148f)*density);
+            } else {
+                binding.azimuthRight.setX((-2 * azimuth - 212f) * density);
+                binding.azimuthLeft.setX((-2 * azimuth + 148f) * density);
             }
-            binding.azimuthtext.setText((int) lastAzi + "º");
+
+            binding.azimuthtext.setText((int) azimuth + "º");
         }
     }
 
