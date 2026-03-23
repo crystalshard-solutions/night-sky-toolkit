@@ -18,7 +18,11 @@ import androidx.navigation.ui.NavigationUI;
 import com.crystalshard.nightskytoolkit.database.ZonesTable;
 import com.crystalshard.nightskytoolkit.databinding.ActivityMainBinding;
 import com.crystalshard.nightskytoolkit.ui.HelpDialogFragment;
+import com.crystalshard.nightskytoolkit.ui.SettingsFragment;
 import com.crystalshard.nightskytoolkit.ui.general.*;
+import com.crystalshard.nightskytoolkit.ui.home.ConceptsFragment;
+import com.crystalshard.nightskytoolkit.ui.home.HomeFragment;
+import com.crystalshard.nightskytoolkit.ui.home.ToolsFragment;
 import com.crystalshard.utils.Utility;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
@@ -47,7 +51,7 @@ public class MainActivity extends AppCompatActivity {
         NavController navController = navHostFragment.getNavController();
 
         mAppBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.nav_home, R.id.nav_tools, R.id.nav_catalog, R.id.nav_log)
+                R.id.nav_home, R.id.nav_tools, R.id.nav_exploring, R.id.nav_settings)
                 .build();
 
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
@@ -96,13 +100,7 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
-        NavController navController = ((NavHostFragment) getSupportFragmentManager()
-                .findFragmentById(R.id.nav_host_fragment_content_main)).getNavController();
 
-        if (id == R.id.action_settings) {
-            navController.navigate(R.id.nav_settings);
-            return true;
-        }
         if (id == R.id.action_help) {
             showHelpDialogForCurrentFragment();
             return true;
@@ -146,12 +144,16 @@ public class MainActivity extends AppCompatActivity {
         if (currentFragment == null) return;
 
         String[] helpContent;
-        if (currentFragment instanceof GeneralFragment) {
-            helpContent = new String[]{getString(R.string.menu_general), getString(R.string.help_general)};
-        } else if (currentFragment instanceof WhatsUpNowFragment) {
-            helpContent = new String[]{getString(R.string.submenu_whats_up_now), getString(R.string.help_whats_up_now)};
+        if (currentFragment instanceof HomeFragment) {
+            helpContent = new String[]{getString(R.string.menu_home), getString(R.string.help_whats_up_now)};
+        } else if (currentFragment instanceof ToolsFragment) {
+            helpContent = new String[]{getString(R.string.menu_tools), getString(R.string.help_whats_up_now)};
         } else if (currentFragment instanceof WhatsUpTonightFragment) {
-            helpContent = new String[]{getString(R.string.submenu_whats_up_tonight), getString(R.string.help_whats_up_tonight)};
+            helpContent = new String[]{getString(R.string.menu_exploring), getString(R.string.help_upcoming_events)};
+        } else if (currentFragment instanceof SettingsFragment) {
+            helpContent = new String[]{getString(R.string.action_settings), getString(R.string.help_settings)};
+        } else if (currentFragment instanceof ConceptsFragment) {
+            helpContent = new String[]{getString(R.string.menu_concepts), getString(R.string.help_concepts)};
         } else {
             helpContent = new String[]{"Ajuda", "Instruções para esta tela em breve."};
         }

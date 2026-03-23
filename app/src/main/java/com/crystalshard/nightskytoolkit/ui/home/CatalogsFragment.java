@@ -9,19 +9,19 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.GridLayoutManager;
 import com.crystalshard.nightskytoolkit.R;
-import com.crystalshard.nightskytoolkit.databinding.FragmentExploreBinding;
-import com.crystalshard.nightskytoolkit.ui.home.ConceptsAdapter;
+import com.crystalshard.nightskytoolkit.databinding.FragmentCatalogsBinding;
+
 import java.util.ArrayList;
 import java.util.List;
 
-public class ExploreFragment extends Fragment {
+public class CatalogsFragment extends Fragment {
 
-    private FragmentExploreBinding binding;
+    private FragmentCatalogsBinding binding;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        binding = FragmentExploreBinding.inflate(inflater, container, false);
+        binding = FragmentCatalogsBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
 

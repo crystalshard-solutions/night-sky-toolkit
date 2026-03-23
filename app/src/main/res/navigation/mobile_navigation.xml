@@ -20,9 +20,9 @@
 
     <fragment
         android:id="@+id/nav_catalog"
-        android:name="com.crystalshard.nightskytoolkit.ui.home.ExploreFragment"
-        android:label="Explorar"
-        tools:layout="@layout/fragment_explore">
+        android:name="com.crystalshard.nightskytoolkit.ui.home.CatalogsFragment"
+        android:label="Catálogos"
+        tools:layout="@layout/fragment_catalogs">
         <action
             android:id="@+id/action_nav_catalog_to_nav_messier_catalog"
             app:destination="@id/nav_messier_catalog" />
@@ -46,9 +46,7 @@
 
         <action
             android:id="@+id/action_nav_tools_to_fragment_concepts"
-            app:destination="@id/nav_concepts"
-            app:enterAnim="@anim/nav_default_enter_anim"
-            app:exitAnim="@anim/nav_default_exit_anim" />
+            app:destination="@id/nav_concepts" />
 
         <action
             android:id="@+id/action_nav_tools_to_fragment_optics"
@@ -61,6 +59,21 @@
         <action
             android:id="@+id/action_nav_tools_to_fragment_astro_photo"
             app:destination="@id/nav_astro_photo" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_exploring"
+        android:name="com.crystalshard.nightskytoolkit.ui.home.ExploringFragment"
+        android:label="Explorar"
+        tools:layout="@layout/fragment_exploring">
+
+        <action
+            android:id="@+id/action_nav_exploring_to_fragment_catalog"
+            app:destination="@id/nav_catalog" />
+
+        <action
+            android:id="@+id/action_nav_exploring_to_fragment_log"
+            app:destination="@id/nav_log" />
     </fragment>
 
     <fragment

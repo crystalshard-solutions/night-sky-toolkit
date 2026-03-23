@@ -21,6 +21,7 @@
     <string name="menu_optimal_focal_ratio">Optimal Focal Ratio</string>
     <string name="menu_ccd_resolution">CCD Resolution</string>
     <string name="menu_coordinates">Coordinates</string>
+    <string name="menu_concepts">Understanding the Sky</string>
     <string name="menu_angular_separation">Angular Separation</string>
     <string name="menu_atmospheric_extinction">Atmospheric Extinction</string>
     <string name="menu_coordinate_conversion">Coordinate Conversion</string>
@@ -28,7 +29,9 @@
     <string name="menu_precession">Precession</string>
     <string name="menu_deep_sky">Deep Sky</string>
     <string name="menu_earth_and_moon">Earth and Moon</string>
+    <string name="menu_exploring">Exploring</string>
     <string name="menu_general">General</string>
+    <string name="menu_home">Home</string>
     <string name="menu_observation_log">Observation Log</string>
     <string name="menu_manage_equipment">Manage Equipment</string>
     <string name="menu_export_log">Export Log</string>
@@ -42,6 +45,7 @@
     <string name="menu_telescope_magnification">Telescope Magnification</string>
     <string name="menu_telescope_resolving_power">Telescope Resolving Power</string>
     <string name="menu_telescope_fratio">Telescope F-Ratio</string>
+    <string name="menu_tools">Tools</string>
     <string name="menu_symbols">Astronomical Symbols</string>
     <string name="menu_constants">Astronomical Constants</string>
     <string name="menu_glossary">Glossary</string>
@@ -453,6 +457,7 @@
 
 
     <!-- Help -->
+    <string name="help_concepts">Desvende os segredos das estrelas e aprenda a ler os mapas que guiam os navegadores do cosmos.</string>
     <string name="help_telescope_calculator">Calculates Airy disc diameter, wavelength, or aperture.</string>
     <string name="help_angular_separation">Finds the angular distance between two celestial objects.</string>
     <string name="help_astronomical_time_short">Displays time in multiple astronomical formats.</string>
@@ -524,7 +529,7 @@
     <string name="help_telescope_resolving_power">Calculates magnification, resolving power, exit pupil, and limiting magnitude.</string>
     <string name="help_telescope_magnification">Calculates magnification, telescope focal length, or eyepiece focal length.</string>
     <string name="help_transitingexoplanets">Search for known exoplanet transits visible on a particular night.</string>
-    <string name="help_upcoming_events">List of interesting astronomical events happening within the next 30 days.</string>
+    <string name="help_upcoming_events">List of interesting astronomical events.</string>
     <string name="help_variable_stars">Search for variable stars by name or coordinates (over 14500 stars).</string>
     <string name="help_visual_binary_stars">Search for visual binary stars by name or coordinates (over 1700 stars).</string>
     <string name="help_visuallimitingmagnitude">Calculates sky brightness and limiting visual magnitude based on observer factors.</string>

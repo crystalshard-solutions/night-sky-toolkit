@@ -36,8 +36,8 @@ public class NavigationFragment extends Fragment {
     private void setupAlignmentTools() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
         tools.add(new ConceptsAdapter.ToolModel("Polar Finder", android.R.drawable.ic_menu_compass, R.id.nav_polar_finder));
-        tools.add(new ConceptsAdapter.ToolModel("Satellites", android.R.drawable.ic_menu_send, R.id.nav_satellites_search));
         tools.add(new ConceptsAdapter.ToolModel("Clinometer & Compass", android.R.drawable.ic_menu_mylocation, R.id.nav_clinometer_compass));
+        tools.add(new ConceptsAdapter.ToolModel("Satellites", android.R.drawable.ic_menu_send, R.id.nav_satellites_search));
 
         binding.rvAlignmentTools.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvAlignmentTools.setAdapter(new ConceptsAdapter(tools));
