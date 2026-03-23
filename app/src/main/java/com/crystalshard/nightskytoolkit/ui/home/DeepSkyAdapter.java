@@ -12,7 +12,7 @@ import java.util.List;
 public class DeepSkyAdapter extends RecyclerView.Adapter<DeepSkyAdapter.DeepSkyViewHolder> {
 
     private final List<DeepSkyModel> objectList;
-    private final Activity activity;
+    private static Activity activity;
 
     public DeepSkyAdapter(Activity activity, List<DeepSkyModel> objectList) {
         this.activity = activity;
@@ -101,13 +101,13 @@ public class DeepSkyAdapter extends RecyclerView.Adapter<DeepSkyAdapter.DeepSkyV
 
         private void setDifficultyChip(double mag) {
             if (mag < 5.0) {
-                binding.chipDifficulty.setText("Fácil - Olho Nu");
+                binding.chipDifficulty.setText(activity.getString(R.string.easy));
                 binding.chipDifficulty.setChipBackgroundColorResource(android.R.color.holo_green_dark);
             } else if (mag < 9.0) {
-                binding.chipDifficulty.setText("Médio - Telescópio");
+                binding.chipDifficulty.setText(activity.getString(R.string.medium));
                 binding.chipDifficulty.setChipBackgroundColorResource(android.R.color.holo_orange_dark);
             } else {
-                binding.chipDifficulty.setText("Difícil - Céu Escuro");
+                binding.chipDifficulty.setText(activity.getString(R.string.hard));
                 binding.chipDifficulty.setChipBackgroundColorResource(android.R.color.holo_red_dark);
             }
         }

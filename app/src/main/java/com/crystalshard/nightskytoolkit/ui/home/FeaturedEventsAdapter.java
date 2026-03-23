@@ -2,6 +2,7 @@ package com.crystalshard.nightskytoolkit.ui.home;
 
 import static android.content.Context.MODE_PRIVATE;
 import android.app.Activity;
+import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
@@ -55,7 +56,7 @@ public class FeaturedEventsAdapter extends RecyclerView.Adapter<FeaturedEventsAd
 
             Calendar now = Calendar.getInstance();
             long daysLeft = (event.date.getTimeInMillis() - now.getTimeInMillis()) / (1000 * 60 * 60 * 24);
-            String timing = (daysLeft <= 0) ? "HOJE!" : "Em " + daysLeft + " dias";
+            String timing = (daysLeft <= 0) ? activity.getString(R.string.today) + "!" : activity.getString(R.string.in) + " " + daysLeft + " " + activity.getString(R.string.days_not_capital);
             binding.txtEventDescription.setText(timing + " • " + event.description);
 
             // Ícone dinâmico

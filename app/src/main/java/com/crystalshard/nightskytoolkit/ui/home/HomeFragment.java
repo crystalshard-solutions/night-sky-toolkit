@@ -79,8 +79,7 @@ public class HomeFragment extends Fragment {
         updateDeepSkyList(utcDate);
 
         // 3. Rodapé Informativo
-        binding.txtLocationFooter.setText(String.format("Lat: %.2f | Lon: %.2f\n%s",
-                latitude, longitude, Utility.dateTimeFormatZoned.format(now.getTime())));
+        binding.txtLocationFooter.setText(String.format("Lat: %.2f | Lon: %.2f\n%s", latitude, longitude, Utility.dateTimeFormatZoned.format(now.getTime())));
     }
 
     private void updateHeroCard(Calendar utcDate) {
@@ -91,17 +90,17 @@ public class HomeFragment extends Fragment {
         // Crepúsculos
         String sunset = SunriseSunset.getSunset(utcDate, prefTimezone, longitude, latitude);
         String astro = SunriseSunset.getAstronomicalTwilightStart(utcDate, prefTimezone, longitude, latitude);
-        binding.txtTwilightInfo.setText("Pôr do Sol: " + sunset + " • Escuridão: " + astro);
+        binding.txtTwilightInfo.setText(getString(R.string.sunset) + ": " + sunset + " • " + getString(R.string.darkness) + ": " + astro);
 
         // Lua
         double moonPhase = Moon.getMoonPhase(utcDate);
         String phaseText = Moon.getMoonStage(requireContext(), Moon.getMoonAge(utcDate));
         binding.txtMoonStatus.setText(phaseText);
-        binding.txtMoonRise.setText("Nasce: " + Moon.getMoonrise(utcDate, prefTimezone, longitude, latitude));
-        binding.txtMoonSet.setText("Põe-se: " + Moon.getMoonset(utcDate, prefTimezone, longitude, latitude));
+        binding.txtMoonRise.setText(getString(R.string.rises_at) + ": " + Moon.getMoonrise(utcDate, prefTimezone, longitude, latitude));
+        binding.txtMoonSet.setText(getString(R.string.sets_at) + ": " + Moon.getMoonset(utcDate, prefTimezone, longitude, latitude));
 
         // Veredito Baseado em Brilho Lunar
-        binding.txtNightQuality.setText(moonPhase < 0.20 ? "Céu Profundo Ideal" : "Ideal para Lua e Planetas");
+        binding.txtNightQuality.setText(moonPhase < 0.20 ? getString(R.string.good_for_deep_sky) : getString(R.string.good_for_planets));
     }
 
     private void updateFeaturedEventsList(Calendar currentDate) {
@@ -135,7 +134,7 @@ public class HomeFragment extends Fragment {
                 if (peak.before(now)) peak.add(Calendar.YEAR, 1);
 
                 if (peak.before(limitDate)) {
-                    events.add(new FeaturedEventModel("Chuva: " + data[0], peak, data[10] + " met./h (ZHR)", R.id.nav_meteor_showers, "Meteor Shower"));
+                    events.add(new FeaturedEventModel(getString(R.string.showers) + ": " + data[0], peak, data[10] + " met./h (ZHR)", R.id.nav_meteor_showers, "Meteor Shower"));
                 }
             }
         } catch (IOException ignored) {}
@@ -169,7 +168,7 @@ public class HomeFragment extends Fragment {
                     }
 
                     if (periDate.after(now) && periDate.before(limitDate)) {
-                        events.add(new FeaturedEventModel("Cometa: " + name, periDate, "Aproximação Máxima (Perielio)", R.id.nav_comet_details, "Comet-" + name));
+                        events.add(new FeaturedEventModel(getString(R.string.submenu_comet) + ": " + name, periDate, getString(R.string.perihelion), R.id.nav_comet_details, "Comet-" + name));
                     }
                 } while (cursor.moveToNext());
             }

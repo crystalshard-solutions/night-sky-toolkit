@@ -139,6 +139,18 @@
     <string name="error_retrieving_data">Error retrieving data</string>
     <string name="downloading">Downloading...</string>
 
+    <!-- Home -->
+    <string name="visible">Visible Now</string>
+    <string name="not_visible">No planet is visible now</string>
+    <string name="imminent">Imminent Events</string>
+    <string name="today">Today</string>
+    <string name="for_today">For Today</string>
+    <string name="in">In</string>
+    <string name="easy">Easy - Naked Eye</string>
+    <string name="medium">Intermediate - Telescope</string>
+    <string name="hard">"Hard - On Dark Sky"</string>
+
+
     <!-- Coordinates -->
     <string name="alt">Alt</string>
     <string name="altitude">Altitude</string>
@@ -169,6 +181,7 @@
 
 
     <!-- Twilight (Princess) -->
+    <string name="darkness">Darkness</string>
     <string name="anc">(A/N/C)</string>
     <string name="cna">(C/N/A)</string>
     <string name="civil_twilight_end">End Civil Twilight</string>
@@ -231,6 +244,7 @@
     <string name="moonset">Moonset</string>
     <string name="age">Age</string>
     <string name="days">Days</string>
+    <string name="days_not_capital">days</string>
     <string name="stage">Stage</string>
     <string name="libration_longitude">Libration Longitude</string>
     <string name="libration_latitude">Libration Latitude</string>
@@ -244,6 +258,8 @@
     <string name="tethys">Tethys</string>
     <string name="dione">Dione</string>
     <string name="rhea">Rhea</string>
+    <string name="good_for_planets">Good for Moon and Planets</string>
+    <string name="good_for_deep_sky">Good for Deep Sky Objects</string>
 
     <!-- Elongations -->
     <string name="conjunction">Conjunction</string>
@@ -298,6 +314,7 @@
     <!-- Meteors and Comets -->
     <string name="meteor_shower_is_nearing_peak">meteor shower is nearing peak</string>
     <string name="comet_at_perihelion">Comet {0} at perihelion</string>
+    <string name="showers">Shower</string>
 
     <!--  Constellations -->
     <string name="aries_name">Aries</string>
@@ -538,6 +555,7 @@
     <string name="help_whats_up_tonight">Information on visible phenomena tonight, like planets, Moon info, and eclipses.</string>
     <string name="help_whats_up_now">Information on which celestial objects are currently visible in the sky.</string>
 
+    <string name="lorem_ipsum">Lorem Ipsum</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 

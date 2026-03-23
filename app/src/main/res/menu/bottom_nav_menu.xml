@@ -4,21 +4,21 @@
     <item
         android:id="@+id/nav_home"
         android:icon="@android:drawable/ic_menu_today"
-        android:title="Início" />
+        android:title="@string/menu_home" />
 
     <item
         android:id="@+id/nav_tools"
         android:icon="@android:drawable/ic_menu_manage"
-        android:title="Ferramentas" />
+        android:title="@string/menu_tools" />
 
     <item
         android:id="@+id/nav_exploring"
         android:icon="@android:drawable/ic_menu_search"
-        android:title="Explorar" />
+        android:title="@string/menu_exploring" />
 
     <item
         android:id="@+id/nav_settings"
         android:icon="@android:drawable/ic_menu_edit"
-        android:title="Configurações" />
+        android:title="@string/action_settings" />
 
 </menu>
