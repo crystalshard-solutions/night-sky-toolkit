@@ -34,8 +34,8 @@ public class ExploringFragment extends Fragment {
                 navController.navigate(R.id.action_nav_exploring_to_fragment_catalog));
 
         // Grupo 2: diário de Bordo -> FragmentLog
-        binding.cardGroupLog.setOnClickListener(v ->
-                navController.navigate(R.id.action_nav_exploring_to_fragment_log));
+        binding.cardGroupAstroPhoto.setOnClickListener(v ->
+                navController.navigate(R.id.action_nav_exploring_to_fragment_astro_photo));
     }
 
     @Override

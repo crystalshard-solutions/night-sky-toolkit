@@ -41,9 +41,6 @@ public class ToolsFragment extends Fragment {
         binding.cardGroupField.setOnClickListener(v ->
                 navController.navigate(R.id.action_nav_tools_to_fragment_navigation));
 
-        // Grupo 4: Astrofotografia -> FragmentAstroPhoto
-        binding.cardGroupPhoto.setOnClickListener(v ->
-                navController.navigate(R.id.action_nav_tools_to_fragment_astro_photo));
     }
 
     @Override

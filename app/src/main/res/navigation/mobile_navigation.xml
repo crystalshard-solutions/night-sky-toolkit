@@ -72,8 +72,8 @@
             app:destination="@id/nav_catalog" />
 
         <action
-            android:id="@+id/action_nav_exploring_to_fragment_log"
-            app:destination="@id/nav_log" />
+            android:id="@+id/action_nav_exploring_to_fragment_astro_photo"
+            app:destination="@id/nav_astro_photo" />
     </fragment>
 
     <fragment
