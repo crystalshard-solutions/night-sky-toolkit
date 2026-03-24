@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0D17">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardGroupLogs"
+                style="@style/ToolCategoryCard">
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    style="@style/ToolCategoryLayout">
+
+                    <ImageView
+                        android:id="@+id/imgIcon1"
+                        style="@style/ToolCategoryIcon"
+                        android:src="@android:drawable/ic_menu_edit"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:tint="#D32F2F" />
+
+                    <TextView
+                        android:id="@+id/title1"
+                        style="@style/ToolCategoryTitle"
+                        android:text="Diário de Bordo"
+                        app:layout_constraintStart_toEndOf="@id/imgIcon1"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <TextView
+                        style="@style/ToolCategorySubtitle"
+                        android:text="Log Entry, History, Export."
+                        app:layout_constraintStart_toStartOf="@id/title1"
+                        app:layout_constraintTop_toBottomOf="@id/title1"
+                        app:layout_constraintEnd_toEndOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardGroupReferences"
+                style="@style/ToolCategoryCard">
+                <androidx.constraintlayout.widget.ConstraintLayout style="@style/ToolCategoryLayout">
+
+                    <ImageView
+                        android:id="@+id/imgIcon2"
+                        style="@style/ToolCategoryIcon"
+                        android:src="@android:drawable/ic_menu_camera"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:tint="#2196F3" />
+
+                    <TextView
+                        android:id="@+id/title2"
+                        style="@style/ToolCategoryTitle"
+                        android:text="Referências"
+                        app:layout_constraintStart_toEndOf="@id/imgIcon2"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <TextView
+                        style="@style/ToolCategorySubtitle"
+                        android:text="Glossary, Symbols, Constants, SI Units."
+                        app:layout_constraintStart_toStartOf="@id/title2"
+                        app:layout_constraintTop_toBottomOf="@id/title2"
+                        app:layout_constraintEnd_toEndOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

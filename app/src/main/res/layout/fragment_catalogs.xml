@@ -86,10 +86,10 @@
             <TextView
                 style="@style/ToolGroupTitle"
                 android:layout_marginTop="24dp"
-                android:text="Sistema Solar" />
+                android:text="Indexação de Objetos de Céu Profundo" />
 
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvSolarSystemExplore"
+                android:id="@+id/rvIndexing"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -102,10 +102,10 @@
             <TextView
                 style="@style/ToolGroupTitle"
                 android:layout_marginTop="24dp"
-                android:text="Estrelas e Sistemas" />
+                android:text="Rastreio de Objetos Transientes e Móveis" />
 
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvStarsExplore"
+                android:id="@+id/rvSearching"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -118,10 +118,58 @@
             <TextView
                 style="@style/ToolGroupTitle"
                 android:layout_marginTop="24dp"
-                android:text="Céus Profundos" />
+                android:text="Dinâmica de Sistemas Planetários Locais" />
 
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvDeepSkyExplore"
+                android:id="@+id/rvPlanets"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:spanCount="2"
+                tools:listitem="@layout/item_tool_card"
+                tools:itemCount="2" />
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_marginTop="24dp"
+                android:text="Catálogos de Estrelas" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvStars"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:spanCount="2"
+                tools:listitem="@layout/item_tool_card"
+                tools:itemCount="3" />
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_marginTop="24dp"
+                android:text="Propriedades Físicas e Escala Cosmológica" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvProperties"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:spanCount="2"
+                tools:listitem="@layout/item_tool_card"
+                tools:itemCount="2" />
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_marginTop="24dp"
+                android:text="Tipologia e Evolução Estelar" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvEvolution"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
@@ -130,7 +178,7 @@
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                 app:spanCount="2"
                 tools:listitem="@layout/item_tool_card"
-                tools:itemCount="5" />
+                tools:itemCount="2" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

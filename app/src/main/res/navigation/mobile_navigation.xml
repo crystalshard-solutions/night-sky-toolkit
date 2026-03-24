@@ -77,6 +77,21 @@
     </fragment>
 
     <fragment
+        android:id="@+id/nav_definitions"
+        android:name="com.crystalshard.nightskytoolkit.ui.home.DefinitionsFragment"
+        android:label="Definições"
+        tools:layout="@layout/fragment_definitions">
+
+        <action
+            android:id="@+id/action_nav_definitions_to_fragment_log"
+            app:destination="@id/nav_log" />
+
+        <action
+            android:id="@+id/action_nav_definitions_to_fragment_references"
+            app:destination="@id/nav_references" />
+    </fragment>
+
+    <fragment
         android:id="@+id/nav_concepts"
         android:name="com.crystalshard.nightskytoolkit.ui.home.ConceptsFragment"
         android:label="@string/menu_concepts"
@@ -662,9 +677,15 @@
     <!-- References -->
     <fragment
         android:id="@+id/nav_references"
-        android:name="com.crystalshard.nightskytoolkit.ui.references.ReferencesFragment"
+        android:name="com.crystalshard.nightskytoolkit.ui.home.ReferencesFragment"
         android:label="@string/menu_references"
         tools:layout="@layout/fragment_references" />
+
+    <fragment
+        android:id="@+id/nav_references_old"
+        android:name="com.crystalshard.nightskytoolkit.ui.references.ReferencesOldFragment"
+        android:label="@string/menu_references"
+        tools:layout="@layout/fragment_references_old" />
 
     <fragment
         android:id="@+id/nav_astronomical_constants"

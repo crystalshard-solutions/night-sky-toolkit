@@ -83,7 +83,7 @@
             <TextView
                 style="@style/ToolGroupTitle"
                 android:layout_marginTop="24dp"
-                android:text="Gestão de Observações" />
+                android:text="Registro e Gestão de Dados Observacionais" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvLogActions"

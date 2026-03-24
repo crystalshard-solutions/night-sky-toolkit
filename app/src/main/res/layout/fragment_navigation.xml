@@ -86,7 +86,7 @@
             <TextView
                 style="@style/ToolGroupTitle"
                 android:layout_marginTop="24dp"
-                android:text="Alinhamento e Orientação" />
+                android:text="Alinhamento e Referencial de Rastreio" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvAlignmentTools"
@@ -97,12 +97,28 @@
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                 app:spanCount="2"
                 tools:listitem="@layout/item_tool_card"
-                tools:itemCount="2" />
+                tools:itemCount="3" />
 
             <TextView
                 style="@style/ToolGroupTitle"
                 android:layout_marginTop="24dp"
-                android:text="Efemérides de Campo" />
+                android:text="Cálculo de Posicionamento Instantâneo" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvEphemerides"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:spanCount="2"
+                tools:listitem="@layout/item_tool_card"
+                tools:itemCount="1" />
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_marginTop="24dp"
+                android:text="Geometria e Correção de Desvios Posicionais" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvFieldData"
@@ -113,12 +129,12 @@
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                 app:spanCount="2"
                 tools:listitem="@layout/item_tool_card"
-                tools:itemCount="4" />
+                tools:itemCount="3" />
 
             <TextView
                 style="@style/ToolGroupTitle"
                 android:layout_marginTop="24dp"
-                android:text="Geometria Celeste" />
+                android:text="Quantificação de Interferência Atmosférica" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvCelestialMath"

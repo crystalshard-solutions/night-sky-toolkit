@@ -36,6 +36,7 @@
     <string name="menu_manage_equipment">Manage Equipment</string>
     <string name="menu_navigation">In The Field (Navigation)</string>
     <string name="menu_export_log">Export Log</string>
+    <string name="menu_log">Boarding Logs</string>
     <string name="menu_log_entry">Log Entry</string>
     <string name="menu_view_log_entries">View Log Entries</string>
     <string name="menu_references">References</string>
@@ -151,7 +152,6 @@
     <string name="medium">Intermediate - Telescope</string>
     <string name="hard">Hard - On Dark Sky</string>
     <string name="catalogs">Catalogs</string>
-
 
 
     <!-- Coordinates -->

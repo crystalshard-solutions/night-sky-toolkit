@@ -51,7 +51,7 @@ public class MainActivity extends AppCompatActivity {
         NavController navController = navHostFragment.getNavController();
 
         mAppBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.nav_home, R.id.nav_tools, R.id.nav_exploring, R.id.nav_settings)
+                R.id.nav_home, R.id.nav_tools, R.id.nav_exploring, R.id.nav_definitions)
                 .build();
 
         NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
@@ -100,6 +100,14 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
+
+        NavController navController = ((NavHostFragment) getSupportFragmentManager()
+                .findFragmentById(R.id.nav_host_fragment_content_main)).getNavController();
+
+        if (id == R.id.action_settings) {
+            navController.navigate(R.id.nav_settings);
+            return true;
+        }
 
         if (id == R.id.action_help) {
             showHelpDialogForCurrentFragment();

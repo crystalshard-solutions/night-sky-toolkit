@@ -85,7 +85,23 @@
             <TextView
                 style="@style/ToolGroupTitle"
                 android:layout_marginTop="24dp"
-                android:text="Cálculos de Telescópio" />
+                android:text="Gestão e Inventário de Hardware" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvManagement"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:spanCount="2"
+                tools:listitem="@layout/item_tool_card"
+                tools:itemCount="1" />
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_marginTop="24dp"
+                android:text="Especificações da Óptica Primária" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvTelescopeCalculations"
@@ -96,23 +112,24 @@
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                 app:spanCount="2"
                 tools:listitem="@layout/item_tool_card"
-                tools:itemCount="4" />
+                tools:itemCount="3" />
 
             <TextView
                 style="@style/ToolGroupTitle"
                 android:layout_marginTop="24dp"
-                android:text="Gestão e Limites" />
+                android:text="Limites de Detalhamento e Resolução Digital" />
 
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvManagementLimits"
+                android:id="@+id/rvLimits"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
+                android:layout_marginBottom="100dp"
                 android:nestedScrollingEnabled="false"
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                 app:spanCount="2"
                 tools:listitem="@layout/item_tool_card"
-                tools:itemCount="4" />
+                tools:itemCount="3" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

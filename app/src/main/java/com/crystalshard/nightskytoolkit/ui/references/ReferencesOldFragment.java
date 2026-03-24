@@ -8,9 +8,9 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import com.crystalshard.nightskytoolkit.databinding.FragmentReferencesBinding;
 
-public class ReferencesFragment extends Fragment {
+public class ReferencesOldFragment extends Fragment {
 
-    public ReferencesFragment() {}
+    public ReferencesOldFragment() {}
     private FragmentReferencesBinding binding;
 
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {

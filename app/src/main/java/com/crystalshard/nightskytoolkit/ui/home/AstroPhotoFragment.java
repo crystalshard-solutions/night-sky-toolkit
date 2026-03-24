@@ -34,9 +34,6 @@ public class AstroPhotoFragment extends Fragment {
 
     private void setupCaptureDynamics() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
-        tools.add(new ConceptsAdapter.ToolModel("CCD Resolution", android.R.drawable.ic_menu_zoom, R.id.nav_ccd_resolution));
-        tools.add(new ConceptsAdapter.ToolModel("Exposure Time", android.R.drawable.ic_menu_recent_history, R.id.nav_exposure_time));
-        tools.add(new ConceptsAdapter.ToolModel("Untracked Max", android.R.drawable.ic_menu_slideshow, R.id.nav_max_untracked_exposure_time));
         tools.add(new ConceptsAdapter.ToolModel("Opt. Focal Ratio", android.R.drawable.ic_menu_preferences, R.id.nav_optimal_focal_ratio));
 
         binding.rvCaptureDynamics.setLayoutManager(new GridLayoutManager(getContext(), 2));
@@ -45,8 +42,8 @@ public class AstroPhotoFragment extends Fragment {
 
     private void setupAstroMath() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
-        tools.add(new ConceptsAdapter.ToolModel("DMS to Decimal", android.R.drawable.ic_menu_sort_alphabetically, R.id.nav_dms_to_decimal));
-        tools.add(new ConceptsAdapter.ToolModel("Precession", android.R.drawable.ic_menu_rotate, R.id.nav_precession));
+        tools.add(new ConceptsAdapter.ToolModel("Exposure Time", android.R.drawable.ic_menu_recent_history, R.id.nav_exposure_time));
+        tools.add(new ConceptsAdapter.ToolModel("Untracked Max", android.R.drawable.ic_menu_slideshow, R.id.nav_max_untracked_exposure_time));
 
         binding.rvAstroMath.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvAstroMath.setAdapter(new ConceptsAdapter(tools));

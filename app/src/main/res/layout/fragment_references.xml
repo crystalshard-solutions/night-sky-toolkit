@@ -1,194 +1,103 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
+<androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.general.GeneralFragment"
-    android:background="@color/black">
+    android:background="#0B0D17">
 
-    <LinearLayout
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
-            android:id="@+id/astronomical_constants"
             android:layout_width="match_parent"
-            android:layout_height="130dp"
-            android:orientation="horizontal"
-            android:background="@drawable/card_gradient_background"
-            android:layout_margin="10dp"
-            android:padding="15dp"
-            android:clickable="true"
-            android:focusable="true">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:src="@drawable/ic_galaxy"
-                android:layout_gravity="center_vertical"
-                android:layout_marginEnd="15dp"/>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_weight="1"
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
-                <TextView
-                    android:id="@+id/astronomical_constants_title"
+                app:cardCornerRadius="28dp"
+                app:cardBackgroundColor="#111421"
+                app:strokeWidth="1.5dp"
+                app:strokeColor="#1E2235">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="start"
-                    android:textSize="28sp"
-                    android:textStyle="bold"
-                    android:text="@string/submenu_astronomical_constants"
-                    android:textColor="@color/white"/>
-                <TextView
-                    android:id="@+id/solar_calendar_subtitle"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:gravity="start"
-                    android:textSize="14sp"
-                    android:text="@string/help_astronomical_constants"
-                    android:textColor="#B0C4DE"/>
-            </LinearLayout>
+                    android:padding="24dp">
+
+                    <View
+                        android:id="@+id/themeIndicatorReferences"
+                        android:layout_width="4dp"
+                        android:layout_height="45dp"
+                        android:background="#D32F2F"
+                        app:layout_constraintBottom_toBottomOf="@id/txtReferencesTitle"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/txtReferencesTitle" />
+
+                    <ImageView
+                        android:id="@+id/imgReferencesHeader"
+                        android:layout_width="72dp"
+                        android:layout_height="72dp"
+                        android:alpha="0.8"
+                        android:src="@android:drawable/ic_menu_edit"
+                        app:tint="#D32F2F"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
+                    <TextView
+                        android:id="@+id/txtReferencesTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:text="Referências"
+                        android:textColor="@color/white"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toStartOf="@id/imgReferencesHeader"
+                        app:layout_constraintStart_toEndOf="@id/themeIndicatorReferences"
+                        app:layout_constraintTop_toTopOf="parent" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Listas de Concceitos e símbolos."
+                        android:textColor="#A0A5BB"
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="3dp"
+                        app:layout_constraintEnd_toStartOf="@id/imgReferencesHeader"
+                        app:layout_constraintStart_toStartOf="@id/txtReferencesTitle"
+                        app:layout_constraintTop_toBottomOf="@id/txtReferencesTitle" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_marginTop="24dp"
+                android:text="Padronização de Dados e Linguagem Técnica" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvReferencesActions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="100dp"
+                android:nestedScrollingEnabled="false"
+                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+                app:spanCount="2"
+                tools:listitem="@layout/item_tool_card"
+                tools:itemCount="4" />
 
         </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
-        <LinearLayout
-            android:id="@+id/astronomical_symbols"
-            android:layout_width="match_parent"
-            android:layout_height="130dp"
-            android:orientation="horizontal"
-            android:background="@drawable/card_gradient_background"
-            android:layout_margin="10dp"
-            android:padding="15dp"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:src="@drawable/ic_galaxy"
-                android:layout_gravity="center_vertical"
-                android:layout_marginEnd="15dp"/>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-                <TextView
-                    android:id="@+id/astronomical_symbols_title"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="start"
-                    android:textSize="27sp"
-                    android:textStyle="bold"
-                    android:text="@string/submenu_astronomical_symbols"
-                    android:textColor="@color/white"/>
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:gravity="start"
-                    android:textSize="14sp"
-                    android:text="@string/help_astronomical_symbols"
-                    android:textColor="#B0C4DE"/>
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/glossary"
-            android:layout_width="match_parent"
-            android:layout_height="130dp"
-            android:orientation="horizontal"
-            android:background="@drawable/card_gradient_background"
-            android:layout_margin="10dp"
-            android:padding="15dp"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:src="@drawable/ic_galaxy"
-                android:layout_gravity="center_vertical"
-                android:layout_marginEnd="15dp"/>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-                <TextView
-                    android:id="@+id/glossary_title"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="start"
-                    android:textSize="28sp"
-                    android:textStyle="bold"
-                    android:text="@string/submenu_glossary"
-                    android:textColor="@color/white"/>
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:gravity="start"
-                    android:textSize="14sp"
-                    android:text="@string/help_glossary"
-                    android:textColor="#B0C4DE"/>
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/si_units"
-            android:layout_width="match_parent"
-            android:layout_height="130dp"
-            android:orientation="horizontal"
-            android:background="@drawable/card_gradient_background"
-            android:layout_margin="10dp"
-            android:padding="15dp"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:src="@drawable/ic_galaxy"
-                android:layout_gravity="center_vertical"
-                android:layout_marginEnd="15dp"/>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_weight="1"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-                <TextView
-                    android:id="@+id/si_units_title"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="start"
-                    android:textSize="28sp"
-                    android:textStyle="bold"
-                    android:text="@string/submenu_si_units"
-                    android:textColor="@color/white"/>
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:gravity="start"
-                    android:textSize="14sp"
-                    android:text="@string/help_si_units"
-                    android:textColor="#B0C4DE"/>
-            </LinearLayout>
-
-        </LinearLayout>
-
-    </LinearLayout>
-
-</ScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
