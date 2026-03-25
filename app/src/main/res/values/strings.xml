@@ -1033,6 +1033,17 @@
         <item>@string/find_eyepiece_focal_length</item>
     </string-array>
 
+    <string name="find_wavelength">Find Wavelength</string>
+    <string name="find_airy_disc_diameter">Find Airy Disc Diameter</string>
+    <string name="wavelength">Wavelength</string>
+    <string name="airydisc_diameter">Airy Disc Diameter</string>
+
+    <string-array name="telescope_airydisc_types_array">
+        <item>@string/find_aperture</item>
+        <item>@string/find_wavelength</item>
+        <item>@string/find_airy_disc_diameter</item>
+    </string-array>
+
     <!-- Subtexts -->
     <string name="subtext_concepts">Maps, Stars, Orbits and References.</string>
     <string name="subtext_equipment">Magnification, F-ratio and CCD Resolution.</string>
