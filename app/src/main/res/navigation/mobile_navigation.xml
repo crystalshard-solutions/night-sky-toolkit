@@ -72,6 +72,10 @@
             app:destination="@id/nav_catalog" />
 
         <action
+            android:id="@+id/action_nav_exploring_to_fragment_calculators"
+            app:destination="@id/nav_calculators" />
+
+        <action
             android:id="@+id/action_nav_exploring_to_fragment_astro_photo"
             app:destination="@id/nav_astro_photo" />
     </fragment>
@@ -114,6 +118,12 @@
         android:name="com.crystalshard.nightskytoolkit.ui.home.AstroPhotoFragment"
         android:label="@string/menu_astrophotography"
         tools:layout="@layout/fragment_astro_photo" />
+
+    <fragment
+        android:id="@+id/nav_calculators"
+        android:name="com.crystalshard.nightskytoolkit.ui.home.CalculatorsFragment"
+        android:label="@string/menu_calculators"
+        tools:layout="@layout/fragment_calculators" />
 
     <fragment
         android:id="@+id/nav_log"

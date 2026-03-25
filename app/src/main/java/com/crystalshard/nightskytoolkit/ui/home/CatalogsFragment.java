@@ -31,9 +31,7 @@ public class CatalogsFragment extends Fragment {
 
         setupIndexing();
         setupSearching();
-        setupPlanets();
         setupStars();
-        setupProperties();
         setupEvolution();
     }
 
@@ -58,16 +56,6 @@ public class CatalogsFragment extends Fragment {
         binding.rvSearching.setAdapter(new ConceptsAdapter(tools));
     }
 
-    private void setupPlanets() {
-        List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
-        tools.add(new ConceptsAdapter.ToolModel("Jupiter Moons", android.R.drawable.ic_menu_view, R.id.nav_jupiter_moons));
-        tools.add(new ConceptsAdapter.ToolModel("Saturn Moons", android.R.drawable.ic_menu_view, R.id.nav_saturn_moons));
-
-
-        binding.rvPlanets.setLayoutManager(new GridLayoutManager(getContext(), 2));
-        binding.rvPlanets.setAdapter(new ConceptsAdapter(tools));
-    }
-
     private void setupStars() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
         tools.add(new ConceptsAdapter.ToolModel("Brightest Stars", android.R.drawable.btn_star_big_on, R.id.nav_brightest_stars));
@@ -77,15 +65,6 @@ public class CatalogsFragment extends Fragment {
 
         binding.rvStars.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvStars.setAdapter(new ConceptsAdapter(tools));
-    }
-
-    private void setupProperties() {
-        List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
-        tools.add(new ConceptsAdapter.ToolModel("Magnitude", android.R.drawable.ic_menu_send, R.id.nav_magnitude));
-        tools.add(new ConceptsAdapter.ToolModel("Redshift Calc", android.R.drawable.ic_menu_sort_by_size, R.id.nav_cosmological_redshift));
-
-        binding.rvProperties.setLayoutManager(new GridLayoutManager(getContext(), 2));
-        binding.rvProperties.setAdapter(new ConceptsAdapter(tools));
     }
 
     private void setupEvolution() {

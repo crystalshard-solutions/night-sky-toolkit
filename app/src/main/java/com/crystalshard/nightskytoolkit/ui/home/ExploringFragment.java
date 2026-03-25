@@ -29,11 +29,12 @@ public class ExploringFragment extends Fragment {
 
         NavController navController = Navigation.findNavController(view);
 
-        // Grupo 1: Explorar -> FragmentExplore
         binding.cardGroupCatalogs.setOnClickListener(v ->
                 navController.navigate(R.id.action_nav_exploring_to_fragment_catalog));
 
-        // Grupo 2: diário de Bordo -> FragmentLog
+        binding.cardGroupCalculators.setOnClickListener(v ->
+                navController.navigate(R.id.action_nav_exploring_to_fragment_calculators));
+
         binding.cardGroupAstroPhoto.setOnClickListener(v ->
                 navController.navigate(R.id.action_nav_exploring_to_fragment_astro_photo));
     }

@@ -113,22 +113,6 @@
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                 app:spanCount="2"
                 tools:listitem="@layout/item_tool_card"
-                tools:itemCount="3" />
-
-            <TextView
-                style="@style/ToolGroupTitle"
-                android:layout_marginTop="24dp"
-                android:text="Dinâmica de Sistemas Planetários Locais" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvPlanets"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:nestedScrollingEnabled="false"
-                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-                app:spanCount="2"
-                tools:listitem="@layout/item_tool_card"
                 tools:itemCount="2" />
 
             <TextView
@@ -138,22 +122,6 @@
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvStars"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:nestedScrollingEnabled="false"
-                app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-                app:spanCount="2"
-                tools:listitem="@layout/item_tool_card"
-                tools:itemCount="3" />
-
-            <TextView
-                style="@style/ToolGroupTitle"
-                android:layout_marginTop="24dp"
-                android:text="Propriedades Físicas e Escala Cosmológica" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/rvProperties"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"

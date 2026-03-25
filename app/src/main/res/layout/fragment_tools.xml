@@ -8,105 +8,252 @@
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Explorar Ferramentas"
+                android:textColor="@color/white"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Selecione uma categoria para acessar cálculos, medições e catálogos astronômicos."
+                android:textColor="#8E94B2"
+                android:textSize="14sp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="24dp" />
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardGroupConcepts"
-                style="@style/ToolCategoryCard">
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="20dp"
+                app:cardBackgroundColor="#111421"
+                app:strokeWidth="1.5dp"
+                app:strokeColor="#1E2235">
+
                 <androidx.constraintlayout.widget.ConstraintLayout
-                    style="@style/ToolCategoryLayout">
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="20dp">
+
+                    <View
+                        android:id="@+id/iconBg1"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="@drawable/button_background"
+                        app:backgroundTint="#1A4CAF50"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
 
                     <ImageView
                         android:id="@+id/imgIcon1"
-                        style="@style/ToolCategoryIcon"
-                        android:src="@android:drawable/ic_menu_edit"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:tint="#4CAF50" />
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:src="@android:drawable/star_on"
+                        app:tint="@android:color/holo_green_dark"
+                        app:layout_constraintStart_toStartOf="@id/iconBg1"
+                        app:layout_constraintEnd_toEndOf="@id/iconBg1"
+                        app:layout_constraintTop_toTopOf="@id/iconBg1"
+                        app:layout_constraintBottom_toBottomOf="@id/iconBg1" />
 
                     <TextView
                         android:id="@+id/title1"
-                        style="@style/ToolCategoryTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
                         android:text="@string/menu_concepts"
-                        app:layout_constraintStart_toEndOf="@id/imgIcon1"
+                        android:textColor="@color/white"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toEndOf="@id/iconBg1"
                         app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent" />
+                        app:layout_constraintEnd_toStartOf="@id/chevron1" />
 
                     <TextView
-                        style="@style/ToolCategorySubtitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
                         android:text="@string/subtext_concepts"
+                        android:textColor="#8E94B2"
+                        android:textSize="13sp"
+                        android:layout_marginTop="2dp"
                         app:layout_constraintStart_toStartOf="@id/title1"
                         app:layout_constraintTop_toBottomOf="@id/title1"
-                        app:layout_constraintEnd_toEndOf="parent" />
+                        app:layout_constraintEnd_toStartOf="@id/chevron1" />
+
+                    <ImageView
+                        android:id="@+id/chevron1"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/arrow_right"
+                        app:tint="#2D314A"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardGroupOptics"
-                style="@style/ToolCategoryCard">
-                <androidx.constraintlayout.widget.ConstraintLayout style="@style/ToolCategoryLayout">
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="20dp"
+                app:cardBackgroundColor="#111421"
+                app:strokeWidth="1.5dp"
+                app:strokeColor="#1E2235">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="20dp">
+
+                    <View
+                        android:id="@+id/iconBg2"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="@drawable/button_background"
+                        app:backgroundTint="#1A2196F3"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
 
                     <ImageView
                         android:id="@+id/imgIcon2"
-                        style="@style/ToolCategoryIcon"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
                         android:src="@android:drawable/ic_menu_camera"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:tint="#2196F3" />
+                        app:tint="@android:color/holo_blue_dark"
+                        app:layout_constraintStart_toStartOf="@id/iconBg2"
+                        app:layout_constraintEnd_toEndOf="@id/iconBg2"
+                        app:layout_constraintTop_toTopOf="@id/iconBg2"
+                        app:layout_constraintBottom_toBottomOf="@id/iconBg2" />
 
                     <TextView
                         android:id="@+id/title2"
-                        style="@style/ToolCategoryTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
                         android:text="@string/menu_manage_equipment"
-                        app:layout_constraintStart_toEndOf="@id/imgIcon2"
+                        android:textColor="@color/white"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toEndOf="@id/iconBg2"
                         app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent" />
+                        app:layout_constraintEnd_toStartOf="@id/chevron2" />
 
                     <TextView
-                        style="@style/ToolCategorySubtitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
                         android:text="@string/subtext_equipment"
+                        android:textColor="#8E94B2"
+                        android:textSize="13sp"
+                        android:layout_marginTop="2dp"
                         app:layout_constraintStart_toStartOf="@id/title2"
                         app:layout_constraintTop_toBottomOf="@id/title2"
-                        app:layout_constraintEnd_toEndOf="parent" />
+                        app:layout_constraintEnd_toStartOf="@id/chevron2" />
+
+                    <ImageView
+                        android:id="@+id/chevron2"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/arrow_right"
+                        app:tint="#2D314A"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardGroupField"
-                style="@style/ToolCategoryCard">
-                <androidx.constraintlayout.widget.ConstraintLayout style="@style/ToolCategoryLayout">
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="20dp"
+                app:cardBackgroundColor="#111421"
+                app:strokeWidth="1.5dp"
+                app:strokeColor="#1E2235">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="20dp">
+
+                    <View
+                        android:id="@+id/iconBg3"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="@drawable/button_background"
+                        app:backgroundTint="#1AFF9800"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
 
                     <ImageView
                         android:id="@+id/imgIcon3"
-                        style="@style/ToolCategoryIcon"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
                         android:src="@android:drawable/ic_menu_compass"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:tint="#FF9800" />
+                        app:tint="#FFB300"
+                        app:layout_constraintStart_toStartOf="@id/iconBg3"
+                        app:layout_constraintEnd_toEndOf="@id/iconBg3"
+                        app:layout_constraintTop_toTopOf="@id/iconBg3"
+                        app:layout_constraintBottom_toBottomOf="@id/iconBg3" />
 
                     <TextView
                         android:id="@+id/title3"
-                        style="@style/ToolCategoryTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
                         android:text="@string/menu_navigation"
-                        app:layout_constraintStart_toEndOf="@id/imgIcon3"
+                        android:textColor="@color/white"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:layout_constraintStart_toEndOf="@id/iconBg3"
                         app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent" />
+                        app:layout_constraintEnd_toStartOf="@id/chevron3" />
 
                     <TextView
-                        style="@style/ToolCategorySubtitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
                         android:text="@string/subtext_navigation"
+                        android:textColor="#8E94B2"
+                        android:textSize="13sp"
+                        android:layout_marginTop="2dp"
                         app:layout_constraintStart_toStartOf="@id/title3"
                         app:layout_constraintTop_toBottomOf="@id/title3"
-                        app:layout_constraintEnd_toEndOf="parent" />
+                        app:layout_constraintEnd_toStartOf="@id/chevron3" />
+
+                    <ImageView
+                        android:id="@+id/chevron3"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/arrow_right"
+                        app:tint="#2D314A"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintBottom_toBottomOf="parent" />
+
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </com.google.android.material.card.MaterialCardView>
 
