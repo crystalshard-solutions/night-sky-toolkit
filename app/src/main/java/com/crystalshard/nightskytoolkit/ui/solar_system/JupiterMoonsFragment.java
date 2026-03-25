@@ -170,108 +170,176 @@ public class JupiterMoonsFragment extends Fragment implements SurfaceHolder.Call
         }
     };
 
-    private void updateDisplay(){
+    private void updateDisplay() {
         if (!binding.drawingSurfaceView.getHolder().getSurface().isValid()) {
             drawingHandler.postDelayed(drawJupiterMoonsOnSurface, 200L);
             return;
         }
-        Calendar utcDate = DateTime.getUTCTime(currentDate);
-        Point[] moonPositions = JupitersMoons.getMoonRectPositions(utcDate);
+
+        // Paleta Stellar
+        int colorBackground = 0xFF0B0D17;
+        int colorPanel      = 0xFF111421;
+        int colorBorder     = 0xFF1E2235;
+        int colorTextMain   = 0xFFFFFFFF;
+        int colorTextDim    = 0xFF8E94B2;
+        int colorAccent     = 0xFFFFD700; // Dourado para GRS
+
         Canvas canvas = binding.drawingSurfaceView.getHolder().lockCanvas();
-        double xOffset = 0.0d;
-        screenScaleFactor = binding.drawingSurfaceView.getWidth() / Utility.SCALEREFERENCESHORT;
-        if (screenScaleFactor < 0.8d) {
-            screenScaleFactor = 0.8f;
-        } else if (screenScaleFactor > 1.5d) {
-            screenScaleFactor = 1.5f;
-        }
-        double sideWidth = binding.drawingSurfaceView.getWidth();
-        double sideHeight = 350.0d; //115.0f * screenScaleFactor;
-        double sideCenterX = sideWidth / 2.0d;
-        double sideCenterY = (sideHeight / 2.0d) + xOffset;
-        jupiterRadius = (int) Math.floor(sideWidth / 60.0d);
-        Paint paint = new Paint();
-        canvas.drawColor(-7829368);
-        Rect border = new Rect(0, 3, (int) sideWidth, (int) ((sideHeight + xOffset) - 3.0d));
-        paint.setStrokeWidth(1.0f);
-        paint.setColor(-16777216);
-        canvas.drawRect(border, paint);
-        paint.setAntiAlias(true);
-        paint.setColor(-16776961);
-        canvas.drawLine(0.0f, (float) sideCenterY, (float) sideWidth, (float) sideCenterY, paint);
-        canvas.drawBitmap(jupiterBitmap, (Rect) null, new Rect((int) (sideCenterX - ((jupiterRadius * 2) * 1.2d)), (int) (sideCenterY - ((jupiterRadius * 2) * 1.2d)), (int) (((jupiterRadius + 8) * 1.2d) + sideCenterX), (int) (((jupiterRadius + 8) * 1.2d) + sideCenterY)), paint);
-        for (int i = 0; i < moonPositions.length; i++) {
-            paint.setColor(jupiterMoonConstants.moons[i].color);
-            canvas.drawCircle((float) ((moonPositions[i].x * jupiterRadius) + sideCenterX), (float) ((moonPositions[i].y * jupiterRadius) + sideCenterY), 5.0f * screenScaleFactor, paint);
-            canvas.drawCircle(10.0f + (i * 160 * screenScaleFactor), (float) ((sideHeight + xOffset) - 20.0d), 5.0f * screenScaleFactor, paint);
-            paint.setColor(-1);
+        if (canvas == null) return;
+
+        try {
+            screenScaleFactor = binding.drawingSurfaceView.getWidth() / Utility.SCALEREFERENCESHORT;
+            screenScaleFactor = Math.max(0.8f, Math.min(1.5f, screenScaleFactor));
+
+            double sideWidth = binding.drawingSurfaceView.getWidth();
+            double sideHeight = 350.0d;
+            double sideCenterX = sideWidth / 2.0d;
+            double sideCenterY = sideHeight / 2.0d;
+            jupiterRadius = (int) Math.floor(sideWidth / 60.0d);
+
+            Paint paint = new Paint();
+            paint.setAntiAlias(true);
+
+            // 1. Fundo e Moldura
+            canvas.drawColor(colorBackground);
+            Rect border = new Rect(0, 3, (int) sideWidth, (int) (sideHeight - 3.0d));
+            paint.setColor(colorPanel);
+            canvas.drawRect(border, paint);
+
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setColor(colorBorder);
+            canvas.drawRect(border, paint);
+            paint.setStyle(Paint.Style.FILL);
+
+            // Linha orbital (Equador)
+            paint.setColor(colorBorder);
+            canvas.drawLine(0.0f, (float) sideCenterY, (float) sideWidth, (float) sideCenterY, paint);
+
+            // Cálculos de Posição
+            Calendar utcDate = DateTime.getUTCTime(currentDate);
+            Point[] moonPositions = JupitersMoons.getMoonRectPositions(utcDate);
+
+            // 2. DESENHO 3D: Luas ATRÁS de Júpiter (y < 0)
+            for (int i = 0; i < moonPositions.length; i++) {
+                if (moonPositions[i].y < 0) {
+                    paint.setColor(jupiterMoonConstants.moons[i].color);
+                    canvas.drawCircle((float) ((moonPositions[i].x * jupiterRadius) + sideCenterX),
+                            (float) ((moonPositions[i].y * jupiterRadius) + sideCenterY),
+                            6.0f * screenScaleFactor, paint);
+                }
+            }
+
+            // 3. DESENHO 3D: Júpiter (Cobre as luas de trás)
+            Rect jupRect = new Rect(
+                    (int) (sideCenterX - (jupiterRadius * 1.5d)),
+                    (int) (sideCenterY - (jupiterRadius * 1.5d)),
+                    (int) (sideCenterX + (jupiterRadius * 1.5d)),
+                    (int) (sideCenterY + (jupiterRadius * 1.5d)));
+            canvas.drawBitmap(jupiterBitmap, null, jupRect, paint);
+
+            // 4. DESENHO 3D: Luas na FRENTE de Júpiter (y >= 0)
+            for (int i = 0; i < moonPositions.length; i++) {
+                if (moonPositions[i].y >= 0) {
+                    paint.setColor(jupiterMoonConstants.moons[i].color);
+                    canvas.drawCircle((float) ((moonPositions[i].x * jupiterRadius) + sideCenterX),
+                            (float) ((moonPositions[i].y * jupiterRadius) + sideCenterY),
+                            6.0f * screenScaleFactor, paint);
+                }
+            }
+
+            // 5. Legendas e Textos
+            for (int i = 0; i < moonPositions.length; i++) {
+                float legendX = 20.0f + (i * 160 * screenScaleFactor);
+                float legendY = (float) (sideHeight - 25.0d);
+                paint.setColor(jupiterMoonConstants.moons[i].color);
+                canvas.drawCircle(legendX, legendY, 5.0f * screenScaleFactor, paint);
+                paint.setColor(colorTextMain);
+                paint.setTextSize(18.0f * screenScaleFactor);
+                canvas.drawText(getString(jupiterMoonConstants.moons[i].name), legendX + 15f, legendY + 6f, paint);
+            }
+
+            paint.setColor(colorTextDim);
             paint.setTextSize(20.0f * screenScaleFactor);
-            canvas.drawText(getResources().getString(jupiterMoonConstants.moons[i].name), 20.0f + (i * 160 * screenScaleFactor), (float) ((sideHeight + xOffset) - 10.0d), paint);
+            canvas.drawText(Utility.dateTimeFormat.format(currentDate.getTime()), 15.0f, 35.0f, paint);
+
+            // Lógica GRS
+            Calendar grsDateStart = (Calendar) currentDate.clone();
+            grsDateStart.add(Calendar.MINUTE, -50);
+            Calendar grsDate = Planets.getNextGreatRedSpotTransit(grsDateStart);
+            long diff = Math.abs(currentDate.getTimeInMillis() - grsDate.getTimeInMillis());
+            paint.setTextAlign(Paint.Align.RIGHT);
+            if (diff < 50 * 60 * 1000) {
+                paint.setColor(colorAccent);
+                canvas.drawText(getString(R.string.jupiter_great_red_spot_visible), (float) (sideWidth - 15.0d), 35.0f, paint);
+            } else {
+                paint.setColor(colorTextDim);
+                canvas.drawText("Next GRS: " + Utility.dateShortFormat.format(grsDate.getTime()), (float) (sideWidth - 15.0d), 35.0f, paint);
+            }
+            paint.setTextAlign(Paint.Align.LEFT);
+
+            // 6. Diagrama de Espiral (Evolução Temporal)
+            drawTimeSpiral(canvas, sideWidth, sideHeight, colorPanel, colorBorder, colorTextDim);
+
+        } finally {
+            binding.drawingSurfaceView.getHolder().unlockCanvasAndPost(canvas);
         }
-        canvas.drawText(Utility.dateTimeFormat.format(currentDate.getTime()), 5.0f, (int) (20.0d + xOffset), paint);
-        Paint grsPaint = new Paint();
-        grsPaint.setStrokeWidth(1.0f);
-        grsPaint.setColor(-1);
-        grsPaint.setTextSize(20.0f * screenScaleFactor);
-        grsPaint.setAntiAlias(true);
-        grsPaint.setTextAlign(Paint.Align.RIGHT);
-        Calendar grsDateStart = (Calendar) currentDate.clone();
-        Calendar grsDateEnd = (Calendar) currentDate.clone();
-        grsDateStart.add(12, -50);
-        grsDateEnd.add(12, 50);
-        Calendar grsDate = Planets.getNextGreatRedSpotTransit(grsDateStart);
-        if (grsDate.getTimeInMillis() < grsDateEnd.getTimeInMillis()) {
-            canvas.drawText(getResources().getString(R.string.jupiter_great_red_spot_visible), (int) (sideWidth - 5.0d), (int) (20.0d + xOffset), grsPaint);
-        } else {
-            canvas.drawText(getResources().getString(R.string.jupiter_great_red_spot_next_transit) + " " + Utility.dateTimeFormat.format(grsDate.getTime()), (int) (sideWidth - 5.0d), (int) (20.0d + xOffset), grsPaint);
-        }
-        double spiralHeight = (binding.drawingSurfaceView.getHeight() - sideHeight) - xOffset;
+    }
+
+    private void drawTimeSpiral(Canvas canvas, double sideWidth, double sideHeight, int colorPanel, int colorBorder, int colorTextDim) {
+        double spiralTop = sideHeight + 10.0d;
+        double spiralHeight = binding.drawingSurfaceView.getHeight() - spiralTop;
         double spiralCenterX = sideWidth / 2.0d;
-        double spiralTop = sideHeight + xOffset;
-        Paint paint2 = new Paint();
-        Rect border2 = new Rect(0, (int) (3.0d + spiralTop), (int) sideWidth, (int) ((spiralHeight + spiralTop) - 3.0d));
-        paint2.setStrokeWidth(1.0f);
-        paint2.setColor(-16777216);
-        paint2.setAntiAlias(true);
-        canvas.drawRect(border2, paint2);
-        paint2.setColor(-1);
-        canvas.drawRect((int) (spiralCenterX - jupiterRadius), (int) (4.0d + spiralTop), (int) (jupiterRadius + spiralCenterX), (int) ((spiralHeight + spiralTop) - 4.0d), paint2);
+
+        Paint paint = new Paint();
+        paint.setAntiAlias(true);
+
+        // Fundo do Painel do Diagrama
+        Rect borderSpiral = new Rect(0, (int) spiralTop, (int) sideWidth, (int) (spiralTop + spiralHeight));
+        paint.setColor(colorPanel);
+        canvas.drawRect(borderSpiral, paint);
+
+        // Silhueta de Júpiter no centro do diagrama (transparência leve)
+        paint.setColor(0x1AFFFFFF);
+        canvas.drawRect((int) (spiralCenterX - jupiterRadius), (int) spiralTop,
+                (int) (spiralCenterX + jupiterRadius), (int) (spiralTop + spiralHeight), paint);
+
+        // Preparação do Loop (31 dias à frente)
         Calendar toDate = DateTime.getDatePart(currentDate);
-        toDate.add(6, 31);
-        toDate.add(11, -2);
+        toDate.add(Calendar.DAY_OF_YEAR, 31);
         Calendar curDate = DateTime.getDatePart(currentDate);
-        paint2.setStrokeWidth(2.0f);
-        Calendar utcDate2 = DateTime.getUTCTime(curDate);
-        Point[] prevPos = JupitersMoons.getMoonRectPositions(utcDate2);
-        int i2 = (int) (3.0d + spiralTop);
-        curDate.add(11, -2);
+        curDate.add(Calendar.HOUR_OF_DAY, -2);
+
+        int drawY = (int) spiralTop;
+        Point[] prevPos = JupitersMoons.getMoonRectPositions(DateTime.getUTCTime(curDate));
+
         while (curDate.getTimeInMillis() < toDate.getTimeInMillis()) {
-            curDate.add(11, 2);
-            if (curDate.get(11) % 2 == 1) {
-                curDate.add(11, 1);
-                curDate.set(12, 0);
+            curDate.add(Calendar.HOUR_OF_DAY, 2);
+            Calendar utcDateIter = DateTime.getUTCTime(curDate);
+
+            // Indicador de Novo Dia
+            if (curDate.get(Calendar.HOUR_OF_DAY) == 0) {
+                paint.setColor(colorBorder);
+                paint.setStrokeWidth(1.0f);
+                canvas.drawLine(0, drawY, (float) sideWidth, drawY, paint);
+
+                paint.setColor(colorTextDim);
+                paint.setTextSize(14.0f * screenScaleFactor);
+                canvas.drawText(Utility.dateShortFormat.format(curDate.getTime()), 10.0f, drawY + 15f, paint);
             }
-            Calendar utcDate3 = DateTime.getUTCTime(curDate);
-            if (curDate.get(11) == 0) {
-                paint2.setColor(-16711681);
-                canvas.drawRect(0.0f, i2 + 3, (int) sideWidth, i2 + 3 + 1, paint2);
-                paint2.setColor(-1);
-                canvas.drawRect((int) (spiralCenterX - jupiterRadius), i2 + 3, (int) (jupiterRadius + spiralCenterX), i2 + 3 + 1, paint2);
-                paint2.setColor(-1);
-                paint2.setTextSize(16.0f * screenScaleFactor);
-                canvas.drawText(Utility.dateShortFormat.format(curDate.getTime()), 8.0f, i2 + 3 + (16.0f * screenScaleFactor), paint2);
-            }
-            Point[] curPos = JupitersMoons.getMoonRectPositions(utcDate3);
+
+            // Desenha as linhas de órbita para cada lua
+            Point[] curPos = JupitersMoons.getMoonRectPositions(utcDateIter);
             for (int j = 0; j < curPos.length; j++) {
-                paint2.setColor(jupiterMoonConstants.moons[j].color);
-                canvas.drawLine((float) ((prevPos[j].x * jupiterRadius) + spiralCenterX), i2 + 3, (float) ((curPos[j].x * jupiterRadius) + spiralCenterX), i2 + 3 + 6, paint2);
+                paint.setColor(jupiterMoonConstants.moons[j].color);
+                paint.setStrokeWidth(2.0f);
+                canvas.drawLine((float) ((prevPos[j].x * jupiterRadius) + spiralCenterX), drawY,
+                        (float) ((curPos[j].x * jupiterRadius) + spiralCenterX), drawY + 6, paint);
             }
-            prevPos = (Point[]) curPos.clone();
-            i2 += 6;
+
+            prevPos = curPos.clone();
+            drawY += 6;
+            if (drawY > spiralTop + spiralHeight) break;
         }
-        binding.drawingSurfaceView.getHolder().unlockCanvasAndPost(canvas);
-
-
     }
 
     public void surfaceCreated(@NonNull SurfaceHolder holder) {

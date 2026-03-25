@@ -170,91 +170,166 @@ public class SaturnMoonsFragment extends Fragment implements SurfaceHolder.Callb
         }
     };
 
-    private void updateDisplay(){
+    private void updateDisplay() {
         if (!binding.drawingSurfaceView.getHolder().getSurface().isValid()) {
             drawingHandler.postDelayed(drawSaturnMoonsOnSurface, 200L);
             return;
         }
-        Calendar utcDate = DateTime.getUTCTime(currentDate);
-        Point[] moonPositions = SaturnsMoons.getMoonRectPositions(utcDate);
-        Canvas canvas = binding.drawingSurfaceView.getHolder().lockCanvas();
-        double xOffset = 0.0d;
-        screenScaleFactor = binding.drawingSurfaceView.getWidth() / Utility.SCALEREFERENCESHORT;
-        if (screenScaleFactor < 0.8d) {
-            screenScaleFactor = 0.8f;
-        } else if (screenScaleFactor > 1.5d) {
-            screenScaleFactor = 1.5f;
-        }
-        double sideWidth = binding.drawingSurfaceView.getWidth();
-        double sideHeight = 350.0d;
-        double sideCenterX = sideWidth / 2.0d;
-        double sideCenterY = (sideHeight / 2.0d) + xOffset;
-        saturnRadius = (int) Math.floor(sideWidth / 60.0d);
-        Paint paint = new Paint();
-        canvas.drawColor(-7829368);
-        Rect border = new Rect(0, 3, (int) sideWidth, (int) ((sideHeight + xOffset) - 3.0d));
-        paint.setStrokeWidth(1.0f);
-        paint.setColor(-16777216);
-        canvas.drawRect(border, paint);
-        paint.setAntiAlias(true);
-        paint.setColor(-16776961);
-        canvas.drawLine(0.0f, (float) sideCenterY, (float) sideWidth, (float) sideCenterY, paint);
-        canvas.drawBitmap(saturnBitmap, (Rect) null, new Rect((int) (sideCenterX - ((saturnRadius * 2) * 1.2d)), (int) (sideCenterY - ((saturnRadius * 2) * 1.2d)), (int) (((saturnRadius + 8) * 1.2d) + sideCenterX), (int) (((saturnRadius + 8) * 1.2d) + sideCenterY)), paint);
-        for (int i = 0; i < moonPositions.length; i++) {
-            paint.setColor(saturnMoonConstants.moons[i].color);
-            canvas.drawCircle((float) ((moonPositions[i].x * saturnRadius) + sideCenterX), (float) ((moonPositions[i].y * saturnRadius) + sideCenterY), 5.0f * screenScaleFactor, paint);
-            canvas.drawCircle(10.0f + (i * 160 * screenScaleFactor), (float) ((sideHeight + xOffset) - 20.0d), 4.0f * screenScaleFactor, paint);
-            paint.setColor(-1);
-            paint.setTextSize(20.0f * screenScaleFactor);
-            canvas.drawText(getResources().getString(saturnMoonConstants.moons[i].name), 20.0f + (i * 160 * screenScaleFactor), (float) ((sideHeight + xOffset) - (10.0f * screenScaleFactor)), paint);
-        }
-        canvas.drawText(Utility.dateTimeFormat.format(currentDate.getTime()), 5.0f, (int) ((20.0f * screenScaleFactor) + xOffset), paint);
-        double spiralHeight = (binding.drawingSurfaceView.getHeight() - 350.0d) - xOffset;
-        double spiralCenterX = sideWidth / 2.0d;
-        double spiralTop = 350.0d + xOffset;
-        Paint paint2 = new Paint();
-        Rect border2 = new Rect(0, (int) (3.0d + spiralTop), (int) sideWidth, (int) ((spiralHeight + spiralTop) - 3.0d));
-        paint2.setStrokeWidth(1.0f);
-        paint2.setColor(-16777216);
-        paint2.setAntiAlias(true);
-        canvas.drawRect(border2, paint2);
-        paint2.setColor(-1);
-        canvas.drawRect((int) (spiralCenterX - saturnRadius), (int) (4.0d + spiralTop), (int) (saturnRadius + spiralCenterX), (int) ((spiralHeight + spiralTop) - 4.0d), paint2);
-        Calendar toDate = DateTime.getDatePart(currentDate);
-        toDate.add(6, 31);
-        toDate.add(11, -2);
-        Calendar curDate = DateTime.getDatePart(currentDate);
-        paint2.setStrokeWidth(2.0f);
-        Calendar utcDate2 = DateTime.getUTCTime(curDate);
-        Point[] prevPos = SaturnsMoons.getMoonRectPositions(utcDate2);
-        int i2 = (int) (3.0d + spiralTop);
-        curDate.add(11, -2);
-        while (curDate.getTimeInMillis() < toDate.getTimeInMillis()) {
-            curDate.add(11, 2);
-            if (curDate.get(11) % 2 == 1) {
-                curDate.add(11, 1);
-                curDate.set(12, 0);
-            }
-            Calendar utcDate3 = DateTime.getUTCTime(curDate);
-            if (curDate.get(11) == 0) {
-                paint2.setColor(-16711681);
-                canvas.drawRect(0.0f, i2 + 3, (int) sideWidth, i2 + 3 + 1, paint2);
-                paint2.setColor(-1);
-                canvas.drawRect((int) (spiralCenterX - saturnRadius), i2 + 3, (int) (saturnRadius + spiralCenterX), i2 + 3 + 1, paint2);
-                paint2.setColor(-1);
-                paint2.setTextSize(16.0f * screenScaleFactor);
-                canvas.drawText(Utility.dateShortFormat.format(curDate.getTime()), 8.0f, i2 + 3 + (16.0f * screenScaleFactor), paint2);
-            }
-            Point[] curPos = SaturnsMoons.getMoonRectPositions(utcDate3);
-            for (int j = 0; j < curPos.length; j++) {
-                paint2.setColor(saturnMoonConstants.moons[j].color);
-                canvas.drawLine((float) ((prevPos[j].x * saturnRadius) + spiralCenterX), i2 + 3, (float) ((curPos[j].x * saturnRadius) + spiralCenterX), i2 + 3 + 6, paint2);
-            }
-            prevPos = (Point[]) curPos.clone();
-            i2 += 6;
-        }
-        binding.drawingSurfaceView.getHolder().unlockCanvasAndPost(canvas);
 
+        int colorBackground = 0xFF0B0D17;
+        int colorPanel      = 0xFF111421;
+        int colorBorder     = 0xFF1E2235;
+        int colorTextMain   = 0xFFFFFFFF;
+        int colorTextDim    = 0xFF8E94B2;
+
+        Canvas canvas = binding.drawingSurfaceView.getHolder().lockCanvas();
+        if (canvas == null) return;
+
+        try {
+            screenScaleFactor = binding.drawingSurfaceView.getWidth() / Utility.SCALEREFERENCESHORT;
+            screenScaleFactor = Math.max(0.8f, Math.min(1.5f, screenScaleFactor));
+
+            double sideWidth = binding.drawingSurfaceView.getWidth();
+            double sideHeight = 350.0d;
+            double sideCenterX = sideWidth / 2.0d;
+            double sideCenterY = sideHeight / 2.0d;
+            saturnRadius = (int) Math.floor(sideWidth / 60.0d);
+
+            Paint paint = new Paint();
+            paint.setAntiAlias(true);
+
+            canvas.drawColor(colorBackground);
+            Rect border = new Rect(0, 3, (int) sideWidth, (int) (sideHeight - 3.0d));
+            paint.setColor(colorPanel);
+            canvas.drawRect(border, paint);
+
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setColor(colorBorder);
+            canvas.drawRect(border, paint);
+            paint.setStyle(Paint.Style.FILL);
+
+            // Linha de referência
+            paint.setColor(colorBorder);
+            canvas.drawLine(0.0f, (float) sideCenterY, (float) sideWidth, (float) sideCenterY, paint);
+
+            Calendar utcDate = DateTime.getUTCTime(currentDate);
+            Point[] moonPositions = SaturnsMoons.getMoonRectPositions(utcDate);
+
+            // 1. DESENHO 3D: Luas ATRÁS de Saturno (y < 0)
+            for (int i = 0; i < moonPositions.length; i++) {
+                if (moonPositions[i].y < 0) {
+                    paint.setColor(saturnMoonConstants.moons[i].color);
+                    canvas.drawCircle((float) ((moonPositions[i].x * saturnRadius) + sideCenterX),
+                            (float) ((moonPositions[i].y * saturnRadius) + sideCenterY),
+                            5.0f * screenScaleFactor, paint);
+                }
+            }
+
+            // 2. DESENHO 3D: Saturno e Anéis
+
+            // 2a. Cálculo Dinâmico de Escala Mantendo a Proporção (Aspect Ratio)
+            // Largura desejada baseada na escala do desenho
+            int desiredWidth = (int) (saturnRadius * 5.0d); // Total horizontal (2.5x para cada lado)
+
+            // Puxa as dimensões originais do Bitmap carregado
+            float originalWidth = saturnBitmap.getWidth();
+            float originalHeight = saturnBitmap.getHeight();
+            float aspectRatio = originalHeight / originalWidth; // Proporção real (ex: 0.5)
+
+            // Calcula a altura exata necessária para não achatar
+            int desiredHeight = (int) (desiredWidth * aspectRatio);
+
+            // 2b. Criação da Rect Centralizada com as novas dimensões
+            Rect satRect = new Rect(
+                    (int) (sideCenterX - (desiredWidth / 2)),
+                    (int) (sideCenterY - (desiredHeight / 2)),
+                    (int) (sideCenterX + (desiredWidth / 2)),
+                    (int) (sideCenterY + (desiredHeight / 2)));
+
+            // 2c. Desenha o Bitmap na Rect matematicamente correta
+            canvas.drawBitmap(saturnBitmap, null, satRect, paint);
+
+            // 3. DESENHO 3D: Luas na FRENTE de Saturno (y >= 0)
+            for (int i = 0; i < moonPositions.length; i++) {
+                if (moonPositions[i].y >= 0) {
+                    paint.setColor(saturnMoonConstants.moons[i].color);
+                    canvas.drawCircle((float) ((moonPositions[i].x * saturnRadius) + sideCenterX),
+                            (float) ((moonPositions[i].y * saturnRadius) + sideCenterY),
+                            5.0f * screenScaleFactor, paint);
+                }
+            }
+
+            // 4. Legendas e Data
+            for (int i = 0; i < moonPositions.length; i++) {
+                float legendX = 15.0f + (i * 140 * screenScaleFactor);
+                float legendY = (float) (sideHeight - 25.0d);
+                paint.setColor(saturnMoonConstants.moons[i].color);
+                canvas.drawCircle(legendX, legendY, 4.0f * screenScaleFactor, paint);
+                paint.setColor(colorTextMain);
+                paint.setTextSize(16.0f * screenScaleFactor);
+                canvas.drawText(getString(saturnMoonConstants.moons[i].name), legendX + 12f, legendY + 6f, paint);
+            }
+
+            paint.setColor(colorTextDim);
+            paint.setTextSize(20.0f * screenScaleFactor);
+            canvas.drawText(Utility.dateTimeFormat.format(currentDate.getTime()), 15.0f, 35.0f, paint);
+
+            // 5. Diagrama de Espiral
+            drawTimeSpiralSaturn(canvas, sideWidth, sideHeight, colorPanel, colorBorder, colorTextDim);
+
+        } finally {
+            binding.drawingSurfaceView.getHolder().unlockCanvasAndPost(canvas);
+        }
+    }
+
+    private void drawTimeSpiralSaturn(Canvas canvas, double sideWidth, double sideHeight, int colorPanel, int colorBorder, int colorTextDim) {
+        double spiralTop = sideHeight + 10.0d;
+        double spiralHeight = binding.drawingSurfaceView.getHeight() - spiralTop;
+        double spiralCenterX = sideWidth / 2.0d;
+
+        Paint paint = new Paint();
+        paint.setAntiAlias(true);
+
+        Rect borderSpiral = new Rect(0, (int) spiralTop, (int) sideWidth, (int) (spiralTop + spiralHeight));
+        paint.setColor(colorPanel);
+        canvas.drawRect(borderSpiral, paint);
+
+        // Silhueta de Saturno (Faixa central)
+        paint.setColor(0x1AFFFFFF);
+        canvas.drawRect((int) (spiralCenterX - saturnRadius), (int) spiralTop,
+                (int) (saturnRadius + spiralCenterX), (int) (spiralTop + spiralHeight), paint);
+
+        Calendar toDate = DateTime.getDatePart(currentDate);
+        toDate.add(Calendar.DAY_OF_YEAR, 31);
+        Calendar curDate = DateTime.getDatePart(currentDate);
+        curDate.add(Calendar.HOUR_OF_DAY, -2);
+
+        int drawY = (int) spiralTop;
+        Point[] prevPos = SaturnsMoons.getMoonRectPositions(DateTime.getUTCTime(curDate));
+
+        while (curDate.getTimeInMillis() < toDate.getTimeInMillis()) {
+            curDate.add(Calendar.HOUR_OF_DAY, 2);
+            Calendar utcDateIter = DateTime.getUTCTime(curDate);
+
+            if (curDate.get(Calendar.HOUR_OF_DAY) == 0) {
+                paint.setColor(colorBorder);
+                canvas.drawLine(0, drawY, (float) sideWidth, drawY, paint);
+                paint.setColor(colorTextDim);
+                paint.setTextSize(14.0f * screenScaleFactor);
+                canvas.drawText(Utility.dateShortFormat.format(curDate.getTime()), 10.0f, drawY + 15f, paint);
+            }
+
+            Point[] curPos = SaturnsMoons.getMoonRectPositions(utcDateIter);
+            for (int j = 0; j < curPos.length; j++) {
+                paint.setColor(saturnMoonConstants.moons[j].color);
+                paint.setStrokeWidth(2.0f);
+                canvas.drawLine((float) ((prevPos[j].x * saturnRadius) + spiralCenterX), drawY,
+                        (float) ((curPos[j].x * saturnRadius) + spiralCenterX), drawY + 6, paint);
+            }
+            prevPos = curPos.clone();
+            drawY += 6;
+            if (drawY > spiralTop + spiralHeight) break;
+        }
     }
 
     public void surfaceCreated(@NonNull SurfaceHolder holder) {
