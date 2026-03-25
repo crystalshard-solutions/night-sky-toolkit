@@ -182,7 +182,7 @@ public class JupiterMoonsFragment extends Fragment implements SurfaceHolder.Call
         int colorBorder     = 0xFF1E2235;
         int colorTextMain   = 0xFFFFFFFF;
         int colorTextDim    = 0xFF8E94B2;
-        int colorAccent     = 0xFFFFD700; // Dourado para GRS
+        int colorAccent     = 0xFFFFD700;
 
         Canvas canvas = binding.drawingSurfaceView.getHolder().lockCanvas();
         if (canvas == null) return;
@@ -200,7 +200,7 @@ public class JupiterMoonsFragment extends Fragment implements SurfaceHolder.Call
             Paint paint = new Paint();
             paint.setAntiAlias(true);
 
-            // 1. Fundo e Moldura
+            // 1. Cenário
             canvas.drawColor(colorBackground);
             Rect border = new Rect(0, 3, (int) sideWidth, (int) (sideHeight - 3.0d));
             paint.setColor(colorPanel);
@@ -211,25 +211,24 @@ public class JupiterMoonsFragment extends Fragment implements SurfaceHolder.Call
             canvas.drawRect(border, paint);
             paint.setStyle(Paint.Style.FILL);
 
-            // Linha orbital (Equador)
             paint.setColor(colorBorder);
             canvas.drawLine(0.0f, (float) sideCenterY, (float) sideWidth, (float) sideCenterY, paint);
 
-            // Cálculos de Posição
             Calendar utcDate = DateTime.getUTCTime(currentDate);
             Point[] moonPositions = JupitersMoons.getMoonRectPositions(utcDate);
 
-            // 2. DESENHO 3D: Luas ATRÁS de Júpiter (y < 0)
+            // 2. Profundidade: Luas ATRÁS (y > 0)
             for (int i = 0; i < moonPositions.length; i++) {
-                if (moonPositions[i].y < 0) {
+                if (moonPositions[i].y > 0) {
                     paint.setColor(jupiterMoonConstants.moons[i].color);
-                    canvas.drawCircle((float) ((moonPositions[i].x * jupiterRadius) + sideCenterX),
-                            (float) ((moonPositions[i].y * jupiterRadius) + sideCenterY),
+                    canvas.drawCircle(
+                            (float) ((moonPositions[i].x * jupiterRadius) + sideCenterX),
+                            (float) sideCenterY,
                             6.0f * screenScaleFactor, paint);
                 }
             }
 
-            // 3. DESENHO 3D: Júpiter (Cobre as luas de trás)
+            // 3. O Planeta (Camada Intermediária)
             Rect jupRect = new Rect(
                     (int) (sideCenterX - (jupiterRadius * 1.5d)),
                     (int) (sideCenterY - (jupiterRadius * 1.5d)),
@@ -237,17 +236,18 @@ public class JupiterMoonsFragment extends Fragment implements SurfaceHolder.Call
                     (int) (sideCenterY + (jupiterRadius * 1.5d)));
             canvas.drawBitmap(jupiterBitmap, null, jupRect, paint);
 
-            // 4. DESENHO 3D: Luas na FRENTE de Júpiter (y >= 0)
+            // 4. Profundidade: Luas na FRENTE (y <= 0)
             for (int i = 0; i < moonPositions.length; i++) {
-                if (moonPositions[i].y >= 0) {
+                if (moonPositions[i].y <= 0) {
                     paint.setColor(jupiterMoonConstants.moons[i].color);
-                    canvas.drawCircle((float) ((moonPositions[i].x * jupiterRadius) + sideCenterX),
-                            (float) ((moonPositions[i].y * jupiterRadius) + sideCenterY),
+                    canvas.drawCircle(
+                            (float) ((moonPositions[i].x * jupiterRadius) + sideCenterX),
+                            (float) sideCenterY,
                             6.0f * screenScaleFactor, paint);
                 }
             }
 
-            // 5. Legendas e Textos
+            // 5. Interface e Legendas
             for (int i = 0; i < moonPositions.length; i++) {
                 float legendX = 20.0f + (i * 160 * screenScaleFactor);
                 float legendY = (float) (sideHeight - 25.0d);
@@ -262,7 +262,7 @@ public class JupiterMoonsFragment extends Fragment implements SurfaceHolder.Call
             paint.setTextSize(20.0f * screenScaleFactor);
             canvas.drawText(Utility.dateTimeFormat.format(currentDate.getTime()), 15.0f, 35.0f, paint);
 
-            // Lógica GRS
+            // Great Red Spot
             Calendar grsDateStart = (Calendar) currentDate.clone();
             grsDateStart.add(Calendar.MINUTE, -50);
             Calendar grsDate = Planets.getNextGreatRedSpotTransit(grsDateStart);
@@ -277,7 +277,6 @@ public class JupiterMoonsFragment extends Fragment implements SurfaceHolder.Call
             }
             paint.setTextAlign(Paint.Align.LEFT);
 
-            // 6. Diagrama de Espiral (Evolução Temporal)
             drawTimeSpiral(canvas, sideWidth, sideHeight, colorPanel, colorBorder, colorTextDim);
 
         } finally {

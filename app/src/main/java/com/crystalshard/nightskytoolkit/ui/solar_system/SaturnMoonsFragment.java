@@ -208,53 +208,42 @@ public class SaturnMoonsFragment extends Fragment implements SurfaceHolder.Callb
             canvas.drawRect(border, paint);
             paint.setStyle(Paint.Style.FILL);
 
-            // Linha de referência
             paint.setColor(colorBorder);
             canvas.drawLine(0.0f, (float) sideCenterY, (float) sideWidth, (float) sideCenterY, paint);
 
             Calendar utcDate = DateTime.getUTCTime(currentDate);
             Point[] moonPositions = SaturnsMoons.getMoonRectPositions(utcDate);
 
-            // 1. DESENHO 3D: Luas ATRÁS de Saturno (y < 0)
+            // 1. Profundidade: Luas ATRÁS (y > 0)
             for (int i = 0; i < moonPositions.length; i++) {
-                if (moonPositions[i].y < 0) {
+                if (moonPositions[i].y > 0) {
                     paint.setColor(saturnMoonConstants.moons[i].color);
-                    canvas.drawCircle((float) ((moonPositions[i].x * saturnRadius) + sideCenterX),
-                            (float) ((moonPositions[i].y * saturnRadius) + sideCenterY),
+                    canvas.drawCircle(
+                            (float) ((moonPositions[i].x * saturnRadius) + sideCenterX),
+                            (float) sideCenterY,
                             5.0f * screenScaleFactor, paint);
                 }
             }
 
-            // 2. DESENHO 3D: Saturno e Anéis
-
-            // 2a. Cálculo Dinâmico de Escala Mantendo a Proporção (Aspect Ratio)
-            // Largura desejada baseada na escala do desenho
-            int desiredWidth = (int) (saturnRadius * 5.0d); // Total horizontal (2.5x para cada lado)
-
-            // Puxa as dimensões originais do Bitmap carregado
-            float originalWidth = saturnBitmap.getWidth();
-            float originalHeight = saturnBitmap.getHeight();
-            float aspectRatio = originalHeight / originalWidth; // Proporção real (ex: 0.5)
-
-            // Calcula a altura exata necessária para não achatar
+            // 2. Saturno e Anéis (Respeitando Aspect Ratio)
+            int desiredWidth = (int) (saturnRadius * 5.0d);
+            float aspectRatio = (float) saturnBitmap.getHeight() / (float) saturnBitmap.getWidth();
             int desiredHeight = (int) (desiredWidth * aspectRatio);
 
-            // 2b. Criação da Rect Centralizada com as novas dimensões
             Rect satRect = new Rect(
-                    (int) (sideCenterX - (desiredWidth / 2)),
-                    (int) (sideCenterY - (desiredHeight / 2)),
-                    (int) (sideCenterX + (desiredWidth / 2)),
-                    (int) (sideCenterY + (desiredHeight / 2)));
-
-            // 2c. Desenha o Bitmap na Rect matematicamente correta
+                    (int) (sideCenterX - (desiredWidth / 2.0)),
+                    (int) (sideCenterY - (desiredHeight / 2.0)),
+                    (int) (sideCenterX + (desiredWidth / 2.0)),
+                    (int) (sideCenterY + (desiredHeight / 2.0)));
             canvas.drawBitmap(saturnBitmap, null, satRect, paint);
 
-            // 3. DESENHO 3D: Luas na FRENTE de Saturno (y >= 0)
+            // 3. Profundidade: Luas na FRENTE (y <= 0)
             for (int i = 0; i < moonPositions.length; i++) {
-                if (moonPositions[i].y >= 0) {
+                if (moonPositions[i].y <= 0) {
                     paint.setColor(saturnMoonConstants.moons[i].color);
-                    canvas.drawCircle((float) ((moonPositions[i].x * saturnRadius) + sideCenterX),
-                            (float) ((moonPositions[i].y * saturnRadius) + sideCenterY),
+                    canvas.drawCircle(
+                            (float) ((moonPositions[i].x * saturnRadius) + sideCenterX),
+                            (float) sideCenterY,
                             5.0f * screenScaleFactor, paint);
                 }
             }
@@ -274,7 +263,6 @@ public class SaturnMoonsFragment extends Fragment implements SurfaceHolder.Callb
             paint.setTextSize(20.0f * screenScaleFactor);
             canvas.drawText(Utility.dateTimeFormat.format(currentDate.getTime()), 15.0f, 35.0f, paint);
 
-            // 5. Diagrama de Espiral
             drawTimeSpiralSaturn(canvas, sideWidth, sideHeight, colorPanel, colorBorder, colorTextDim);
 
         } finally {
