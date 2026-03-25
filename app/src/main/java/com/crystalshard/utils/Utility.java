@@ -303,4 +303,21 @@ public class Utility {
         }
     }
 
+    public static int timeToMinutes(String time) {
+        try {
+            if (time == null || !time.contains(":")) return 0;
+            String[] parts = time.split(":");
+            return (Integer.parseInt(parts[0].trim()) * 60) + Integer.parseInt(parts[1].trim());
+        } catch (Exception e) { return 0; }
+    }
+
+    /**
+     * Converte minutos totais de volta para "HH:mm".
+     */
+    public static String minutesToTime(int minutes) {
+        int h = (minutes / 60) % 24;
+        int m = minutes % 60;
+        return String.format(Locale.getDefault(), "%02d:%02d", h, m);
+    }
+
 }

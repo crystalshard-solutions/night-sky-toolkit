@@ -78,8 +78,6 @@ public class HomeFragment extends Fragment {
         updateFeaturedEventsList(now);
         updateDeepSkyList(utcDate);
 
-        // 3. Rodapé Informativo
-        binding.txtLocationFooter.setText(String.format("Lat: %.2f | Lon: %.2f\n%s", latitude, longitude, Utility.dateTimeFormatZoned.format(now.getTime())));
     }
 
     private void updateHeroCard(Calendar utcDate) {
@@ -87,20 +85,74 @@ public class HomeFragment extends Fragment {
         double prefTimezone = 0.0;
         try { prefTimezone = Double.parseDouble(timezoneIdfull.split(",")[1]); } catch (Exception ignored) {}
 
-        // Crepúsculos
+        // 1. Cálculos do Sol
+        String sunrise = SunriseSunset.getSunrise(utcDate, prefTimezone, longitude, latitude);
         String sunset = SunriseSunset.getSunset(utcDate, prefTimezone, longitude, latitude);
-        String astro = SunriseSunset.getAstronomicalTwilightStart(utcDate, prefTimezone, longitude, latitude);
-        binding.txtTwilightInfo.setText(getString(R.string.sunset) + ": " + sunset + " • " + getString(R.string.darkness) + ": " + astro);
+        String astroStartStr = SunriseSunset.getAstronomicalTwilightStart(utcDate, prefTimezone, longitude, latitude);
+        String astroEndStr = SunriseSunset.getAstronomicalTwilightEnd(utcDate, prefTimezone, longitude, latitude);
 
-        // Lua
+        binding.txtSunRange.setText(sunrise + " — " + sunset);
+        binding.txtAstroTwilightRange.setText(astroStartStr + " — " + astroEndStr);
+
+        // 2. Cálculos da Lua
         double moonPhase = Moon.getMoonPhase(utcDate);
-        String phaseText = Moon.getMoonStage(requireContext(), Moon.getMoonAge(utcDate));
-        binding.txtMoonStatus.setText(phaseText);
-        binding.txtMoonRise.setText(getString(R.string.rises_at) + ": " + Moon.getMoonrise(utcDate, prefTimezone, longitude, latitude));
-        binding.txtMoonSet.setText(getString(R.string.sets_at) + ": " + Moon.getMoonset(utcDate, prefTimezone, longitude, latitude));
+        double moonAge = Moon.getMoonAge(utcDate);
+        String moonRiseStr = Moon.getMoonrise(utcDate, prefTimezone, longitude, latitude);
+        String moonSetStr = Moon.getMoonset(utcDate, prefTimezone, longitude, latitude);
 
-        // Veredito Baseado em Brilho Lunar
-        binding.txtNightQuality.setText(moonPhase < 0.20 ? getString(R.string.good_for_deep_sky) : getString(R.string.good_for_planets));
+        binding.txtMoonRange.setText(moonRiseStr + " — " + moonSetStr);
+        binding.txtMoonSummary.setText(Moon.getMoonStage(requireContext(), moonAge) + " • " + (int)(moonPhase * 100) + "%");
+        renderCustomMoon(moonPhase, moonAge);
+
+        // 3. Janela de Céu Profundo Ideal (Lógica de intersecção)
+        int astroStart = Utility.timeToMinutes(astroStartStr);
+        int astroEnd = Utility.timeToMinutes(astroEndStr);
+        int mRise = Utility.timeToMinutes(moonRiseStr);
+        int mSet = Utility.timeToMinutes(moonSetStr);
+        int nightEnd = (astroEnd < astroStart) ? astroEnd + 1440 : astroEnd;
+
+        int idealStart = -1, idealEnd = -1;
+
+        if (moonPhase < 0.15) {
+            idealStart = astroStart; idealEnd = nightEnd;
+        } else if (mSet > astroStart && mSet < nightEnd) {
+            idealStart = mSet; idealEnd = nightEnd;
+        } else if (mRise > astroStart && mRise < nightEnd) {
+            idealStart = astroStart; idealEnd = mRise;
+        }
+
+        if (idealStart != -1 && idealStart < idealEnd) {
+            binding.txtDeepSkyRange.setText(Utility.minutesToTime(idealStart) + " — " + Utility.minutesToTime(idealEnd));
+            binding.txtNightQuality.setText("Céu Profundo Disponível");
+        } else {
+            binding.txtDeepSkyRange.setText("--:-- — --:--");
+            binding.txtNightQuality.setText("Observação Lunar/Planetária");
+        }
+
+        // 4. Rodapé Interno do Card
+        GregorianCalendar now = new GregorianCalendar();
+
+        binding.txtCardLocationFooter.setText(String.format("Lat: %.2f | Lon: %.2f %s", latitude, longitude,
+                Utility.dateTimeFormatZoned.format(now.getTime())));
+    }
+
+    private void renderCustomMoon(double phase, double age) {
+        float density = getResources().getDisplayMetrics().density;
+        int sizePx = (int) (60 * density);
+
+        binding.imgMoonPhase.drawPhase = true;
+        double sizeRatio = sizePx / 200.0d;
+        binding.imgMoonPhase.radius = (int) Math.round(95.0d * sizeRatio);
+        binding.imgMoonPhase.centreX = sizePx / 2;
+        binding.imgMoonPhase.centreY = sizePx / 2;
+        binding.imgMoonPhase.phase = phase;
+
+        // Lógica de Hemisfério (Crucial para Vitória da Conquista)
+        boolean darkLeft = age < Constant.MOON_ORBITALPERIOD / 2.0d;
+        if (latitude > 0.0d) { darkLeft = !darkLeft; }
+
+        binding.imgMoonPhase.darkLeft = darkLeft;
+        binding.imgMoonPhase.invalidate();
     }
 
     private void updateFeaturedEventsList(Calendar currentDate) {
