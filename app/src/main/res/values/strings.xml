@@ -992,6 +992,15 @@
     <string name="surface_gravity">Surface Gravity</string>
     <string name="number_of_satellites">Number of Satellites</string>
 
+    <!-- Manage Gear -->
+    <string name="telescopes">Telescopes</string>
+    <string name="mounts">Mounts</string>
+    <string name="eyepieces">Eyepieces</string>
+    <string name="barlow_lenses">Barlow Lenses</string>
+    <string name="filters">Filters</string>
+    <string name="cameras">Cameras</string>
+    <string name="misc_equipment">Misc Equipment</string>
+    <string name="locations">Locations</string>
 
     <!-- Subtexts -->
     <string name="subtext_concepts">Maps, Stars, Orbits and References.</string>

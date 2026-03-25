@@ -15,6 +15,7 @@ import androidx.navigation.NavOptions;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
+
 import com.crystalshard.nightskytoolkit.database.ZonesTable;
 import com.crystalshard.nightskytoolkit.databinding.ActivityMainBinding;
 import com.crystalshard.nightskytoolkit.ui.HelpDialogFragment;
@@ -26,6 +27,8 @@ import com.crystalshard.nightskytoolkit.ui.home.ToolsFragment;
 import com.crystalshard.utils.Utility;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
+
+import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
 
@@ -48,28 +51,28 @@ public class MainActivity extends AppCompatActivity {
 
         NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()
                 .findFragmentById(R.id.nav_host_fragment_content_main);
-        NavController navController = navHostFragment.getNavController();
 
-        mAppBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.nav_home, R.id.nav_tools, R.id.nav_exploring, R.id.nav_definitions)
-                .build();
+        if (navHostFragment != null) {
+            NavController navController = navHostFragment.getNavController();
 
-        NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
-
-        // Mantém a sincronia visual da barra inferior
-        NavigationUI.setupWithNavController(binding.bottomNavigation, navController);
-
-        // Substitui o comportamento padrão de navegação para limpar a pilha (Back Stack)
-        binding.bottomNavigation.setOnItemSelectedListener(item -> {
-            NavOptions options = new NavOptions.Builder()
-                    .setLaunchSingleTop(true)
-                    .setRestoreState(false) // Desliga a memória da aba
-                    .setPopUpTo(navController.getGraph().getStartDestinationId(), false)
+            mAppBarConfiguration = new AppBarConfiguration.Builder(
+                    R.id.nav_home, R.id.nav_tools, R.id.nav_exploring, R.id.nav_definitions)
                     .build();
 
-            navController.navigate(item.getItemId(), null, options);
-            return true;
-        });
+            NavigationUI.setupActionBarWithNavController(this, navController, mAppBarConfiguration);
+            NavigationUI.setupWithNavController(binding.bottomNavigation, navController);
+
+            binding.bottomNavigation.setOnItemSelectedListener(item -> {
+                NavOptions options = new NavOptions.Builder()
+                        .setLaunchSingleTop(true)
+                        .setRestoreState(false)
+                        .setPopUpTo(navController.getGraph().getStartDestinationId(), false)
+                        .build();
+
+                navController.navigate(item.getItemId(), null, options);
+                return true;
+            });
+        }
 
         fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this);
         checkLocationPermission();
@@ -91,21 +94,33 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public boolean onSupportNavigateUp() {
-        NavController navController = ((NavHostFragment) getSupportFragmentManager()
-                .findFragmentById(R.id.nav_host_fragment_content_main)).getNavController();
-        return NavigationUI.navigateUp(navController, mAppBarConfiguration)
-                || super.onSupportNavigateUp();
+        // Se temos fragmentos sobrepostos na pilha (como a tela de Editar Equipamento), feche-os.
+        if (getSupportFragmentManager().getBackStackEntryCount() > 0) {
+            getSupportFragmentManager().popBackStack();
+            return true;
+        }
+
+        // Caso contrário, siga com a navegação padrão do Jetpack.
+        Fragment fragment = getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment_content_main);
+        if (fragment instanceof NavHostFragment) {
+            NavController navController = ((NavHostFragment) fragment).getNavController();
+            return NavigationUI.navigateUp(navController, mAppBarConfiguration) || super.onSupportNavigateUp();
+        }
+        return super.onSupportNavigateUp();
     }
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         int id = item.getItemId();
 
-        NavController navController = ((NavHostFragment) getSupportFragmentManager()
-                .findFragmentById(R.id.nav_host_fragment_content_main)).getNavController();
+        // Checagem de segurança antes de puxar o NavController
+        Fragment fragment = getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment_content_main);
 
         if (id == R.id.action_settings) {
-            navController.navigate(R.id.nav_settings);
+            if (fragment instanceof NavHostFragment) {
+                NavController navController = ((NavHostFragment) fragment).getNavController();
+                navController.navigate(R.id.nav_settings);
+            }
             return true;
         }
 
@@ -113,6 +128,15 @@ public class MainActivity extends AppCompatActivity {
             showHelpDialogForCurrentFragment();
             return true;
         }
+
+        // Fallback de clique na seta de voltar, se o onSupportNavigateUp não capturar
+        if (id == android.R.id.home) {
+            if (getSupportFragmentManager().getBackStackEntryCount() > 0) {
+                getSupportFragmentManager().popBackStack();
+                return true;
+            }
+        }
+
         return super.onOptionsItemSelected(item);
     }
 
@@ -142,9 +166,18 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private Fragment getCurrentFragment() {
-        NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()
-                .findFragmentById(R.id.nav_host_fragment_content_main);
-        return navHostFragment != null ? navHostFragment.getChildFragmentManager().getFragments().get(0) : null;
+        Fragment fragment = getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment_content_main);
+
+        // Se a raiz atual for o NavHost, puxamos a tela filha dele
+        if (fragment instanceof NavHostFragment) {
+            List<Fragment> childFragments = fragment.getChildFragmentManager().getFragments();
+            if (!childFragments.isEmpty()) {
+                return childFragments.get(0);
+            }
+        }
+
+        // Se não for o NavHost, é porque estamos numa tela customizada (ex: EditTelescopeFragment)
+        return fragment;
     }
 
     private void showHelpDialogForCurrentFragment() {

@@ -54,6 +54,10 @@
         <provider
             android:name="com.crystalshard.nightskytoolkit.contentprovider.NEAContentProvider"
             android:authorities="com.crystalshard.contentprovider.nea"/>
+        <provider
+            android:name=".contentprovider.ObservationLogContentProvider"
+            android:authorities="com.crystalshard.contentprovider.observationlog"
+            android:exported="false" />
 
 
     </application>
