@@ -1002,6 +1002,23 @@
     <string name="misc_equipment">Misc Equipment</string>
     <string name="locations">Locations</string>
 
+    <!-- Telescopes -->
+    <string name="aperture">Aperture</string>
+    <string name="focallength">Focal Length</string>
+    <string name="fratio">F-Ratio</string>
+
+    <string name="find_aperture">Find Aperture</string>
+    <string name="find_focal_length">Find Focal Length</string>
+    <string name="find_fratio">Find F-Ratio</string>
+
+    <string-array name="telescope_fratio_types_array">
+        <item>@string/find_aperture</item>
+        <item>@string/find_focal_length</item>
+        <item>@string/find_fratio</item>
+    </string-array>
+
+    <string name="enter_numeric_values_all_values">Please enter valid numeric values for all fields.</string>
+
     <!-- Subtexts -->
     <string name="subtext_concepts">Maps, Stars, Orbits and References.</string>
     <string name="subtext_equipment">Magnification, F-ratio and CCD Resolution.</string>
