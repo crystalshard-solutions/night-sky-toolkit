@@ -1,66 +1,126 @@
 package com.crystalshard.nightskytoolkit.ui.telescope;
 
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 
 import com.crystalshard.nightskytoolkit.R;
+import com.crystalshard.nightskytoolkit.databinding.FragmentTelescopeMagnificationBinding;
+import com.crystalshard.tables.Telescope;
+import com.crystalshard.utils.Utility;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link TelescopeMagnificationFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
 public class TelescopeMagnificationFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
+    private FragmentTelescopeMagnificationBinding binding;
+    private String[] modes;
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
+    public TelescopeMagnificationFragment() {}
 
-    public TelescopeMagnificationFragment() {
-        // Required empty public constructor
-    }
-
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment TelescopeMagnificationFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static TelescopeMagnificationFragment newInstance(String param1, String param2) {
-        TelescopeMagnificationFragment fragment = new TelescopeMagnificationFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        binding = FragmentTelescopeMagnificationBinding.inflate(inflater, container, false);
+        return binding.getRoot();
     }
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        modes = getResources().getStringArray(R.array.telescope_magnification_types_array);
+        setupSpinner();
+        binding.btnCalculate.setOnClickListener(v -> calculate());
+    }
+
+    private void setupSpinner() {
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(requireContext(), R.layout.spinner_item_small, modes);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        binding.spinnerCalcType.setAdapter(adapter);
+
+        binding.spinnerCalcType.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                updateUI(modes[position]);
+            }
+            @Override public void onNothingSelected(AdapterView<?> parent) {}
+        });
+
+        // Padrão: Find Magnification (Posição 0)
+        binding.spinnerCalcType.setSelection(0);
+    }
+
+    private void updateUI(String selectedMode) {
+        binding.txtResultValue.setText("---");
+
+        // Reseta visibilidade
+        binding.layoutTelescopeFocal.setVisibility(View.VISIBLE);
+        binding.layoutEyepieceFocal.setVisibility(View.VISIBLE);
+        binding.layoutMagnification.setVisibility(View.VISIBLE);
+
+        if (selectedMode.equals(getString(R.string.find_magnification))) {
+            binding.layoutMagnification.setVisibility(View.GONE);
+            binding.txtResultLabel.setText(R.string.magnification);
+        } else if (selectedMode.equals(getString(R.string.find_telescope_focal_length))) {
+            binding.layoutTelescopeFocal.setVisibility(View.GONE);
+            binding.txtResultLabel.setText(R.string.telescope_focal_length);
+        } else if (selectedMode.equals(getString(R.string.find_eyepiece_focal_length))) {
+            binding.layoutEyepieceFocal.setVisibility(View.GONE);
+            binding.txtResultLabel.setText(R.string.eyepiece_focal_length);
+        }
+    }
+
+    private void calculate() {
+        String currentMode = binding.spinnerCalcType.getSelectedItem().toString();
+
+        try {
+            double telFocal = parseDouble(binding.editTelescopeFocal);
+            double epFocal = parseDouble(binding.editEyepieceFocal);
+            double mag = parseDouble(binding.editMagnification);
+
+            double result = 0;
+            String unit = "";
+
+            if (currentMode.equals(getString(R.string.find_magnification))) {
+                if (telFocal <= 0 || epFocal <= 0) throw new Exception();
+                result = Telescope.getMagnification(telFocal, epFocal);
+                unit = "X";
+            } else if (currentMode.equals(getString(R.string.find_telescope_focal_length))) {
+                if (epFocal <= 0 || mag <= 0) throw new Exception();
+                result = Telescope.getTeleFocalLenMag(epFocal, mag);
+                unit = " mm";
+            } else if (currentMode.equals(getString(R.string.find_eyepiece_focal_length))) {
+                if (telFocal <= 0 || mag <= 0) throw new Exception();
+                result = Telescope.getEPFocalLenMag(telFocal, mag);
+                unit = " mm";
+            }
+
+            binding.txtResultValue.setText(Utility.decimalShortFormat.format(result) + unit);
+
+        } catch (Exception e) {
+            Toast.makeText(requireContext(), R.string.enter_numeric_values_all_values, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private double parseDouble(com.google.android.material.textfield.TextInputEditText edit) {
+        String s = edit.getText().toString().trim().replace(",", ".");
+        if (s.isEmpty()) return 0;
+        try {
+            return Double.parseDouble(s);
+        } catch (Exception e) {
+            return 0;
         }
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_telescope_magnification, container, false);
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }

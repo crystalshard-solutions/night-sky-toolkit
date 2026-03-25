@@ -1019,6 +1019,20 @@
 
     <string name="enter_numeric_values_all_values">Please enter valid numeric values for all fields.</string>
 
+    <string name="find_magnification">Find Magnification</string>
+    <string name="find_telescope_focal_length">Find Telescope Focal Length</string>
+    <string name="find_eyepiece_focal_length">Find Eyepiece Focal Length</string>
+
+    <string name="magnification">Magnification</string>
+    <string name="telescope_focal_length">Telescope Focal Length</string>
+    <string name="eyepiece_focal_length">Eyepiece Focal Length</string>
+
+    <string-array name="telescope_magnification_types_array">
+        <item>@string/find_magnification</item>
+        <item>@string/find_telescope_focal_length</item>
+        <item>@string/find_eyepiece_focal_length</item>
+    </string-array>
+
     <!-- Subtexts -->
     <string name="subtext_concepts">Maps, Stars, Orbits and References.</string>
     <string name="subtext_equipment">Magnification, F-ratio and CCD Resolution.</string>
