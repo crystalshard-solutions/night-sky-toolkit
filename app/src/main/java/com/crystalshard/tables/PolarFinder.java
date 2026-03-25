@@ -197,18 +197,18 @@ public class PolarFinder {
         }
         if (isNightMode) {
             this.starColor[0] = Color.rgb(255, 0, 0);
-            this.starColor[1] = Color.rgb(210, 0, 0);
-            this.starColor[2] = Color.rgb(180, 0, 0);
-            this.starColor[3] = Color.rgb(150, 0, 0);
-            this.starColor[4] = Color.rgb(120, 0, 0);
-            this.starColor[5] = Color.rgb(100, 0, 0);
+            this.starColor[1] = Color.rgb(200, 0, 0);
+            this.starColor[2] = Color.rgb(150, 0, 0);
+            this.starColor[3] = Color.rgb(100, 0, 0);
+            this.starColor[4] = Color.rgb(70, 0, 0);
+            this.starColor[5] = Color.rgb(50, 0, 0);
         } else {
             this.starColor[0] = Color.rgb(255, 255, 255);
-            this.starColor[1] = Color.rgb(210, 210, 210);
-            this.starColor[2] = Color.rgb(180, 180, 180);
-            this.starColor[3] = Color.rgb(150, 150, 150);
-            this.starColor[4] = Color.rgb(120, 120, 120);
-            this.starColor[5] = Color.rgb(100, 100, 100);
+            this.starColor[1] = Color.rgb(220, 220, 230);
+            this.starColor[2] = Color.rgb(180, 185, 200);
+            this.starColor[3] = Color.rgb(140, 145, 170);
+            this.starColor[4] = Color.rgb(100, 105, 130);
+            this.starColor[5] = Color.rgb(69, 74, 102);
         }
         if (latitude >= 0.0d) {
             this.isNorthernHemisphere = true;

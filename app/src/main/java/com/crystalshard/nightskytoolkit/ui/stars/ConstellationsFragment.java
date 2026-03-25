@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.crystalshard.nightskytoolkit.R;
+import com.crystalshard.nightskytoolkit.data.TableItem;
 import com.crystalshard.nightskytoolkit.databinding.FragmentConstellationsBinding;
 import com.crystalshard.tables.ConstellationConstants;
 import com.crystalshard.tables.Coordinate;
@@ -150,24 +151,37 @@ public class ConstellationsFragment extends Fragment {
         equCoord.rightAscension = constellationConstants.constellations[pos].rightAscension;
         equCoord.declination = constellationConstants.constellations[pos].declination;
 
-        // Calcula os horários
+        // Horários Brutos
         String riseStr = General.calcRising(eventDate, prefTimezone, longitude, latitude, equCoord, equCoord, equCoord, -0.5667d);
         String transitStr = General.calcTransit(eventDate, prefTimezone, longitude, latitude, equCoord, equCoord, equCoord);
         String setStr = General.calcSetting(eventDate, prefTimezone, longitude, latitude, equCoord, equCoord, equCoord, -0.5667d);
 
-        // Prepara os dados para o RecyclerView (Assumindo que você tem um modelo/adapter para as Efemérides)
-        // Se você já tem um EphemerideAdapter, você vai instanciá-lo aqui.
-        // Exemplo genérico abaixo para preencher o RecyclerView:
-        /*
-        List<EphemerideModel> ephemeridesList = new ArrayList<>();
-        ephemeridesList.add(new EphemerideModel(getString(R.string.rise), riseStr, ...));
-        ephemeridesList.add(new EphemerideModel(getString(R.string.transit), transitStr, ...));
-        ephemeridesList.add(new EphemerideModel(getString(R.string.set), setStr, ...));
-        binding.rv.setAdapter(new EphemerideAdapter(ephemeridesList));
-        */
+        // Enriquecimento: Posição exata no momento do evento (Azimute e Altitude)
+        Calendar riseTime = DateTime.getUTCTimeFromString(eventDate, riseStr, prefTimezone);
+        if (riseTime != null) {
+            HorizonCoordinate riseCoordinates = Coordinate.convertEquToHor(riseTime, longitude, latitude, equCoord);
+            riseStr += "\nAz: " + Utility.decimalShortFormat.format(riseCoordinates.azimuth) + "°";
+        }
 
-        // (Nota: Como não tenho acesso ao seu EphemerideAdapter exato, certifique-se de
-        // popular o binding.rv.setAdapter() aqui com essas Strings de riseStr, transitStr e setStr).
+        Calendar transitTime = DateTime.getUTCTimeFromString(eventDate, transitStr, prefTimezone);
+        if (transitTime != null) {
+            HorizonCoordinate transitCoordinates = Coordinate.convertEquToHor(transitTime, longitude, latitude, equCoord);
+            transitStr += "\nAlt: " + Utility.decimalShortFormat.format(transitCoordinates.altitude) + "°";
+        }
+
+        Calendar setTime = DateTime.getUTCTimeFromString(eventDate, setStr, prefTimezone);
+        if (setTime != null) {
+            HorizonCoordinate setCoordinates = Coordinate.convertEquToHor(setTime, longitude, latitude, equCoord);
+            setStr += "\nAz: " + Utility.decimalShortFormat.format(setCoordinates.azimuth) + "°";
+        }
+
+        // 4. Monta a lista e envia para o RecyclerView
+        List<TableItem> ephemeridesList = new ArrayList<>();
+        ephemeridesList.add(new TableItem(getString(R.string.rise), riseStr, false));
+        ephemeridesList.add(new TableItem(getString(R.string.transit), transitStr, false));
+        ephemeridesList.add(new TableItem(getString(R.string.set), setStr, false));
+
+        binding.rv.setAdapter(new com.crystalshard.nightskytoolkit.ui.solar_system.EphemeridesAdapter(ephemeridesList));
     }
 
     /**

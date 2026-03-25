@@ -1,228 +1,206 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="vertical"
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    android:background="@color/black"
-    tools:context=".ui.stars.ConstellationsFragment">
-    <ScrollView
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0D17">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroll"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
+        android:fillViewport="true"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
-            <LinearLayout
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:orientation="vertical">
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:paddingStart="5dp"
-                    android:background="@color/grey"
-                    android:text="Contellation"
-                    android:textStyle="bold"
-                    android:textColor="@color/black"/>
+                app:cardCornerRadius="28dp"
+                app:cardBackgroundColor="#111421"
+                app:strokeWidth="1.5dp"
+                app:strokeColor="#1E2235">
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
-                    <Spinner
-                        android:id="@+id/objectSpinner"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Constelação"
+                        android:textColor="#8E94B2"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textAllCaps="true"
+                        android:letterSpacing="0.1" />
+
+                    <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_height="50dp"/>
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/button_background"
+                        android:padding="4dp">
+
+                        <Spinner
+                            android:id="@+id/objectSpinner"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:backgroundTint="#B0B3C1" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/imgConstellation"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:layout_marginTop="20dp"
+                        android:scaleType="fitCenter"
+                        tools:src="@drawable/const_orion" />
                 </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-            </LinearLayout>
-
-            <LinearLayout
+            <TextView
+                style="@style/ToolGroupTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
-                android:orientation="vertical">
-                <LinearLayout
+                android:text="@string/observational_data" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="24dp"
+                app:cardBackgroundColor="#1C1F33"
+                app:strokeWidth="0dp">
+
+                <GridLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="10dp"
-                        android:orientation="vertical">
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Abreviation"
-                            android:textColor="@color/white"/>
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Genitive"
-                            android:textColor="@color/white"/>
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Meaning"
-                            android:textColor="@color/white" />
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Right Ascention"
-                            android:textColor="@color/white"/>
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Declination"
-                            android:textColor="@color/white"/>
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/current_altitude"
-                            android:textColor="@color/white"/>
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/current_azimuth"
-                            android:textColor="@color/white"/>
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Area"
-                            android:textColor="@color/white"/>
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Brightest Star"
-                            android:textColor="@color/white"/>
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="25dp"
-                            android:text="@string/rise"
-                            android:textColor="@color/white" />
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="25dp"
-                            android:text="@string/transit"
-                            android:textColor="@color/white"/>
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="25dp"
-                            android:text="@string/set"
-                            android:textColor="@color/white"/>
+                    android:padding="20dp"
+                    android:columnCount="2">
 
-                    </LinearLayout>
                     <LinearLayout
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_columnWeight="1"
                         android:orientation="vertical">
-                        <TextView
-                            android:id="@+id/abreviation"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="---"
-                            android:textColor="@color/white"/>
-                        <TextView
-                            android:id="@+id/genetive"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="---"
-                            android:textColor="@color/white"/>
-                        <TextView
-                            android:id="@+id/meaning"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="---"
-                            android:textColor="@color/white"/>
-                        <TextView
-                            android:id="@+id/right_ascension"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="---"
-                            android:textColor="@color/white"/>
-                        <TextView
-                            android:id="@+id/declination"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="---"
-                            android:textColor="@color/white"/>
+                        <TextView style="@style/HeroLabel" android:text="@string/current_altitude"/>
                         <TextView
                             android:id="@+id/current_alt"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="---"
-                            android:textColor="@color/white"/>
+                            style="@style/HeroValue"
+                            android:textSize="18sp"
+                            tools:text="+45° 12'"/>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_columnWeight="1"
+                        android:orientation="vertical">
+                        <TextView style="@style/HeroLabel" android:layout_gravity="end" android:text="@string/current_azimuth"/>
                         <TextView
                             android:id="@+id/current_azi"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="---"
-                            android:textColor="@color/white"/>
-                        <TextView
-                            android:id="@+id/area"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="---"
-                            android:textColor="@color/white"/>
-                        <TextView
-                            android:id="@+id/brightest_star"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="---"
-                            android:textColor="@color/white"/>
-                        <TextView
-                            android:id="@+id/rise"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="---\n---"
-                            android:layout_marginBottom="10dp"
-                            android:textColor="@color/white"/>
-                        <TextView
-                            android:id="@+id/transit"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="10dp"
-                            android:text="---\n---"
-                            android:textColor="@color/white"/>
-                        <TextView
-                            android:id="@+id/set"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="10dp"
-                            android:text="---\n---"
-                            android:textColor="@color/white"/>
-
+                            style="@style/HeroValue"
+                            android:textSize="18sp"
+                            android:layout_gravity="end"
+                            tools:text="180° (S)"/>
                     </LinearLayout>
-                </LinearLayout>
-            </LinearLayout>
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="300dp"
-                android:src="@drawable/ic_galaxy"
-                android:layout_gravity="center_vertical"
-                android:layout_marginEnd="15dp"/>
-        </LinearLayout>
+                </GridLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-    </ScrollView>
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ficha Técnica" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="24dp"
+                app:cardBackgroundColor="#111421"
+                app:strokeWidth="1.5dp"
+                app:strokeColor="#1E2235">
+
+                <GridLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="20dp"
+                    android:columnCount="2">
+
+                    <LinearLayout android:layout_columnWeight="1" android:layout_marginBottom="16dp" android:orientation="vertical">
+                        <TextView style="@style/HeroLabel" android:text="Abreviatura" />
+                        <TextView android:id="@+id/abreviation" style="@style/HeroValue" tools:text="Ori" />
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_columnWeight="1" android:layout_marginBottom="16dp" android:orientation="vertical">
+                        <TextView style="@style/HeroLabel" android:layout_gravity="end" android:text="Genitivo" />
+                        <TextView android:id="@+id/genetive" style="@style/HeroValue" android:layout_gravity="end" tools:text="Orionis" />
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_columnWeight="1" android:layout_marginBottom="16dp" android:orientation="vertical">
+                        <TextView style="@style/HeroLabel" android:text="Asc. Reta (RA)" />
+                        <TextView android:id="@+id/right_ascension" style="@style/HeroValue" tools:text="05h 30m" />
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_columnWeight="1" android:layout_marginBottom="16dp" android:orientation="vertical">
+                        <TextView style="@style/HeroLabel" android:layout_gravity="end" android:text="Declinação" />
+                        <TextView android:id="@+id/declination" style="@style/HeroValue" android:layout_gravity="end" tools:text="-05° 23'" />
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_columnWeight="1" android:layout_marginBottom="16dp" android:orientation="vertical">
+                        <TextView style="@style/HeroLabel" android:text="Área" />
+                        <TextView android:id="@+id/area" style="@style/HeroValue" tools:text="594 sq. deg." />
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_columnWeight="1" android:layout_marginBottom="16dp" android:orientation="vertical">
+                        <TextView style="@style/HeroLabel" android:layout_gravity="end" android:text="Estrela Alfa" />
+                        <TextView android:id="@+id/brightest_star" style="@style/HeroValue" android:layout_gravity="end" tools:text="Rigel" />
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_columnSpan="2" android:orientation="vertical">
+                        <TextView style="@style/HeroLabel" android:text="Significado" />
+                        <TextView android:id="@+id/meaning" style="@style/HeroValue" tools:text="O Caçador" />
+                    </LinearLayout>
+                </GridLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Efemérides" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:nestedScrollingEnabled="false"
+                android:paddingBottom="120dp"
+                android:clipToPadding="false"
+                tools:listitem="@layout/eventrow_ephemeride" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
     <TextView
         android:id="@+id/location"
         android:layout_width="match_parent"
-        android:layout_height="70dp"
-        android:background="@drawable/card_gradient_background"
-        android:padding="10dp"
-        android:textColor="@color/white"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"/>
-</androidx.constraintlayout.widget.ConstraintLayout>
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:padding="20dp"
+        android:gravity="center"
+        android:textColor="#454A66"
+        android:textSize="11sp"
+        android:background="#0B0D17"
+        tools:text="Lat: -15.79 | Lon: -47.88\n25 Mar 2026, 14:48" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

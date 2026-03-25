@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardCornerRadius="20dp"
+    app:cardBackgroundColor="#111421"
+    app:strokeWidth="1.5dp"
+    app:strokeColor="#1E2235">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@android:drawable/btn_star_big_on"
+                app:tint="@color/gold_stellar" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/txtShowerName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    tools:text="Perseids" />
+
+                <TextView
+                    android:id="@+id/txtPeakDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/gold_stellar"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textAllCaps="true"
+                    tools:text="PICO: 12 DE AGOSTO" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal"
+                android:background="@drawable/button_background"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="6dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="LUA"
+                    android:textColor="#8E94B2"
+                    android:textSize="9sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtMoonInterference"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/white"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    tools:text="12%" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#1E2235"
+            android:layout_marginVertical="16dp" />
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2">
+
+            <LinearLayout android:layout_columnWeight="1" android:layout_marginBottom="12dp" android:orientation="vertical">
+                <TextView style="@style/HeroLabel" android:text="Período Ativo" />
+                <TextView android:id="@+id/txtPeriod" style="@style/HeroValue" android:textSize="13sp" tools:text="17 Jul - 24 Ago" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_columnWeight="1" android:layout_marginBottom="12dp" android:orientation="vertical">
+                <TextView style="@style/HeroLabel" android:text="Taxa (ZHR)" />
+                <TextView android:id="@+id/txtZHR" style="@style/HeroValue" android:textSize="13sp" tools:text="100 met./h" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_columnWeight="1" android:orientation="vertical">
+                <TextView style="@style/HeroLabel" android:text="Radiante (AR / Dec)" />
+                <TextView android:id="@+id/txtRadiant" style="@style/HeroValue" android:textSize="13sp" tools:text="03h 04m / +58°" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_columnWeight="1" android:orientation="vertical">
+                <TextView style="@style/HeroLabel" android:text="Velocidade" />
+                <TextView android:id="@+id/txtVelocity" style="@style/HeroValue" android:textSize="13sp" tools:text="59 km/s" />
+            </LinearLayout>
+
+        </GridLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

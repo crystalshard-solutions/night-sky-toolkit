@@ -89,27 +89,27 @@ public class ConjunctionOppositionFragment extends Fragment {
         // Inferior Conjunction
         List<Calendar> inferiorConjunctions = Planets.getOppositionDates(curDay.get(Calendar.YEAR), planet);
         if (!inferiorConjunctions.isEmpty()) {
-            binding.infConjMercury.setText(dateListToString(inferiorConjunctions, "\r\n", timeFormat));
+            binding.infConjMercury.setText(dateListToString(inferiorConjunctions, "\n", timeFormat));
         } else {
             binding.infConjMercury.setText(getResources().getString(R.string.none));
         }
         // Superior Conjunction
         List<Calendar> superiorConjunctions = Planets.getConjunctionDates(curDay.get(Calendar.YEAR), planet);
         if (!superiorConjunctions.isEmpty()) {
-            binding.supConjMercury.setText(dateListToString(superiorConjunctions, "\r\n", timeFormat));
+            binding.supConjMercury.setText(dateListToString(superiorConjunctions, "\n", timeFormat));
         } else {
             binding.supConjMercury.setText(getResources().getString(R.string.none));
         }
         //Elongations
         List<Elongation> geeElongations = Planets.getGreatestEasternElongation(curDay.get(Calendar.YEAR), planet);
         if (!geeElongations.isEmpty()) {
-            binding.geeMercury.setText(elongationListToString(geeElongations, "\r\n", timeFormat));
+            binding.geeMercury.setText(elongationListToString(geeElongations, "\n", timeFormat));
         } else {
             binding.geeMercury.setText(getResources().getString(R.string.none));
         }
         List<Elongation> gweElongations = Planets.getGreatestWesternElongation(curDay.get(Calendar.YEAR), planet);
         if (!gweElongations.isEmpty()) {
-            binding.gweMercury.setText(elongationListToString(gweElongations, "\r\n", timeFormat));
+            binding.gweMercury.setText(elongationListToString(gweElongations, "\n", timeFormat));
         } else {
             binding.gweMercury.setText(getResources().getString(R.string.none));
         }
@@ -119,27 +119,27 @@ public class ConjunctionOppositionFragment extends Fragment {
         // Inferior Conjunction
         inferiorConjunctions = Planets.getOppositionDates(curDay.get(Calendar.YEAR), planet);
         if (!inferiorConjunctions.isEmpty()) {
-            binding.infConjVenus.setText(dateListToString(inferiorConjunctions, "\r\n", timeFormat));
+            binding.infConjVenus.setText(dateListToString(inferiorConjunctions, "\n", timeFormat));
         } else {
             binding.infConjVenus.setText(getResources().getString(R.string.none));
         }
         // Superior Conjunction
         superiorConjunctions = Planets.getConjunctionDates(curDay.get(Calendar.YEAR), planet);
         if (!superiorConjunctions.isEmpty()) {
-            binding.supConjVenus.setText(dateListToString(superiorConjunctions, "\r\n", timeFormat));
+            binding.supConjVenus.setText(dateListToString(superiorConjunctions, "\n", timeFormat));
         } else {
             binding.supConjVenus.setText(getResources().getString(R.string.none));
         }
         //Elongations
         geeElongations = Planets.getGreatestEasternElongation(curDay.get(Calendar.YEAR), planet);
         if (!geeElongations.isEmpty()) {
-            binding.geeVenus.setText(elongationListToString(geeElongations, "\r\n", timeFormat));
+            binding.geeVenus.setText(elongationListToString(geeElongations, "\n", timeFormat));
         } else {
             binding.geeVenus.setText(getResources().getString(R.string.none));
         }
         gweElongations = Planets.getGreatestWesternElongation(curDay.get(Calendar.YEAR), planet);
         if (!gweElongations.isEmpty()) {
-            binding.gweVenus.setText(elongationListToString(gweElongations, "\r\n", timeFormat));
+            binding.gweVenus.setText(elongationListToString(gweElongations, "\n", timeFormat));
         } else {
             binding.gweVenus.setText(getResources().getString(R.string.none));
         }
@@ -149,14 +149,14 @@ public class ConjunctionOppositionFragment extends Fragment {
         // Conjunctions
         List<Calendar> conjunctions = Planets.getConjunctionDates(curDay.get(Calendar.YEAR), planet);
         if (!conjunctions.isEmpty()) {
-            binding.conjMars.setText(dateListToString(conjunctions, "\r\n", timeFormat));
+            binding.conjMars.setText(dateListToString(conjunctions, "\n", timeFormat));
         } else {
             binding.conjMars.setText(getResources().getString(R.string.none));
         }
         // Oppositions
         List<Calendar> oppositions = Planets.getOppositionDates(curDay.get(Calendar.YEAR), planet);
         if (!oppositions.isEmpty()) {
-            binding.oppMars.setText(dateListToString(oppositions, "\r\n", timeFormat));
+            binding.oppMars.setText(dateListToString(oppositions, "\n", timeFormat));
         } else {
             binding.oppMars.setText(getResources().getString(R.string.none));
         }
@@ -166,14 +166,14 @@ public class ConjunctionOppositionFragment extends Fragment {
         // Conjunctions
         conjunctions = Planets.getConjunctionDates(curDay.get(Calendar.YEAR), planet);
         if (!conjunctions.isEmpty()) {
-            binding.conjJupiter.setText(dateListToString(conjunctions, "\r\n", timeFormat));
+            binding.conjJupiter.setText(dateListToString(conjunctions, "\n", timeFormat));
         } else {
             binding.conjJupiter.setText(getResources().getString(R.string.none));
         }
         // Oppositions
         oppositions = Planets.getOppositionDates(curDay.get(Calendar.YEAR), planet);
         if (!oppositions.isEmpty()) {
-            binding.oppJupiter.setText(dateListToString(oppositions, "\r\n", timeFormat));
+            binding.oppJupiter.setText(dateListToString(oppositions, "\n", timeFormat));
         } else {
             binding.oppJupiter.setText(getResources().getString(R.string.none));
         }
@@ -183,14 +183,14 @@ public class ConjunctionOppositionFragment extends Fragment {
         // Conjunctions
         conjunctions = Planets.getConjunctionDates(curDay.get(Calendar.YEAR), planet);
         if (!conjunctions.isEmpty()) {
-            binding.conjSaturn.setText(dateListToString(conjunctions, "\r\n", timeFormat));
+            binding.conjSaturn.setText(dateListToString(conjunctions, "\n", timeFormat));
         } else {
             binding.conjSaturn.setText(getResources().getString(R.string.none));
         }
         // Oppositions
         oppositions = Planets.getOppositionDates(curDay.get(Calendar.YEAR), planet);
         if (!oppositions.isEmpty()) {
-            binding.oppSaturn.setText(dateListToString(oppositions, "\r\n", timeFormat));
+            binding.oppSaturn.setText(dateListToString(oppositions, "\n", timeFormat));
         } else {
             binding.oppSaturn.setText(getResources().getString(R.string.none));
         }
@@ -200,14 +200,14 @@ public class ConjunctionOppositionFragment extends Fragment {
         // Conjunctions
         conjunctions = Planets.getConjunctionDates(curDay.get(Calendar.YEAR), planet);
         if (!conjunctions.isEmpty()) {
-            binding.conjUranus.setText(dateListToString(conjunctions, "\r\n", timeFormat));
+            binding.conjUranus.setText(dateListToString(conjunctions, "\n", timeFormat));
         } else {
             binding.conjUranus.setText(getResources().getString(R.string.none));
         }
         // Oppositions
         oppositions = Planets.getOppositionDates(curDay.get(Calendar.YEAR), planet);
         if (!oppositions.isEmpty()) {
-            binding.oppUranus.setText(dateListToString(oppositions, "\r\n", timeFormat));
+            binding.oppUranus.setText(dateListToString(oppositions, "\n", timeFormat));
         } else {
             binding.oppUranus.setText(getResources().getString(R.string.none));
         }
@@ -217,14 +217,14 @@ public class ConjunctionOppositionFragment extends Fragment {
         // Conjunctions
         conjunctions = Planets.getConjunctionDates(curDay.get(Calendar.YEAR), planet);
         if (!conjunctions.isEmpty()) {
-            binding.conjNeptune.setText(dateListToString(conjunctions, "\r\n", timeFormat));
+            binding.conjNeptune.setText(dateListToString(conjunctions, "\n", timeFormat));
         } else {
             binding.conjNeptune.setText(getResources().getString(R.string.none));
         }
         // Oppositions
         oppositions = Planets.getOppositionDates(curDay.get(Calendar.YEAR), planet);
         if (!oppositions.isEmpty()) {
-            binding.oppNeptune.setText(dateListToString(oppositions, "\r\n", timeFormat));
+            binding.oppNeptune.setText(dateListToString(oppositions, "\n", timeFormat));
         } else {
             binding.oppNeptune.setText(getResources().getString(R.string.none));
         }

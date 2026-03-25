@@ -4,6 +4,7 @@ import static android.content.Context.MODE_PRIVATE;
 import android.app.DatePickerDialog;
 import android.app.TimePickerDialog;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.os.Bundle;
 import android.os.Handler;
@@ -205,7 +206,7 @@ public class PlanisphereFragment extends Fragment implements SurfaceHolder.Callb
             xOffset = 0;
             yOffset = 100;
         }
-        planisphere.drawPlanisphere(requireContext(), canvas, latitude, longitude, width, height, xOffset, yOffset, utcDate, timezone, -65536, -1, -16776961, false);
+        planisphere.drawPlanisphere(requireContext(), canvas, latitude, longitude, width, height, xOffset, yOffset, utcDate, timezone, Color.parseColor("#FFD700"), Color.WHITE, Color.parseColor("#454A66"), false);
 
         Paint paint = new Paint();
         paint.setColor(-16777216);
