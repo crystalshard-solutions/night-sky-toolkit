@@ -259,12 +259,18 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
             HeliocentricPosition heliocentricPos = Planets.getHeliocentricPos(utcDate, planet);
             double planetX = heliocentricPos.radius * zoom * MathExt.cos(heliocentricPos.longitude);
             double planetY = heliocentricPos.radius * zoom * MathExt.sin(heliocentricPos.longitude) * (-1.0d);
-            int lineColor = Color.argb(180, 70, 70, 255);
+            int lineColor = Color.argb(140, 69, 74, 102);
             Drawing.ellipse(canvas, centerX, centerY, Planets.getSemiMajorAxisfunction(utcDate, planet) * zoom, Planets.getEccentricity(utcDate, planet), Planets.getPerihelionLongitude(utcDate, planet) + 180.0d, lineColor);
             paint.setColor(planetConstants.planets[i].color);
             canvas.drawBitmap(planetBitmaps[i], (Rect) null, new Rect((int) ((centerX + planetX) - planetBitmapRadius[i]), (int) ((centerY + planetY) - planetBitmapRadius[i]), (int) (centerX + planetX + planetBitmapRadius[i]), (int) (centerY + planetY + planetBitmapRadius[i])), paint);
         }
         canvas.drawBitmap(sunBitmap, (Rect) null, new Rect((int) (centerX - 30.0d), (int) (centerY - 30.0d), (int) (30.0d + centerX), (int) (30.0d + centerY)), paint);
+
+        Paint sunGlow = new Paint();
+        sunGlow.setColor(Color.parseColor("#FFD700"));
+        sunGlow.setAlpha(40);
+        canvas.drawCircle((float)centerX, (float)centerY, 30f, sunGlow);
+
         binding.drawingSurfaceView.getHolder().unlockCanvasAndPost(canvas);
 
         if (enabled) {
