@@ -81,9 +81,12 @@ public class HomeFragment extends Fragment {
     }
 
     private void updateHeroCard(Calendar utcDate) {
-        String timezoneIdfull = requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getString("timezone", "UTC,0");
         double prefTimezone = 0.0;
-        try { prefTimezone = Double.parseDouble(timezoneIdfull.split(",")[1]); } catch (Exception ignored) {}
+        try { prefTimezone = DateTime.getTimezone(utcDate); } catch (Exception ignored) {}
+
+        // 0. Obter horário local atual em minutos para a lógica de "É dia?"
+        GregorianCalendar now = new GregorianCalendar();
+        int nowMin = (now.get(Calendar.HOUR_OF_DAY) * 60) + now.get(Calendar.MINUTE);
 
         // 1. Cálculos do Sol
         String sunrise = SunriseSunset.getSunrise(utcDate, prefTimezone, longitude, latitude);
@@ -93,6 +96,10 @@ public class HomeFragment extends Fragment {
 
         binding.txtSunRange.setText(sunrise + " — " + sunset);
         binding.txtAstroTwilightRange.setText(astroStartStr + " — " + astroEndStr);
+
+        int sunRiseMin = Utility.timeToMinutes(sunrise);
+        int sunSetMin = Utility.timeToMinutes(sunset);
+        boolean isDaytime = nowMin >= sunRiseMin && nowMin < sunSetMin;
 
         // 2. Cálculos da Lua
         double moonPhase = Moon.getMoonPhase(utcDate);
@@ -104,7 +111,7 @@ public class HomeFragment extends Fragment {
         binding.txtMoonSummary.setText(Moon.getMoonStage(requireContext(), moonAge) + " • " + (int)(moonPhase * 100) + "%");
         renderCustomMoon(moonPhase, moonAge);
 
-        // 3. Janela de Céu Profundo Ideal (Lógica de intersecção)
+        // 3. Janela de Céu Profundo Ideal
         int astroStart = Utility.timeToMinutes(astroStartStr);
         int astroEnd = Utility.timeToMinutes(astroEndStr);
         int mRise = Utility.timeToMinutes(moonRiseStr);
@@ -121,18 +128,28 @@ public class HomeFragment extends Fragment {
             idealStart = astroStart; idealEnd = mRise;
         }
 
-        if (idealStart != -1 && idealStart < idealEnd) {
-            binding.txtDeepSkyRange.setText(Utility.minutesToTime(idealStart) + " — " + Utility.minutesToTime(idealEnd));
-            binding.txtNightQuality.setText("Céu Profundo Disponível");
+        // 4. Definição do Texto de Qualidade
+        if (isDaytime) {
+            // Se estiver de dia, o foco é observação solar
+            binding.txtNightQuality.setText("Céu Diurno");
         } else {
-            binding.txtDeepSkyRange.setText("--:-- — --:--");
-            binding.txtNightQuality.setText("Observação Lunar/Planetária");
+            // Se estiver de noite, aplicamos a lógica de DSO vs Lua/Planetas
+            if (idealStart != -1 && idealStart < idealEnd) {
+                binding.txtNightQuality.setText("Ideal para Céu Profundo");
+            } else {
+                binding.txtNightQuality.setText("Observação Lunar/Planetária");
+            }
         }
 
-        // 4. Rodapé Interno do Card
-        GregorianCalendar now = new GregorianCalendar();
+        // Mostramos a janela ideal mesmo se for dia, para o usuário planejar a noite
+        if (idealStart != -1 && idealStart < idealEnd) {
+            binding.txtDeepSkyRange.setText(Utility.minutesToTime(idealStart) + " — " + Utility.minutesToTime(idealEnd));
+        } else {
+            binding.txtDeepSkyRange.setText("--:-- — --:--");
+        }
 
-        binding.txtCardLocationFooter.setText(String.format("Lat: %.2f | Lon: %.2f %s", latitude, longitude,
+        // 5. Rodapé Interno do Card
+        binding.txtCardLocationFooter.setText(String.format("Lat: %.2f Lon: %.2f | %s", latitude, longitude,
                 Utility.dateTimeFormatZoned.format(now.getTime())));
     }
 

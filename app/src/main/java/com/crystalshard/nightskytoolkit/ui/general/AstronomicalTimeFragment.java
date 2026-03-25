@@ -54,6 +54,8 @@ public class AstronomicalTimeFragment extends Fragment {
         suspendUpdate = false;
         useCurrentLocation = requireContext().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("location_permission_granted", false);
         fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(requireContext());
+        latitude = (double) requireContext().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
+        longitude = (double) requireContext().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
         updateDisplay();
         handler.postDelayed(runnable, 500);
 
@@ -136,8 +138,8 @@ public class AstronomicalTimeFragment extends Fragment {
         // Note: Ideally, move these reads outside this method or ensure they don't depend on the async result above immediately.
         // Currently, these lines run *before* the async callback finishes, which might be intended (using cached values),
         // but just be aware of the race condition.
-        latitude = (double) requireContext().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
-        longitude = (double) requireContext().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
+        //latitude = (double) requireContext().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLatitude", 0.0F);
+        //longitude = (double) requireContext().getSharedPreferences("user_info", MODE_PRIVATE).getFloat("prefLastKnownLongitude", 0.0F);
 
         prefTimezone = DateTime.getTimezone(currentTime);
     }
