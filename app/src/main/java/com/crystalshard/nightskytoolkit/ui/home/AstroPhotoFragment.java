@@ -34,6 +34,7 @@ public class AstroPhotoFragment extends Fragment {
 
     private void setupCaptureDynamics() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
+        tools.add(new ConceptsAdapter.ToolModel("CCD Resolution", android.R.drawable.ic_menu_zoom, R.id.nav_ccd_resolution));
         tools.add(new ConceptsAdapter.ToolModel("Opt. Focal Ratio", android.R.drawable.ic_menu_preferences, R.id.nav_optimal_focal_ratio));
 
         binding.rvCaptureDynamics.setLayoutManager(new GridLayoutManager(getContext(), 2));
