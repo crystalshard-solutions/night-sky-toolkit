@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GridLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:columnCount="2"
+    android:alignmentMode="alignMargins"
+    android:columnOrderPreserved="false"
+    android:useDefaultMargins="true">
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/StellarResultCard">
+        <LinearLayout style="@style/StellarResultContent">
+            <TextView style="@style/StellarResultLabel" android:text="Magnification" />
+            <TextView android:id="@+id/txtMagnification" style="@style/StellarResultValue" android:text="---" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/StellarResultCard">
+        <LinearLayout style="@style/StellarResultContent">
+            <TextView style="@style/StellarResultLabel" android:text="True FOV" />
+            <TextView android:id="@+id/txtFOV" style="@style/StellarResultValue" android:text="---" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/StellarResultCard">
+        <LinearLayout style="@style/StellarResultContent">
+            <TextView style="@style/StellarResultLabel" android:text="Exit Pupil" />
+            <TextView android:id="@+id/txtExitPupil" style="@style/StellarResultValue" android:text="---" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/StellarResultCard">
+        <LinearLayout style="@style/StellarResultContent">
+            <TextView style="@style/StellarResultLabel" android:text="Resolving Power" />
+            <TextView android:id="@+id/txtResolvingPower" style="@style/StellarResultValue" android:text="---" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/StellarResultCard"
+        android:layout_columnSpan="2">
+        <LinearLayout style="@style/StellarResultContent" android:orientation="horizontal">
+            <TextView style="@style/StellarResultLabel" android:layout_weight="1" android:text="Limiting Magnitude" />
+            <TextView android:id="@+id/txtLimitingMag" style="@style/StellarResultValue" android:text="---" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</GridLayout>
