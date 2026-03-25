@@ -119,7 +119,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="40dp"
+                android:layout_marginBottom="100dp"
                 app:cardCornerRadius="16dp"
                 app:cardBackgroundColor="#1C1F33"
                 app:strokeWidth="0dp">
