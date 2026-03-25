@@ -321,18 +321,534 @@
     <string name="showers">Shower</string>
 
     <!--  Constellations -->
-    <string name="aries_name">Aries</string>
-    <string name="taurus_name">Taurus</string>
-    <string name="gemini_name">Gemini</string>
-    <string name="cancer_name">Cancer</string>
-    <string name="leo_name">Leo</string>
-    <string name="virgo_name">Virgo</string>
-    <string name="libra_name">Libra</string>
-    <string name="scorpius_name">Scorpius</string>
-    <string name="sagittarius_name">Sagittarius</string>
-    <string name="capricornus_name">Capricornus</string>
+    <string name="andromeda_name">Andromeda</string>
+    <string name="andromeda_abbr">And</string>
+    <string name="andromeda_genitive">Andromedae</string>
+    <string name="andromeda_meaning">Princesa acorrentada</string>
+    <string name="andromeda_brighteststar">Alpheratz</string>
+
+    <string name="antlia_name">Antlia</string>
+    <string name="antlia_abbr">Ant</string>
+    <string name="antlia_genitive">Antliae</string>
+    <string name="antlia_meaning">Bomba de ar</string>
+    <string name="antlia_brighteststar">Alpha Antliae</string>
+
+    <string name="apus_name">Apus</string>
+    <string name="apus_abbr">Aps</string>
+    <string name="apus_genitive">Apodis</string>
+    <string name="apus_meaning">Ave-do-paraíso</string>
+    <string name="apus_brighteststar">Alpha Apodis</string>
+
     <string name="aquarius_name">Aquarius</string>
+    <string name="aquarius_abbr">Aqr</string>
+    <string name="aquarius_genitive">Aquarii</string>
+    <string name="aquarius_meaning">Aquário (Portador da Água)</string>
+    <string name="aquarius_brighteststar">Sadalsuud</string>
+
+    <string name="aquila_name">Aquila</string>
+    <string name="aquila_abbr">Aql</string>
+    <string name="aquila_genitive">Aquilae</string>
+    <string name="aquila_meaning">Águia</string>
+    <string name="aquila_brighteststar">Altair</string>
+
+    <string name="ara_name">Ara</string>
+    <string name="ara_abbr">Ara</string>
+    <string name="ara_genitive">Arae</string>
+    <string name="ara_meaning">Altar</string>
+    <string name="ara_brighteststar">Beta Arae</string>
+
+    <string name="aries_name">Aries</string>
+    <string name="aries_abbr">Ari</string>
+    <string name="aries_genitive">Arietis</string>
+    <string name="aries_meaning">Áries (Carneiro)</string>
+    <string name="aries_brighteststar">Hamal</string>
+
+    <string name="auriga_name">Auriga</string>
+    <string name="auriga_abbr">Aur</string>
+    <string name="auriga_genitive">Aurigae</string>
+    <string name="auriga_meaning">Cocheiro</string>
+    <string name="auriga_brighteststar">Capella</string>
+
+    <string name="bootes_name">Boötes</string>
+    <string name="bootes_abbr">Boo</string>
+    <string name="bootes_genitive">Boötis</string>
+    <string name="bootes_meaning">Boieiro (Pastor)</string>
+    <string name="bootes_brighteststar">Arcturus</string>
+
+    <string name="caelum_name">Caelum</string>
+    <string name="caelum_abbr">Cae</string>
+    <string name="caelum_genitive">Caeli</string>
+    <string name="caelum_meaning">Cinzel (Buril)</string>
+    <string name="caelum_brighteststar">Alpha Caeli</string>
+
+    <string name="camelopardalis_name">Camelopardalis</string>
+    <string name="camelopardalis_abbr">Cam</string>
+    <string name="camelopardalis_genitive">Camelopardalis</string>
+    <string name="camelopardalis_meaning">Girafa</string>
+    <string name="camelopardalis_brighteststar">Beta Camelopardalis</string>
+
+    <string name="cancer_name">Cancer</string>
+    <string name="cancer_abbr">Cnc</string>
+    <string name="cancer_genitive">Cancri</string>
+    <string name="cancer_meaning">Caranguejo (Câncer)</string>
+    <string name="cancer_brighteststar">Tarf</string>
+
+    <string name="canes_venatici_name">Canes Venatici</string>
+    <string name="canes_venatici_abbr">CVn</string>
+    <string name="canes_venatici_genitive">Canum Venaticorum</string>
+    <string name="canes_venatici_meaning">Cães de Caça</string>
+    <string name="canes_venatici_brighteststar">Cor Caroli</string>
+
+    <string name="canis_major_name">Canis Major</string>
+    <string name="canis_major_abbr">CMa</string>
+    <string name="canis_major_genitive">Canis Majoris</string>
+    <string name="canis_major_meaning">Cão Maior</string>
+    <string name="canis_major_brighteststar">Sirius</string>
+
+    <string name="canis_minor_name">Canis Minor</string>
+    <string name="canis_minor_abbr">CMi</string>
+    <string name="canis_minor_genitive">Canis Minoris</string>
+    <string name="canis_minor_meaning">Cão Menor</string>
+    <string name="canis_minor_brighteststar">Procyon</string>
+
+    <string name="capricornus_name">Capricornus</string>
+    <string name="capricornus_abbr">Cap</string>
+    <string name="capricornus_genitive">Capricorni</string>
+    <string name="capricornus_meaning">Capricórnio (Cabra-do-mar)</string>
+    <string name="capricornus_brighteststar">Deneb Algedi</string>
+
+    <string name="carina_name">Carina</string>
+    <string name="carina_abbr">Car</string>
+    <string name="carina_genitive">Carinae</string>
+    <string name="carina_meaning">Quilha</string>
+    <string name="carina_brighteststar">Canopus</string>
+
+    <string name="cassiopeia_name">Cassiopeia</string>
+    <string name="cassiopeia_abbr">Cas</string>
+    <string name="cassiopeia_genitive">Cassiopeiae</string>
+    <string name="cassiopeia_meaning">A Rainha</string>
+    <string name="cassiopeia_brighteststar">Schedar</string>
+
+    <string name="centaurus_name">Centaurus</string>
+    <string name="centaurus_abbr">Cen</string>
+    <string name="centaurus_genitive">Centauri</string>
+    <string name="centaurus_meaning">Centauro</string>
+    <string name="centaurus_brighteststar">Rigil Kentaurus</string>
+
+    <string name="cepheus_name">Cepheus</string>
+    <string name="cepheus_abbr">Cep</string>
+    <string name="cepheus_genitive">Cephei</string>
+    <string name="cepheus_meaning">O Rei</string>
+    <string name="cepheus_brighteststar">Alderamin</string>
+
+    <string name="cetus_name">Cetus</string>
+    <string name="cetus_abbr">Cet</string>
+    <string name="cetus_genitive">Ceti</string>
+    <string name="cetus_meaning">Baleia (Monstro Marinho)</string>
+    <string name="cetus_brighteststar">Diphda</string>
+
+    <string name="chamaeleon_name">Chamaeleon</string>
+    <string name="chamaeleon_abbr">Cha</string>
+    <string name="chamaeleon_genitive">Chamaeleontis</string>
+    <string name="chamaeleon_meaning">Camaleão</string>
+    <string name="chamaeleon_brighteststar">Alpha Chamaeleontis</string>
+
+    <string name="circinus_name">Circinus</string>
+    <string name="circinus_abbr">Cir</string>
+    <string name="circinus_genitive">Circini</string>
+    <string name="circinus_meaning">Compasso</string>
+    <string name="circinus_brighteststar">Alpha Circini</string>
+
+    <string name="columba_name">Columba</string>
+    <string name="columba_abbr">Col</string>
+    <string name="columba_genitive">Columbae</string>
+    <string name="columba_meaning">Pomba</string>
+    <string name="columba_brighteststar">Phact</string>
+
+    <string name="coma_berenices_name">Coma Berenices</string>
+    <string name="coma_berenices_abbr">Com</string>
+    <string name="coma_berenices_genitive">Comae Berenices</string>
+    <string name="coma_berenices_meaning">Cabeleira de Berenice</string>
+    <string name="coma_berenices_brighteststar">Beta Comae Berenices</string>
+
+    <string name="corona_australis_name">Corona Australis</string>
+    <string name="corona_australis_abbr">CrA</string>
+    <string name="corona_australis_genitive">Coronae Australis</string>
+    <string name="corona_australis_meaning">Coroa Austral</string>
+    <string name="corona_australis_brighteststar">Alpha Coronae Australis</string>
+
+    <string name="corona_borealis_name">Corona Borealis</string>
+    <string name="corona_borealis_abbr">CrB</string>
+    <string name="corona_borealis_genitive">Coronae Borealis</string>
+    <string name="corona_borealis_meaning">Coroa Boreal</string>
+    <string name="corona_borealis_brighteststar">Alphecca</string>
+
+    <string name="corvus_name">Corvus</string>
+    <string name="corvus_abbr">Crv</string>
+    <string name="corvus_genitive">Corvi</string>
+    <string name="corvus_meaning">Corvo</string>
+    <string name="corvus_brighteststar">Gienah</string>
+
+    <string name="crater_name">Crater</string>
+    <string name="crater_abbr">Crt</string>
+    <string name="crater_genitive">Crateris</string>
+    <string name="crater_meaning">Taça</string>
+    <string name="crater_brighteststar">Delta Crateris</string>
+
+    <string name="crux_name">Crux</string>
+    <string name="crux_abbr">Cru</string>
+    <string name="crux_genitive">Crucis</string>
+    <string name="crux_meaning">Cruzeiro do Sul</string>
+    <string name="crux_brighteststar">Acrux</string>
+
+    <string name="cygnus_name">Cygnus</string>
+    <string name="cygnus_abbr">Cyg</string>
+    <string name="cygnus_genitive">Cygni</string>
+    <string name="cygnus_meaning">Cisne</string>
+    <string name="cygnus_brighteststar">Deneb</string>
+
+    <string name="delphinus_name">Delphinus</string>
+    <string name="delphinus_abbr">Del</string>
+    <string name="delphinus_genitive">Delphini</string>
+    <string name="delphinus_meaning">Golfinho</string>
+    <string name="delphinus_brighteststar">Rotanev</string>
+
+    <string name="dorado_name">Dorado</string>
+    <string name="dorado_abbr">Dor</string>
+    <string name="dorado_genitive">Doradus</string>
+    <string name="dorado_meaning">Peixe-Dourado</string>
+    <string name="dorado_brighteststar">Alpha Doradus</string>
+
+    <string name="draco_name">Draco</string>
+    <string name="draco_abbr">Dra</string>
+    <string name="draco_genitive">Draconis</string>
+    <string name="draco_meaning">Dragão</string>
+    <string name="draco_brighteststar">Eltanin</string>
+
+    <string name="equuleus_name">Equuleus</string>
+    <string name="equuleus_abbr">Equ</string>
+    <string name="equuleus_genitive">Equulei</string>
+    <string name="equuleus_meaning">Potro (Cavalinho)</string>
+    <string name="equuleus_brighteststar">Kitalpha</string>
+
+    <string name="eridanus_name">Eridanus</string>
+    <string name="eridanus_abbr">Eri</string>
+    <string name="eridanus_genitive">Eridani</string>
+    <string name="eridanus_meaning">Rio Erídano</string>
+    <string name="eridanus_brighteststar">Achernar</string>
+
+    <string name="fornax_name">Fornax</string>
+    <string name="fornax_abbr">For</string>
+    <string name="fornax_genitive">Fornacis</string>
+    <string name="fornax_meaning">Fornalha Química</string>
+    <string name="fornax_brighteststar">Alpha Fornacis</string>
+
+    <string name="gemini_name">Gemini</string>
+    <string name="gemini_abbr">Gem</string>
+    <string name="gemini_genitive">Geminorum</string>
+    <string name="gemini_meaning">Gêmeos</string>
+    <string name="gemini_brighteststar">Pollux</string>
+
+    <string name="grus_name">Grus</string>
+    <string name="grus_abbr">Gru</string>
+    <string name="grus_genitive">Gruis</string>
+    <string name="grus_meaning">Garça (Grou)</string>
+    <string name="grus_brighteststar">Alnair</string>
+
+    <string name="hercules_name">Hercules</string>
+    <string name="hercules_abbr">Her</string>
+    <string name="hercules_genitive">Herculis</string>
+    <string name="hercules_meaning">Hércules</string>
+    <string name="hercules_brighteststar">Kornephoros</string>
+
+    <string name="horologium_name">Horologium</string>
+    <string name="horologium_abbr">Hor</string>
+    <string name="horologium_genitive">Horologii</string>
+    <string name="horologium_meaning">Relógio</string>
+    <string name="horologium_brighteststar">Alpha Horologii</string>
+
+    <string name="hydra_name">Hydra</string>
+    <string name="hydra_abbr">Hya</string>
+    <string name="hydra_genitive">Hydrae</string>
+    <string name="hydra_meaning">Hidra (Fêmea)</string>
+    <string name="hydra_brighteststar">Alphard</string>
+
+    <string name="hydrus_name">Hydrus</string>
+    <string name="hydrus_abbr">Hyi</string>
+    <string name="hydrus_genitive">Hydri</string>
+    <string name="hydrus_meaning">Hidra (Macho)</string>
+    <string name="hydrus_brighteststar">Beta Hydri</string>
+
+    <string name="indus_name">Indus</string>
+    <string name="indus_abbr">Ind</string>
+    <string name="indus_genitive">Indi</string>
+    <string name="indus_meaning">Índio</string>
+    <string name="indus_brighteststar">Alpha Indi</string>
+
+    <string name="lacerta_name">Lacerta</string>
+    <string name="lacerta_abbr">Lac</string>
+    <string name="lacerta_genitive">Lacertae</string>
+    <string name="lacerta_meaning">Lagarto</string>
+    <string name="lacerta_brighteststar">Alpha Lacertae</string>
+
+    <string name="leo_name">Leo</string>
+    <string name="leo_abbr">Leo</string>
+    <string name="leo_genitive">Leonis</string>
+    <string name="leo_meaning">Leão</string>
+    <string name="leo_brighteststar">Regulus</string>
+
+    <string name="leo_minor_name">Leo Minor</string>
+    <string name="leo_minor_abbr">LMi</string>
+    <string name="leo_minor_genitive">Leonis Minoris</string>
+    <string name="leo_minor_meaning">Leão Menor</string>
+    <string name="leo_minor_brighteststar">Praecipua</string>
+
+    <string name="lepus_name">Lepus</string>
+    <string name="lepus_abbr">Lep</string>
+    <string name="lepus_genitive">Leporis</string>
+    <string name="lepus_meaning">Lebre</string>
+    <string name="lepus_brighteststar">Arneb</string>
+
+    <string name="libra_name">Libra</string>
+    <string name="libra_abbr">Lib</string>
+    <string name="libra_genitive">Librae</string>
+    <string name="libra_meaning">Libra (Balança)</string>
+    <string name="libra_brighteststar">Zubeneschamali</string>
+
+    <string name="lupus_name">Lupus</string>
+    <string name="lupus_abbr">Lup</string>
+    <string name="lupus_genitive">Lupi</string>
+    <string name="lupus_meaning">Lobo</string>
+    <string name="lupus_brighteststar">Alpha Lupi</string>
+
+    <string name="lynx_name">Lynx</string>
+    <string name="lynx_abbr">Lyn</string>
+    <string name="lynx_genitive">Lyncis</string>
+    <string name="lynx_meaning">Lince</string>
+    <string name="lynx_brighteststar">Alpha Lyncis</string>
+
+    <string name="lyra_name">Lyra</string>
+    <string name="lyra_abbr">Lyr</string>
+    <string name="lyra_genitive">Lyrae</string>
+    <string name="lyra_meaning">Lira</string>
+    <string name="lyra_brighteststar">Vega</string>
+
+    <string name="mensa_name">Mensa</string>
+    <string name="mensa_abbr">Men</string>
+    <string name="mensa_genitive">Mensae</string>
+    <string name="mensa_meaning">Montanha da Mesa</string>
+    <string name="mensa_brighteststar">Alpha Mensae</string>
+
+    <string name="microscopium_name">Microscopium</string>
+    <string name="microscopium_abbr">Mic</string>
+    <string name="microscopium_genitive">Microscopii</string>
+    <string name="microscopium_meaning">Microscópio</string>
+    <string name="microscopium_brighteststar">Gamma Microscopii</string>
+
+    <string name="monoceros_name">Monoceros</string>
+    <string name="monoceros_abbr">Mon</string>
+    <string name="monoceros_genitive">Monocerotis</string>
+    <string name="monoceros_meaning">Unicórnio</string>
+    <string name="monoceros_brighteststar">Alpha Monocerotis</string>
+
+    <string name="musca_name">Musca</string>
+    <string name="musca_abbr">Mus</string>
+    <string name="musca_genitive">Muscae</string>
+    <string name="musca_meaning">Mosca</string>
+    <string name="musca_brighteststar">Alpha Muscae</string>
+
+    <string name="norma_name">Norma</string>
+    <string name="norma_abbr">Nor</string>
+    <string name="norma_genitive">Normae</string>
+    <string name="norma_meaning">Esquadro</string>
+    <string name="norma_brighteststar">Gamma 2 Normae</string>
+
+    <string name="octans_name">Octans</string>
+    <string name="octans_abbr">Oct</string>
+    <string name="octans_genitive">Octantis</string>
+    <string name="octans_meaning">Oitante</string>
+    <string name="octans_brighteststar">Nu Octantis</string>
+
+    <string name="ophiuchus_name">Ophiuchus</string>
+    <string name="ophiuchus_abbr">Oph</string>
+    <string name="ophiuchus_genitive">Ophiuchi</string>
+    <string name="ophiuchus_meaning">Serpentário</string>
+    <string name="ophiuchus_brighteststar">Rasalhague</string>
+
+    <string name="orion_name">Orion</string>
+    <string name="orion_abbr">Ori</string>
+    <string name="orion_genitive">Orionis</string>
+    <string name="orion_meaning">O Caçador</string>
+    <string name="orion_brighteststar">Rigel</string>
+
+    <string name="pavo_name">Pavo</string>
+    <string name="pavo_abbr">Pav</string>
+    <string name="pavo_genitive">Pavonis</string>
+    <string name="pavo_meaning">Pavão</string>
+    <string name="pavo_brighteststar">Peacock</string>
+
+    <string name="pegasus_name">Pegasus</string>
+    <string name="pegasus_abbr">Peg</string>
+    <string name="pegasus_genitive">Pegasi</string>
+    <string name="pegasus_meaning">Pégaso (Cavalo Alado)</string>
+    <string name="pegasus_brighteststar">Enif</string>
+
+    <string name="perseus_name">Perseus</string>
+    <string name="perseus_abbr">Per</string>
+    <string name="perseus_genitive">Persei</string>
+    <string name="perseus_meaning">O Herói</string>
+    <string name="perseus_brighteststar">Mirfak</string>
+
+    <string name="phoenix_name">Phoenix</string>
+    <string name="phoenix_abbr">Phe</string>
+    <string name="phoenix_genitive">Phoenicis</string>
+    <string name="phoenix_meaning">Fênix</string>
+    <string name="phoenix_brighteststar">Ankaa</string>
+
+    <string name="pictor_name">Pictor</string>
+    <string name="pictor_abbr">Pic</string>
+    <string name="pictor_genitive">Pictoris</string>
+    <string name="pictor_meaning">Cavalete do Pintor</string>
+    <string name="pictor_brighteststar">Alpha Pictoris</string>
+
     <string name="pisces_name">Pisces</string>
+    <string name="pisces_abbr">Psc</string>
+    <string name="pisces_genitive">Piscium</string>
+    <string name="pisces_meaning">Peixes</string>
+    <string name="pisces_brighteststar">Alpherg</string>
+
+    <string name="piscis_austrinus_name">Piscis Austrinus</string>
+    <string name="piscis_austrinus_abbr">PsA</string>
+    <string name="piscis_austrinus_genitive">Piscis Austrini</string>
+    <string name="piscis_austrinus_meaning">Peixe Austral</string>
+    <string name="piscis_austrinus_brighteststar">Fomalhaut</string>
+
+    <string name="puppis_name">Puppis</string>
+    <string name="puppis_abbr">Pup</string>
+    <string name="puppis_genitive">Puppis</string>
+    <string name="puppis_meaning">Popa (do Navio)</string>
+    <string name="puppis_brighteststar">Naos</string>
+
+    <string name="pyxis_name">Pyxis</string>
+    <string name="pyxis_abbr">Pyx</string>
+    <string name="pyxis_genitive">Pyxidis</string>
+    <string name="pyxis_meaning">Bússola</string>
+    <string name="pyxis_brighteststar">Alpha Pyxidis</string>
+
+    <string name="reticulum_name">Reticulum</string>
+    <string name="reticulum_abbr">Ret</string>
+    <string name="reticulum_genitive">Reticuli</string>
+    <string name="reticulum_meaning">Retículo</string>
+    <string name="reticulum_brighteststar">Alpha Reticuli</string>
+
+    <string name="sagitta_name">Sagitta</string>
+    <string name="sagitta_abbr">Sge</string>
+    <string name="sagitta_genitive">Sagittae</string>
+    <string name="sagitta_meaning">Flecha</string>
+    <string name="sagitta_brighteststar">Gamma Sagittae</string>
+
+    <string name="sagittarius_name">Sagittarius</string>
+    <string name="sagittarius_abbr">Sgr</string>
+    <string name="sagittarius_genitive">Sagittarii</string>
+    <string name="sagittarius_meaning">Sagitário (Arqueiro)</string>
+    <string name="sagittarius_brighteststar">Kaus Australis</string>
+
+    <string name="scorpius_name">Scorpius</string>
+    <string name="scorpius_abbr">Sco</string>
+    <string name="scorpius_genitive">Scorpii</string>
+    <string name="scorpius_meaning">Escorpião</string>
+    <string name="scorpius_brighteststar">Antares</string>
+
+    <string name="sculptor_name">Sculptor</string>
+    <string name="sculptor_abbr">Scl</string>
+    <string name="sculptor_genitive">Sculptoris</string>
+    <string name="sculptor_meaning">Escultor</string>
+    <string name="sculptor_brighteststar">Alpha Sculptoris</string>
+
+    <string name="scutum_name">Scutum</string>
+    <string name="scutum_abbr">Sct</string>
+    <string name="scutum_genitive">Scuti</string>
+    <string name="scutum_meaning">Escudo</string>
+    <string name="scutum_brighteststar">Alpha Scuti</string>
+
+    <string name="serpens_name">Serpens</string>
+    <string name="serpens_abbr">Ser</string>
+    <string name="serpens_genitive">Serpentis</string>
+    <string name="serpens_meaning">Serpente</string>
+    <string name="serpens_brighteststar">Unukalhai</string>
+
+    <string name="sextans_name">Sextans</string>
+    <string name="sextans_abbr">Sex</string>
+    <string name="sextans_genitive">Sextantis</string>
+    <string name="sextans_meaning">Sextante</string>
+    <string name="sextans_brighteststar">Alpha Sextantis</string>
+
+    <string name="taurus_name">Taurus</string>
+    <string name="taurus_abbr">Tau</string>
+    <string name="taurus_genitive">Tauri</string>
+    <string name="taurus_meaning">Touro</string>
+    <string name="taurus_brighteststar">Aldebaran</string>
+
+    <string name="telescopium_name">Telescopium</string>
+    <string name="telescopium_abbr">Tel</string>
+    <string name="telescopium_genitive">Telescopii</string>
+    <string name="telescopium_meaning">Telescópio</string>
+    <string name="telescopium_brighteststar">Alpha Telescopii</string>
+
+    <string name="triangulum_name">Triangulum</string>
+    <string name="triangulum_abbr">Tri</string>
+    <string name="triangulum_genitive">Trianguli</string>
+    <string name="triangulum_meaning">Triângulo</string>
+    <string name="triangulum_brighteststar">Metallah</string>
+
+    <string name="triangulum_australe_name">Triangulum Australe</string>
+    <string name="triangulum_australe_abbr">TrA</string>
+    <string name="triangulum_australe_genitive">Trianguli Australis</string>
+    <string name="triangulum_australe_meaning">Triângulo Austral</string>
+    <string name="triangulum_australe_brighteststar">Atria</string>
+
+    <string name="tucana_name">Tucana</string>
+    <string name="tucana_abbr">Tuc</string>
+    <string name="tucana_genitive">Tucanae</string>
+    <string name="tucana_meaning">Tucano</string>
+    <string name="tucana_brighteststar">Alpha Tucanae</string>
+
+    <string name="ursa_major_name">Ursa Major</string>
+    <string name="ursa_major_abbr">UMa</string>
+    <string name="ursa_major_genitive">Ursae Majoris</string>
+    <string name="ursa_major_meaning">Ursa Maior</string>
+    <string name="ursa_major_brighteststar">Alioth</string>
+
+    <string name="ursa_minor_name">Ursa Minor</string>
+    <string name="ursa_minor_abbr">UMi</string>
+    <string name="ursa_minor_genitive">Ursae Minoris</string>
+    <string name="ursa_minor_meaning">Ursa Menor</string>
+    <string name="ursa_minor_brighteststar">Polaris</string>
+
+    <string name="vela_name">Vela</string>
+    <string name="vela_abbr">Vel</string>
+    <string name="vela_genitive">Velorum</string>
+    <string name="vela_meaning">Vela (do Navio)</string>
+    <string name="vela_brighteststar">Suhail</string>
+
+    <string name="virgo_name">Virgo</string>
+    <string name="virgo_abbr">Vir</string>
+    <string name="virgo_genitive">Virginis</string>
+    <string name="virgo_meaning">Virgem</string>
+    <string name="virgo_brighteststar">Spica</string>
+
+    <string name="volans_name">Volans</string>
+    <string name="volans_abbr">Vol</string>
+    <string name="volans_genitive">Volantis</string>
+    <string name="volans_meaning">Peixe-Voador</string>
+    <string name="volans_brighteststar">Gamma Volantis</string>
+
+    <string name="vulpecula_name">Vulpecula</string>
+    <string name="vulpecula_abbr">Vul</string>
+    <string name="vulpecula_genitive">Vulpeculae</string>
+    <string name="vulpecula_meaning">Raposa</string>
+    <string name="vulpecula_brighteststar">Anser</string>
+
 
     <!-- Dates and measurements -->
     <string name="current_date">Date</string>
