@@ -2,15 +2,16 @@ package com.crystalshard.nightskytoolkit.ui.home;
 
 import static android.content.Context.MODE_PRIVATE;
 import android.app.Activity;
-import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.databinding.ItemFeaturedEventCardBinding;
+
 import java.util.Calendar;
 import java.util.List;
 
@@ -35,8 +36,12 @@ public class FeaturedEventsAdapter extends RecyclerView.Adapter<FeaturedEventsAd
     @Override
     public void onBindViewHolder(@NonNull EventViewHolder holder, int position) {
         HomeFragment.FeaturedEventModel event = eventList.get(position);
+
+        // Lógica de Cores Alternadas (Stellar Palette)
+        // #111421 (Dark Navy) e #1E2235 (Deep Navy)
         int color = (position % 2 == 0) ? 0xFF111421 : 0xFF1E2235;
         holder.binding.getRoot().setCardBackgroundColor(color);
+
         holder.bind(event, activity);
     }
 
@@ -56,19 +61,53 @@ public class FeaturedEventsAdapter extends RecyclerView.Adapter<FeaturedEventsAd
         public void bind(HomeFragment.FeaturedEventModel event, Activity activity) {
             binding.txtEventTitle.setText(event.title);
 
+            // 1. Lógica de Tempo (Hoje / Em X dias)
             Calendar now = Calendar.getInstance();
-            long daysLeft = (event.date.getTimeInMillis() - now.getTimeInMillis()) / (1000 * 60 * 60 * 24);
-            String timing = (daysLeft <= 0) ? activity.getString(R.string.today) + "!" : activity.getString(R.string.in) + " " + daysLeft + " " + activity.getString(R.string.days_not_capital);
+            now.set(Calendar.HOUR_OF_DAY, 0);
+            now.set(Calendar.MINUTE, 0);
+            now.set(Calendar.SECOND, 0);
+            now.set(Calendar.MILLISECOND, 0);
+
+            Calendar eventDate = (Calendar) event.date.clone();
+            eventDate.set(Calendar.HOUR_OF_DAY, 0);
+            eventDate.set(Calendar.MINUTE, 0);
+            eventDate.set(Calendar.SECOND, 0);
+            eventDate.set(Calendar.MILLISECOND, 0);
+
+            long diff = eventDate.getTimeInMillis() - now.getTimeInMillis();
+            long daysLeft = diff / (1000 * 60 * 60 * 24);
+
+            String timing;
+            if (daysLeft <= 0) {
+                timing = activity.getString(R.string.today) + "!";
+            } else {
+                timing = activity.getString(R.string.in) + " " + daysLeft + " " + activity.getString(R.string.days_not_capital);
+            }
             binding.txtEventDescription.setText(timing + " • " + event.description);
 
-            // Ícone dinâmico
-            binding.imgEventIcon.setImageResource(event.eventTag.contains("Comet-") ?
-                    android.R.drawable.btn_star_big_on : android.R.drawable.ic_menu_my_calendar);
+            // 2. Seleção de Ícones Genéricos do Sistema Android
+            String tag = event.eventTag;
+            int iconRes;
 
-            // Lógica de clique idêntica ao seu UpcomingAdapter
+            if (tag.contains("Comet-")) {
+                iconRes = android.R.drawable.ic_menu_send; // O rastro do ícone lembra a cauda de um cometa
+            } else if (tag.equals("Meteor Shower")) {
+                iconRes = android.R.drawable.star_on; // Estrela brilhante para o pico da chuva
+            } else if (tag.equals("Eclipse")) {
+                iconRes = android.R.drawable.presence_invisible; // Um círculo simples representando o disco oculto
+            } else if (tag.equals("Planetary") || tag.equals("Conjunction")) {
+                iconRes = android.R.drawable.presence_online; // Um ponto sólido para o brilho planetário
+            } else if (tag.contains("Ephemerides-Moon")) {
+                iconRes = android.R.drawable.ic_menu_month; // Calendário mensal para as fases
+            } else {
+                iconRes = android.R.drawable.ic_menu_my_calendar;
+            }
+
+            binding.imgEventIcon.setImageResource(iconRes);
+
+            // 3. Lógica de Clique e Navegação
             itemView.setOnClickListener(v -> {
                 NavController navController = Navigation.findNavController(v);
-                String tag = event.eventTag;
 
                 if (tag.contains("Comet-")) {
                     String cometName = tag.replace("Comet-", "");
@@ -83,11 +122,9 @@ public class FeaturedEventsAdapter extends RecyclerView.Adapter<FeaturedEventsAd
                     navController.navigate(R.id.nav_ephemerides);
 
                 } else {
-                    // Navegação padrão para Meteoros, Eclipses, etc.
                     navController.navigate(event.destinationId);
                 }
             });
         }
     }
-
 }
