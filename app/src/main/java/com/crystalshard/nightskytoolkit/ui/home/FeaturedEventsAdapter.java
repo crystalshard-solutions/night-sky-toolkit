@@ -35,6 +35,8 @@ public class FeaturedEventsAdapter extends RecyclerView.Adapter<FeaturedEventsAd
     @Override
     public void onBindViewHolder(@NonNull EventViewHolder holder, int position) {
         HomeFragment.FeaturedEventModel event = eventList.get(position);
+        int color = (position % 2 == 0) ? 0xFF111421 : 0xFF1E2235;
+        holder.binding.getRoot().setCardBackgroundColor(color);
         holder.bind(event, activity);
     }
 
@@ -87,4 +89,5 @@ public class FeaturedEventsAdapter extends RecyclerView.Adapter<FeaturedEventsAd
             });
         }
     }
+
 }

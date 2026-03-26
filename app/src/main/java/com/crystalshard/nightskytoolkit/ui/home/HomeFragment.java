@@ -172,79 +172,6 @@ public class HomeFragment extends Fragment {
         binding.imgMoonPhase.invalidate();
     }
 
-    private void updateFeaturedEventsList(Calendar currentDate) {
-        List<FeaturedEventModel> allEvents = new ArrayList<>();
-        allEvents.addAll(getUpcomingMeteors(currentDate, 30));
-        allEvents.addAll(getUpcomingComets(currentDate, 30)); // Alterado de 60 para 30
-
-        // Ordena cronologicamente
-        allEvents.sort((e1, e2) -> e1.date.compareTo(e2.date));
-
-        if (!allEvents.isEmpty()) {
-            binding.rvUpcomingEvents.setLayoutManager(new LinearLayoutManager(getContext()));
-            binding.rvUpcomingEvents.setAdapter(new FeaturedEventsAdapter(requireActivity(), allEvents));
-        }
-    }
-
-    private List<FeaturedEventModel> getUpcomingMeteors(Calendar now, int daysThreshold) {
-        List<FeaturedEventModel> events = new ArrayList<>();
-        int file = Utility.GetLanguage(requireContext()).equals("en") ? R.raw.meteorshowers_en : R.raw.meteorshowers_br;
-        Calendar limitDate = (Calendar) now.clone();
-        limitDate.add(Calendar.DAY_OF_YEAR, daysThreshold);
-
-        try (InputStream is = getResources().openRawResource(file);
-             BufferedReader reader = new BufferedReader(new InputStreamReader(is))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] data = line.split(",");
-                Calendar peak = (Calendar) now.clone();
-                peak.set(Calendar.MONTH, Integer.parseInt(data[5]));
-                peak.set(Calendar.DAY_OF_MONTH, Integer.parseInt(data[6]));
-                if (peak.before(now)) peak.add(Calendar.YEAR, 1);
-
-                if (peak.before(limitDate)) {
-                    events.add(new FeaturedEventModel(getString(R.string.showers) + ": " + data[0], peak, data[10] + " met./h (ZHR)", R.id.nav_meteor_showers, "Meteor Shower"));
-                }
-            }
-        } catch (IOException ignored) {}
-        return events;
-    }
-
-    private List<FeaturedEventModel> getUpcomingComets(Calendar now, int daysThreshold) {
-        List<FeaturedEventModel> events = new ArrayList<>();
-        Calendar limitDate = (Calendar) now.clone();
-        limitDate.add(Calendar.DAY_OF_YEAR, daysThreshold);
-
-        Uri uri = CometsContentProvider.ALL_URI;
-        String[] proj = {CometsTable.COLUMN_NAME, CometsTable.COLUMN_COMETTYPE, CometsTable.COLUMN_PERIHELIONJD, CometsTable.COLUMN_PERIOD};
-
-        try (Cursor cursor = requireActivity().getContentResolver().query(uri, proj, null, null, null)) {
-            if (cursor != null && cursor.moveToFirst()) {
-                do {
-                    String name = cursor.getString(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_NAME));
-                    String type = cursor.getString(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_COMETTYPE));
-                    double periJD = cursor.getDouble(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERIHELIONJD));
-                    double period = cursor.isNull(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERIOD)) ? -99999.0 : cursor.getDouble(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERIOD));
-
-                    Calendar periDate;
-                    if (!type.equals("Periodic") || period == -99999.0) {
-                        periDate = DateTime.getDateFromJD(periJD);
-                    } else {
-                        double curJD = DateTime.getJulianDay(now);
-                        double nextJD = periJD;
-                        while (nextJD < curJD) nextJD += period * 365.2422d;
-                        periDate = DateTime.getDateFromJD(nextJD);
-                    }
-
-                    if (periDate.after(now) && periDate.before(limitDate)) {
-                        events.add(new FeaturedEventModel(getString(R.string.submenu_comet) + ": " + name, periDate, getString(R.string.perihelion), R.id.nav_comet_details, "Comet-" + name));
-                    }
-                } while (cursor.moveToNext());
-            }
-        }
-        return events;
-    }
-
     private void updatePlanetsCarousel(Calendar utcDate) {
         List<PlanetsAdapter.PlanetModel> visiblePlanets = new ArrayList<>();
         for (int i = 0; i < 8; i++) {
@@ -358,6 +285,294 @@ public class HomeFragment extends Fragment {
             android.util.Log.e("DEEP_SKY_DEBUG", "Erro na query do catálogo: " + e.getMessage());
         }
         return visibleList;
+    }
+
+    // Método auxiliar para pegar apenas o primeiro (mais próximo) de cada lista retornada
+    private void addNextEvent(List<FeaturedEventModel> targetList, List<FeaturedEventModel> sourceList) {
+        if (sourceList != null && !sourceList.isEmpty()) {
+            // Como as listas internas já vêm ordenadas, o índice 0 é o próximo
+            targetList.add(sourceList.get(0));
+        }
+    }
+
+    private List<FeaturedEventModel> getNextEclipse(Calendar now) {
+        List<FeaturedEventModel> events = new ArrayList<>();
+        int year = now.get(Calendar.YEAR);
+
+        // Buscamos o próximo solar
+        EclipseData nextSolar = null;
+        List<EclipseData> solarList = new ArrayList<>();
+        solarList.addAll(Eclipses.getSolarEclipses(requireContext(), year));
+        solarList.addAll(Eclipses.getSolarEclipses(requireContext(), year + 1));
+
+        for (EclipseData e : solarList) {
+            if (e.maximumEclipse.after(now)) {
+                nextSolar = e;
+                break;
+            }
+        }
+
+        // Buscamos o próximo lunar
+        EclipseData nextLunar = null;
+        List<EclipseData> lunarList = new ArrayList<>();
+        lunarList.addAll(Eclipses.getLunarEclipses(requireContext(), year));
+        lunarList.addAll(Eclipses.getLunarEclipses(requireContext(), year + 1));
+
+        for (EclipseData e : lunarList) {
+            if (e.maximumEclipse.after(now)) {
+                nextLunar = e;
+                break;
+            }
+        }
+
+        // Comparamos qual dos dois vem primeiro
+        if (nextSolar != null && (nextLunar == null || nextSolar.maximumEclipse.before(nextLunar.maximumEclipse))) {
+            events.add(new FeaturedEventModel("Eclipse Solar " + nextSolar.type,
+                    nextSolar.maximumEclipse, "Visível em partes do globo", R.id.nav_eclipses, "Eclipse"));
+        } else if (nextLunar != null) {
+            events.add(new FeaturedEventModel("Eclipse Lunar " + nextLunar.type,
+                    nextLunar.maximumEclipse, "Visível em partes do globo", R.id.nav_eclipses, "Eclipse"));
+        }
+
+        return events;
+    }
+
+    private List<FeaturedEventModel> getNextEquinoxSolstice(Calendar now) {
+        List<FeaturedEventModel> events = new ArrayList<>();
+        int year = now.get(Calendar.YEAR);
+        EquinoxType[] types = EquinoxType.values();
+
+        List<FeaturedEventModel> options = new ArrayList<>();
+        for (int y = year; y <= year + 1; y++) {
+            for (EquinoxType type : types) {
+                Calendar date = Equinoxes.getEquinox(y, type);
+                if (date.after(now)) {
+                    options.add(new FeaturedEventModel(type.toString(), date, "Mudança de Estação Astronomica", R.id.nav_equinoxes, "Season"));
+                }
+            }
+        }
+        options.sort((e1, e2) -> e1.date.compareTo(e2.date));
+        if (!options.isEmpty()) events.add(options.get(0));
+        return events;
+    }
+
+    private List<FeaturedEventModel> getNextPlanetaryPhenomena(Calendar now) {
+        List<FeaturedEventModel> events = new ArrayList<>();
+        int year = now.get(Calendar.YEAR);
+        PlanetEnum[] planets = {PlanetEnum.Mercury, PlanetEnum.Venus, PlanetEnum.Mars, PlanetEnum.Jupiter, PlanetEnum.Saturn, PlanetEnum.Uranus, PlanetEnum.Neptune};
+
+        List<FeaturedEventModel> candidates = new ArrayList<>();
+
+        for (int y = year; y <= year + 1; y++) {
+            for (PlanetEnum p : planets) {
+                String pName = getString(planetConstants.planets[p.ordinal()].name);
+
+                // Conjunções e Oposições
+                for (Calendar c : Planets.getConjunctionDates(y, p)) {
+                    if (c.after(now)) {
+                        String type = (p == PlanetEnum.Mercury || p == PlanetEnum.Venus) ? "Conjunção Superior" : "Conjunção";
+                        candidates.add(new FeaturedEventModel(pName + ": " + type, c, "Alinhamento com o Sol", R.id.nav_conjunction_opposition, "Planetary"));
+                    }
+                }
+                for (Calendar c : Planets.getOppositionDates(y, p)) {
+                    if (c.after(now)) {
+                        String type = (p == PlanetEnum.Mercury || p == PlanetEnum.Venus) ? "Conjunção Inferior" : "Oposição";
+                        candidates.add(new FeaturedEventModel(pName + ": " + type, c, "Melhor época para observar", R.id.nav_conjunction_opposition, "Planetary"));
+                    }
+                }
+                // Elongações (Mercúrio e Vênus)
+                if (p == PlanetEnum.Mercury || p == PlanetEnum.Venus) {
+                    for (Elongation el : Planets.getGreatestEasternElongation(y, p)) {
+                        if (el.date.after(now)) candidates.add(new FeaturedEventModel(pName + ": Elongação Leste", el.date, "Visível ao entardecer", R.id.nav_conjunction_opposition, "Planetary"));
+                    }
+                    for (Elongation el : Planets.getGreatestWesternElongation(y, p)) {
+                        if (el.date.after(now)) candidates.add(new FeaturedEventModel(pName + ": Elongação Oeste", el.date, "Visível ao amanhecer", R.id.nav_conjunction_opposition, "Planetary"));
+                    }
+                }
+            }
+        }
+        candidates.sort((e1, e2) -> e1.date.compareTo(e2.date));
+        if (!candidates.isEmpty()) events.add(candidates.get(0));
+        return events;
+    }
+
+    private void updateFeaturedEventsList(Calendar now) {
+        List<FeaturedEventModel> featuredEvents = new ArrayList<>();
+
+        // Pega o próximo de cada grande categoria
+        addNextEvent(featuredEvents, getUpcomingMeteors(now));
+        addNextEvent(featuredEvents, getUpcomingComets(now));
+        addNextEvent(featuredEvents, getNextEclipse(now));
+        addNextEvent(featuredEvents, getNextEquinoxSolstice(now));
+
+        // Adiciona TODOS os próximos das 6 categorias planetárias
+        featuredEvents.addAll(getNextPlanetaryEvents(now));
+
+        // Ordenação Cronológica Final de todo o Mural
+        featuredEvents.sort((e1, e2) -> e1.date.compareTo(e2.date));
+
+        if (!featuredEvents.isEmpty()) {
+            binding.rvUpcomingEvents.setLayoutManager(new LinearLayoutManager(getContext()));
+            binding.rvUpcomingEvents.setAdapter(new FeaturedEventsAdapter(requireActivity(), featuredEvents));
+        }
+    }
+
+    private List<FeaturedEventModel> getUpcomingMeteors(Calendar now) {
+        List<FeaturedEventModel> events = new ArrayList<>();
+        int file = Utility.GetLanguage(requireContext()).equals("en") ? R.raw.meteorshowers_en : R.raw.meteorshowers_br;
+
+        FeaturedEventModel nextShower = null;
+
+        try (InputStream is = getResources().openRawResource(file);
+             BufferedReader reader = new BufferedReader(new InputStreamReader(is))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] data = line.split(",");
+                Calendar peak = (Calendar) now.clone();
+                peak.set(Calendar.MONTH, Integer.parseInt(data[5]) - 1); // Calendar.MONTH é 0-based
+                peak.set(Calendar.DAY_OF_MONTH, Integer.parseInt(data[6]));
+                peak.set(Calendar.HOUR_OF_DAY, 0); peak.set(Calendar.MINUTE, 0);
+
+                // Se o pico já passou este ano, pula para o próximo ano
+                if (peak.before(now)) peak.add(Calendar.YEAR, 1);
+
+                FeaturedEventModel model = new FeaturedEventModel(
+                        getString(R.string.showers) + ": " + data[0],
+                        peak, data[10] + " met./h (ZHR)",
+                        R.id.nav_meteor_showers, "Meteor Shower"
+                );
+
+                if (nextShower == null || model.date.before(nextShower.date)) {
+                    nextShower = model;
+                }
+            }
+        } catch (IOException ignored) {}
+
+        if (nextShower != null) events.add(nextShower);
+        return events;
+    }
+
+    private List<FeaturedEventModel> getUpcomingComets(Calendar now) {
+        List<FeaturedEventModel> events = new ArrayList<>();
+        FeaturedEventModel nextComet = null;
+
+        Uri uri = CometsContentProvider.ALL_URI;
+        String[] proj = {CometsTable.COLUMN_NAME, CometsTable.COLUMN_COMETTYPE, CometsTable.COLUMN_PERIHELIONJD, CometsTable.COLUMN_PERIOD};
+
+        try (Cursor cursor = requireActivity().getContentResolver().query(uri, proj, null, null, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                do {
+                    String name = cursor.getString(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_NAME));
+                    String type = cursor.getString(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_COMETTYPE));
+                    double periJD = cursor.getDouble(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERIHELIONJD));
+                    double period = cursor.isNull(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERIOD)) ? -1 : cursor.getDouble(cursor.getColumnIndexOrThrow(CometsTable.COLUMN_PERIOD));
+
+                    Calendar periDate;
+                    if (!type.equals("Periodic") || period <= 0) {
+                        periDate = DateTime.getDateFromJD(periJD);
+                    } else {
+                        double curJD = DateTime.getJulianDay(now);
+                        double nextJD = periJD;
+                        // Avança o período até a próxima aparição futura
+                        while (nextJD < curJD) nextJD += period * 365.2422d;
+                        periDate = DateTime.getDateFromJD(nextJD);
+                    }
+
+                    if (periDate.after(now)) {
+                        FeaturedEventModel model = new FeaturedEventModel(
+                                getString(R.string.submenu_comet) + ": " + name,
+                                periDate, getString(R.string.perihelion),
+                                R.id.nav_comet_details, "Comet-" + name
+                        );
+                        if (nextComet == null || model.date.before(nextComet.date)) {
+                            nextComet = model;
+                        }
+                    }
+                } while (cursor.moveToNext());
+            }
+        }
+        if (nextComet != null) events.add(nextComet);
+        return events;
+    }
+
+    private List<FeaturedEventModel> getNextPlanetaryEvents(Calendar now) {
+        List<FeaturedEventModel> nextEvents = new ArrayList<>();
+        int year = now.get(Calendar.YEAR);
+
+        // Categorias que queremos isolar (o próximo absoluto de cada uma)
+        FeaturedEventModel nextInfConj = null;
+        FeaturedEventModel nextSupConj = null;
+        FeaturedEventModel nextConj = null;
+        FeaturedEventModel nextOpp = null;
+        FeaturedEventModel nextGEE = null;
+        FeaturedEventModel nextGWE = null;
+
+        PlanetEnum[] innerPlanets = {PlanetEnum.Mercury, PlanetEnum.Venus};
+        PlanetEnum[] outerPlanets = {PlanetEnum.Mars, PlanetEnum.Jupiter, PlanetEnum.Saturn, PlanetEnum.Uranus, PlanetEnum.Neptune};
+
+        for (int y = year; y <= year + 1; y++) {
+            // 1. Lógica para Planetas Internos (Inferior/Superior Conj e Elongações)
+            for (PlanetEnum p : innerPlanets) {
+                String pName = getString(planetConstants.planets[p.ordinal()].name);
+
+                // Inferior Conjunction (via getOppositionDates na UraniaLib)
+                for (Calendar c : Planets.getOppositionDates(y, p)) {
+                    if (c.after(now)) {
+                        FeaturedEventModel m = new FeaturedEventModel(pName + ": Conjunção Inferior", c, "Entre a Terra e o Sol", R.id.nav_conjunction_opposition, "Planetary");
+                        if (nextInfConj == null || m.date.before(nextInfConj.date)) nextInfConj = m;
+                    }
+                }
+                // Superior Conjunction (via getConjunctionDates na UraniaLib)
+                for (Calendar c : Planets.getConjunctionDates(y, p)) {
+                    if (c.after(now)) {
+                        FeaturedEventModel m = new FeaturedEventModel(pName + ": Conjunção Superior", c, "Atrás do Sol", R.id.nav_conjunction_opposition, "Planetary");
+                        if (nextSupConj == null || m.date.before(nextSupConj.date)) nextSupConj = m;
+                    }
+                }
+                // Greatest Eastern Elongation
+                for (Elongation el : Planets.getGreatestEasternElongation(y, p)) {
+                    if (el.date.after(now)) {
+                        FeaturedEventModel m = new FeaturedEventModel(pName + ": Elongação Leste", el.date, "Melhor visão ao entardecer", R.id.nav_conjunction_opposition, "Planetary");
+                        if (nextGEE == null || m.date.before(nextGEE.date)) nextGEE = m;
+                    }
+                }
+                // Greatest Western Elongation
+                for (Elongation el : Planets.getGreatestWesternElongation(y, p)) {
+                    if (el.date.after(now)) {
+                        FeaturedEventModel m = new FeaturedEventModel(pName + ": Elongação Oeste", el.date, "Melhor visão ao amanhecer", R.id.nav_conjunction_opposition, "Planetary");
+                        if (nextGWE == null || m.date.before(nextGWE.date)) nextGWE = m;
+                    }
+                }
+            }
+
+            // 2. Lógica para Planetas Externos (Conjunção e Oposição padrão)
+            for (PlanetEnum p : outerPlanets) {
+                String pName = getString(planetConstants.planets[p.ordinal()].name);
+
+                for (Calendar c : Planets.getConjunctionDates(y, p)) {
+                    if (c.after(now)) {
+                        FeaturedEventModel m = new FeaturedEventModel(pName + ": Conjunção", c, "Alinhado com o Sol", R.id.nav_conjunction_opposition, "Planetary");
+                        if (nextConj == null || m.date.before(nextConj.date)) nextConj = m;
+                    }
+                }
+                for (Calendar c : Planets.getOppositionDates(y, p)) {
+                    if (c.after(now)) {
+                        FeaturedEventModel m = new FeaturedEventModel(pName + ": Oposição", c, "Mais brilhante e visível a noite toda", R.id.nav_conjunction_opposition, "Planetary");
+                        if (nextOpp == null || m.date.before(nextOpp.date)) nextOpp = m;
+                    }
+                }
+            }
+        }
+
+        // Adiciona os vencedores à lista final
+        if (nextInfConj != null) nextEvents.add(nextInfConj);
+        if (nextSupConj != null) nextEvents.add(nextSupConj);
+        if (nextConj != null) nextEvents.add(nextConj);
+        if (nextOpp != null) nextEvents.add(nextOpp);
+        if (nextGEE != null) nextEvents.add(nextGEE);
+        if (nextGWE != null) nextEvents.add(nextGWE);
+
+        return nextEvents;
     }
 
     @Override
