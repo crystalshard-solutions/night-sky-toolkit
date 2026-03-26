@@ -39,7 +39,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/speed"
                 android:textColor="#8E94B2"
-                android:textSize="12sp"
+                android:textAppearance="?attr/textAppearanceCaption"
                 android:textAllCaps="true"
                 android:textStyle="bold"
                 android:letterSpacing="0.1" />
@@ -50,7 +50,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:textColor="@color/white"
-                android:textSize="16sp"
+                android:textAppearance="?attr/textAppearanceSubtitle1"
                 android:textStyle="bold"
                 tools:text="@string/pause" />
         </LinearLayout>
@@ -123,7 +123,7 @@
                 android:paddingVertical="4dp"
                 android:background="@drawable/button_background"
                 android:textColor="@color/white"
-                android:textSize="11sp"
+                android:textAppearance="?attr/textAppearanceCaption"
                 android:textStyle="bold"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -150,38 +150,38 @@
                     <LinearLayout android:orientation="vertical" android:layout_marginEnd="12dp">
                         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginBottom="4dp">
                             <ImageView android:layout_width="10dp" android:layout_height="10dp" android:src="@drawable/mercury" />
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="@string/mercury" android:textColor="@color/white" android:textSize="10sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="@string/mercury" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" />
                         </LinearLayout>
                         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginBottom="4dp">
                             <ImageView android:layout_width="10dp" android:layout_height="10dp" android:src="@drawable/venus" />
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="@string/venus" android:textColor="@color/white" android:textSize="10sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="@string/venus" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" />
                         </LinearLayout>
                         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginBottom="4dp">
                             <ImageView android:layout_width="10dp" android:layout_height="10dp" android:src="@drawable/earth" />
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="@string/earth" android:textColor="@color/white" android:textSize="10sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="@string/earth" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" />
                         </LinearLayout>
                         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical">
                             <ImageView android:layout_width="10dp" android:layout_height="10dp" android:src="@drawable/mars" />
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="@string/mars" android:textColor="@color/white" android:textSize="10sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="@string/mars" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" />
                         </LinearLayout>
                     </LinearLayout>
 
                     <LinearLayout android:orientation="vertical">
                         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginBottom="4dp">
                             <ImageView android:layout_width="10dp" android:layout_height="10dp" android:src="@drawable/jupiter" />
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="@string/jupiter" android:textColor="@color/white" android:textSize="10sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="@string/jupiter" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" />
                         </LinearLayout>
                         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginBottom="4dp">
                             <ImageView android:layout_width="10dp" android:layout_height="10dp" android:src="@drawable/saturn" />
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="@string/saturn" android:textColor="@color/white" android:textSize="10sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="@string/saturn" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" />
                         </LinearLayout>
                         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginBottom="4dp">
                             <ImageView android:layout_width="10dp" android:layout_height="10dp" android:src="@drawable/uranus" />
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="@string/uranus" android:textColor="@color/white" android:textSize="10sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="@string/uranus" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" />
                         </LinearLayout>
                         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center_vertical">
                             <ImageView android:layout_width="10dp" android:layout_height="10dp" android:src="@drawable/neptune" />
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="@string/neptune" android:textColor="@color/white" android:textSize="10sp" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="@string/neptune" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" />
                         </LinearLayout>
                     </LinearLayout>
                 </GridLayout>

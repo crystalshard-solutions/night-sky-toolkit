@@ -39,7 +39,7 @@
                         android:layout_height="wrap_content"
                         android:text="Constelação"
                         android:textColor="#8E94B2"
-                        android:textSize="11sp"
+                        android:textAppearance="?attr/textAppearanceCaption"
                         android:textStyle="bold"
                         android:textAllCaps="true"
                         android:letterSpacing="0.1" />
@@ -96,7 +96,7 @@
                         <TextView
                             android:id="@+id/current_alt"
                             style="@style/HeroValue"
-                            android:textSize="18sp"
+                            android:textAppearance="?attr/textAppearanceSubtitle1"
                             tools:text="+45° 12'"/>
                     </LinearLayout>
 
@@ -109,7 +109,7 @@
                         <TextView
                             android:id="@+id/current_azi"
                             style="@style/HeroValue"
-                            android:textSize="18sp"
+                            android:textAppearance="?attr/textAppearanceSubtitle1"
                             android:layout_gravity="end"
                             tools:text="180° (S)"/>
                     </LinearLayout>
@@ -199,7 +199,7 @@
         android:padding="20dp"
         android:gravity="center"
         android:textColor="#454A66"
-        android:textSize="11sp"
+        android:textAppearance="?attr/textAppearanceCaption"
         android:background="#0B0D17"
         tools:text="Lat: -15.79 | Lon: -47.88\n25 Mar 2026, 14:48" />
 

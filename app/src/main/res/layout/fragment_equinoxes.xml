@@ -38,7 +38,7 @@
                         android:layout_height="wrap_content"
                         android:text="Selecione o Ano"
                         android:textColor="#8E94B2"
-                        android:textSize="11sp"
+                        android:textAppearance="?attr/textAppearanceCaption"
                         android:textStyle="bold"
                         android:textAllCaps="true"
                         android:letterSpacing="0.1" />
@@ -90,7 +90,7 @@
                             android:layout_weight="1"
                             android:text="EVENTO"
                             android:textColor="#8E94B2"
-                            android:textSize="10sp"
+                            android:textAppearance="?attr/textAppearanceCaption"
                             android:textStyle="bold"
                             android:letterSpacing="0.1"/>
 
@@ -100,7 +100,7 @@
                             android:layout_weight="1"
                             android:text="HORÁRIO LOCAL"
                             android:textColor="#8E94B2"
-                            android:textSize="10sp"
+                            android:textAppearance="?attr/textAppearanceCaption"
                             android:textStyle="bold"
                             android:gravity="end"
                             android:letterSpacing="0.1"/>
@@ -123,7 +123,7 @@
                             android:layout_weight="1"
                             android:text="@string/march_equinox"
                             android:textColor="@color/white"
-                            android:textSize="14sp" />
+                            android:textAppearance="?attr/textAppearanceBody1" />
                         <TextView
                             android:id="@+id/marchcEquinox"
                             android:layout_width="0dp"
@@ -132,7 +132,7 @@
                             android:text="20 Mar 09:02:21"
                             android:textColor="@color/white"
                             android:gravity="end"
-                            android:textSize="14sp"/>
+                            android:textAppearance="?attr/textAppearanceBody1"/>
                     </LinearLayout>
 
                     <LinearLayout
@@ -147,7 +147,7 @@
                             android:layout_weight="1"
                             android:text="@string/june_solstice"
                             android:textColor="@color/white"
-                            android:textSize="14sp" />
+                            android:textAppearance="?attr/textAppearanceBody1" />
                         <TextView
                             android:id="@+id/juneSoltisce"
                             android:layout_width="0dp"
@@ -156,7 +156,7 @@
                             android:text="21 Jun 02:43:22"
                             android:textColor="@color/white"
                             android:gravity="end"
-                            android:textSize="14sp" />
+                            android:textAppearance="?attr/textAppearanceBody1" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -171,7 +171,7 @@
                             android:layout_weight="1"
                             android:text="@string/september_equinox"
                             android:textColor="@color/white"
-                            android:textSize="14sp" />
+                            android:textAppearance="?attr/textAppearanceBody1" />
                         <TextView
                             android:id="@+id/septemberEquinox"
                             android:layout_width="0dp"
@@ -180,7 +180,7 @@
                             android:text="22 Sep 18:21:48"
                             android:textColor="@color/white"
                             android:gravity="end"
-                            android:textSize="14sp"/>
+                            android:textAppearance="?attr/textAppearanceBody1"/>
                     </LinearLayout>
 
                     <LinearLayout
@@ -195,7 +195,7 @@
                             android:layout_weight="1"
                             android:text="@string/december_solstice"
                             android:textColor="@color/white"
-                            android:textSize="14sp" />
+                            android:textAppearance="?attr/textAppearanceBody1" />
                         <TextView
                             android:id="@+id/decemberSoltisce"
                             android:layout_width="0dp"
@@ -204,7 +204,7 @@
                             android:text="21 Dec 15:04:52"
                             android:textColor="@color/white"
                             android:gravity="end"
-                            android:textSize="14sp" />
+                            android:textAppearance="?attr/textAppearanceBody1" />
                     </LinearLayout>
 
                 </LinearLayout>
@@ -218,7 +218,7 @@
                 android:layout_marginBottom="100dp"
                 android:gravity="center"
                 android:textColor="#454A66"
-                android:textSize="12sp"
+                android:textAppearance="?attr/textAppearanceCaption"
                 tools:text="Cálculos baseados em:\nVitória da Conquista, BA" />
 
         </LinearLayout>

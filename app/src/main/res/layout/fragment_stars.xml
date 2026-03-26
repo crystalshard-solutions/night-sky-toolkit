@@ -40,7 +40,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start"
-                    android:textSize="28sp"
+                    android:textAppearance="?attr/textAppearanceHeadline3"
                     android:textStyle="bold"
                     android:text="@string/submenu_brightest_stars"
                     android:textColor="@color/white"/>
@@ -50,7 +50,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="start"
-                    android:textSize="14sp"
+                    android:textAppearance="?attr/textAppearanceBody1"
                     android:text="@string/help_brightest_stars"
                     android:textColor="#B0C4DE"/>
             </LinearLayout>
@@ -85,7 +85,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start"
-                    android:textSize="28sp"
+                    android:textAppearance="?attr/textAppearanceHeadline3"
                     android:textStyle="bold"
                     android:text="@string/submenu_constellations"
                     android:textColor="@color/white"/>
@@ -94,7 +94,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="start"
-                    android:textSize="14sp"
+                    android:textAppearance="?attr/textAppearanceBody1"
                     android:text="@string/help_constellations"
                     android:textColor="#B0C4DE"/>
             </LinearLayout>
@@ -129,7 +129,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start"
-                    android:textSize="24sp"
+                    android:textAppearance="?attr/textAppearanceHeadline3"
                     android:textStyle="bold"
                     android:text="@string/submenu_hertzsprung_russel_diagram"
                     android:textColor="@color/white"/>
@@ -138,7 +138,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="start"
-                    android:textSize="14sp"
+                    android:textAppearance="?attr/textAppearanceBody1"
                     android:text="@string/help_hertzsprung_russel_diagram"
                     android:textColor="#B0C4DE"/>
             </LinearLayout>
@@ -173,7 +173,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start"
-                    android:textSize="28sp"
+                    android:textAppearance="?attr/textAppearanceHeadline3"
                     android:textStyle="bold"
                     android:text="@string/submenu_magnitude"
                     android:textColor="@color/white"/>
@@ -182,7 +182,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="start"
-                    android:textSize="14sp"
+                    android:textAppearance="?attr/textAppearanceBody1"
                     android:text="@string/help_magnitude"
                     android:textColor="#B0C4DE"/>
             </LinearLayout>
@@ -217,7 +217,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start"
-                    android:textSize="28sp"
+                    android:textAppearance="?attr/textAppearanceHeadline3"
                     android:textStyle="bold"
                     android:text="@string/submenu_stellar_classification"
                     android:textColor="@color/white"/>
@@ -226,7 +226,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="start"
-                    android:textSize="14sp"
+                    android:textAppearance="?attr/textAppearanceBody1"
                     android:text="@string/help_stellar_classification"
                     android:textColor="#B0C4DE"/>
             </LinearLayout>
@@ -261,7 +261,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start"
-                    android:textSize="28sp"
+                    android:textAppearance="?attr/textAppearanceHeadline3"
                     android:textStyle="bold"
                     android:text="@string/submenu_variable_stars"
                     android:textColor="@color/white"/>
@@ -270,7 +270,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="start"
-                    android:textSize="14sp"
+                    android:textAppearance="?attr/textAppearanceBody1"
                     android:text="@string/help_variable_stars"
                     android:textColor="#B0C4DE"/>
             </LinearLayout>
@@ -305,7 +305,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start"
-                    android:textSize="28sp"
+                    android:textAppearance="?attr/textAppearanceHeadline3"
                     android:textStyle="bold"
                     android:text="@string/submenu_visual_binary_stars"
                     android:textColor="@color/white"/>
@@ -314,7 +314,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="start"
-                    android:textSize="14sp"
+                    android:textAppearance="?attr/textAppearanceBody1"
                     android:text="@string/help_visual_binary_stars"
                     android:textColor="#B0C4DE"/>
             </LinearLayout>

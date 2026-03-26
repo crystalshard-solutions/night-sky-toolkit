@@ -24,7 +24,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="@color/white"
-                android:textSize="26sp"
+                android:textAppearance="?attr/textAppearanceHeadline3"
                 android:textStyle="bold"
                 tools:text="99942 Apophis" />
 
@@ -33,7 +33,7 @@
                 android:layout_height="wrap_content"
                 android:text="Near Earth Object / Asteroid"
                 android:textColor="#8E94B2"
-                android:textSize="11sp"
+                android:textAppearance="?attr/textAppearanceCaption"
                 android:textStyle="bold"
                 android:textAllCaps="true"
                 android:letterSpacing="0.1"
@@ -58,13 +58,13 @@
                         android:columnCount="2">
 
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ALTITUDE ATUAL" android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold"/>
-                            <TextView android:id="@+id/current_alt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/gold_stellar" android:textSize="20sp" android:textStyle="bold" tools:text="+15° 22' 00&quot;"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ALTITUDE ATUAL" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold"/>
+                            <TextView android:id="@+id/current_alt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/gold_stellar" android:textAppearance="?attr/textAppearanceHeadline5" android:textStyle="bold" tools:text="+15° 22' 00&quot;"/>
                         </LinearLayout>
 
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="AZIMUTE ATUAL" android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold" android:gravity="end"/>
-                            <TextView android:id="@+id/current_azi" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="20sp" android:textStyle="bold" android:gravity="end" tools:text="275° 10' 05&quot;"/>
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="AZIMUTE ATUAL" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold" android:gravity="end"/>
+                            <TextView android:id="@+id/current_azi" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceHeadline5" android:textStyle="bold" android:gravity="end" tools:text="275° 10' 05&quot;"/>
                         </LinearLayout>
                     </GridLayout>
 
@@ -72,20 +72,20 @@
 
                     <GridLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="2">
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MAGNITUDE ABSOLUTA" android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold"/>
-                            <TextView android:id="@+id/absoluteMag" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="14sp" tools:text="19.2"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MAGNITUDE ABSOLUTA" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold"/>
+                            <TextView android:id="@+id/absoluteMag" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" tools:text="19.2"/>
                         </LinearLayout>
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="SLOPE PARAMETER" android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold" android:gravity="end"/>
-                            <TextView android:id="@+id/slopeParameter" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="14sp" android:gravity="end" tools:text="0.15"/>
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="SLOPE PARAMETER" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold" android:gravity="end"/>
+                            <TextView android:id="@+id/slopeParameter" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:gravity="end" tools:text="0.15"/>
                         </LinearLayout>
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ASCENSÃO RETA" android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold"/>
-                            <TextView android:id="@+id/rightAscention" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="13sp" android:fontFamily="monospace" tools:text="14h 22m 10s"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ASCENSÃO RETA" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold"/>
+                            <TextView android:id="@+id/rightAscention" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:fontFamily="monospace" tools:text="14h 22m 10s"/>
                         </LinearLayout>
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="DECLINAÇÃO" android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold" android:gravity="end"/>
-                            <TextView android:id="@+id/declination" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="13sp" android:fontFamily="monospace" android:gravity="end" tools:text="-12° 45' 30&quot;"/>
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="DECLINAÇÃO" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold" android:gravity="end"/>
+                            <TextView android:id="@+id/declination" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:fontFamily="monospace" android:gravity="end" tools:text="-12° 45' 30&quot;"/>
                         </LinearLayout>
                     </GridLayout>
                 </LinearLayout>
@@ -101,24 +101,24 @@
                 app:strokeColor="#1E2235">
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DISTÂNCIA DA TERRA" android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold"/>
-                    <TextView android:id="@+id/distanceFromEarth" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/gold_stellar" android:textSize="15sp" android:textStyle="bold" tools:text="0.124 AU"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DISTÂNCIA DA TERRA" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold"/>
+                    <TextView android:id="@+id/distanceFromEarth" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/gold_stellar" android:textAppearance="?attr/textAppearanceBody1" android:textStyle="bold" tools:text="0.124 AU"/>
 
                     <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" android:layout_marginVertical="12dp"/>
 
                     <GridLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="2">
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DISTÂNCIA AO SOL" android:textColor="#454A66" android:textSize="9sp" android:textStyle="bold"/>
-                            <TextView android:id="@+id/distanceToSun" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="13sp" tools:text="1.05 AU"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DISTÂNCIA AO SOL" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold"/>
+                            <TextView android:id="@+id/distanceToSun" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" tools:text="1.05 AU"/>
                         </LinearLayout>
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="DISTÂNCIA PERIÉLIO" android:textColor="#454A66" android:textSize="9sp" android:textStyle="bold" android:gravity="end"/>
-                            <TextView android:id="@+id/perihelionDistance" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="13sp" android:gravity="end" tools:text="0.74 AU"/>
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="DISTÂNCIA PERIÉLIO" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold" android:gravity="end"/>
+                            <TextView android:id="@+id/perihelionDistance" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:gravity="end" tools:text="0.74 AU"/>
                         </LinearLayout>
                     </GridLayout>
 
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="DATA DO PRÓXIMO PERIÉLIO" android:textColor="#454A66" android:textSize="9sp" android:textStyle="bold"/>
-                    <TextView android:id="@+id/nextPerihelionDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="13sp" tools:text="15 de Abril de 2029"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="DATA DO PRÓXIMO PERIÉLIO" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold"/>
+                    <TextView android:id="@+id/nextPerihelionDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" tools:text="15 de Abril de 2029"/>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -133,28 +133,28 @@
 
                 <GridLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:columnCount="3">
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="INCLIN." android:textColor="#8E94B2" android:textSize="8sp" android:textStyle="bold"/>
-                        <TextView android:id="@+id/inclination" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="12sp" tools:text="3.3°"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="INCLIN." android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold"/>
+                        <TextView android:id="@+id/inclination" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" tools:text="3.3°"/>
                     </LinearLayout>
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ECCENT." android:textColor="#8E94B2" android:textSize="8sp" android:textStyle="bold"/>
-                        <TextView android:id="@+id/eccentricity" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="12sp" tools:text="0.191"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ECCENT." android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold"/>
+                        <TextView android:id="@+id/eccentricity" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" tools:text="0.191"/>
                     </LinearLayout>
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="PERÍODO" android:textColor="#8E94B2" android:textSize="8sp" android:textStyle="bold" android:gravity="end"/>
-                        <TextView android:id="@+id/period" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="12sp" android:gravity="end" tools:text="323.6d"/>
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="PERÍODO" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold" android:gravity="end"/>
+                        <TextView android:id="@+id/period" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" android:gravity="end" tools:text="323.6d"/>
                     </LinearLayout>
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NÓ ASC." android:textColor="#8E94B2" android:textSize="8sp" android:textStyle="bold"/>
-                        <TextView android:id="@+id/ascnode" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="12sp" tools:text="204.4°"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NÓ ASC." android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold"/>
+                        <TextView android:id="@+id/ascnode" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" tools:text="204.4°"/>
                     </LinearLayout>
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LONG. PER." android:textColor="#8E94B2" android:textSize="8sp" android:textStyle="bold"/>
-                        <TextView android:id="@+id/perihelionLongitude" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="12sp" tools:text="126.4°"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LONG. PER." android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold"/>
+                        <TextView android:id="@+id/perihelionLongitude" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" tools:text="126.4°"/>
                     </LinearLayout>
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="SMA (AU)" android:textColor="#8E94B2" android:textSize="8sp" android:textStyle="bold" android:gravity="end"/>
-                        <TextView android:id="@+id/semiMajorAxis" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="12sp" android:gravity="end" tools:text="0.922"/>
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="SMA (AU)" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold" android:gravity="end"/>
+                        <TextView android:id="@+id/semiMajorAxis" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" android:gravity="end" tools:text="0.922"/>
                     </LinearLayout>
                 </GridLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -169,21 +169,21 @@
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="16dp" android:weightSum="3">
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RISE" android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold"/>
-                        <TextView android:id="@+id/rise" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="11sp" android:gravity="center" tools:text="18:30"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RISE" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold"/>
+                        <TextView android:id="@+id/rise" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" android:gravity="center" tools:text="18:30"/>
                     </LinearLayout>
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TRANSIT" android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold"/>
-                        <TextView android:id="@+id/transit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="11sp" android:gravity="center" tools:text="00:15"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TRANSIT" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold"/>
+                        <TextView android:id="@+id/transit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" android:gravity="center" tools:text="00:15"/>
                     </LinearLayout>
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SET" android:textColor="#8E94B2" android:textSize="9sp" android:textStyle="bold"/>
-                        <TextView android:id="@+id/set" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="11sp" android:gravity="center" tools:text="06:05"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SET" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold"/>
+                        <TextView android:id="@+id/set" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" android:gravity="center" tools:text="06:05"/>
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <TextView android:id="@+id/lastUpdate" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:gravity="center" android:textColor="#454A66" android:textSize="10sp" tools:text="LAST SYNC: 2026-03-22"/>
+            <TextView android:id="@+id/lastUpdate" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:gravity="center" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceCaption" tools:text="LAST SYNC: 2026-03-22"/>
 
             <TextView
                 android:id="@+id/location"
@@ -193,7 +193,7 @@
                 android:layout_marginBottom="100dp"
                 android:gravity="center"
                 android:textColor="#454A66"
-                android:textSize="12sp"
+                android:textAppearance="?attr/textAppearanceCaption"
                 tools:text="Localização: Vitória da Conquista, BA" />
 
         </LinearLayout>

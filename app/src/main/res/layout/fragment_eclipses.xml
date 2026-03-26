@@ -38,7 +38,7 @@
                         android:layout_height="wrap_content"
                         android:text="Ano de Observação"
                         android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textSize="11sp"
+                        android:textAppearance="?attr/textAppearanceCaption"
                         android:textStyle="bold"
                         android:textAllCaps="true" />
 
@@ -87,7 +87,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/maximum_eclipse"
                             android:textColor="?attr/colorOnSurfaceVariant"
-                            android:textSize="10sp"
+                            android:textAppearance="?attr/textAppearanceCaption"
                             android:textStyle="bold"
                             android:textAllCaps="true" />
 
@@ -96,7 +96,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/eclipse_type"
                             android:textColor="?attr/colorOnSurfaceVariant"
-                            android:textSize="10sp"
+                            android:textAppearance="?attr/textAppearanceCaption"
                             android:textStyle="bold"
                             android:textAllCaps="true"
                             android:gravity="end" />
@@ -139,9 +139,9 @@
                         android:weightSum="3"
                         android:paddingBottom="8dp">
 
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/start_time" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="10sp" android:textStyle="bold" android:textAllCaps="true" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/end_time" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="10sp" android:textStyle="bold" android:textAllCaps="true" android:gravity="center" />
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/eclipse_type" android:textColor="?attr/colorOnSurfaceVariant" android:textSize="10sp" android:textStyle="bold" android:textAllCaps="true" android:gravity="end" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/start_time" android:textColor="?attr/colorOnSurfaceVariant" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold" android:textAllCaps="true" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/end_time" android:textColor="?attr/colorOnSurfaceVariant" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold" android:textAllCaps="true" android:gravity="center" />
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/eclipse_type" android:textColor="?attr/colorOnSurfaceVariant" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold" android:textAllCaps="true" android:gravity="end" />
                     </LinearLayout>
 
                     <View android:layout_width="match_parent" android:layout_height="1dp" android:background="?attr/colorSurfaceVariant" />
@@ -164,7 +164,7 @@
                 android:layout_marginBottom="100dp"
                 android:gravity="center"
                 android:textColor="?attr/colorOnSurfaceVariant"
-                android:textSize="12sp"
+                android:textAppearance="?attr/textAppearanceCaption"
                 tools:text="Localização: Vitória da Conquista, BA\n2026-03-22 15:43" />
 
         </LinearLayout>

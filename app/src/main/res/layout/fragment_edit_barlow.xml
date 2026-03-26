@@ -170,7 +170,7 @@
                 android:layout_height="56dp"
                 android:text="SALVAR BARLOW"
                 android:textColor="#0B0D17"
-                android:textSize="14sp"
+                android:textAppearance="?attr/textAppearanceBody1"
                 android:textStyle="bold"
                 app:backgroundTint="@color/gold_stellar"
                 app:cornerRadius="12dp" />

@@ -44,7 +44,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/find"
                         android:textColor="#8E94B2"
-                        android:textSize="11sp"
+                        android:textAppearance="?attr/textAppearanceCaption"
                         android:textStyle="bold"
                         android:textAllCaps="true" />
 
@@ -68,7 +68,7 @@
                         android:layout_marginTop="20dp"
                         android:text="@string/height"
                         android:textColor="#8E94B2"
-                        android:textSize="11sp"
+                        android:textAppearance="?attr/textAppearanceCaption"
                         android:textStyle="bold"
                         android:textAllCaps="true" />
 
@@ -97,7 +97,7 @@
                             android:layout_marginHorizontal="4dp"
                             android:text="º"
                             android:textColor="@color/white"
-                            android:textSize="18sp" />
+                            android:textAppearance="?attr/textAppearanceSubtitle1" />
 
                         <EditText
                             android:id="@+id/minutes"
@@ -116,7 +116,7 @@
                             android:layout_marginHorizontal="4dp"
                             android:text="'"
                             android:textColor="@color/white"
-                            android:textSize="18sp" />
+                            android:textAppearance="?attr/textAppearanceSubtitle1" />
 
                         <EditText
                             android:id="@+id/seconds"
@@ -135,7 +135,7 @@
                             android:layout_marginHorizontal="4dp"
                             android:text="''"
                             android:textColor="@color/white"
-                            android:textSize="18sp" />
+                            android:textAppearance="?attr/textAppearanceSubtitle1" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -163,7 +163,7 @@
                             android:layout_marginStart="8dp"
                             android:text="º"
                             android:textColor="@color/white"
-                            android:textSize="18sp" />
+                            android:textAppearance="?attr/textAppearanceSubtitle1" />
                     </LinearLayout>
 
                     <com.google.android.material.button.MaterialButton
@@ -218,7 +218,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/height"
                                 android:textColor="#8E94B2"
-                                android:textSize="11sp"
+                                android:textAppearance="?attr/textAppearanceCaption"
                                 android:textAllCaps="true" />
 
                             <TextView
@@ -228,7 +228,7 @@
                                 android:layout_marginTop="4dp"
                                 android:text="---"
                                 android:textColor="@color/white"
-                                android:textSize="18sp"
+                                android:textAppearance="?attr/textAppearanceSubtitle1"
                                 android:textStyle="bold" />
                         </LinearLayout>
 
@@ -243,7 +243,7 @@
                                 android:layout_height="wrap_content"
                                 android:text="@string/refraction"
                                 android:textColor="#8E94B2"
-                                android:textSize="11sp"
+                                android:textAppearance="?attr/textAppearanceCaption"
                                 android:textAllCaps="true" />
 
                             <TextView
@@ -253,7 +253,7 @@
                                 android:layout_marginTop="4dp"
                                 android:text="---"
                                 android:textColor="@color/gold_stellar"
-                                android:textSize="18sp"
+                                android:textAppearance="?attr/textAppearanceSubtitle1"
                                 android:textStyle="bold" />
                         </LinearLayout>
                     </LinearLayout>
@@ -270,7 +270,7 @@
                 android:padding="16dp"
                 android:text="A refração aumenta a altitude aparente dos astros, especialmente próximo ao horizonte."
                 android:textColor="#454A66"
-                android:textSize="12sp"
+                android:textAppearance="?attr/textAppearanceCaption"
                 android:fontStyle="italic" />
 
         </LinearLayout>

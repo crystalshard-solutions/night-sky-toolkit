@@ -24,7 +24,7 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:textColor="#B0B3C1"
-        android:textSize="14sp"
+        android:textAppearance="?attr/textAppearanceBody1"
         tools:text="Celestron NexStar 8SE" />
 
     <ImageView

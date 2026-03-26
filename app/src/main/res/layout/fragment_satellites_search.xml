@@ -39,7 +39,7 @@
                         android:layout_height="wrap_content"
                         android:text="Last Update: Never"
                         android:textColor="#8E94B2"
-                        android:textSize="11sp"
+                        android:textAppearance="?attr/textAppearanceCaption"
                         android:textStyle="bold"
                         android:textAllCaps="true"
                         android:letterSpacing="0.1"
@@ -54,7 +54,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/update"
-                        android:textSize="12sp"
+                        android:textAppearance="?attr/textAppearanceCaption"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintEnd_toEndOf="parent" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -83,7 +83,7 @@
                         android:layout_height="wrap_content"
                         android:text="Categoria de Satélite"
                         android:textColor="#8E94B2"
-                        android:textSize="11sp"
+                        android:textAppearance="?attr/textAppearanceCaption"
                         android:textStyle="bold"
                         android:textAllCaps="true" />
 
@@ -107,7 +107,7 @@
                         android:layout_marginTop="20dp"
                         android:text="Nome ou ID NORAD"
                         android:textColor="#8E94B2"
-                        android:textSize="11sp"
+                        android:textAppearance="?attr/textAppearanceCaption"
                         android:textStyle="bold"
                         android:textAllCaps="true" />
 
@@ -161,7 +161,7 @@
         android:padding="24dp"
         android:gravity="center"
         android:textColor="#454A66"
-        android:textSize="12sp"
+        android:textAppearance="?attr/textAppearanceCaption"
         android:background="#0B0D17"
         tools:text="Latitude: 0.0, Longitude: 0.0\n22/03/2026 15:51" />
 

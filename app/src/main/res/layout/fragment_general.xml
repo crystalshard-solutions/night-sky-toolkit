@@ -40,7 +40,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start"
-                    android:textSize="28sp"
+                    android:textAppearance="?attr/textAppearanceHeadline3"
                     android:textStyle="bold"
                     android:text="@string/submenu_whats_up_now"
                     android:textColor="@color/white"/>
@@ -50,7 +50,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="start"
-                    android:textSize="14sp"
+                    android:textAppearance="?attr/textAppearanceBody1"
                     android:text="@string/help_whats_up_now"
                     android:textColor="#B0C4DE"/>
             </LinearLayout>
@@ -85,7 +85,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start"
-                    android:textSize="28sp"
+                    android:textAppearance="?attr/textAppearanceHeadline3"
                     android:textStyle="bold"
                     android:text="@string/submenu_whats_up_tonight"
                     android:textColor="@color/white"/>
@@ -94,7 +94,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="start"
-                    android:textSize="14sp"
+                    android:textAppearance="?attr/textAppearanceBody1"
                     android:text="@string/help_whats_up_tonight"
                     android:textColor="#B0C4DE"/>
             </LinearLayout>
@@ -129,7 +129,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start"
-                    android:textSize="28sp"
+                    android:textAppearance="?attr/textAppearanceHeadline3"
                     android:textStyle="bold"
                     android:text="@string/submenu_upcoming_events"
                     android:textColor="@color/white"/>
@@ -138,7 +138,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="start"
-                    android:textSize="14sp"
+                    android:textAppearance="?attr/textAppearanceBody1"
                     android:text="@string/help_upcoming_events"
                     android:textColor="#B0C4DE"/>
             </LinearLayout>
@@ -173,7 +173,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start"
-                    android:textSize="28sp"
+                    android:textAppearance="?attr/textAppearanceHeadline3"
                     android:textStyle="bold"
                     android:text="@string/submenu_astronomical_time"
                     android:textColor="@color/white"/>
@@ -182,7 +182,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="start"
-                    android:textSize="14sp"
+                    android:textAppearance="?attr/textAppearanceBody1"
                     android:text="@string/help_astronomical_time_short"
                     android:textColor="#B0C4DE"/>
             </LinearLayout>
@@ -217,7 +217,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start"
-                    android:textSize="28sp"
+                    android:textAppearance="?attr/textAppearanceHeadline3"
                     android:textStyle="bold"
                     android:text="@string/submenu_compass"
                     android:textColor="@color/white"/>
@@ -226,7 +226,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="start"
-                    android:textSize="14sp"
+                    android:textAppearance="?attr/textAppearanceBody1"
                     android:text="@string/help_clinometer_compass"
                     android:textColor="#B0C4DE"/>
             </LinearLayout>
@@ -261,7 +261,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start"
-                    android:textSize="28sp"
+                    android:textAppearance="?attr/textAppearanceHeadline3"
                     android:textStyle="bold"
                     android:text="@string/submenu_planisphere"
                     android:textColor="@color/white"/>
@@ -270,7 +270,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="start"
-                    android:textSize="14sp"
+                    android:textAppearance="?attr/textAppearanceBody1"
                     android:text="@string/help_planisphere"
                     android:textColor="#B0C4DE"/>
             </LinearLayout>
@@ -305,7 +305,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start"
-                    android:textSize="28sp"
+                    android:textAppearance="?attr/textAppearanceHeadline3"
                     android:textStyle="bold"
                     android:text="@string/submenu_polar_finder"
                     android:textColor="@color/white"/>
@@ -314,7 +314,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="start"
-                    android:textSize="14sp"
+                    android:textAppearance="?attr/textAppearanceBody1"
                     android:text="@string/help_polar_finder"
                     android:textColor="#B0C4DE"/>
             </LinearLayout>
@@ -349,7 +349,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start"
-                    android:textSize="28sp"
+                    android:textAppearance="?attr/textAppearanceHeadline3"
                     android:textStyle="bold"
                     android:text="@string/submenu_visual_limiting_magnitude"
                     android:textColor="@color/white"/>
@@ -358,7 +358,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="start"
-                    android:textSize="14sp"
+                    android:textAppearance="?attr/textAppearanceBody1"
                     android:text="@string/help_visual_limiting_magnitude_short"
                     android:textColor="#B0C4DE"/>
             </LinearLayout>

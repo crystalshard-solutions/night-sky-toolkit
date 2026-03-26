@@ -38,39 +38,39 @@
                     android:padding="16dp">
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/elevation" android:textColor="#8E94B2" android:textSize="12sp" android:textStyle="bold"/>
-                        <EditText android:id="@+id/elevation" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/button_background" android:paddingHorizontal="12dp" android:textColor="@color/white" android:textSize="14sp" android:inputType="numberSigned|numberDecimal" android:digits="0123456789.-" android:text="0"/>
-                        <TextView android:id="@+id/elevationUnit" android:layout_width="40dp" android:layout_height="wrap_content" android:text="m" android:textColor="#8E94B2" android:textSize="12sp" android:gravity="center"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/elevation" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold"/>
+                        <EditText android:id="@+id/elevation" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/button_background" android:paddingHorizontal="12dp" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:inputType="numberSigned|numberDecimal" android:digits="0123456789.-" android:text="0"/>
+                        <TextView android:id="@+id/elevationUnit" android:layout_width="40dp" android:layout_height="wrap_content" android:text="m" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceCaption" android:gravity="center"/>
                     </LinearLayout>
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/date" android:textColor="#8E94B2" android:textSize="12sp" android:textStyle="bold"/>
-                        <TextView android:id="@+id/dateBtn" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/button_background"  android:paddingHorizontal="12dp" android:textColor="@color/white" android:textSize="13sp" android:gravity="center_vertical" tools:text="11 Jan 2000 12:00"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/date" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold"/>
+                        <TextView android:id="@+id/dateBtn" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/button_background"  android:paddingHorizontal="12dp" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:gravity="center_vertical" tools:text="11 Jan 2000 12:00"/>
                         <ImageView android:id="@+id/now" android:layout_width="40dp" android:layout_height="40dp" android:padding="10dp" android:background="@drawable/button_background" app:backgroundTint="#2D314A" app:tint="@color/white" android:src="@drawable/arrow_down"/>
                     </LinearLayout>
 
                     <View android:id="@+id/line" android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" android:layout_marginVertical="4dp"/>
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp" android:layout_marginTop="8dp">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/temperature" android:textColor="#8E94B2" android:textSize="12sp" android:textStyle="bold"/>
-                        <EditText android:id="@+id/temperature" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/button_background"  android:paddingHorizontal="12dp" android:textColor="@color/white" android:textSize="14sp" android:inputType="numberSigned|numberDecimal" android:digits="0123456789.-" android:text="20"/>
-                        <TextView android:id="@+id/temperatureUnit" android:layout_width="40dp" android:layout_height="wrap_content" android:text="ºC" android:textColor="#8E94B2" android:textSize="12sp" android:gravity="center"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/temperature" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold"/>
+                        <EditText android:id="@+id/temperature" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/button_background"  android:paddingHorizontal="12dp" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:inputType="numberSigned|numberDecimal" android:digits="0123456789.-" android:text="20"/>
+                        <TextView android:id="@+id/temperatureUnit" android:layout_width="40dp" android:layout_height="wrap_content" android:text="ºC" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceCaption" android:gravity="center"/>
                     </LinearLayout>
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/humidity" android:textColor="#8E94B2" android:textSize="12sp" android:textStyle="bold"/>
-                        <EditText android:id="@+id/humidity" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/button_background"  android:paddingHorizontal="12dp" android:textColor="@color/white" android:textSize="14sp" android:inputType="numberDecimal" android:digits="0123456789." android:text="40"/>
-                        <TextView android:layout_width="40dp" android:layout_height="wrap_content" android:text="%" android:textColor="#8E94B2" android:textSize="12sp" android:gravity="center"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/humidity" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold"/>
+                        <EditText android:id="@+id/humidity" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/button_background"  android:paddingHorizontal="12dp" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:inputType="numberDecimal" android:digits="0123456789." android:text="40"/>
+                        <TextView android:layout_width="40dp" android:layout_height="wrap_content" android:text="%" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceCaption" android:gravity="center"/>
                     </LinearLayout>
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/snellen_ratio" android:textColor="#8E94B2" android:textSize="12sp" android:textStyle="bold"/>
-                        <EditText android:id="@+id/snellenRatio" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/button_background"  android:paddingHorizontal="12dp" android:textColor="@color/white" android:textSize="14sp" android:inputType="numberDecimal" android:digits="0123456789." android:text="1"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/snellen_ratio" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold"/>
+                        <EditText android:id="@+id/snellenRatio" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/button_background"  android:paddingHorizontal="12dp" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:inputType="numberDecimal" android:digits="0123456789." android:text="1"/>
                         <TextView android:layout_width="40dp" android:layout_height="wrap_content" android:text="" />
                     </LinearLayout>
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/observer_experience" android:textColor="#8E94B2" android:textSize="12sp" android:textStyle="bold"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/observer_experience" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold"/>
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@drawable/button_background"  android:padding="2dp">
                             <Spinner android:id="@+id/observerExperience" android:layout_width="match_parent" android:layout_height="40dp" android:backgroundTint="#B0B3C1"/>
                         </LinearLayout>
@@ -78,21 +78,21 @@
                     </LinearLayout>
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/observer_age" android:textColor="#8E94B2" android:textSize="12sp" android:textStyle="bold"/>
-                        <EditText android:id="@+id/observerAge" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/button_background"  android:paddingHorizontal="12dp" android:textColor="@color/white" android:textSize="14sp" android:inputType="number" android:digits="0123456789" android:text="20"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/observer_age" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold"/>
+                        <EditText android:id="@+id/observerAge" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/button_background"  android:paddingHorizontal="12dp" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:inputType="number" android:digits="0123456789" android:text="20"/>
                         <TextView android:layout_width="40dp" android:layout_height="wrap_content" android:text="" />
                     </LinearLayout>
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/target_altitude" android:textColor="#8E94B2" android:textSize="12sp" android:textStyle="bold"/>
-                        <EditText android:id="@+id/targetAltitude" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/button_background"  android:paddingHorizontal="12dp" android:textColor="@color/white" android:textSize="14sp" android:inputType="numberDecimal" android:digits="0123456789." android:text="45"/>
-                        <TextView android:layout_width="40dp" android:layout_height="wrap_content" android:text="º" android:textColor="#8E94B2" android:textSize="12sp" android:gravity="center"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/target_altitude" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold"/>
+                        <EditText android:id="@+id/targetAltitude" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/button_background"  android:paddingHorizontal="12dp" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:inputType="numberDecimal" android:digits="0123456789." android:text="45"/>
+                        <TextView android:layout_width="40dp" android:layout_height="wrap_content" android:text="º" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceCaption" android:gravity="center"/>
                     </LinearLayout>
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="8dp">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/target_azimuth" android:textColor="#8E94B2" android:textSize="12sp" android:textStyle="bold"/>
-                        <EditText android:id="@+id/targetAzimuth" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/button_background"  android:paddingHorizontal="12dp" android:textColor="@color/white" android:textSize="14sp" android:inputType="numberSigned|numberDecimal" android:digits="0123456789.-" android:text="180"/>
-                        <TextView android:layout_width="40dp" android:layout_height="wrap_content" android:text="º" android:textColor="#8E94B2" android:textSize="12sp" android:gravity="center"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/target_azimuth" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold"/>
+                        <EditText android:id="@+id/targetAzimuth" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:background="@drawable/button_background"  android:paddingHorizontal="12dp" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:inputType="numberSigned|numberDecimal" android:digits="0123456789.-" android:text="180"/>
+                        <TextView android:layout_width="40dp" android:layout_height="wrap_content" android:text="º" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceCaption" android:gravity="center"/>
                     </LinearLayout>
 
                 </LinearLayout>
@@ -131,50 +131,50 @@
                     android:padding="16dp">
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingBottom="12dp">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/submenu_visual_limiting_magnitude" android:textColor="@color/white" android:textSize="14sp" android:textStyle="bold"/>
-                        <TextView android:id="@+id/limitingMagnitudeResult" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="---" android:textColor="@color/gold_stellar" android:textSize="18sp" android:textStyle="bold" android:gravity="end"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/submenu_visual_limiting_magnitude" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:textStyle="bold"/>
+                        <TextView android:id="@+id/limitingMagnitudeResult" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="---" android:textColor="@color/gold_stellar" android:textAppearance="?attr/textAppearanceSubtitle1" android:textStyle="bold" android:gravity="end"/>
                     </LinearLayout>
 
                     <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2D314A" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="12dp">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/total_sky_brightness" android:textColor="#8E94B2" android:textSize="12sp" android:textStyle="bold"/>
-                        <TextView android:id="@+id/totalSkyBrightnessResult" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="---\n---" android:textColor="@color/white" android:textSize="13sp" android:gravity="end"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/total_sky_brightness" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold"/>
+                        <TextView android:id="@+id/totalSkyBrightnessResult" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="---\n---" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:gravity="end"/>
                     </LinearLayout>
 
                     <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2D314A" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="12dp">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/lunar_contribution" android:textColor="#8E94B2" android:textSize="12sp" android:textStyle="bold"/>
-                        <TextView android:id="@+id/lunarSkyBrightnessResult" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="---\n---" android:textColor="@color/white" android:textSize="13sp" android:gravity="end"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/lunar_contribution" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold"/>
+                        <TextView android:id="@+id/lunarSkyBrightnessResult" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="---\n---" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:gravity="end"/>
                     </LinearLayout>
 
                     <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2D314A" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="12dp">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/extinction_coefficient" android:textColor="#8E94B2" android:textSize="12sp" android:textStyle="bold"/>
-                        <TextView android:id="@+id/extinctionCoefficientResult" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="---" android:textColor="@color/white" android:textSize="13sp" android:gravity="end"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/extinction_coefficient" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold"/>
+                        <TextView android:id="@+id/extinctionCoefficientResult" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="---" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:gravity="end"/>
                     </LinearLayout>
 
                     <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2D314A" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="12dp">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/extinction" android:textColor="#8E94B2" android:textSize="12sp" android:textStyle="bold"/>
-                        <TextView android:id="@+id/extinctionResult" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="---" android:textColor="@color/white" android:textSize="13sp" android:gravity="end"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/extinction" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold"/>
+                        <TextView android:id="@+id/extinctionResult" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="---" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:gravity="end"/>
                     </LinearLayout>
 
                     <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2D314A" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="12dp">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/sun" android:textColor="#8E94B2" android:textSize="12sp" android:textStyle="bold"/>
-                        <TextView android:id="@+id/sunResult" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="---\n---\n---\n---" android:textColor="@color/white" android:textSize="13sp" android:gravity="end"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/sun" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold"/>
+                        <TextView android:id="@+id/sunResult" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="---\n---\n---\n---" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:gravity="end"/>
                     </LinearLayout>
 
                     <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2D314A" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="12dp">
-                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/moon" android:textColor="#8E94B2" android:textSize="12sp" android:textStyle="bold"/>
-                        <TextView android:id="@+id/moonResult" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="---\n---\n---\n---\n---" android:textColor="@color/white" android:textSize="13sp" android:gravity="end"/>
+                        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/moon" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold"/>
+                        <TextView android:id="@+id/moonResult" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="---\n---\n---\n---\n---" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:gravity="end"/>
                     </LinearLayout>
 
                 </LinearLayout>

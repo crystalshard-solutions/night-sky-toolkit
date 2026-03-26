@@ -19,7 +19,7 @@
             android:layout_marginBottom="10dp"
             android:text="23h 02m 25.87s, -069º 49' 17.43''"
             android:textColor="#8E94B2"
-            android:textSize="20dp"
+            android:textAppearance="?attr/textAppearanceHeadline5"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintBottom_toTopOf="@id/previewView" />
