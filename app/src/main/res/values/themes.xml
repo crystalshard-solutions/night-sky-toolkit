@@ -1,8 +1,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="Theme.NightSkyToolkit" parent="Theme.Material3.DayNight.NoActionBar">
+        <style name="Theme.NightSkyToolkit" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/gold_stellar</item>
         <item name="colorOnPrimary">@color/black</item>
+
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
+
+        <item name="textAppearanceHeadline4">@style/StellarValueText</item>
+        <item name="textAppearanceSubtitle2">@style/StellarGroupTitle</item>
 
         <item name="colorSurface">@color/surface_card</item>
         <item name="colorOnSurface">@color/white</item>
@@ -10,7 +16,7 @@
         <item name="colorOnSurfaceVariant">@color/grey</item>
 
         <item name="android:windowBackground">@color/deep_space_background</item>
-        <item name="android:statusBarColor">@color/black</item>
+        <item name="android:statusBarColor">#0B0D17</item>
         <item name="android:navigationBarColor">@color/deep_space_background</item>
     </style>
 
@@ -152,6 +158,25 @@
         <item name="android:textColor">#FFFFFF</item>
         <item name="android:textSize">18sp</item>
         <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="StellarValueText">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:textColor">@color/stellar_white</item>
+        <item name="android:letterSpacing">-0.02</item> </style>
+
+    <style name="StellarGroupTitle">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/stellar_dim_gray</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.1</item> </style>
+
+    <style name="StellarHighlightValue" parent="StellarValueText">
+        <item name="android:textColor">@color/stellar_gold</item>
     </style>
 
 </resources>

@@ -17,4 +17,9 @@
     <color name="difficulty_easy">#2E7D32</color>
     <color name="difficulty_medium">#F9A825</color>
     <color name="difficulty_hard">#C62828</color>
+
+    <color name="stellar_gold">#FFD700</color>
+    <color name="stellar_white">#FFFFFF</color>
+    <color name="stellar_dim_gray">#8E94B2</color>
+    <color name="stellar_bg_panel">#111421</color>
 </resources>
