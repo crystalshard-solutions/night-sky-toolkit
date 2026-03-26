@@ -42,7 +42,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/find"
                         android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textAppearance="?attr/textAppearanceCaption"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
                         android:textStyle="bold"
                         android:textAllCaps="true" />
 
@@ -66,7 +66,7 @@
                         android:layout_marginTop="20dp"
                         android:text="Magnitude Visual (m)"
                         android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textAppearance="?attr/textAppearanceCaption"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
                         android:textStyle="bold"
                         android:textAllCaps="true" />
 
@@ -87,7 +87,7 @@
                         android:layout_marginTop="20dp"
                         android:text="Distância (ly)"
                         android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textAppearance="?attr/textAppearanceCaption"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
                         android:textStyle="bold"
                         android:textAllCaps="true" />
 
@@ -140,7 +140,7 @@
                         android:layout_height="wrap_content"
                         android:text="Magnitude Absoluta (M)"
                         android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textAppearance="?attr/textAppearanceCaption"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
                         android:textAllCaps="true" />
 
                     <TextView
@@ -149,7 +149,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:textColor="?attr/colorPrimary"
-                        android:textAppearance="?attr/textAppearanceHeadline3"
+                        android:textAppearance="?attr/textAppearanceDisplayMedium"
                         android:textStyle="bold"
                         tools:text="4.83" />
 

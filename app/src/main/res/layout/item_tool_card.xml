@@ -34,7 +34,7 @@
             android:gravity="center"
             android:text="Planisphere"
             android:textColor="@color/white"
-            android:textAppearance="?attr/textAppearanceCaption"
+            android:textAppearance="?attr/textAppearanceLabelMedium"
             android:textStyle="bold"
             android:maxLines="2"
             android:ellipsize="end"

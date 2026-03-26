@@ -35,7 +35,7 @@
                 android:layout_height="wrap_content"
                 android:text="Salto Temporal"
                 android:textColor="#8E94B2"
-                android:textAppearance="?attr/textAppearanceCaption"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
                 android:textStyle="bold"
                 android:textAllCaps="true"
                 android:letterSpacing="0.1" />
@@ -171,7 +171,7 @@
             android:layout_weight="1"
             android:gravity="center_vertical|center_horizontal">
             <View android:layout_width="12dp" android:layout_height="2dp" android:background="#00FF00" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="Equador" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold" android:textAllCaps="true"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="Equador" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true"/>
         </LinearLayout>
 
         <LinearLayout
@@ -180,7 +180,7 @@
             android:layout_weight="1"
             android:gravity="center_vertical|center_horizontal">
             <View android:layout_width="12dp" android:layout_height="3dp" android:background="#FF7F50" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="Trópicos" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold" android:textAllCaps="true"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="Trópicos" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true"/>
         </LinearLayout>
 
         <LinearLayout
@@ -189,7 +189,7 @@
             android:layout_weight="1"
             android:gravity="center_vertical|center_horizontal">
             <View android:layout_width="12dp" android:layout_height="2dp" android:background="#4682B4" />
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="C. Polares" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" android:textStyle="bold" android:textAllCaps="true"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="C. Polares" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true"/>
         </LinearLayout>
     </LinearLayout>
 
@@ -200,7 +200,7 @@
         android:layout_marginBottom="32dp"
         android:gravity="center"
         android:textColor="#454A66"
-        android:textAppearance="?attr/textAppearanceCaption"
+        android:textAppearance="?attr/textAppearanceLabelMedium"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

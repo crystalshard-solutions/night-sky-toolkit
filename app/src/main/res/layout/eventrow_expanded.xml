@@ -8,7 +8,7 @@
     android:background="@color/black">
 
     <TextView
-        android:textAppearance="?attr/textAppearanceHeadline5"
+        android:textAppearance="?attr/textAppearanceHeadlineSmall"
         android:id="@+id/row1"
         android:paddingHorizontal="20dp"
         android:paddingTop="8dp"
@@ -20,7 +20,7 @@
         android:textColor="@color/white"/>
 
     <TextView
-        android:textAppearance="?attr/textAppearanceSubtitle1"
+        android:textAppearance="?attr/textAppearanceTitleMedium"
         android:id="@+id/row2"
         android:paddingHorizontal="20dp"
         android:text="Texto 1"
@@ -30,7 +30,7 @@
         android:textColor="@color/white"/>
 
     <TextView
-        android:textAppearance="?attr/textAppearanceSubtitle1"
+        android:textAppearance="?attr/textAppearanceTitleMedium"
         android:id="@+id/row3"
         android:paddingHorizontal="20dp"
         android:paddingBottom="10dp"

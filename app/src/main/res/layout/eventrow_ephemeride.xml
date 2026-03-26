@@ -15,7 +15,7 @@
         android:paddingHorizontal="4dp"
         android:layout_marginTop="16dp"
         android:textColor="#8E94B2"
-        android:textAppearance="?attr/textAppearanceCaption"
+        android:textAppearance="?attr/textAppearanceLabelMedium"
         android:textStyle="bold"
         android:textAllCaps="true"
         android:letterSpacing="0.1"
@@ -35,7 +35,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="4.5"
             android:textColor="#8E94B2"
-            android:textAppearance="?attr/textAppearanceBody1"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
             tools:text="Distância" />
 
         <TextView
@@ -44,7 +44,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="5.5"
             android:textColor="@color/white"
-            android:textAppearance="?attr/textAppearanceBody1"
+            android:textAppearance="?attr/textAppearanceBodyLarge"
             android:textStyle="bold"
             android:gravity="end"
             tools:text="1.496e+8 km\n(1.00 AU)" />

@@ -4,15 +4,17 @@
         <item name="colorPrimary">@color/gold_stellar</item>
         <item name="colorOnPrimary">@color/black</item>
 
+        <item name="textAppearanceButton">@style/StellarTextAppearance.Label</item>
+
         <item name="android:fontFamily">@font/inter</item>
         <item name="fontFamily">@font/inter</item>
 
-        <item name="textAppearanceHeadline3">@style/StellarTextAppearance.Display</item>
-        <item name="textAppearanceHeadline5">@style/StellarTextAppearance.Headline</item>
-        <item name="textAppearanceSubtitle1">@style/StellarTextAppearance.Title</item>
-        <item name="textAppearanceBody1">@style/StellarTextAppearance.Body</item>
-        <item name="textAppearanceCaption">@style/StellarTextAppearance.Label</item>
-        <item name="textAppearanceOverline">@style/StellarTextAppearance.Micro</item>
+        <item name="textAppearanceDisplayMedium">@style/StellarTextAppearance.Display</item>
+        <item name="textAppearanceHeadlineSmall">@style/StellarTextAppearance.Headline</item>
+        <item name="textAppearanceTitleMedium">@style/StellarTextAppearance.Title</item>
+        <item name="textAppearanceBodyLarge">@style/StellarTextAppearance.Body</item>
+        <item name="textAppearanceLabelMedium">@style/StellarTextAppearance.Label</item>
+        <item name="textAppearanceLabelSmall">@style/StellarTextAppearance.Micro</item>
 
         <item name="colorSurface">@color/surface_card</item>
         <item name="colorOnSurface">@color/white</item>
@@ -22,11 +24,16 @@
         <item name="android:windowBackground">@color/deep_space_background</item>
         <item name="android:statusBarColor">#0B0D17</item>
         <item name="android:navigationBarColor">@color/deep_space_background</item>
+
+        <item name="android:textViewStyle">@style/StellarDefaultTextView</item>
+        <item name="materialTextViewStyle">@style/StellarDefaultTextView</item>
+
     </style>
 
     <style name="Theme.NightSkyToolkit.NoActionBar" parent="Theme.NightSkyToolkit">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
+        <item name="toolbarStyle">@style/Widget.Stellar.Toolbar</item>
     </style>
 
     <style name="Theme.NightSkyToolkit.AppBarOverlay" parent="ThemeOverlay.Material3.Dark.ActionBar" />
@@ -164,44 +171,52 @@
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="StellarTextAppearance" parent="TextAppearance.MaterialComponents.Body1">
+    <style name="StellarTextAppearance" parent="TextAppearance.Material3.BodyLarge">
         <item name="android:fontFamily">@font/inter</item>
         <item name="fontFamily">@font/inter</item>
         <item name="android:textColor">#FFFFFF</item>
     </style>
 
-    <style name="StellarTextAppearance.Display">
-        <item name="android:textSize">26sp</item>
+    <style name="StellarTextAppearance.Display" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item> <item name="android:textSize">26sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:letterSpacing">-0.02</item>
     </style>
 
-    <style name="StellarTextAppearance.Headline">
+    <style name="StellarTextAppearance.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
         <item name="android:textSize">20sp</item>
         <item name="android:textStyle">bold</item>
     </style>
 
-    <style name="StellarTextAppearance.Title">
+    <style name="StellarTextAppearance.Title" parent="TextAppearance.Material3.TitleMedium">
         <item name="android:textSize">16sp</item>
         <item name="android:textStyle">normal</item>
         <item name="android:fontFamily">@font/inter_medium</item>
     </style>
 
-    <style name="StellarTextAppearance.Body">
+    <style name="StellarTextAppearance.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="fontFamily">@font/inter</item>
         <item name="android:textSize">14sp</item>
         <item name="android:textColor">#8E94B2</item>
     </style>
 
-    <style name="StellarTextAppearance.Label">
+    <style name="StellarTextAppearance.Label" parent="TextAppearance.Material3.LabelMedium">
         <item name="android:textSize">11sp</item>
         <item name="android:textAllCaps">true</item>
         <item name="android:letterSpacing">0.05</item>
         <item name="android:fontFamily">@font/inter_medium</item>
     </style>
 
-    <style name="StellarTextAppearance.Micro">
+    <style name="StellarTextAppearance.Micro" parent="TextAppearance.Material3.LabelSmall">
         <item name="android:textSize">9sp</item>
         <item name="android:textColor">#8E94B2</item>
+    </style>
+
+    <style name="Widget.Stellar.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="titleTextAppearance">@style/StellarTextAppearance.Title</item>
     </style>
 
 </resources>

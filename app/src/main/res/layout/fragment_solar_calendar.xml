@@ -39,7 +39,7 @@
                         android:layout_height="wrap_content"
                         android:text="Período de Observação"
                         android:textColor="#8E94B2"
-                        android:textAppearance="?attr/textAppearanceCaption"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
                         android:textStyle="bold"
                         android:textAllCaps="true"
                         android:letterSpacing="0.1" />
@@ -90,7 +90,7 @@
                 android:textColor="#8E94B2"
                 android:textAllCaps="true"
                 android:letterSpacing="0.1"
-                android:textAppearance="?attr/textAppearanceCaption"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
                 android:textStyle="bold" />
 
         </LinearLayout>
@@ -129,7 +129,7 @@
         android:padding="24dp"
         android:gravity="center"
         android:textColor="#454A66"
-        android:textAppearance="?attr/textAppearanceCaption"
+        android:textAppearance="?attr/textAppearanceLabelMedium"
         android:background="#0B0D17"
         tools:text="Calculando para: Vitória da Conquista, BA" />
 

@@ -168,7 +168,7 @@
                             android:layout_height="wrap_content"
                             android:text="MAG LOST"
                             android:textColor="#8E94B2"
-                            android:textAppearance="?attr/textAppearanceCaption"
+                            android:textAppearance="?attr/textAppearanceLabelMedium"
                             android:textStyle="bold" />
                         <TextView
                             android:id="@+id/txtExtinctionValue"
@@ -176,7 +176,7 @@
                             android:layout_height="wrap_content"
                             android:text="---"
                             android:textColor="#FFFFFF"
-                            android:textAppearance="?attr/textAppearanceHeadline5"
+                            android:textAppearance="?attr/textAppearanceHeadlineSmall"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -199,7 +199,7 @@
                             android:layout_height="wrap_content"
                             android:text="APPARENT MAG"
                             android:textColor="#8E94B2"
-                            android:textAppearance="?attr/textAppearanceCaption"
+                            android:textAppearance="?attr/textAppearanceLabelMedium"
                             android:textStyle="bold" />
                         <TextView
                             android:id="@+id/txtFinalMag"
@@ -207,7 +207,7 @@
                             android:layout_height="wrap_content"
                             android:text="---"
                             android:textColor="#FFFFFF"
-                            android:textAppearance="?attr/textAppearanceHeadline5"
+                            android:textAppearance="?attr/textAppearanceHeadlineSmall"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>

@@ -40,7 +40,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start"
-                    android:textAppearance="?attr/textAppearanceHeadline3"
+                    android:textAppearance="?attr/textAppearanceDisplayMedium"
                     android:textStyle="bold"
                     android:text="@string/submenu_telescope_fratio"
                     android:textColor="@color/white"/>
@@ -50,7 +50,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="start"
-                    android:textAppearance="?attr/textAppearanceBody1"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_telescope_fratio"
                     android:textColor="#B0C4DE"/>
             </LinearLayout>
@@ -94,7 +94,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="start"
-                    android:textAppearance="?attr/textAppearanceBody1"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_telescope_magnification"
                     android:textColor="#B0C4DE"/>
             </LinearLayout>
@@ -129,7 +129,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start"
-                    android:textAppearance="?attr/textAppearanceHeadline3"
+                    android:textAppearance="?attr/textAppearanceDisplayMedium"
                     android:textStyle="bold"
                     android:text="@string/submenu_telescope_resolving_power"
                     android:textColor="@color/white"/>
@@ -138,7 +138,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="start"
-                    android:textAppearance="?attr/textAppearanceBody1"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_telescope_resolving_power"
                     android:textColor="#B0C4DE"/>
             </LinearLayout>
@@ -173,7 +173,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start"
-                    android:textAppearance="?attr/textAppearanceHeadline3"
+                    android:textAppearance="?attr/textAppearanceDisplayMedium"
                     android:textStyle="bold"
                     android:text="@string/submenu_telescope_calculator"
                     android:textColor="@color/white"/>
@@ -182,7 +182,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:gravity="start"
-                    android:textAppearance="?attr/textAppearanceBody1"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_telescope_calculator"
                     android:textColor="#B0C4DE"/>
             </LinearLayout>

@@ -41,7 +41,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/white"
-                    android:textAppearance="?attr/textAppearanceSubtitle1"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
                     android:textStyle="bold"
                     tools:text="Perseids" />
 
@@ -50,7 +50,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/gold_stellar"
-                    android:textAppearance="?attr/textAppearanceCaption"
+                    android:textAppearance="?attr/textAppearanceLabelMedium"
                     android:textStyle="bold"
                     android:textAllCaps="true"
                     tools:text="PICO: 12 DE AGOSTO" />
@@ -70,7 +70,7 @@
                     android:layout_height="wrap_content"
                     android:text="LUA"
                     android:textColor="#8E94B2"
-                    android:textAppearance="?attr/textAppearanceOverline"
+                    android:textAppearance="?attr/textAppearanceLabelSmall"
                     android:textStyle="bold" />
 
                 <TextView
@@ -78,7 +78,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:textColor="@color/white"
-                    android:textAppearance="?attr/textAppearanceBody1"
+                    android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:textStyle="bold"
                     tools:text="12%" />
             </LinearLayout>
@@ -98,22 +98,22 @@
 
             <LinearLayout android:layout_columnWeight="1" android:layout_marginBottom="12dp" android:orientation="vertical">
                 <TextView style="@style/HeroLabel" android:text="Período Ativo" />
-                <TextView android:id="@+id/txtPeriod" style="@style/HeroValue" android:textAppearance="?attr/textAppearanceBody1" tools:text="17 Jul - 24 Ago" />
+                <TextView android:id="@+id/txtPeriod" style="@style/HeroValue" android:textAppearance="?attr/textAppearanceBodyLarge" tools:text="17 Jul - 24 Ago" />
             </LinearLayout>
 
             <LinearLayout android:layout_columnWeight="1" android:layout_marginBottom="12dp" android:orientation="vertical">
                 <TextView style="@style/HeroLabel" android:text="Taxa (ZHR)" />
-                <TextView android:id="@+id/txtZHR" style="@style/HeroValue" android:textAppearance="?attr/textAppearanceBody1" tools:text="100 met./h" />
+                <TextView android:id="@+id/txtZHR" style="@style/HeroValue" android:textAppearance="?attr/textAppearanceBodyLarge" tools:text="100 met./h" />
             </LinearLayout>
 
             <LinearLayout android:layout_columnWeight="1" android:orientation="vertical">
                 <TextView style="@style/HeroLabel" android:text="Radiante (AR / Dec)" />
-                <TextView android:id="@+id/txtRadiant" style="@style/HeroValue" android:textAppearance="?attr/textAppearanceBody1" tools:text="03h 04m / +58°" />
+                <TextView android:id="@+id/txtRadiant" style="@style/HeroValue" android:textAppearance="?attr/textAppearanceBodyLarge" tools:text="03h 04m / +58°" />
             </LinearLayout>
 
             <LinearLayout android:layout_columnWeight="1" android:orientation="vertical">
                 <TextView style="@style/HeroLabel" android:text="Velocidade" />
-                <TextView android:id="@+id/txtVelocity" style="@style/HeroValue" android:textAppearance="?attr/textAppearanceBody1" tools:text="59 km/s" />
+                <TextView android:id="@+id/txtVelocity" style="@style/HeroValue" android:textAppearance="?attr/textAppearanceBodyLarge" tools:text="59 km/s" />
             </LinearLayout>
 
         </GridLayout>

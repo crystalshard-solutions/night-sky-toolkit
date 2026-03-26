@@ -95,7 +95,7 @@
                 android:layout_height="wrap_content"
                 android:text="Tipo de Sensor/Câmera"
                 android:textColor="#454A66"
-                android:textAppearance="?attr/textAppearanceCaption"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
                 android:textStyle="bold"
                 android:layout_marginBottom="8dp"
                 android:textAllCaps="true"/>
@@ -139,7 +139,7 @@
                 android:layout_height="56dp"
                 android:text="SALVAR CÂMERA"
                 android:textColor="#0B0D17"
-                android:textAppearance="?attr/textAppearanceBody1"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:textStyle="bold"
                 app:backgroundTint="@color/gold_stellar"
                 app:cornerRadius="12dp" />

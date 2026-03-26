@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:layout_weight="1"
         android:textColor="?attr/colorOnSurface"
-        android:textAppearance="?attr/textAppearanceBody1" />
+        android:textAppearance="?attr/textAppearanceBodyLarge" />
 
     <TextView
         android:id="@+id/row2"
@@ -22,7 +22,7 @@
         android:layout_weight="1"
         android:gravity="center"
         android:textColor="?attr/colorOnSurface"
-        android:textAppearance="?attr/textAppearanceBody1" />
+        android:textAppearance="?attr/textAppearanceBodyLarge" />
 
     <TextView
         android:id="@+id/row3"
@@ -31,7 +31,7 @@
         android:layout_weight="1"
         android:gravity="end"
         android:textColor="?attr/colorPrimary"
-        android:textAppearance="?attr/textAppearanceBody1"
+        android:textAppearance="?attr/textAppearanceBodyLarge"
         android:textStyle="bold" />
 
 </LinearLayout>

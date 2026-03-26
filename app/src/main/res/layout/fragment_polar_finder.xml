@@ -117,7 +117,7 @@
                 android:layout_marginBottom="100dp"
                 android:gravity="center"
                 android:textColor="#454A66"
-                android:textAppearance="?attr/textAppearanceCaption"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
                 android:lineSpacingExtra="4dp"
                 tools:text="Calculando para:\nLatitude 12.97° S | Longitude 38.50° W" />
 

@@ -27,7 +27,7 @@
             android:textColor="@color/white"
             android:textSize="17sp"
             android:textStyle="bold"
-            android:fontFamily="sans-serif-medium"
+
             tools:text="ISS (ZARYA)" />
 
         <TextView
@@ -36,7 +36,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:textColor="#8E94B2"
-            android:textAppearance="?attr/textAppearanceCaption"
+            android:textAppearance="?attr/textAppearanceLabelMedium"
             android:textStyle="bold"
             android:textAllCaps="true"
             android:letterSpacing="0.05"

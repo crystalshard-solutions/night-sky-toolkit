@@ -39,7 +39,7 @@
                         android:layout_height="wrap_content"
                         android:text="Last Update: Never"
                         android:textColor="#8E94B2"
-                        android:textAppearance="?attr/textAppearanceCaption"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
                         android:textStyle="bold"
                         android:textAllCaps="true"
                         android:letterSpacing="0.1"
@@ -54,7 +54,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/update"
-                        android:textAppearance="?attr/textAppearanceCaption"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintEnd_toEndOf="parent" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -84,7 +84,7 @@
                         android:layout_height="wrap_content"
                         android:text="Nome do Cometa"
                         android:textColor="#8E94B2"
-                        android:textAppearance="?attr/textAppearanceCaption"
+                        android:textAppearance="?attr/textAppearanceLabelMedium"
                         android:textStyle="bold"
                         android:textAllCaps="true"
                         android:letterSpacing="0.1" />
@@ -108,7 +108,7 @@
                         android:layout_marginTop="24dp"
                         android:text="@string/search"
                         android:textStyle="bold"
-                        android:textAppearance="?attr/textAppearanceSubtitle1"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
                         app:backgroundTint="@color/gold_stellar"
                         android:textColor="@color/black"
                         app:cornerRadius="16dp"
@@ -144,7 +144,7 @@
         android:padding="24dp"
         android:gravity="center"
         android:textColor="#454A66"
-        android:textAppearance="?attr/textAppearanceCaption"
+        android:textAppearance="?attr/textAppearanceLabelMedium"
         android:background="#0B0D17"
         tools:text="Localização Atual" />
 

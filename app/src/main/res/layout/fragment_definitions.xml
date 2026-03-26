@@ -47,7 +47,7 @@
                         android:layout_height="wrap_content"
                         android:text="Sua história no céu"
                         android:textColor="@color/white"
-                        android:textAppearance="?attr/textAppearanceHeadline3"
+                        android:textAppearance="?attr/textAppearanceDisplayMedium"
                         android:textStyle="bold"
                         android:letterSpacing="-0.02" />
 
@@ -57,7 +57,7 @@
                         android:layout_marginTop="8dp"
                         android:text="Documente suas jornadas de observação e consulte os fundamentos que regem o cosmos."
                         android:textColor="#8E94B2"
-                        android:textAppearance="?attr/textAppearanceBody1"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:lineSpacingExtra="4dp" />
 
                     <View
@@ -112,7 +112,7 @@
                         android:layout_marginEnd="16dp"
                         android:text="Diário de Bordo"
                         android:textColor="@color/white"
-                        android:textAppearance="?attr/textAppearanceSubtitle1"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
                         android:textStyle="bold"
                         app:layout_constraintStart_toEndOf="@id/iconBg1"
                         app:layout_constraintTop_toTopOf="parent"
@@ -123,7 +123,7 @@
                         android:layout_height="wrap_content"
                         android:text="Registros de observação, histórico e exportação."
                         android:textColor="#8E94B2"
-                        android:textAppearance="?attr/textAppearanceBody1"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:layout_marginTop="2dp"
                         app:layout_constraintStart_toStartOf="@id/title1"
                         app:layout_constraintTop_toBottomOf="@id/title1"
@@ -185,7 +185,7 @@
                         android:layout_marginEnd="16dp"
                         android:text="Referências"
                         android:textColor="@color/white"
-                        android:textAppearance="?attr/textAppearanceSubtitle1"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
                         android:textStyle="bold"
                         app:layout_constraintStart_toEndOf="@id/iconBg2"
                         app:layout_constraintTop_toTopOf="parent"
@@ -196,7 +196,7 @@
                         android:layout_height="wrap_content"
                         android:text="Glossário, símbolos, constantes e unidades SI."
                         android:textColor="#8E94B2"
-                        android:textAppearance="?attr/textAppearanceBody1"
+                        android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:layout_marginTop="2dp"
                         app:layout_constraintStart_toStartOf="@id/title2"
                         app:layout_constraintTop_toBottomOf="@id/title2"

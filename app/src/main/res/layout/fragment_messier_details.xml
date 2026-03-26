@@ -30,7 +30,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textColor="@color/white"
-                    android:textAppearance="?attr/textAppearanceHeadline3"
+                    android:textAppearance="?attr/textAppearanceDisplayMedium"
                     android:textStyle="bold"
                     tools:text="M42 (Orion Nebula)" />
 
@@ -39,7 +39,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:textColor="#8E94B2"
-                    android:textAppearance="?attr/textAppearanceCaption"
+                    android:textAppearance="?attr/textAppearanceLabelMedium"
                     android:textStyle="bold"
                     android:textAllCaps="true"
                     android:letterSpacing="0.1"
@@ -65,13 +65,13 @@
                         android:columnCount="2">
 
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ALTITUDE ATUAL" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold" android:letterSpacing="0.1"/>
-                            <TextView android:id="@+id/currentAlt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/gold_stellar" android:textAppearance="?attr/textAppearanceHeadline5" android:textStyle="bold" tools:text="+45° 12' 00&quot;"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ALTITUDE ATUAL" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:letterSpacing="0.1"/>
+                            <TextView android:id="@+id/currentAlt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/gold_stellar" android:textAppearance="?attr/textAppearanceHeadlineSmall" android:textStyle="bold" tools:text="+45° 12' 00&quot;"/>
                         </LinearLayout>
 
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="AZIMUTE ATUAL" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold" android:letterSpacing="0.1" android:gravity="end"/>
-                            <TextView android:id="@+id/currentAzi" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceHeadline5" android:textStyle="bold" android:gravity="end" tools:text="180° 00' 00&quot;"/>
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="AZIMUTE ATUAL" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:letterSpacing="0.1" android:gravity="end"/>
+                            <TextView android:id="@+id/currentAzi" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceHeadlineSmall" android:textStyle="bold" android:gravity="end" tools:text="180° 00' 00&quot;"/>
                         </LinearLayout>
                     </GridLayout>
 
@@ -79,12 +79,12 @@
 
                     <GridLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="2">
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ASCENSÃO RETA (J2000)" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold"/>
-                            <TextView android:id="@+id/ra" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:fontFamily="monospace" tools:text="05h 35m 17s"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ASCENSÃO RETA (J2000)" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                            <TextView android:id="@+id/ra" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge"  tools:text="05h 35m 17s"/>
                         </LinearLayout>
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="DECLINAÇÃO (J2000)" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold" android:gravity="end"/>
-                            <TextView android:id="@+id/de" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:fontFamily="monospace" android:gravity="end" tools:text="-05° 23' 28&quot;"/>
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="DECLINAÇÃO (J2000)" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:gravity="end"/>
+                            <TextView android:id="@+id/de" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge"  android:gravity="end" tools:text="-05° 23' 28&quot;"/>
                         </LinearLayout>
                     </GridLayout>
                 </LinearLayout>
@@ -102,28 +102,28 @@
                 <GridLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:columnCount="2">
 
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1.3" android:orientation="vertical" android:layout_marginBottom="16dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="OUTRAS DESIGNAÇÕES" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold"/>
-                        <TextView android:id="@+id/otherNames" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" tools:text="NGC 1976, LBN 974"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="OUTRAS DESIGNAÇÕES" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                        <TextView android:id="@+id/otherNames" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" tools:text="NGC 1976, LBN 974"/>
                     </LinearLayout>
 
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="16dp">
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CONSTELAÇÃO" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold" android:gravity="end"/>
-                        <TextView android:id="@+id/constellation" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:gravity="end" tools:text="Orion"/>
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CONSTELAÇÃO" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:gravity="end"/>
+                        <TextView android:id="@+id/constellation" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:gravity="end" tools:text="Orion"/>
                     </LinearLayout>
 
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MAGNITUDE" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold"/>
-                        <TextView android:id="@+id/magnitude" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/gold_stellar" android:textAppearance="?attr/textAppearanceBody1" android:textStyle="bold" tools:text="4.0"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MAGNITUDE" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                        <TextView android:id="@+id/magnitude" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/gold_stellar" android:textAppearance="?attr/textAppearanceBodyLarge" android:textStyle="bold" tools:text="4.0"/>
                     </LinearLayout>
 
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="DIÂMETRO" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold" android:gravity="end"/>
-                        <TextView android:id="@+id/diameter" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" android:gravity="end" tools:text="65.0' x 60.0'"/>
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="DIÂMETRO" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:gravity="end"/>
+                        <TextView android:id="@+id/diameter" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:gravity="end" tools:text="65.0' x 60.0'"/>
                     </LinearLayout>
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_columnSpan="2" android:orientation="vertical" android:layout_marginTop="16dp" android:gravity="center">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DISTÂNCIA ESTIMADA" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold"/>
-                        <TextView android:id="@+id/distance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBody1" tools:text="1,344 ly"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DISTÂNCIA ESTIMADA" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                        <TextView android:id="@+id/distance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" tools:text="1,344 ly"/>
                     </LinearLayout>
                 </GridLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -139,16 +139,16 @@
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:padding="16dp" android:weightSum="3">
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RISE" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold"/>
-                        <TextView android:id="@+id/rise" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" android:gravity="center" tools:text="14:20\n(75°)"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="RISE" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                        <TextView android:id="@+id/rise" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceLabelMedium" android:gravity="center" tools:text="14:20\n(75°)"/>
                     </LinearLayout>
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TRANSIT" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold"/>
-                        <TextView android:id="@+id/transit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" android:gravity="center" tools:text="20:45\n(62°)"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TRANSIT" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                        <TextView android:id="@+id/transit" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceLabelMedium" android:gravity="center" tools:text="20:45\n(62°)"/>
                     </LinearLayout>
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:gravity="center">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SET" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceOverline" android:textStyle="bold"/>
-                        <TextView android:id="@+id/set" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceCaption" android:gravity="center" tools:text="03:10\n(285°)"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SET" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                        <TextView android:id="@+id/set" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceLabelMedium" android:gravity="center" tools:text="03:10\n(285°)"/>
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -176,7 +176,7 @@
                 android:layout_marginBottom="100dp"
                 android:gravity="center"
                 android:textColor="#454A66"
-                android:textAppearance="?attr/textAppearanceCaption"
+                android:textAppearance="?attr/textAppearanceLabelMedium"
                 tools:text="Calculando para: Vitória da Conquista, BA\n22/03/2026 17:30" />
 
         </LinearLayout>
