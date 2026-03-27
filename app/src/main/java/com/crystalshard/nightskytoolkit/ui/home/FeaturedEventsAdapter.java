@@ -38,7 +38,7 @@ public class FeaturedEventsAdapter extends RecyclerView.Adapter<FeaturedEventsAd
         HomeFragment.FeaturedEventModel event = eventList.get(position);
 
         // Lógica de Cores Alternadas (Stellar Palette)
-        // #111421 (Dark Navy) e #1E2235 (Deep Navy)
+        // @color/stellar_bg_panel (Dark Navy) e @color/stroke (Deep Navy)
         int color = (position % 2 == 0) ? 0xFF111421 : 0xFF1E2235;
         holder.binding.getRoot().setCardBackgroundColor(color);
 
