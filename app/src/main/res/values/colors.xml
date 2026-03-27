@@ -14,7 +14,8 @@
     <color name="surface_card">#1C1F33</color>
     <color name="surface_variant">#2D314A</color>
     <color name="stroke">#1E2235</color>
-    R
+    <color name="background_blue">#B0B3C1</color>
+
     <color name="difficulty_easy">#2E7D32</color>
     <color name="difficulty_medium">#F9A825</color>
     <color name="difficulty_hard">#C62828</color>

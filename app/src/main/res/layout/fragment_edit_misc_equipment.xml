@@ -111,7 +111,7 @@
                     android:id="@+id/spinnerEquipmentType"
                     android:layout_width="match_parent"
                     android:layout_height="48dp"
-                    android:backgroundTint="#B0B3C1" />
+                    android:backgroundTint="@color/background_blue" />
             </LinearLayout>
 
             <com.google.android.material.textfield.TextInputLayout

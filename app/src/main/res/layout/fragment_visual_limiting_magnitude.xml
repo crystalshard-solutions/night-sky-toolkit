@@ -72,7 +72,7 @@
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp">
                         <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/observer_experience" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold"/>
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@drawable/button_background"  android:padding="2dp">
-                            <Spinner android:id="@+id/observerExperience" android:layout_width="match_parent" android:layout_height="40dp" android:backgroundTint="#B0B3C1"/>
+                            <Spinner android:id="@+id/observerExperience" android:layout_width="match_parent" android:layout_height="40dp" android:backgroundTint="@color/background_blue"/>
                         </LinearLayout>
                         <TextView android:layout_width="40dp" android:layout_height="wrap_content" android:text="" />
                     </LinearLayout>

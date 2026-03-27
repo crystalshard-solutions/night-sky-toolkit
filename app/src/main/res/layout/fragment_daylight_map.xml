@@ -60,7 +60,7 @@
                         android:id="@+id/quantity"
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
-                        android:backgroundTint="#B0B3C1" />
+                        android:backgroundTint="@color/background_blue" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -75,7 +75,7 @@
                         android:id="@+id/kind"
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
-                        android:backgroundTint="#B0B3C1" />
+                        android:backgroundTint="@color/background_blue" />
                 </LinearLayout>
             </LinearLayout>
 
