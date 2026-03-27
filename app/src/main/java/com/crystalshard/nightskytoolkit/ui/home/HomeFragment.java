@@ -76,28 +76,27 @@ public class HomeFragment extends Fragment {
         updateDeepSkyList(utcDate);
     }
 
+    private String formatEquinoxName(EquinoxType type) {
+        switch (type) {
+            case MarchEquinox: return getString(R.string.march_equinox);
+            case JuneSolstice: return getString(R.string.june_solstice);
+            case SeptemberEquinox: return getString(R.string.september_equinox);
+            default: return getString(R.string.december_solstice);
+        }
+    }
+
     private void updateFeaturedEventsList(Calendar now) {
         List<FeaturedEventModel> featuredEvents = new ArrayList<>();
 
-        // 1. Fenômenos Planetários (O Próximo de cada uma das 6 categorias)
-        featuredEvents.addAll(getNextPlanetaryEvents(now));
+        // Coleta estritamente 1 representante de cada categoria solicitada
+        featuredEvents.addAll(getNextPlanetaryEvents(now)); // Retorna até 6 eventos
+        featuredEvents.addAll(getNextEclipses(now));        // Retorna até 2 eventos (1 Solar, 1 Lunar)
+        featuredEvents.addAll(getNextEquinoxSolstice(now)); // Retorna 1 evento
+        featuredEvents.addAll(getUpcomingMeteors(now));     // Retorna 1 evento
+        featuredEvents.addAll(getUpcomingComets(now));      // Retorna 1 evento
+        featuredEvents.addAll(getNextLunarPhases(now));     // Retorna 1 evento
 
-        // 2. Eclipses (Próximo Solar e Próximo Lunar)
-        featuredEvents.addAll(getNextEclipses(now));
-
-        // 3. Equinócios e Solstícios (O próximo sazonal)
-        featuredEvents.addAll(getNextEquinoxSolstice(now));
-
-        // 4. Chuva de Meteoros (O próximo pico absoluto)
-        featuredEvents.addAll(getUpcomingMeteors(now));
-
-        // 5. Cometa (O próximo periélio absoluto)
-        featuredEvents.addAll(getUpcomingComets(now));
-
-        // 6. Fases Lunares (Próxima Lua Nova/Cheia/Quartos)
-        featuredEvents.addAll(getNextLunarPhases(now));
-
-        // Ordenação Cronológica Final
+        // Ordenação Cronológica para a RecyclerView
         featuredEvents.sort((e1, e2) -> e1.date.compareTo(e2.date));
 
         if (!featuredEvents.isEmpty()) {
@@ -108,42 +107,78 @@ public class HomeFragment extends Fragment {
 
     private List<FeaturedEventModel> getNextPlanetaryEvents(Calendar now) {
         List<FeaturedEventModel> events = new ArrayList<>();
-        FeaturedEventModel nextInf = null, nextSup = null, nextConj = null, nextOpp = null, nextEE = null, nextWE = null;
+
+        // 6 variáveis independentes para garantir que um evento não apague o outro
+        FeaturedEventModel nextOuterConj = null, nextOpp = null;
+        FeaturedEventModel nextInfConj = null, nextSupConj = null;
+        FeaturedEventModel nextEastElong = null, nextWestElong = null;
 
         for (int i = 0; i < 8; i++) {
             if (i == 2) continue; // Pula a Terra
             PlanetEnum p = PlanetEnum.values()[i];
             String pName = getString(planetConstants.planets[i].name);
 
-            // Conjunções e Oposições usando métodos de busca direta do legado
             Calendar cDate = Planets.getNextConjunctionDate(now, p);
             Calendar oDate = Planets.getNextOppositionDate(now, p);
 
-            if (i == 0 || i == 1) { // Mercúrio e Vênus
-                if (nextSup == null || cDate.before(nextSup.date))
-                    nextSup = new FeaturedEventModel(pName + ": Conjunção Superior", cDate, "Atrás do Sol", R.id.nav_conjunction_opposition, "Planetary");
+            if (i == 0 || i == 1) { // Mercúrio e Vênus (Planetas Internos)
 
-                if (nextInf == null || oDate.before(nextInf.date))
-                    nextInf = new FeaturedEventModel(pName + ": Conjunção Inferior", oDate, "Entre a Terra e o Sol", R.id.nav_conjunction_opposition, "Planetary");
+                // Conjunção Superior (Atrás do Sol)
+                if (cDate != null && cDate.after(now)) {
+                    if (nextSupConj == null || cDate.before(nextSupConj.date)) {
+                        nextSupConj = new FeaturedEventModel("Conjunção Superior: " + pName, cDate, "Atrás do Sol", R.id.nav_conjunction_opposition, "Planetary");
+                    }
+                }
 
+                // Conjunção Inferior (Entre a Terra e o Sol)
+                if (oDate != null && oDate.after(now)) {
+                    if (nextInfConj == null || oDate.before(nextInfConj.date)) {
+                        nextInfConj = new FeaturedEventModel("Conjunção Inferior: " + pName, oDate, "Entre a Terra e o Sol", R.id.nav_conjunction_opposition, "Planetary");
+                    }
+                }
+
+                // Elongação Leste
                 Elongation ee = Planets.getNextGreatestEasternElongation(now, p);
-                if (nextEE == null || ee.date.before(nextEE.date))
-                    nextEE = new FeaturedEventModel(pName + ": Elongação Leste", ee.date, "Melhor visão ao entardecer", R.id.nav_conjunction_opposition, "Planetary");
+                if (ee != null && ee.date.after(now)) {
+                    if (nextEastElong == null || ee.date.before(nextEastElong.date)) {
+                        nextEastElong = new FeaturedEventModel("Elongação Leste: " + pName, ee.date, "Melhor visibilidade ao entardecer", R.id.nav_conjunction_opposition, "Planetary");
+                    }
+                }
 
+                // Elongação Oeste
                 Elongation we = Planets.getNextGreatestWesternElongation(now, p);
-                if (nextWE == null || we.date.before(nextWE.date))
-                    nextWE = new FeaturedEventModel(pName + ": Elongação Oeste", we.date, "Melhor visão ao amanhecer", R.id.nav_conjunction_opposition, "Planetary");
-            } else { // Planetas Externos
-                if (nextConj == null || cDate.before(nextConj.date))
-                    nextConj = new FeaturedEventModel(pName + ": Conjunção", cDate, "Alinhado com o Sol", R.id.nav_conjunction_opposition, "Planetary");
+                if (we != null && we.date.after(now)) {
+                    if (nextWestElong == null || we.date.before(nextWestElong.date)) {
+                        nextWestElong = new FeaturedEventModel("Elongação Oeste: " + pName, we.date, "Melhor visibilidade ao amanhecer", R.id.nav_conjunction_opposition, "Planetary");
+                    }
+                }
 
-                if (nextOpp == null || oDate.before(nextOpp.date))
-                    nextOpp = new FeaturedEventModel(pName + ": Oposição", oDate, "Brilho máximo", R.id.nav_conjunction_opposition, "Planetary");
+            } else { // Marte a Netuno (Planetas Externos)
+
+                // Conjunção (Alinhado com o Sol)
+                if (cDate != null && cDate.after(now)) {
+                    if (nextOuterConj == null || cDate.before(nextOuterConj.date)) {
+                        nextOuterConj = new FeaturedEventModel("Conjunção: " + pName, cDate, "Alinhamento com o Sol", R.id.nav_conjunction_opposition, "Planetary");
+                    }
+                }
+
+                // Oposição (Brilho Máximo)
+                if (oDate != null && oDate.after(now)) {
+                    if (nextOpp == null || oDate.before(nextOpp.date)) {
+                        nextOpp = new FeaturedEventModel("Oposição: " + pName, oDate, "Brilho máximo e melhor visibilidade", R.id.nav_conjunction_opposition, "Planetary");
+                    }
+                }
             }
         }
-        if(nextInf != null) events.add(nextInf); if(nextSup != null) events.add(nextSup);
-        if(nextConj != null) events.add(nextConj); if(nextOpp != null) events.add(nextOpp);
-        if(nextEE != null) events.add(nextEE); if(nextWE != null) events.add(nextWE);
+
+        // Adiciona os vencedores de cada uma das 6 categorias à lista final
+        if (nextOuterConj != null) events.add(nextOuterConj);
+        if (nextOpp != null) events.add(nextOpp);
+        if (nextInfConj != null) events.add(nextInfConj);
+        if (nextSupConj != null) events.add(nextSupConj);
+        if (nextEastElong != null) events.add(nextEastElong);
+        if (nextWestElong != null) events.add(nextWestElong);
+
         return events;
     }
 
@@ -169,6 +204,7 @@ public class HomeFragment extends Fragment {
         List<FeaturedEventModel> events = new ArrayList<>();
         FeaturedEventModel next = null;
         int year = now.get(Calendar.YEAR);
+
         for (int y = year; y <= year + 1; y++) {
             for (EquinoxType type : EquinoxType.values()) {
                 Calendar d = Equinoxes.getEquinox(y, type);
@@ -179,15 +215,6 @@ public class HomeFragment extends Fragment {
         }
         if (next != null) events.add(next);
         return events;
-    }
-
-    private String formatEquinoxName(EquinoxType type) {
-        switch (type) {
-            case MarchEquinox: return getString(R.string.march_equinox);
-            case JuneSolstice: return getString(R.string.june_solstice);
-            case SeptemberEquinox: return getString(R.string.september_equinox);
-            default: return getString(R.string.december_solstice);
-        }
     }
 
     private List<FeaturedEventModel> getUpcomingMeteors(Calendar now) {
@@ -203,12 +230,15 @@ public class HomeFragment extends Fragment {
                 Calendar peak = (Calendar) now.clone();
                 peak.set(Calendar.MONTH, Integer.parseInt(data[5]) - 1);
                 peak.set(Calendar.DAY_OF_MONTH, Integer.parseInt(data[6]));
+
                 if (peak.before(now)) peak.add(Calendar.YEAR, 1);
 
-                FeaturedEventModel m = new FeaturedEventModel(getString(R.string.showers) + ": " + data[0], peak, data[10] + " ZHR", R.id.nav_meteor_showers, "Meteor Shower");
-                if (next == null || m.date.before(next.date)) next = m;
+                if (next == null || peak.before(next.date)) {
+                    next = new FeaturedEventModel(getString(R.string.showers) + ": " + data[0], peak, data[10] + " ZHR", R.id.nav_meteor_showers, "Meteor Shower");
+                }
             }
         } catch (IOException ignored) {}
+
         if (next != null) events.add(next);
         return events;
     }
@@ -216,6 +246,7 @@ public class HomeFragment extends Fragment {
     private List<FeaturedEventModel> getUpcomingComets(Calendar now) {
         List<FeaturedEventModel> events = new ArrayList<>();
         FeaturedEventModel next = null;
+
         try (Cursor cursor = requireActivity().getContentResolver().query(CometsContentProvider.ALL_URI, null, null, null, null)) {
             if (cursor != null && cursor.moveToFirst()) {
                 do {
@@ -229,8 +260,10 @@ public class HomeFragment extends Fragment {
                         while (periJD < curJD) periJD += period * 365.2422d;
                         d = DateTime.getDateFromJD(periJD);
                     }
-                    if (d.after(now) && (next == null || d.before(next.date)))
+
+                    if (d.after(now) && (next == null || d.before(next.date))) {
                         next = new FeaturedEventModel(getString(R.string.submenu_comet) + ": " + name, d, getString(R.string.perihelion), R.id.nav_comet_details, "Comet-" + name);
+                    }
                 } while (cursor.moveToNext());
             }
         }
@@ -243,8 +276,14 @@ public class HomeFragment extends Fragment {
         Calendar newMoon = Moon.getNextNewMoon(now);
         Calendar fullMoon = Moon.getNextFullMoon(now);
 
-        events.add(new FeaturedEventModel(getString(R.string.newm), newMoon, "Início do Ciclo Lunar", R.id.nav_ephemerides, "Ephemerides-Moon"));
-        events.add(new FeaturedEventModel(getString(R.string.full), fullMoon, "Iluminação Máxima", R.id.nav_ephemerides, "Ephemerides-Moon"));
+        // Avalia qual das duas é a ABSOLUTAMENTE mais próxima de hoje para retornar apenas 1 Fase da Lua
+        if (newMoon != null && fullMoon != null) {
+            if (newMoon.before(fullMoon)) {
+                events.add(new FeaturedEventModel(getString(R.string.newm), newMoon, "Início do Ciclo Lunar", R.id.nav_ephemerides, "Ephemerides-Moon"));
+            } else {
+                events.add(new FeaturedEventModel(getString(R.string.full), fullMoon, "Iluminação Máxima", R.id.nav_ephemerides, "Ephemerides-Moon"));
+            }
+        }
         return events;
     }
 
@@ -282,14 +321,30 @@ public class HomeFragment extends Fragment {
         int mRise = Utility.timeToMinutes(moonRiseStr);
         int mSet = Utility.timeToMinutes(moonSetStr);
         int nightEnd = (astroEnd < astroStart) ? astroEnd + 1440 : astroEnd;
+        int adjustedMSet = (mSet < astroStart) ? mSet + 1440 : mSet;
+        int adjustedMRise = (mRise < astroStart) ? mRise + 1440 : mRise;
 
         int idealStart = -1, idealEnd = -1;
-        if (moonPhase < 0.15) { idealStart = astroStart; idealEnd = nightEnd; }
-        else if (mSet > astroStart && mSet < nightEnd) { idealStart = mSet; idealEnd = nightEnd; }
-        else if (mRise > astroStart && mRise < nightEnd) { idealStart = astroStart; idealEnd = mRise; }
+        if (moonPhase < 0.15) {
+            // Fase menor que 15% = Noite inteira livre
+            idealStart = astroStart;
+            idealEnd = nightEnd;
+        } else if (adjustedMSet > astroStart && adjustedMSet < nightEnd) {
+            // A lua se põe DURANTE a noite. O céu fica ideal DEPOIS que ela se põe.
+            idealStart = adjustedMSet;
+            idealEnd = nightEnd;
+        } else if (adjustedMRise > astroStart && adjustedMRise < nightEnd) {
+            // A lua nasce DURANTE a noite. O céu é ideal ANTES dela nascer.
+            idealStart = astroStart;
+            idealEnd = adjustedMRise;
+        }
 
         binding.txtNightQuality.setText(isDaytime ? "Céu Diurno" : (idealStart != -1 ? "Ideal para Céu Profundo" : "Observação Lunar/Planetária"));
-        binding.txtDeepSkyRange.setText(idealStart != -1 ? Utility.minutesToTime(idealStart) + " — " + Utility.minutesToTime(idealEnd) : "--:-- — --:--");
+
+        // Usa módulo (% 1440) para converter horas além da meia-noite (ex: 26:00 volta para 02:00)
+        binding.txtDeepSkyRange.setText(idealStart != -1 ?
+                Utility.minutesToTime(idealStart % 1440) + " — " + Utility.minutesToTime(idealEnd % 1440) :
+                "--:-- — --:--");
         binding.txtCardLocationFooter.setText(String.format("Lat: %.2f Lon: %.2f | %s", latitude, longitude, Utility.dateTimeFormatZoned.format(now.getTime())));
     }
 
