@@ -69,8 +69,8 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardCornerRadius="24dp"
-                app:cardBackgroundColor="@color/surface_card"
+                app:cardCornerRadius="16dp"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
                 app:strokeWidth="0dp">
 
                 <LinearLayout

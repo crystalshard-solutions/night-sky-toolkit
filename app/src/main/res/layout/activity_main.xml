@@ -33,7 +33,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:background="@color/surface_card"
         app:menu="@menu/bottom_nav_menu"
         app:itemIconTint="@color/grey"
         app:itemTextColor="@color/grey" />

@@ -24,6 +24,7 @@
                 android:layout_height="wrap_content"
                 style="@style/ToolCategoryCard"
                 app:cardBackgroundColor="@color/stellar_bg_panel"
+                app:cardCornerRadius="16dp"
                 app:strokeWidth="1.5dp"
                 app:strokeColor="@color/stroke">
 

@@ -23,9 +23,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 style="@style/ToolCategoryCard"
-                app:cardBackgroundColor="?attr/colorSurface"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
+                app:cardCornerRadius="16dp"
                 app:strokeWidth="1.5dp"
-                app:strokeColor="?attr/colorSurfaceVariant">
+                app:strokeColor="@color/stroke">
 
                 <LinearLayout
                     android:layout_width="match_parent"

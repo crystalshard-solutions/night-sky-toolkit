@@ -221,7 +221,7 @@
     </style>
 
     <style name="StellarBottomNav" parent="Widget.Material3.BottomNavigationView">
-        <item name="backgroundTint">@color/surface_card</item>
+        <item name="backgroundTint">@color/surface_variant</item>
         <item name="itemActiveIndicatorStyle">@style/StellarBottomNavIndicator</item>
         <item name="itemIconTint">@color/nav_item_colors</item>
         <item name="itemTextColor">@color/nav_item_colors</item>
