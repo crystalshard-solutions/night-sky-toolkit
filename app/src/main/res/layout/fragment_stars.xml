@@ -52,7 +52,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_brightest_stars"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -96,7 +96,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_constellations"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -140,7 +140,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_hertzsprung_russel_diagram"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -184,7 +184,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_magnitude"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -228,7 +228,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_stellar_classification"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -272,7 +272,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_variable_stars"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -316,7 +316,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_visual_binary_stars"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>

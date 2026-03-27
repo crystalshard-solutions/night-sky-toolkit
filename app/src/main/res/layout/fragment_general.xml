@@ -52,7 +52,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_whats_up_now"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -96,7 +96,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_whats_up_tonight"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -140,7 +140,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_upcoming_events"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -184,7 +184,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_astronomical_time_short"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -228,7 +228,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_clinometer_compass"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -272,7 +272,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_planisphere"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -316,7 +316,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_polar_finder"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -360,7 +360,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_visual_limiting_magnitude_short"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>

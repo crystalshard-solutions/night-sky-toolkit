@@ -52,7 +52,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_ccd_resolution"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -96,7 +96,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_optimal_focal_ratio"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -140,7 +140,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_exposure_time"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -184,7 +184,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_max_untracked_exposure_time"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>

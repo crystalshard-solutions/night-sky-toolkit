@@ -52,7 +52,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_solar_calendar"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -96,7 +96,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_moon_calendar"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -140,7 +140,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_daylight_map"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -184,7 +184,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_eclipses"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -228,7 +228,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_equinoxes"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -272,7 +272,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_meteor_showers"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -316,7 +316,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_satellites"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -360,7 +360,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_atmospheric_refraction"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>

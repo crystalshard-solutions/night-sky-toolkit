@@ -270,7 +270,7 @@
                 android:gravity="center"
                 android:padding="16dp"
                 android:text="A refração aumenta a altitude aparente dos astros, especialmente próximo ao horizonte."
-                android:textColor="#454A66"
+                android:textColor="@color/text_gray"
                 android:textAppearance="?attr/textAppearanceLabelMedium"
                 android:fontStyle="italic" />
 

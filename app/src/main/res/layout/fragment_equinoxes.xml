@@ -218,7 +218,7 @@
                 android:layout_marginTop="32dp"
                 android:layout_marginBottom="100dp"
                 android:gravity="center"
-                android:textColor="#454A66"
+                android:textColor="@color/text_gray"
                 android:textAppearance="?attr/textAppearanceLabelMedium"
                 tools:text="Cálculos baseados em:\nVitória da Conquista, BA" />
 

@@ -50,7 +50,7 @@
                 android:gravity="center"
                 android:padding="16dp"
                 android:text="Estrelas na sequência principal fundem hidrogênio. Gigantes e anãs brancas ocupam os extremos deste gráfico."
-                android:textColor="#454A66"
+                android:textColor="@color/text_gray"
                 android:textAppearance="?attr/textAppearanceLabelMedium"
                 android:fontStyle="italic" />
 

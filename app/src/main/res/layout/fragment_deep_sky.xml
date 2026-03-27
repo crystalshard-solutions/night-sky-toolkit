@@ -52,7 +52,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_caldwell_catalog"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -96,7 +96,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_messier_catalog"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -140,7 +140,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_ngc_ic_catalog"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -184,7 +184,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_simbad_object_search"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>
@@ -228,7 +228,7 @@
                     android:gravity="start"
                     android:textAppearance="?attr/textAppearanceBodyLarge"
                     android:text="@string/help_cosmological_redshift"
-                    android:textColor="#B0C4DE"/>
+                    android:textColor="@color/text_white"/>
             </LinearLayout>
 
         </LinearLayout>

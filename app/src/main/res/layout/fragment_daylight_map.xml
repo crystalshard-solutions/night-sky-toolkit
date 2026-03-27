@@ -199,7 +199,7 @@
         android:layout_height="wrap_content"
         android:layout_marginBottom="32dp"
         android:gravity="center"
-        android:textColor="#454A66"
+        android:textColor="@color/text_gray"
         android:textAppearance="?attr/textAppearanceLabelMedium"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"

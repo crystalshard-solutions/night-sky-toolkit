@@ -163,7 +163,7 @@
         android:layout_gravity="bottom"
         android:padding="20dp"
         android:gravity="center"
-        android:textColor="#454A66"
+        android:textColor="@color/text_gray"
         android:textAppearance="?attr/textAppearanceLabelMedium"
         android:background="@color/deep_space_background"
         tools:text="Latitude: 0.0, Longitude: 0.0\n22/03/2026 16:45" />

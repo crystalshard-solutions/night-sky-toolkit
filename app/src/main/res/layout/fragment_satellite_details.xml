@@ -66,24 +66,24 @@
                         android:columnCount="3">
 
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NORAD ID" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="NORAD ID" android:textColor="@color/text_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
                             <TextView android:id="@+id/noradId" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" tools:text="25544"/>
                         </LinearLayout>
 
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1.2" android:orientation="vertical">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="INTL ID" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="INTL ID" android:textColor="@color/text_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
                             <TextView android:id="@+id/identifier" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" tools:text="1998-067A"/>
                         </LinearLayout>
 
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CLASS" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:gravity="end"/>
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CLASS" android:textColor="@color/text_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:gravity="end"/>
                             <TextView android:id="@+id/classification" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:gravity="end" tools:text="U"/>
                         </LinearLayout>
                     </GridLayout>
 
                     <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stroke" android:layout_marginVertical="12dp"/>
 
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TLE EPOCH (UTC)" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TLE EPOCH (UTC)" android:textColor="@color/text_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
                     <TextView android:id="@+id/epoch" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/stellar_gold" android:textAppearance="?attr/textAppearanceBodyLarge" android:textStyle="bold" tools:text="2026-03-22 14:00:00"/>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -195,7 +195,7 @@
                         android:layout_marginTop="12dp"
                         android:gravity="center">
                         <TextView android:id="@+id/range" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceLabelMedium" tools:text="850 km"/>
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" • " android:textColor="#454A66"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=" • " android:textColor="@color/text_gray"/>
                         <TextView android:id="@+id/rangeRate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceLabelMedium" tools:text="-5.2 km/s"/>
                     </LinearLayout>
                 </GridLayout>
@@ -219,7 +219,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <TextView android:id="@+id/lastUpdate" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:gravity="center" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceLabelMedium" tools:text="DATABASE SYNC: 2026-03-22"/>
+            <TextView android:id="@+id/lastUpdate" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:gravity="center" android:textColor="@color/text_gray" android:textAppearance="?attr/textAppearanceLabelMedium" tools:text="DATABASE SYNC: 2026-03-22"/>
 
             <LinearLayout android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone">
                 <TextView android:id="@+id/ascnode" android:layout_width="wrap_content" android:layout_height="wrap_content" />
@@ -235,7 +235,7 @@
                 android:layout_marginTop="32dp"
                 android:layout_marginBottom="100dp"
                 android:gravity="center"
-                android:textColor="#454A66"
+                android:textColor="@color/text_gray"
                 android:textAppearance="?attr/textAppearanceLabelMedium"
                 tools:text="Localização: Vitória da Conquista, BA" />
 

@@ -15,6 +15,9 @@
     <color name="surface_variant">#2D314A</color>
     <color name="stroke">#1E2235</color>
     <color name="background_blue">#B0B3C1</color>
+    <color name="text_gray">#454A66</color>
+    <color name="text_white">#B0C4DE</color>
+    <color name="text_gray_2">#A0A5BB</color>
 
     <color name="difficulty_easy">#2E7D32</color>
     <color name="difficulty_medium">#F9A825</color>

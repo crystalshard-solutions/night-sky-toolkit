@@ -23,7 +23,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        android:textColor="#B0B3C1"
+        android:textColor="@color/background_blue"
         android:textAppearance="?attr/textAppearanceBodyLarge"
         tools:text="Celestron NexStar 8SE" />
 

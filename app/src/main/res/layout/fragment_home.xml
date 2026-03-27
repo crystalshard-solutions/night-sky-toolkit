@@ -160,7 +160,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
-                            android:textColor="#454A66"
+                            android:textColor="@color/text_gray"
                             android:textAppearance="?attr/textAppearanceLabelMedium"
                             android:textStyle="bold"
                             tools:text="Lat: -15.79 | Lon: -47.88 • 24 Mar 2026" />
@@ -187,7 +187,7 @@
                 android:layout_height="100dp"
                 android:gravity="center"
                 android:text="@string/not_visible"
-                android:textColor="#454A66"
+                android:textColor="@color/text_gray"
                 android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:visibility="gone"
                 tools:visibility="visible" />

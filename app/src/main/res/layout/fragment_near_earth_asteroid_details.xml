@@ -108,16 +108,16 @@
 
                     <GridLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="2">
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DISTÂNCIA AO SOL" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DISTÂNCIA AO SOL" android:textColor="@color/text_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
                             <TextView android:id="@+id/distanceToSun" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" tools:text="1.05 AU"/>
                         </LinearLayout>
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="DISTÂNCIA PERIÉLIO" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:gravity="end"/>
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="DISTÂNCIA PERIÉLIO" android:textColor="@color/text_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:gravity="end"/>
                             <TextView android:id="@+id/perihelionDistance" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:gravity="end" tools:text="0.74 AU"/>
                         </LinearLayout>
                     </GridLayout>
 
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="DATA DO PRÓXIMO PERIÉLIO" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="DATA DO PRÓXIMO PERIÉLIO" android:textColor="@color/text_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
                     <TextView android:id="@+id/nextPerihelionDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" tools:text="15 de Abril de 2029"/>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -183,7 +183,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <TextView android:id="@+id/lastUpdate" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:gravity="center" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceLabelMedium" tools:text="LAST SYNC: 2026-03-22"/>
+            <TextView android:id="@+id/lastUpdate" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:gravity="center" android:textColor="@color/text_gray" android:textAppearance="?attr/textAppearanceLabelMedium" tools:text="LAST SYNC: 2026-03-22"/>
 
             <TextView
                 android:id="@+id/location"
@@ -192,7 +192,7 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="100dp"
                 android:gravity="center"
-                android:textColor="#454A66"
+                android:textColor="@color/text_gray"
                 android:textAppearance="?attr/textAppearanceLabelMedium"
                 tools:text="Localização: Vitória da Conquista, BA" />
 

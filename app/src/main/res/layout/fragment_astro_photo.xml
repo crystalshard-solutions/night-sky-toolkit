@@ -73,7 +73,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:text="Domine o tempo de exposição e a luz profunda para capturar a beleza oculta do cosmos."
-                        android:textColor="#A0A5BB"
+                        android:textColor="@color/text_gray_2"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:lineSpacingExtra="3dp"
                         app:layout_constraintEnd_toStartOf="@id/imgAstroHeader"

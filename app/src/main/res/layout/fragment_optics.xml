@@ -72,7 +72,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:text="Configure sua ótica e sensores. Domine os limites do seu telescópio para obter a imagem perfeita."
-                        android:textColor="#A0A5BB"
+                        android:textColor="@color/text_gray_2"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:lineSpacingExtra="3dp"
                         app:layout_constraintEnd_toStartOf="@id/imgOpticsHeader"

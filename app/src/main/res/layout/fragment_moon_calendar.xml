@@ -127,7 +127,7 @@
         android:layout_gravity="bottom"
         android:padding="24dp"
         android:gravity="center"
-        android:textColor="#454A66"
+        android:textColor="@color/text_gray"
         android:textAppearance="?attr/textAppearanceLabelMedium"
         android:background="@color/deep_space_background"
         tools:text="Calculando para: Vitória da Conquista, BA" />
