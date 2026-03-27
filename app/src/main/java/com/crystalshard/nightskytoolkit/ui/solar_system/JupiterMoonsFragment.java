@@ -273,7 +273,7 @@ public class JupiterMoonsFragment extends Fragment implements SurfaceHolder.Call
                 canvas.drawText(getString(R.string.jupiter_great_red_spot_visible), (float) (sideWidth - 15.0d), 35.0f, paint);
             } else {
                 paint.setColor(colorTextDim);
-                canvas.drawText("Next GRS: " + Utility.dateShortFormat.format(grsDate.getTime()), (float) (sideWidth - 15.0d), 35.0f, paint);
+                canvas.drawText("Next GRS: " + Utility.dateTimeFormat.format(grsDate.getTime()), (float) (sideWidth - 15.0d), 35.0f, paint);
             }
             paint.setTextAlign(Paint.Align.LEFT);
 

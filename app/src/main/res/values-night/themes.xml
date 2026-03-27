@@ -86,7 +86,7 @@
     <style name="ToolGroupTitle">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginTop">28dp</item>
+        <item name="android:layout_marginTop">10dp</item>
         <item name="android:layout_marginBottom">12dp</item>
         <item name="android:textColor">@color/stellar_dim_gray</item>
         <item name="android:textAllCaps">true</item>
