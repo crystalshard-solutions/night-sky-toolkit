@@ -126,7 +126,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="24dp"
-                app:cardBackgroundColor="#1C1F33"
+                app:cardBackgroundColor="@color/surface_card"
                 app:strokeWidth="0dp">
 
                 <LinearLayout

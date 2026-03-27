@@ -2,6 +2,6 @@
 <!-- res/drawable/seekbar_thumb.xml -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="oval">
-    <solid android:color="@color/gold_stellar" /> <!-- Cor do thumb -->
+    <solid android:color="@color/stellar_gold" /> <!-- Cor do thumb -->
     <size android:width="18dp" android:height="18dp" /> <!-- Tamanho do thumb -->
 </shape>

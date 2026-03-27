@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0B0D17"
+    android:background="@color/deep_space_background"
     android:paddingTop="16dp"
     android:paddingStart="16dp"
     android:paddingEnd="16dp"
@@ -16,9 +16,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:cardCornerRadius="16dp"
-        app:cardBackgroundColor="#111421"
+        app:cardBackgroundColor="@color/stellar_bg_panel"
         app:strokeWidth="1.5dp"
-        app:strokeColor="#1E2235"
+        app:strokeColor="@color/stroke"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
@@ -34,7 +34,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Salto Temporal"
-                android:textColor="#8E94B2"
+                android:textColor="@color/stellar_dim_gray"
                 android:textAppearance="?attr/textAppearanceLabelMedium"
                 android:textStyle="bold"
                 android:textAllCaps="true"
@@ -52,7 +52,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="0.6"
                     android:background="@drawable/button_background"
-                    android:backgroundTint="#1C1F33"
+                    android:backgroundTint="@color/surface_card"
                     android:padding="4dp"
                     android:layout_marginEnd="8dp">
 
@@ -68,7 +68,7 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1.4"
                     android:background="@drawable/button_background"
-                    android:backgroundTint="#1C1F33"
+                    android:backgroundTint="@color/surface_card"
                     android:padding="4dp">
 
                     <Spinner
@@ -92,7 +92,7 @@
                     android:layout_height="48dp"
                     android:padding="12dp"
                     android:background="@drawable/button_background"
-                    app:backgroundTint="#2D314A"
+                    app:backgroundTint="@color/surface_variant"
                     app:tint="@color/white"
                     android:src="@drawable/arrow_left" />
 
@@ -103,7 +103,7 @@
                     android:layout_marginStart="12dp"
                     android:padding="12dp"
                     android:background="@drawable/button_background"
-                    app:backgroundTint="#2D314A"
+                    app:backgroundTint="@color/surface_variant"
                     app:tint="@color/white"
                     android:src="@drawable/arrow_right" />
 
@@ -114,7 +114,7 @@
                     android:layout_marginStart="16dp"
                     android:padding="12dp"
                     android:background="@drawable/button_background"
-                    app:backgroundTint="@color/gold_stellar"
+                    app:backgroundTint="@color/stellar_gold"
                     app:tint="@color/black"
                     android:src="@drawable/arrow_down" />
 
@@ -125,7 +125,7 @@
                     android:layout_marginStart="16dp"
                     android:padding="12dp"
                     android:background="@drawable/button_background"
-                    app:backgroundTint="#2D314A"
+                    app:backgroundTint="@color/surface_variant"
                     app:tint="@color/white"
                     android:src="@drawable/clock" />
             </LinearLayout>
@@ -139,7 +139,7 @@
         android:layout_height="0dp"
         app:cardBackgroundColor="#000000"
         app:strokeWidth="1.5dp"
-        app:strokeColor="#1C1F33"
+        app:strokeColor="@color/surface_card"
         app:layout_constraintTop_toBottomOf="@id/cardControls"
         app:layout_constraintBottom_toTopOf="@id/mapLegend"
         app:layout_constraintDimensionRatio="16:9">
@@ -156,7 +156,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@drawable/button_background"
-        android:backgroundTint="#111421"
+        android:backgroundTint="@color/stellar_bg_panel"
         android:padding="12dp"
         android:orientation="horizontal"
         android:weightSum="3"

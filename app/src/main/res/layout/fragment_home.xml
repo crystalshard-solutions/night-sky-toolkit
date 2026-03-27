@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0B0D17">
+    android:background="@color/deep_space_background">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -23,9 +23,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="28dp"
-                app:cardBackgroundColor="#111421"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
                 app:strokeWidth="1.5dp"
-                app:strokeColor="#1E2235">
+                app:strokeColor="@color/stroke">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
@@ -43,7 +43,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="JANELA DE OBSERVAÇÃO"
-                            android:textColor="@color/gold_stellar"
+                            android:textColor="@color/stellar_gold"
                             android:textAppearance="?attr/textAppearanceLabelMedium"
                             android:letterSpacing="0.1"
                             android:textStyle="bold"
@@ -68,7 +68,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Lua Nova • 0% Iluminação"
-                            android:textColor="#8E94B2"
+                            android:textColor="@color/stellar_dim_gray"
                             android:textAppearance="?attr/textAppearanceBodyLarge"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/txtNightQuality" />
@@ -89,7 +89,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="1dp"
                             android:layout_marginTop="20dp"
-                            android:background="#1E2235"
+                            android:background="@color/stroke"
                             app:layout_constraintTop_toBottomOf="@id/txtMoonSummary" />
 
                         <GridLayout
@@ -115,7 +115,7 @@
                                 android:layout_columnWeight="1"
                                 android:layout_marginBottom="16dp"
                                 android:orientation="vertical">
-                                <TextView style="@style/HeroLabel" android:textColor="@color/gold_stellar" android:text="Céu Ideal (DSO)" />
+                                <TextView style="@style/HeroLabel" android:textColor="@color/stellar_gold" android:text="Céu Ideal (DSO)" />
                                 <TextView android:id="@+id/txtDeepSkyRange" style="@style/HeroValue" tools:text="22:30 — 04:42" />
                             </LinearLayout>
 
@@ -142,7 +142,7 @@
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:background="#1C1F33"
+                        android:background="@color/surface_card"
                         android:paddingVertical="12dp"
                         android:paddingHorizontal="24dp"
                         android:gravity="center_vertical"
@@ -175,7 +175,7 @@
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="12dp"
                 android:text="@string/visible"
-                android:textColor="#8E94B2"
+                android:textColor="@color/stellar_dim_gray"
                 android:textAllCaps="true"
                 android:letterSpacing="0.1"
                 android:textAppearance="?attr/textAppearanceLabelMedium"
@@ -207,7 +207,7 @@
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="12dp"
                 android:text="@string/imminent"
-                android:textColor="#8E94B2"
+                android:textColor="@color/stellar_dim_gray"
                 android:textAllCaps="true"
                 android:letterSpacing="0.1"
                 android:textAppearance="?attr/textAppearanceLabelMedium"
@@ -228,7 +228,7 @@
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="12dp"
                 android:text="@string/for_today"
-                android:textColor="#8E94B2"
+                android:textColor="@color/stellar_dim_gray"
                 android:textAllCaps="true"
                 android:letterSpacing="0.1"
                 android:textAppearance="?attr/textAppearanceLabelMedium"

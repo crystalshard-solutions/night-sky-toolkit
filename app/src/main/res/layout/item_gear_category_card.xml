@@ -8,9 +8,9 @@
     android:layout_marginBottom="12dp"
     android:animateLayoutChanges="true"
     app:cardCornerRadius="20dp"
-    app:cardBackgroundColor="#111421"
+    app:cardBackgroundColor="@color/stellar_bg_panel"
     app:strokeWidth="1.5dp"
-    app:strokeColor="#1E2235">
+    app:strokeColor="@color/stroke">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -31,7 +31,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@android:drawable/ic_menu_sort_by_size"
-                app:tint="#8E94B2" />
+                app:tint="@color/stellar_dim_gray" />
 
             <TextView
                 android:id="@+id/txtCategoryName"
@@ -59,7 +59,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@android:drawable/arrow_down_float"
-                app:tint="#8E94B2" />
+                app:tint="@color/stellar_dim_gray" />
         </LinearLayout>
 
         <LinearLayout
@@ -73,7 +73,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="#1E2235" />
+                android:background="@color/stroke" />
 
             <LinearLayout
                 android:id="@+id/itemsContainer"
@@ -89,7 +89,7 @@
                 android:paddingVertical="16dp"
                 android:gravity="center"
                 android:text="+ ADICIONAR NOVO"
-                android:textColor="@color/gold_stellar"
+                android:textColor="@color/stellar_gold"
                 android:textAppearance="?attr/textAppearanceLabelMedium"
                 android:textStyle="bold"
                 android:letterSpacing="0.1"

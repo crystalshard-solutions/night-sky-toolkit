@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0B0D17">
+    android:background="@color/deep_space_background">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -38,7 +38,7 @@
                     android:id="@+id/type"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="#8E94B2"
+                    android:textColor="@color/stellar_dim_gray"
                     android:textAppearance="?attr/textAppearanceLabelMedium"
                     android:textStyle="bold"
                     android:textAllCaps="true"
@@ -50,9 +50,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="16dp"
-                app:cardBackgroundColor="#111421"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
                 app:strokeWidth="1dp"
-                app:strokeColor="#1E2235">
+                app:strokeColor="@color/stroke">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -81,10 +81,10 @@
                         </LinearLayout>
                     </GridLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" android:layout_marginVertical="12dp"/>
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stroke" android:layout_marginVertical="12dp"/>
 
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TLE EPOCH (UTC)" android:textColor="#454A66" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
-                    <TextView android:id="@+id/epoch" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/gold_stellar" android:textAppearance="?attr/textAppearanceBodyLarge" android:textStyle="bold" tools:text="2026-03-22 14:00:00"/>
+                    <TextView android:id="@+id/epoch" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/stellar_gold" android:textAppearance="?attr/textAppearanceBodyLarge" android:textStyle="bold" tools:text="2026-03-22 14:00:00"/>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -93,9 +93,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="16dp"
-                app:cardBackgroundColor="#0B0D17"
+                app:cardBackgroundColor="@color/deep_space_background"
                 app:strokeWidth="1dp"
-                app:strokeColor="#1E2235">
+                app:strokeColor="@color/stroke">
 
                 <GridLayout
                     android:layout_width="match_parent"
@@ -104,32 +104,32 @@
                     android:columnCount="3">
 
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="INCLIN." android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="INCLIN." android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
                         <TextView android:id="@+id/inclination" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" tools:text="51.6°"/>
                     </LinearLayout>
 
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ECCENT." android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ECCENT." android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
                         <TextView android:id="@+id/eccentricity" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" tools:text="0.0001"/>
                     </LinearLayout>
 
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="MM (REV)" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:gravity="end"/>
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="MM (REV)" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:gravity="end"/>
                         <TextView android:id="@+id/meanMotion" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:gravity="end" tools:text="15.5"/>
                     </LinearLayout>
 
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PERIOD" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
-                        <TextView android:id="@+id/period" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/gold_stellar" android:textAppearance="?attr/textAppearanceBodyLarge" android:textStyle="bold" tools:text="92.8m"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PERIOD" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                        <TextView android:id="@+id/period" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/stellar_gold" android:textAppearance="?attr/textAppearanceBodyLarge" android:textStyle="bold" tools:text="92.8m"/>
                     </LinearLayout>
 
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MAG." android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MAG." android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
                         <TextView android:id="@+id/maxMag" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" tools:text="-3.8"/>
                     </LinearLayout>
 
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="SMA" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:gravity="end"/>
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="SMA" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:gravity="end"/>
                         <TextView android:id="@+id/sma" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:gravity="end" tools:text="6790km"/>
                     </LinearLayout>
                 </GridLayout>
@@ -140,29 +140,29 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="16dp"
-                app:cardBackgroundColor="#1C1F33">
+                app:cardBackgroundColor="@color/surface_card">
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
 
                     <GridLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:columnCount="2">
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LATITUDE" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LATITUDE" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
                             <TextView android:id="@+id/geoLatitude" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceTitleMedium" android:textStyle="bold" tools:text="14.8° S"/>
                         </LinearLayout>
                         <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="LONGITUDE" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:gravity="end"/>
+                            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="LONGITUDE" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:gravity="end"/>
                             <TextView android:id="@+id/geoLongitude" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceTitleMedium" android:textStyle="bold" android:gravity="end" tools:text="40.8° W"/>
                         </LinearLayout>
                     </GridLayout>
 
-                    <TextView android:id="@+id/geoAltitude" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/gold_stellar" android:textAppearance="?attr/textAppearanceLabelMedium" android:gravity="center" tools:text="ALTITUDE: 420.5 km"/>
+                    <TextView android:id="@+id/geoAltitude" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/stellar_gold" android:textAppearance="?attr/textAppearanceLabelMedium" android:gravity="center" tools:text="ALTITUDE: 420.5 km"/>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#2D314A" android:layout_marginVertical="12dp"/>
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/surface_variant" android:layout_marginVertical="12dp"/>
 
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="POSITION ECI (X, Y, Z)" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="POSITION ECI (X, Y, Z)" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
                     <TextView android:id="@+id/eciPosition" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceLabelMedium"  tools:text="(6500, -1200, 2500)"/>
 
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="VELOCITY ECI (Vx, Vy, Vz)" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="VELOCITY ECI (Vx, Vy, Vz)" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
                     <TextView android:id="@+id/eciValocity" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceLabelMedium"  tools:text="(7.5, 0.2, -1.1)"/>
 
                 </LinearLayout>
@@ -173,17 +173,17 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="16dp"
-                app:cardBackgroundColor="#111421"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
                 app:strokeWidth="1dp"
-                app:strokeColor="#1E2235">
+                app:strokeColor="@color/stroke">
 
                 <GridLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:columnCount="2">
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AZIMUTE" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AZIMUTE" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
                         <TextView android:id="@+id/azimuth" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceHeadlineSmall" android:textStyle="bold" tools:text="180° S"/>
                     </LinearLayout>
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ELEVAÇÃO" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:gravity="end"/>
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ELEVAÇÃO" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:gravity="end"/>
                         <TextView android:id="@+id/elevation" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceHeadlineSmall" android:textStyle="bold" android:gravity="end" tools:text="+45°"/>
                     </LinearLayout>
 
@@ -208,7 +208,7 @@
                 app:cardCornerRadius="24dp"
                 app:cardBackgroundColor="#000000"
                 app:strokeWidth="1.5dp"
-                app:strokeColor="#1C1F33">
+                app:strokeColor="@color/surface_card">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
                     <com.crystalshard.utils.DrawSatelliteOrbitView
                         android:id="@+id/drawingSurfaceView"

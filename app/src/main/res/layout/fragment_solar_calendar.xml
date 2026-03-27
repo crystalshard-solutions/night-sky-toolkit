@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0B0D17">
+    android:background="@color/deep_space_background">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
@@ -24,9 +24,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="16dp"
-                app:cardBackgroundColor="#111421"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
                 app:strokeWidth="1dp"
-                app:strokeColor="#1E2235">
+                app:strokeColor="@color/stroke">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -38,7 +38,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Período de Observação"
-                        android:textColor="#8E94B2"
+                        android:textColor="@color/stellar_dim_gray"
                         android:textAppearance="?attr/textAppearanceLabelMedium"
                         android:textStyle="bold"
                         android:textAllCaps="true"
@@ -87,7 +87,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:text="Ciclo Solar Diário"
-                android:textColor="#8E94B2"
+                android:textColor="@color/stellar_dim_gray"
                 android:textAllCaps="true"
                 android:letterSpacing="0.1"
                 android:textAppearance="?attr/textAppearanceLabelMedium"
@@ -130,7 +130,7 @@
         android:gravity="center"
         android:textColor="#454A66"
         android:textAppearance="?attr/textAppearanceLabelMedium"
-        android:background="#0B0D17"
+        android:background="@color/deep_space_background"
         tools:text="Calculando para: Vitória da Conquista, BA" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

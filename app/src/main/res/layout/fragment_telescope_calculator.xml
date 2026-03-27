@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0B0D17">
+    android:background="@color/deep_space_background">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -27,9 +27,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardBackgroundColor="#111421"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
                 app:cardCornerRadius="12dp"
-                app:strokeColor="#1E2235"
+                app:strokeColor="@color/stroke"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -43,7 +43,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="4dp"
                         android:text="Load Saved Telescope"
-                        android:textColor="#8E94B2"
+                        android:textColor="@color/stellar_dim_gray"
                         android:textAppearance="?attr/textAppearanceLabelMedium" />
 
                     <Spinner
@@ -116,9 +116,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="24dp"
-                app:cardBackgroundColor="#111421"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
                 app:cardCornerRadius="12dp"
-                app:strokeColor="#1E2235"
+                app:strokeColor="@color/stroke"
                 app:strokeWidth="1dp">
 
                 <LinearLayout
@@ -180,9 +180,9 @@
                 android:layout_height="56dp"
                 android:layout_marginBottom="24dp"
                 android:text="CALCULATE SPECS"
-                android:textColor="#0B0D17"
+                android:textColor="@color/deep_space_background"
                 android:textStyle="bold"
-                app:backgroundTint="@color/gold_stellar"
+                app:backgroundTint="@color/stellar_gold"
                 app:cornerRadius="12dp" />
 
             <TextView

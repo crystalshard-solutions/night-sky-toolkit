@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0B0D17">
+    android:background="@color/deep_space_background">
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -31,7 +31,7 @@
                     android:rotation="-20"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:tint="@color/gold_stellar" />
+                    app:tint="@color/stellar_gold" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -55,7 +55,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:text="Explore instrumentos de precisão desenhados para desbravar o céu noturno e suas mecânicas."
-                        android:textColor="#8E94B2"
+                        android:textColor="@color/stellar_dim_gray"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:lineSpacingExtra="4dp" />
 
@@ -63,7 +63,7 @@
                         android:layout_width="48dp"
                         android:layout_height="3dp"
                         android:layout_marginTop="20dp"
-                        android:background="@color/gold_stellar" />
+                        android:background="@color/stellar_gold" />
                 </LinearLayout>
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -73,9 +73,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="#111421"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
                 app:strokeWidth="1.5dp"
-                app:strokeColor="#1E2235">
+                app:strokeColor="@color/stroke">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
@@ -121,7 +121,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/subtext_concepts"
-                        android:textColor="#8E94B2"
+                        android:textColor="@color/stellar_dim_gray"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:layout_marginTop="2dp"
                         app:layout_constraintStart_toStartOf="@id/title1"
@@ -133,7 +133,7 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:src="@drawable/arrow_right"
-                        app:tint="#2D314A"
+                        app:tint="@color/surface_variant"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintBottom_toBottomOf="parent" />
@@ -146,9 +146,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="#111421"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
                 app:strokeWidth="1.5dp"
-                app:strokeColor="#1E2235">
+                app:strokeColor="@color/stroke">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
@@ -194,7 +194,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/subtext_equipment"
-                        android:textColor="#8E94B2"
+                        android:textColor="@color/stellar_dim_gray"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:layout_marginTop="2dp"
                         app:layout_constraintStart_toStartOf="@id/title2"
@@ -206,7 +206,7 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:src="@drawable/arrow_right"
-                        app:tint="#2D314A"
+                        app:tint="@color/surface_variant"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintBottom_toBottomOf="parent" />
@@ -219,9 +219,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
                 app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="#111421"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
                 app:strokeWidth="1.5dp"
-                app:strokeColor="#1E2235">
+                app:strokeColor="@color/stroke">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
@@ -267,7 +267,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:text="@string/subtext_navigation"
-                        android:textColor="#8E94B2"
+                        android:textColor="@color/stellar_dim_gray"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:layout_marginTop="2dp"
                         app:layout_constraintStart_toStartOf="@id/title3"
@@ -279,7 +279,7 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:src="@drawable/arrow_right"
-                        app:tint="#2D314A"
+                        app:tint="@color/surface_variant"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:layout_constraintBottom_toBottomOf="parent" />

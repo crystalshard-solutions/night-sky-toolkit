@@ -7,9 +7,9 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="8dp"
     app:cardCornerRadius="16dp"
-    app:cardBackgroundColor="#111421"
+    app:cardBackgroundColor="@color/stellar_bg_panel"
     app:strokeWidth="1dp"
-    app:strokeColor="#1E2235">
+    app:strokeColor="@color/stroke">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -25,7 +25,7 @@
             android:gravity="center"
             android:layout_marginEnd="10dp"
             android:background="@drawable/button_background"
-            android:backgroundTint="#1C1F33">
+            android:backgroundTint="@color/surface_card">
 
             <TextView
                 android:id="@+id/day"
@@ -76,7 +76,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:textColor="#8E94B2"
+            android:textColor="@color/stellar_dim_gray"
             android:textAppearance="?attr/textAppearanceLabelMedium"
             android:textStyle="bold"
             tools:text="14%" />

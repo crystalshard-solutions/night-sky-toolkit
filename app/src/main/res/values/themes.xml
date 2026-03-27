@@ -1,7 +1,7 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <style name="Theme.NightSkyToolkit" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/gold_stellar</item>
+        <item name="colorPrimary">@color/stellar_gold</item>
         <item name="colorOnPrimary">@color/black</item>
 
         <item name="textAppearanceButton">@style/StellarTextAppearance.Label</item>
@@ -111,7 +111,7 @@
     <style name="PlanisphereControlButton.Primary">
         <item name="android:layout_width">64dp</item>
         <item name="android:layout_height">64dp</item>
-        <item name="backgroundTint">@color/gold_stellar</item>
+        <item name="backgroundTint">@color/stellar_gold</item>
         <item name="iconTint">@color/black</item>
         <item name="iconSize">28dp</item>
         <item name="android:elevation">4dp</item>
@@ -217,11 +217,11 @@
     </style>
 
     <style name="Widget.Stellar.Toolbar" parent="Widget.Material3.Toolbar">
-        <item name="titleTextAppearance">@style/StellarTextAppearance.Title</item>
+        <item name="titleTextAppearance">@style/StellarTextAppearance.Headline</item>
     </style>
 
     <style name="StellarBottomNav" parent="Widget.Material3.BottomNavigationView">
-        <item name="backgroundTint">#0B0D17</item>
+        <item name="backgroundTint">#1C1F33</item>
         <item name="itemActiveIndicatorStyle">@style/StellarBottomNavIndicator</item>
         <item name="itemIconTint">@color/nav_item_colors</item>
         <item name="itemTextColor">@color/nav_item_colors</item>

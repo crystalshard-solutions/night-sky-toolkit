@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0B0D17">
+    android:background="@color/deep_space_background">
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll"
@@ -25,9 +25,9 @@
                 android:layout_height="wrap_content"
                 style="@style/ToolCategoryCard"
                 app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="#111421"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
                 app:strokeWidth="1.5dp"
-                app:strokeColor="#1E2235">
+                app:strokeColor="@color/stroke">
 
                 <LinearLayout
                     android:id="@+id/menu"
@@ -40,7 +40,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Ano de Observação"
-                        android:textColor="#8E94B2"
+                        android:textColor="@color/stellar_dim_gray"
                         android:textAppearance="?attr/textAppearanceLabelMedium"
                         android:textStyle="bold"
                         android:textAllCaps="true"
@@ -70,9 +70,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="#111421"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
                 app:strokeWidth="1.5dp"
-                app:strokeColor="#1E2235">
+                app:strokeColor="@color/stroke">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -81,18 +81,18 @@
                     android:padding="16dp">
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingBottom="12dp">
-                        <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/planet" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" />
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/date_utc" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" android:gravity="end" />
+                        <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/planet" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/date_utc" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" android:gravity="end" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stroke" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="12dp">
                         <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/mercury" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" />
                         <TextView android:id="@+id/infConjMercury" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="---" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:textStyle="bold" android:gravity="end" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stroke" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="12dp">
                         <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/venus" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -109,9 +109,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="#111421"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
                 app:strokeWidth="1.5dp"
-                app:strokeColor="#1E2235">
+                app:strokeColor="@color/stroke">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -120,18 +120,18 @@
                     android:padding="16dp">
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingBottom="12dp">
-                        <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/planet" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" />
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/date_utc" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" android:gravity="end" />
+                        <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/planet" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/date_utc" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" android:gravity="end" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stroke" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="12dp">
                         <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/mercury" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" />
                         <TextView android:id="@+id/supConjMercury" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="---" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:textStyle="bold" android:gravity="end" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stroke" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="12dp">
                         <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/venus" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -148,9 +148,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="#111421"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
                 app:strokeWidth="1.5dp"
-                app:strokeColor="#1E2235">
+                app:strokeColor="@color/stroke">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -159,39 +159,39 @@
                     android:padding="16dp">
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingBottom="12dp">
-                        <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/planet" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" />
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/date_utc" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" android:gravity="end" />
+                        <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/planet" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/date_utc" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" android:gravity="end" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stroke" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="12dp">
                         <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/mars" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" />
                         <TextView android:id="@+id/conjMars" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="---" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:textStyle="bold" android:gravity="end" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stroke" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="12dp">
                         <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/jupiter" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" />
                         <TextView android:id="@+id/conjJupiter" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="---" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:textStyle="bold" android:gravity="end" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stroke" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="12dp">
                         <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/saturn" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" />
                         <TextView android:id="@+id/conjSaturn" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="---" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:textStyle="bold" android:gravity="end" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stroke" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="12dp">
                         <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/uranus" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" />
                         <TextView android:id="@+id/conjUranus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="---" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:textStyle="bold" android:gravity="end" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stroke" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="12dp">
                         <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/neptune" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -208,9 +208,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="#111421"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
                 app:strokeWidth="1.5dp"
-                app:strokeColor="#1E2235">
+                app:strokeColor="@color/stroke">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -219,39 +219,39 @@
                     android:padding="16dp">
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingBottom="12dp">
-                        <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/planet" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" />
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/date_utc" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" android:gravity="end" />
+                        <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/planet" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/date_utc" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" android:gravity="end" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stroke" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="12dp">
                         <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/mars" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" />
                         <TextView android:id="@+id/oppMars" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="---" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:textStyle="bold" android:gravity="end" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stroke" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="12dp">
                         <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/jupiter" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" />
                         <TextView android:id="@+id/oppJupiter" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="---" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:textStyle="bold" android:gravity="end" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stroke" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="12dp">
                         <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/saturn" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" />
                         <TextView android:id="@+id/oppSaturn" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="---" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:textStyle="bold" android:gravity="end" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stroke" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="12dp">
                         <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/uranus" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" />
                         <TextView android:id="@+id/oppUranus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="---" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:textStyle="bold" android:gravity="end" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stroke" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="12dp">
                         <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/neptune" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -268,9 +268,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="#111421"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
                 app:strokeWidth="1.5dp"
-                app:strokeColor="#1E2235">
+                app:strokeColor="@color/stroke">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -279,18 +279,18 @@
                     android:padding="16dp">
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingBottom="12dp">
-                        <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/planet" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" />
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/date_utc" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" android:gravity="end" />
+                        <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/planet" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/date_utc" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" android:gravity="end" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stroke" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="12dp">
                         <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/mercury" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" />
                         <TextView android:id="@+id/geeMercury" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="---" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:textStyle="bold" android:gravity="end" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stroke" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="12dp">
                         <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/venus" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" />
@@ -307,9 +307,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="20dp"
-                app:cardBackgroundColor="#111421"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
                 app:strokeWidth="1.5dp"
-                app:strokeColor="#1E2235">
+                app:strokeColor="@color/stroke">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -318,18 +318,18 @@
                     android:padding="16dp">
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingBottom="12dp">
-                        <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/planet" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" />
-                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/date_utc" android:textColor="#8E94B2" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" android:gravity="end" />
+                        <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/planet" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/date_utc" android:textColor="@color/stellar_dim_gray" android:textAppearance="?attr/textAppearanceLabelMedium" android:textStyle="bold" android:textAllCaps="true" android:gravity="end" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stroke" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingVertical="12dp">
                         <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/mercury" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" />
                         <TextView android:id="@+id/gweMercury" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="---" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:textStyle="bold" android:gravity="end" />
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#1E2235" />
+                    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/stroke" />
 
                     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingTop="12dp">
                         <TextView android:layout_width="100dp" android:layout_height="wrap_content" android:text="@string/venus" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" />

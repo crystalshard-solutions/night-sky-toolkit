@@ -7,9 +7,9 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
     app:cardCornerRadius="20dp"
-    app:cardBackgroundColor="#111421"
+    app:cardBackgroundColor="@color/stellar_bg_panel"
     app:strokeWidth="1.5dp"
-    app:strokeColor="#1E2235">
+    app:strokeColor="@color/stroke">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -27,7 +27,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@android:drawable/btn_star_big_on"
-                app:tint="@color/gold_stellar" />
+                app:tint="@color/stellar_gold" />
 
             <LinearLayout
                 android:layout_width="0dp"
@@ -49,7 +49,7 @@
                     android:id="@+id/txtPeakDate"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/gold_stellar"
+                    android:textColor="@color/stellar_gold"
                     android:textAppearance="?attr/textAppearanceLabelMedium"
                     android:textStyle="bold"
                     android:textAllCaps="true"
@@ -69,7 +69,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="LUA"
-                    android:textColor="#8E94B2"
+                    android:textColor="@color/stellar_dim_gray"
                     android:textAppearance="?attr/textAppearanceLabelSmall"
                     android:textStyle="bold" />
 
@@ -88,7 +88,7 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="#1E2235"
+            android:background="@color/stroke"
             android:layout_marginVertical="16dp" />
 
         <GridLayout

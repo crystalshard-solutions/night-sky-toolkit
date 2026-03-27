@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0B0D17"
+    android:background="@color/deep_space_background"
     tools:context=".ui.equipment.EditMountFragment">
 
     <androidx.core.widget.NestedScrollView
@@ -32,9 +32,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:boxStrokeColor="#1E2235"
-                app:boxBackgroundColor="#111421"
-                app:hintTextColor="#8E94B2"
+                app:boxStrokeColor="@color/stroke"
+                app:boxBackgroundColor="@color/stellar_bg_panel"
+                app:hintTextColor="@color/stellar_dim_gray"
                 android:hint="Nome identificador (Ex: EQ6-R Pro)">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -57,9 +57,9 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginEnd="8dp"
-                    app:boxStrokeColor="#1E2235"
-                    app:boxBackgroundColor="#111421"
-                    app:hintTextColor="#8E94B2"
+                    app:boxStrokeColor="@color/stroke"
+                    app:boxBackgroundColor="@color/stellar_bg_panel"
+                    app:hintTextColor="@color/stellar_dim_gray"
                     android:hint="Fabricante">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -76,9 +76,9 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginStart="8dp"
-                    app:boxStrokeColor="#1E2235"
-                    app:boxBackgroundColor="#111421"
-                    app:hintTextColor="#8E94B2"
+                    app:boxStrokeColor="@color/stroke"
+                    app:boxBackgroundColor="@color/stellar_bg_panel"
+                    app:hintTextColor="@color/stellar_dim_gray"
                     android:hint="Modelo">
 
                     <com.google.android.material.textfield.TextInputEditText
@@ -162,9 +162,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="32dp"
-                app:boxStrokeColor="#1E2235"
-                app:boxBackgroundColor="#111421"
-                app:hintTextColor="#8E94B2"
+                app:boxStrokeColor="@color/stroke"
+                app:boxBackgroundColor="@color/stellar_bg_panel"
+                app:hintTextColor="@color/stellar_dim_gray"
                 android:hint="Notas Adicionais (Capacidade de carga, erros periódicos...)">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -181,10 +181,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:text="SALVAR MONTAGEM"
-                android:textColor="#0B0D17"
+                android:textColor="@color/deep_space_background"
                 android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:textStyle="bold"
-                app:backgroundTint="@color/gold_stellar"
+                app:backgroundTint="@color/stellar_gold"
                 app:cornerRadius="12dp" />
 
         </LinearLayout>

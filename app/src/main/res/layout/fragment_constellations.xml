@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0B0D17">
+    android:background="@color/deep_space_background">
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll"
@@ -24,9 +24,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="28dp"
-                app:cardBackgroundColor="#111421"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
                 app:strokeWidth="1.5dp"
-                app:strokeColor="#1E2235">
+                app:strokeColor="@color/stroke">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -38,7 +38,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Constelação"
-                        android:textColor="#8E94B2"
+                        android:textColor="@color/stellar_dim_gray"
                         android:textAppearance="?attr/textAppearanceLabelMedium"
                         android:textStyle="bold"
                         android:textAllCaps="true"
@@ -78,7 +78,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="24dp"
-                app:cardBackgroundColor="#1C1F33"
+                app:cardBackgroundColor="@color/surface_card"
                 app:strokeWidth="0dp">
 
                 <GridLayout
@@ -126,9 +126,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardCornerRadius="24dp"
-                app:cardBackgroundColor="#111421"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
                 app:strokeWidth="1.5dp"
-                app:strokeColor="#1E2235">
+                app:strokeColor="@color/stroke">
 
                 <GridLayout
                     android:layout_width="match_parent"
@@ -200,7 +200,7 @@
         android:gravity="center"
         android:textColor="#454A66"
         android:textAppearance="?attr/textAppearanceLabelMedium"
-        android:background="#0B0D17"
+        android:background="@color/deep_space_background"
         tools:text="Lat: -15.79 | Lon: -47.88\n25 Mar 2026, 14:48" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

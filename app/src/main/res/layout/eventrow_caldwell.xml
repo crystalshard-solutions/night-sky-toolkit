@@ -8,7 +8,7 @@
     android:layout_height="wrap_content"
     android:layout_margin="8dp"
     app:cardCornerRadius="28dp"
-    app:cardBackgroundColor="#1C1F33"
+    app:cardBackgroundColor="@color/surface_card"
     app:strokeWidth="0dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -56,7 +56,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:textColor="#8E94B2"
+            android:textColor="@color/stellar_dim_gray"
             android:textAppearance="?attr/textAppearanceLabelMedium"
             android:textStyle="bold"
             android:textAllCaps="true"

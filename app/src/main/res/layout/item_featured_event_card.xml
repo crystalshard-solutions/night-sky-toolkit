@@ -5,7 +5,7 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
     app:cardCornerRadius="20dp"
-    app:cardBackgroundColor="#004D40"
+    app:cardBackgroundColor="@color/surface_card"
     app:strokeWidth="0dp">
 
     <LinearLayout
@@ -41,7 +41,7 @@
                 android:id="@+id/txtEventDescription"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="#B2DFDB"
+                android:textColor="@color/white"
                 android:textAppearance="?attr/textAppearanceBodyLarge" />
         </LinearLayout>
     </LinearLayout>

@@ -2,7 +2,7 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@android:id/background">
         <shape>
-            <solid android:color="#111421" /> <!-- Cor de fundo da barra -->
+            <solid android:color="@color/stellar_bg_panel" /> <!-- Cor de fundo da barra -->
             <size android:height="8dp" /> <!-- Altura da barra de fundo -->
             <corners android:radius="10dp" /> <!-- Raio dos cantos da barra -->
         </shape>

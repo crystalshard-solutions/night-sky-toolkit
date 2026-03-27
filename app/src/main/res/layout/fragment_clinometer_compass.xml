@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0B0D17"
+    android:background="@color/deep_space_background"
     tools:context=".ui.general.ClinometerCompassFragment">
 
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -18,7 +18,7 @@
             android:gravity="center"
             android:layout_marginBottom="10dp"
             android:text="23h 02m 25.87s, -069º 49' 17.43''"
-            android:textColor="#8E94B2"
+            android:textColor="@color/stellar_dim_gray"
             android:textAppearance="?attr/textAppearanceHeadlineSmall"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -51,7 +51,7 @@
             android:id="@+id/crossH"
             android:layout_width="25dp"
             android:layout_height="2dp"
-            android:background="@color/gold_stellar"
+            android:background="@color/stellar_gold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -61,7 +61,7 @@
             android:id="@+id/crossV"
             android:layout_width="2dp"
             android:layout_height="25dp"
-            android:background="@color/gold_stellar"
+            android:background="@color/stellar_gold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -72,30 +72,30 @@
             android:layout_width="30dp"
             android:layout_height="256dp"
             android:orientation="vertical"
-            android:background="#111421"
+            android:background="@color/stellar_bg_panel"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toEndOf="@id/previewView">
 
-            <TextView android:layout_width="20dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="#8E94B2"/>
+            <TextView android:layout_width="20dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/stellar_dim_gray"/>
             <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="#454A66"/>
             <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="#454A66"/>
-            <TextView android:layout_width="15dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="#8E94B2"/>
+            <TextView android:layout_width="15dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/stellar_dim_gray"/>
             <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="#454A66"/>
             <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="#454A66"/>
-            <TextView android:layout_width="15dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="#8E94B2"/>
+            <TextView android:layout_width="15dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/stellar_dim_gray"/>
             <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="#454A66"/>
             <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="#454A66"/>
-            <TextView android:layout_width="20dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="#8E94B2"/>
+            <TextView android:layout_width="20dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/stellar_dim_gray"/>
             <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="#454A66"/>
             <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="#454A66"/>
-            <TextView android:layout_width="15dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="#8E94B2"/>
+            <TextView android:layout_width="15dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/stellar_dim_gray"/>
             <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="#454A66"/>
             <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="#454A66"/>
-            <TextView android:layout_width="15dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="#8E94B2"/>
+            <TextView android:layout_width="15dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/stellar_dim_gray"/>
             <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="#454A66"/>
             <TextView android:layout_width="10dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="#454A66"/>
-            <TextView android:layout_width="20dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="#8E94B2"/>
+            <TextView android:layout_width="20dp" android:layout_height="2dp" android:layout_marginBottom="12dp" android:background="@color/stellar_dim_gray"/>
 
         </LinearLayout>
 
@@ -110,7 +110,7 @@
                 android:id="@+id/crossAlt"
                 android:layout_width="30dp"
                 android:layout_height="2dp"
-                android:background="@color/gold_stellar"
+                android:background="@color/stellar_gold"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent" />
@@ -123,7 +123,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="5dp"
-            android:textColor="#8E94B2"
+            android:textColor="@color/stellar_dim_gray"
             android:text="180º"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -142,7 +142,7 @@
                 android:layout_width="360dp"
                 android:layout_height="30dp"
                 android:orientation="horizontal"
-                android:background="#111421"
+                android:background="@color/stellar_bg_panel"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
@@ -150,7 +150,7 @@
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
-                <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#8E94B2"/>
+                <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="@color/stellar_dim_gray"/>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:background="#454A66"/>
@@ -159,13 +159,13 @@
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="vertical">
-                    <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginStart="19dp" android:background="#8E94B2"/>
+                    <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginStart="19dp" android:background="@color/stellar_dim_gray"/>
                     <TextView android:layout_width="wrap_content" android:layout_height="15dp" android:layout_marginStart="16dp" android:text="E" android:textStyle="bold" android:textColor="@color/white" />
                 </LinearLayout>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
-                <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#8E94B2"/>
+                <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="@color/stellar_dim_gray"/>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
@@ -175,7 +175,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="vertical">
-                    <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginStart="19dp" android:background="#8E94B2"/>
+                    <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginStart="19dp" android:background="@color/stellar_dim_gray"/>
                     <TextView android:layout_width="wrap_content" android:layout_height="15dp" android:layout_marginStart="16dp" android:text="S" android:textStyle="bold" android:textColor="@color/white" />
                 </LinearLayout><TextView android:layout_width="1dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
             </LinearLayout>
@@ -185,7 +185,7 @@
                 android:layout_width="360dp"
                 android:layout_height="30dp"
                 android:orientation="horizontal"
-                android:background="#111421"
+                android:background="@color/stellar_bg_panel"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
 
@@ -193,7 +193,7 @@
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
-                <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#8E94B2"/>
+                <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="@color/stellar_dim_gray"/>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:background="#454A66"/>
@@ -202,13 +202,13 @@
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="vertical">
-                    <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginStart="19dp" android:background="#8E94B2"/>
+                    <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginStart="19dp" android:background="@color/stellar_dim_gray"/>
                     <TextView android:layout_width="wrap_content" android:layout_height="15dp" android:layout_marginStart="16dp" android:text="W" android:textStyle="bold" android:textColor="@color/white" />
                 </LinearLayout>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
-                <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#8E94B2"/>
+                <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="@color/stellar_dim_gray"/>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
                 <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
@@ -218,7 +218,7 @@
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="vertical">
-                    <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginStart="19dp" android:background="#8E94B2"/>
+                    <TextView android:layout_width="2dp" android:layout_height="10dp" android:layout_marginStart="19dp" android:background="@color/stellar_dim_gray"/>
                     <TextView android:layout_width="wrap_content" android:layout_height="15dp" android:layout_marginStart="16dp" android:text="N" android:textStyle="bold" android:textColor="@color/white" />
                 </LinearLayout><TextView android:layout_width="1dp" android:layout_height="10dp" android:layout_marginEnd="18dp" android:background="#454A66"/>
             </LinearLayout>
@@ -226,7 +226,7 @@
             <TextView
                 android:layout_width="2dp"
                 android:layout_height="30dp"
-                android:background="@color/gold_stellar"
+                android:background="@color/stellar_gold"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -239,7 +239,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="5dp"
-            android:textColor="#8E94B2"
+            android:textColor="@color/stellar_dim_gray"
             android:text="180º"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
