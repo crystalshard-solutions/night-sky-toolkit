@@ -67,6 +67,10 @@
             android:name="com.crystalshard.nightskytoolkit.contentprovider.NGCICContentProvider"
             android:authorities="com.crystalshard.contentprovider.ngcic"
             android:exported="false" />
+        <provider
+            android:name="com.crystalshard.nightskytoolkit.contentprovider.VariableStarsContentProvider"
+            android:authorities="com.crystalshard.contentprovider.variablestars"
+            android:exported="false" />
 
 
     </application>

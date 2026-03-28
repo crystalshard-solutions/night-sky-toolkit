@@ -58,7 +58,7 @@ public class CatalogsFragment extends Fragment {
     private void setupStars() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
         tools.add(new ConceptsAdapter.ToolModel("Brightest Stars", android.R.drawable.btn_star_big_on, R.id.nav_brightest_stars));
-        tools.add(new ConceptsAdapter.ToolModel("Variable Stars", android.R.drawable.ic_menu_gallery, R.id.nav_variable_stars));
+        tools.add(new ConceptsAdapter.ToolModel("Variable Stars", android.R.drawable.ic_menu_gallery, R.id.nav_variable_stars_search));
         tools.add(new ConceptsAdapter.ToolModel("Binary Stars", android.R.drawable.ic_menu_share, R.id.nav_visual_binary_stars));
 
 

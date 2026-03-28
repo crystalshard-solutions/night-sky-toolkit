@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    android:layout_marginHorizontal="4dp"
+    app:cardCornerRadius="16dp"
+    app:cardBackgroundColor="@color/stellar_bg_panel"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/stroke"
+    app:cardElevation="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/commonName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/white"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textStyle="bold"
+            tools:text="Sirius" />
+
+        <TextView
+            android:id="@+id/catalogName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/stellar_dim_gray"
+            android:textAppearance="?attr/textAppearanceLabelMedium"
+            android:textStyle="bold"
+            android:textAllCaps="true"
+            android:letterSpacing="0.05"
+            tools:text="ALPHA CANIS MAJORIS" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/stroke"
+            android:layout_marginVertical="12dp"/>
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2">
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MAG. APARENTE" android:textColor="@color/text_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                <TextView android:id="@+id/magApparent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/stellar_gold" android:textAppearance="?attr/textAppearanceBodyLarge" android:textStyle="bold" tools:text="-1.46"/>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="MAG. ABSOLUTA" android:textColor="@color/text_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:gravity="end"/>
+                <TextView android:id="@+id/magAbsolute" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:gravity="end" tools:text="1.43"/>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DISTÂNCIA" android:textColor="@color/text_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                <TextView android:id="@+id/distance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" tools:text="8.6 Anos-Luz"/>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="ESPECTRO" android:textColor="@color/text_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:gravity="end"/>
+                <TextView android:id="@+id/spectrum" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:gravity="end" tools:text="A1 Vm"/>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ASCENSÃO RETA" android:textColor="@color/text_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                <TextView android:id="@+id/ra" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" tools:text="06h 45m 08s"/>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="DECLINAÇÃO" android:textColor="@color/text_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:gravity="end"/>
+                <TextView android:id="@+id/dec" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:gravity="end" tools:text="-16° 42' 58\&quot;"/>
+            </LinearLayout>
+
+        </GridLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

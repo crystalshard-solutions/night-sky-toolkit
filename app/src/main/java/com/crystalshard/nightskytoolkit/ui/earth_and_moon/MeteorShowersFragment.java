@@ -59,8 +59,9 @@ public class MeteorShowersFragment extends Fragment {
                 String startDate = lineArr[2];
                 String endDate = lineArr[3];
                 String peak = lineArr[4];
-                int month = Integer.parseInt(lineArr[5]);
+                int month = Integer.parseInt(lineArr[5]) - 1;
                 int day = Integer.parseInt(lineArr[6]);
+
 
                 double ra = Double.parseDouble(lineArr[7]) / 15.0d;
                 String declination = lineArr[8] + "°";
@@ -70,11 +71,13 @@ public class MeteorShowersFragment extends Fragment {
                 String zhr = lineArr[10];
 
                 // Lógica de Ano: Se o mês/dia já passou neste ano, o próximo pico é no ano que vem.
-                if (currentDate.get(Calendar.MONTH) > month || (currentDate.get(Calendar.MONTH) == month && currentDate.get(Calendar.DAY_OF_MONTH) > day)) {
+                if (currentDate.get(Calendar.MONTH) > month ||
+                        (currentDate.get(Calendar.MONTH) == month && currentDate.get(Calendar.DAY_OF_MONTH) > day)) {
                     cal.set(Calendar.YEAR, currentDate.get(Calendar.YEAR) + 1);
                 } else {
                     cal.set(Calendar.YEAR, currentDate.get(Calendar.YEAR));
                 }
+
                 cal.set(Calendar.MONTH, month);
                 cal.set(Calendar.DAY_OF_MONTH, day);
 

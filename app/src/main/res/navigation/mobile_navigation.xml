@@ -479,10 +479,20 @@
         tools:layout="@layout/fragment_brightest_stars" />
 
     <fragment
-        android:id="@+id/nav_variable_stars"
-        android:name="com.crystalshard.nightskytoolkit.ui.stars.VariableStarsFragment"
+        android:id="@+id/nav_variable_stars_search"
+        android:name="com.crystalshard.nightskytoolkit.ui.stars.VariableStarsSearchFragment"
         android:label="@string/submenu_variable_stars"
-        tools:layout="@layout/fragment_variable_stars" />
+        tools:layout="@layout/fragment_variable_stars_search">
+        <action
+            android:id="@+id/action_nav_variable_stars_search_to_nav_variable_stars_details"
+            app:destination="@id/nav_variable_stars_details" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_variable_stars_details"
+        android:name="com.crystalshard.nightskytoolkit.ui.stars.VariableStarsDetailsFragment"
+        android:label="@string/submenu_variable_stars"
+        tools:layout="@layout/fragment_variable_stars_details"/>
 
     <fragment
         android:id="@+id/nav_visual_binary_stars"

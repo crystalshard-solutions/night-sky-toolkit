@@ -22,6 +22,9 @@ import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.contentprovider.NGCICContentProvider;
 import com.crystalshard.nightskytoolkit.data.NGCICSearchResult;
 import com.crystalshard.nightskytoolkit.databinding.FragmentNgcIcCatalogBinding;
+import com.crystalshard.tables.DMS;
+import com.crystalshard.tables.HMS;
+import com.crystalshard.utils.Utility;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -101,14 +104,30 @@ public class NgcIcCatalogFragment extends Fragment {
                 }
             } else if (lastSearchType.equals("location")) {
                 binding.spinnerSearchType.setSelection(1);
-                String lastLocationSearch = sharedPrefs.getString("prefNGCICLastLocationSearchString", "");
+                String lastLocationSearch = sharedPrefs.getString("prefVariableStarsLastLocationSearchString", "");
                 if (!lastLocationSearch.isEmpty()) {
                     String[] vals = lastLocationSearch.split(",");
                     if (vals.length == 3) {
-                        binding.inputRA.setText(vals[0]);
-                        binding.inputDec.setText(vals[1]);
-                        binding.inputRadius.setText(vals[2]);
-                        performSearch(NGCICContentProvider.SEARCHLOCATION_URI + lastLocationSearch);
+                        double raVal = Double.parseDouble(vals[0]);
+                        double decVal = Double.parseDouble(vals[1]);
+                        double radVal = Double.parseDouble(vals[2]);
+
+                        HMS raHMS = new HMS(raVal);
+                        binding.inputRaH.setText(String.valueOf(raHMS.getHour()));
+                        binding.inputRaM.setText(String.valueOf(raHMS.getMin()));
+                        binding.inputRaS.setText(Utility.decimalShortFormat.format(raHMS.getSec()));
+
+                        DMS decDMS = new DMS(decVal);
+                        binding.inputDecD.setText(String.valueOf(decDMS.getDeg()));
+                        binding.inputDecM.setText(String.valueOf(decDMS.getMin()));
+                        binding.inputDecS.setText(Utility.decimalShortFormat.format(decDMS.getSec()));
+
+                        DMS radDMS = new DMS(radVal);
+                        binding.inputRadD.setText(String.valueOf(radDMS.getDeg()));
+                        binding.inputRadM.setText(String.valueOf(radDMS.getMin()));
+                        binding.inputRadS.setText(Utility.decimalShortFormat.format(radDMS.getSec()));
+
+                        performSearch(NGCICContentProvider.SEARCHLOCATION_URI + lastLocationSearch); // Ou NGCICContentProvider
                     }
                 } else {
                     performSearch(ALL_OBJECTS_URI);
@@ -146,18 +165,43 @@ public class NgcIcCatalogFragment extends Fragment {
 
         } else {
             try {
-                double ra = Double.parseDouble(binding.inputRA.getText().toString());
-                double dec = Double.parseDouble(binding.inputDec.getText().toString());
-                double radius = Double.parseDouble(binding.inputRadius.getText().toString());
+                // Lê e converte AR (Horas para Decimal)
+                double ra = new HMS(
+                        parseIntSafe(binding.inputRaH.getText().toString()),
+                        parseIntSafe(binding.inputRaM.getText().toString()),
+                        parseDoubleSafe(binding.inputRaS.getText().toString())
+                ).getDecFormat();
+
+                // Lê e converte Dec (Graus para Decimal)
+                double dec = new DMS(
+                        parseIntSafe(binding.inputDecD.getText().toString()),
+                        parseIntSafe(binding.inputDecM.getText().toString()),
+                        parseDoubleSafe(binding.inputDecS.getText().toString())
+                ).getDecFormat();
+
+                // Lê e converte Raio (Graus para Decimal)
+                double radius = new DMS(
+                        parseIntSafe(binding.inputRadD.getText().toString()),
+                        parseIntSafe(binding.inputRadM.getText().toString()),
+                        parseDoubleSafe(binding.inputRadS.getText().toString())
+                ).getDecFormat();
 
                 String locationQuery = ra + "," + dec + "," + radius;
-                editor.putString("prefNGCICLastLocationSearchString", locationQuery).apply();
-                performSearch(NGCICContentProvider.SEARCHLOCATION_URI + locationQuery);
+                editor.putString("prefVariableStarsLastLocationSearchString", locationQuery).apply(); // ou prefNGCIC
+                performSearch(NGCICContentProvider.SEARCHLOCATION_URI + locationQuery); // Ou NGCIC
 
             } catch (NumberFormatException e) {
                 Toast.makeText(getContext(), R.string.enter_numeric_values, Toast.LENGTH_SHORT).show();
             }
         }
+    }
+
+    private int parseIntSafe(String val) {
+        return val.isEmpty() ? 0 : Integer.parseInt(val);
+    }
+
+    private double parseDoubleSafe(String val) {
+        return val.isEmpty() ? 0.0 : Double.parseDouble(val);
     }
 
     private void performSearch(String uriString) {
