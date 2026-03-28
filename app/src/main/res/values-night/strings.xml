@@ -1146,6 +1146,39 @@
     <string name="solar_radius">Solar Radius</string>
     <string name="solar_effective_temp">Solar Effective Temperature</string>
 
+    <!-- SI Units -->
+    <string name="base_unit">Base Unit</string>
+    <string name="symbol">Symbol</string>
+    <string name="quantity">Quantity</string>
+    <string name="derived_unit">Derived Unit</string>
+    <string name="derivation">Derivation</string>
+    <string name="prefix">Prefix</string>
+    <string name="factor">Factor</string>
+
+    <string name="length_lower">length</string>
+    <string name="mass_lower">mass</string>
+    <string name="time">time</string>
+    <string name="electric_current_lower">electric current</string>
+    <string name="temperature_lower">temperature</string>
+    <string name="quantity_substance_lower">amount of substance</string>
+    <string name="luminous_intensity_lower">luminous intensity</string>
+
+    <string name="frequency_lower">frequency</string>
+    <string name="force_lower">force</string>
+    <string name="pressure_lower">pressure</string>
+    <string name="energy_lower">energy</string>
+    <string name="power_lower">power</string>
+    <string name="electric_charge_lower">electric charge</string>
+    <string name="voltage_lower">voltage</string>
+    <string name="electrical_capacitance_lower">electrical capacitance</string>
+    <string name="electrical_resistance_lower">electrical resistance</string>
+    <string name="magnetic_flux_lower">magnetic flux</string>
+    <string name="magnetic_field_strength_lower">magnetic flux density</string>
+    <string name="inductance_lower">inductance</string>
+    <string name="luminous_flux_lower">luminous flux</string>
+    <string name="illuminance_lower">illuminance</string>
+    <string name="radioactivity_lower">radioactivity</string>
+
     <!-- Subtexts -->
     <string name="subtext_concepts">Maps, Stars, Orbits and References.</string>
     <string name="subtext_equipment">Magnification, F-ratio and CCD Resolution.</string>
