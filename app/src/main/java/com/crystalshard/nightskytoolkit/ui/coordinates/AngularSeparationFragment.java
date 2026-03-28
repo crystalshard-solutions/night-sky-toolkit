@@ -1,66 +1,100 @@
 package com.crystalshard.nightskytoolkit.ui.coordinates;
 
+import android.content.Context;
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 
 import com.crystalshard.nightskytoolkit.R;
+import com.crystalshard.nightskytoolkit.databinding.FragmentAngularSeparationBinding;
+import com.crystalshard.tables.DMS;
+import com.crystalshard.tables.General;
+import com.crystalshard.tables.HMS;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link AngularSeparationFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
 public class AngularSeparationFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
+    private FragmentAngularSeparationBinding binding;
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
-
-    public AngularSeparationFragment() {
-        // Required empty public constructor
-    }
-
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment AngularSeparationFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static AngularSeparationFragment newInstance(String param1, String param2) {
-        AngularSeparationFragment fragment = new AngularSeparationFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        binding = FragmentAngularSeparationBinding.inflate(inflater, container, false);
+        return binding.getRoot();
     }
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        binding.btnCalculate.setOnClickListener(v -> calculate());
+    }
+
+    private void calculate() {
+        hideKeyboard();
+        try {
+            // Objeto 1: Ascensão Reta (Horas) e Declinação (Graus) -> Ambos convertidos para Graus Decimais
+            double firstRA = new HMS(
+                    parseIntSafe(binding.obj1RaH.getText().toString()),
+                    parseIntSafe(binding.obj1RaM.getText().toString()),
+                    parseDoubleSafe(binding.obj1RaS.getText().toString())
+            ).getDecFormat();
+
+            double firstDecl = new DMS(
+                    parseIntSafe(binding.obj1DecD.getText().toString()),
+                    parseIntSafe(binding.obj1DecM.getText().toString()),
+                    parseDoubleSafe(binding.obj1DecS.getText().toString())
+            ).getDecFormat();
+
+            // Objeto 2: Ascensão Reta (Horas) e Declinação (Graus) -> Ambos convertidos para Graus Decimais
+            double secondRA = new HMS(
+                    parseIntSafe(binding.obj2RaH.getText().toString()),
+                    parseIntSafe(binding.obj2RaM.getText().toString()),
+                    parseDoubleSafe(binding.obj2RaS.getText().toString())
+            ).getDecFormat();
+
+            double secondDecl = new DMS(
+                    parseIntSafe(binding.obj2DecD.getText().toString()),
+                    parseIntSafe(binding.obj2DecM.getText().toString()),
+                    parseDoubleSafe(binding.obj2DecS.getText().toString())
+            ).getDecFormat();
+
+            // Cálculo usando biblioteca tables
+            double separationDec = General.getAngularSeparation(firstRA, firstDecl, secondRA, secondDecl);
+            DMS angularSeparation = new DMS(separationDec);
+
+            // Exibição Limpa
+            binding.txtResult.setText(angularSeparation.getString(2));
+
+        } catch (Exception e) {
+            Toast.makeText(getContext(), R.string.enter_numeric_values, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private int parseIntSafe(String val) {
+        return val.isEmpty() ? 0 : Integer.parseInt(val);
+    }
+
+    private double parseDoubleSafe(String val) {
+        return val.isEmpty() ? 0.0 : Double.parseDouble(val);
+    }
+
+    private void hideKeyboard() {
+        View view = requireActivity().getCurrentFocus();
+        if (view != null) {
+            InputMethodManager imm = (InputMethodManager) requireActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
+            imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
         }
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_angular_separation, container, false);
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }
