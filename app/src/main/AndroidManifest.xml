@@ -71,6 +71,10 @@
             android:name="com.crystalshard.nightskytoolkit.contentprovider.VariableStarsContentProvider"
             android:authorities="com.crystalshard.contentprovider.variablestars"
             android:exported="false" />
+        <provider
+            android:name="com.crystalshard.nightskytoolkit.contentprovider.BinaryStarsContentProvider"
+            android:authorities="com.crystalshard.contentprovider.binarystars"
+            android:exported="false" />
 
 
     </application>

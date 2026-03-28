@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    android:layout_marginHorizontal="4dp"
+    app:cardCornerRadius="16dp"
+    app:cardBackgroundColor="@color/stellar_bg_panel"
+    app:strokeWidth="1dp"
+    app:strokeColor="@color/stroke"
+    app:cardElevation="0dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:id="@+id/txtClass"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/stellar_gold"
+                android:textAppearance="?attr/textAppearanceDisplaySmall"
+                android:textStyle="bold"
+                tools:text="O" />
+
+            <TextView
+                android:id="@+id/txtColor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:textColor="@color/white"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textStyle="bold"
+                android:textAllCaps="true"
+                tools:text="Azul" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/stroke"
+            android:layout_marginBottom="12dp"/>
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2">
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TEMPERATURA" android:textColor="@color/text_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                <TextView android:id="@+id/txtTemp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" tools:text=">33,000K"/>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="LINHAS DE HIDROGÊNIO" android:textColor="@color/text_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:gravity="end"/>
+                <TextView android:id="@+id/txtHydrogen" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:gravity="end" tools:text="Fraco"/>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MASSA" android:textColor="@color/text_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                <TextView android:id="@+id/txtMass" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" tools:text=">16M☉"/>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical" android:layout_marginBottom="12dp">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="RAIO" android:textColor="@color/text_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold" android:gravity="end"/>
+                <TextView android:id="@+id/txtRadius" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" android:gravity="end" tools:text=">6.6R☉"/>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LUMINOSIDADE" android:textColor="@color/text_gray" android:textAppearance="?attr/textAppearanceLabelSmall" android:textStyle="bold"/>
+                <TextView android:id="@+id/txtLuminosity" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/white" android:textAppearance="?attr/textAppearanceBodyLarge" tools:text=">30,000L☉"/>
+            </LinearLayout>
+        </GridLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

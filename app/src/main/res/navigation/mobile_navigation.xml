@@ -495,10 +495,20 @@
         tools:layout="@layout/fragment_variable_stars_details"/>
 
     <fragment
-        android:id="@+id/nav_visual_binary_stars"
-        android:name="com.crystalshard.nightskytoolkit.ui.stars.VisualBinaryStarsFragment"
+        android:id="@+id/nav_binary_stars_search"
+        android:name="com.crystalshard.nightskytoolkit.ui.stars.BinaryStarsSearchFragment"
         android:label="@string/submenu_visual_binary_stars"
-        tools:layout="@layout/fragment_visual_binary_stars" />
+        tools:layout="@layout/fragment_binary_stars_search">
+        <action
+            android:id="@+id/action_nav_binary_stars_search_to_nav_binary_stars_details"
+            app:destination="@id/nav_binary_stars_details" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_binary_stars_details"
+        android:name="com.crystalshard.nightskytoolkit.ui.stars.BinaryStarsDetailsFragment"
+        android:label="@string/submenu_variable_stars"
+        tools:layout="@layout/fragment_binary_stars_details"/>
 
     <!-- Deep Sky -->
     <fragment

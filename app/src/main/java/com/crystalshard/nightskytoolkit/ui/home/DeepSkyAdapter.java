@@ -101,13 +101,13 @@ public class DeepSkyAdapter extends RecyclerView.Adapter<DeepSkyAdapter.DeepSkyV
 
         private void setDifficultyChip(double mag) {
             if (mag < 5.0) {
-                binding.chipDifficulty.setText(activity.getString(R.string.easy));
+                binding.chipDifficulty.setText(activity.getString(R.string.telescope_easy));
                 binding.chipDifficulty.setChipBackgroundColorResource(android.R.color.holo_green_dark);
             } else if (mag < 9.0) {
-                binding.chipDifficulty.setText(activity.getString(R.string.medium));
+                binding.chipDifficulty.setText(activity.getString(R.string.telescope_medium));
                 binding.chipDifficulty.setChipBackgroundColorResource(android.R.color.holo_orange_dark);
             } else {
-                binding.chipDifficulty.setText(activity.getString(R.string.hard));
+                binding.chipDifficulty.setText(activity.getString(R.string.telescope_hard));
                 binding.chipDifficulty.setChipBackgroundColorResource(android.R.color.holo_red_dark);
             }
         }

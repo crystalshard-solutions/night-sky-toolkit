@@ -153,9 +153,9 @@
     <string name="today">Today</string>
     <string name="for_today">For Today</string>
     <string name="in">In</string>
-    <string name="easy">Easy - Naked Eye</string>
-    <string name="medium">Intermediate - Telescope</string>
-    <string name="hard">Hard - On Dark Sky</string>
+    <string name="telescope_easy">Easy - Naked Eye</string>
+    <string name="telescope_medium">Intermediate - Telescope</string>
+    <string name="telescope_hard">Hard - On Dark Sky</string>
     <string name="catalogs">Catalogs</string>
 
 
@@ -1080,6 +1080,24 @@
     <string name="dwarf_elliptical_galaxy">Dwarf Elliptical Galaxy</string>
     <string name="dwarf_irregular_galaxy">Dwarf Irregular Galaxy</string>
     <string name="unknown_type">Unknown Type</string>
+
+    <!-- Stellar Classification -->
+    <string name="blue">Blue</string>
+    <string name="bluewhite">Blue-White</string>
+    <string name="white">White</string>
+    <string name="yellowwhite">Yellow-White</string>
+    <string name="yellow">Yellow</string>
+    <string name="orange">Orange</string>
+    <string name="red">Red</string>
+    <string name="redbrown">Red-Brown</string>
+    <string name="brown">Brown</string>
+    <string name="darkbrown">Dark Brown</string>
+
+    <string name="weak">Weak</string>
+    <string name="medium">Medium</string>
+    <string name="strong">Strong</string>
+    <string name="very_weak">Very Weak</string>
+    <string name="extr_weak">Extremely Weak</string>
 
     <!-- Subtexts -->
     <string name="subtext_concepts">Maps, Stars, Orbits and References.</string>
