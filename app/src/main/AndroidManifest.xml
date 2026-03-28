@@ -41,22 +41,31 @@
 
         <provider
             android:name="com.crystalshard.nightskytoolkit.contentprovider.CometsContentProvider"
-            android:authorities="com.crystalshard.contentprovider.comets"/>
+            android:authorities="com.crystalshard.contentprovider.comets"
+            android:exported="false"/>
         <provider
             android:name="com.crystalshard.nightskytoolkit.contentprovider.MessierContentProvider"
-            android:authorities="com.crystalshard.contentprovider.messier"/>
+            android:authorities="com.crystalshard.contentprovider.messier"
+            android:exported="false"/>
         <provider
             android:name="com.crystalshard.nightskytoolkit.contentprovider.CaldwellContentProvider"
-            android:authorities="com.crystalshard.contentprovider.caldwell"/>
+            android:authorities="com.crystalshard.contentprovider.caldwell"
+            android:exported="false"/>
         <provider
             android:name="com.crystalshard.nightskytoolkit.contentprovider.SatellitesContentProvider"
-            android:authorities="com.crystalshard.contentprovider.satellites"/>
+            android:authorities="com.crystalshard.contentprovider.satellites"
+            android:exported="false"/>
         <provider
             android:name="com.crystalshard.nightskytoolkit.contentprovider.NEAContentProvider"
-            android:authorities="com.crystalshard.contentprovider.nea"/>
+            android:authorities="com.crystalshard.contentprovider.nea"
+            android:exported="false"/>
         <provider
             android:name=".contentprovider.ObservationLogContentProvider"
             android:authorities="com.crystalshard.contentprovider.observationlog"
+            android:exported="false" />
+        <provider
+            android:name="com.crystalshard.nightskytoolkit.contentprovider.NGCICContentProvider"
+            android:authorities="com.crystalshard.contentprovider.ngcic"
             android:exported="false" />
 
 

@@ -13,26 +13,29 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 
-/* loaded from: classes.dex */
 public class NGCICContentProvider extends ContentProvider {
-    private static final String AUTHORITY = "com.smeunier.contentprovider.ngcic";
+    private static final String AUTHORITY = "com.crystalshard.contentprovider.ngcic";
     private static final String BASE_PATH = "ngcicobject";
     public static final String CONTENT_ITEM_TYPE = "vnd.android.cursor.item/ngcicobject";
     public static final String CONTENT_TYPE = "vnd.android.cursor.dir/ngcicobject";
+
     private static final int NGCICOBJECTS = 10;
     private static final int NGCICOBJECTS_LOCATION = 20;
     private static final int NGCICOBJECT_ID = 30;
+    private static final int NGCICOBJECTS_ALL = 40; // <-- NOVA ROTA
+
     private NGCICDatabaseHelper database;
-    public static final Uri CONTENT_URI = Uri.parse("content://com.smeunier.contentprovider.ngcic/ngcicobject");
-    public static final Uri SEARCH_URI = Uri.parse("content://com.smeunier.contentprovider.ngcic/ngcicobject/search/");
-    public static final Uri SEARCHLOCATION_URI = Uri.parse("content://com.smeunier.contentprovider.ngcic/ngcicobject/searchbylocation/");
-    public static final Uri FETCH_URI = Uri.parse("content://com.smeunier.contentprovider.ngcic/ngcicobject/fetch/");
+    public static final Uri CONTENT_URI = Uri.parse("content://com.crystalshard.contentprovider.ngcic/ngcicobject");
+    public static final Uri SEARCH_URI = Uri.parse("content://com.crystalshard.contentprovider.ngcic/ngcicobject/search/");
+    public static final Uri SEARCHLOCATION_URI = Uri.parse("content://com.crystalshard.contentprovider.ngcic/ngcicobject/searchbylocation/");
+    public static final Uri FETCH_URI = Uri.parse("content://com.crystalshard.contentprovider.ngcic/ngcicobject/fetch/");
     private static final UriMatcher sURIMatcher = new UriMatcher(-1);
 
     static {
-        sURIMatcher.addURI(AUTHORITY, "ngcicobject/search/*", 10);
-        sURIMatcher.addURI(AUTHORITY, "ngcicobject/searchbylocation/*", 20);
-        sURIMatcher.addURI(AUTHORITY, "ngcicobject/fetch/#", 30);
+        sURIMatcher.addURI(AUTHORITY, "ngcicobject", NGCICOBJECTS_ALL); // <-- MAPEAMENTO DA NOVA ROTA
+        sURIMatcher.addURI(AUTHORITY, "ngcicobject/search/*", NGCICOBJECTS);
+        sURIMatcher.addURI(AUTHORITY, "ngcicobject/searchbylocation/*", NGCICOBJECTS_LOCATION);
+        sURIMatcher.addURI(AUTHORITY, "ngcicobject/fetch/#", NGCICOBJECT_ID);
     }
 
     @Override // android.content.ContentProvider
@@ -48,10 +51,13 @@ public class NGCICContentProvider extends ContentProvider {
         queryBuilder.setTables(NGCICTable.TABLE_NGCIC);
         int uriType = sURIMatcher.match(uri);
         switch (uriType) {
-            case 10:
+            case NGCICOBJECTS_ALL:
+                // Não adiciona WHERE. Retorna os primeiros itens do banco.
+                break;
+            case NGCICOBJECTS:
                 queryBuilder.appendWhere("name like '%" + uri.getLastPathSegment() + "%' OR otherdesignations like '%" + uri.getLastPathSegment() + "%'");
                 break;
-            case 20:
+            case NGCICOBJECTS_LOCATION:
                 String[] valsStr = uri.getLastPathSegment().split(",");
                 double[] vals = new double[valsStr.length];
                 for (int i = 0; i < valsStr.length; i++) {
@@ -59,13 +65,15 @@ public class NGCICContentProvider extends ContentProvider {
                 }
                 queryBuilder.appendWhere("ra >= " + String.valueOf(vals[0] - (vals[2] / 15.0d)) + " AND ra <= " + String.valueOf(vals[0] + (vals[2] / 15.0d)) + " AND decl >= " + String.valueOf(vals[1] - vals[2]) + " AND decl <= " + String.valueOf(vals[1] + vals[2]));
                 break;
-            case 30:
+            case NGCICOBJECT_ID:
                 queryBuilder.appendWhere("id=" + uri.getLastPathSegment());
                 break;
             default:
                 throw new IllegalArgumentException("Unknown URI: " + uri);
         }
         SQLiteDatabase db = this.database.getReadableDatabase();
+
+        // Mantém o limite rígido de "100" itens por vez garantindo performance e poupando a RecyclerView
         Cursor cursor = queryBuilder.query(db, projection, selection, selectionArgs, null, null, sortOrder, "100");
         if (cursor != null) {
             cursor.setNotificationUri(getContext().getContentResolver(), uri);

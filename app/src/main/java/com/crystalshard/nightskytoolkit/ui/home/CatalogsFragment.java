@@ -40,7 +40,6 @@ public class CatalogsFragment extends Fragment {
         tools.add(new ConceptsAdapter.ToolModel("Messier Catalog", android.R.drawable.ic_menu_search, R.id.nav_messier_catalog));
         tools.add(new ConceptsAdapter.ToolModel("Caldwell Catalog", android.R.drawable.ic_menu_search, R.id.nav_caldwell_catalog));
         tools.add(new ConceptsAdapter.ToolModel("NGC/IC Search", android.R.drawable.ic_search_category_default, R.id.nav_ngc_ic_catalog_search));
-        tools.add(new ConceptsAdapter.ToolModel("SIMBAD Database", android.R.drawable.ic_menu_info_details, R.id.nav_simbad_object_search));
 
         binding.rvIndexing.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvIndexing.setAdapter(new ConceptsAdapter(tools));

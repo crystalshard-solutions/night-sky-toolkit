@@ -540,7 +540,17 @@
         android:id="@+id/nav_ngc_ic_catalog_search"
         android:name="com.crystalshard.nightskytoolkit.ui.deep_sky.NgcIcCatalogFragment"
         android:label="@string/submenu_ngc_ic_catalog"
-        tools:layout="@layout/fragment_ngc_ic_catalog" />
+        tools:layout="@layout/fragment_ngc_ic_catalog">
+        <action
+            android:id="@+id/action_nav_catalog_search_to_nav_ngc_ic_catalog_details"
+            app:destination="@id/nav_ngc_ic_catalog_details" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_ngc_ic_catalog_details"
+        android:name="com.crystalshard.nightskytoolkit.ui.deep_sky.NgcIcCatalogDetailsFragment"
+        android:label="@string/submenu_ngc_ic_catalog"
+        tools:layout="@layout/fragment_ngc_ic_catalog_details" />
 
     <fragment
         android:id="@+id/nav_simbad_object_search"

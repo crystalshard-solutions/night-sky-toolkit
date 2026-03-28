@@ -108,10 +108,12 @@ public class HomeFragment extends Fragment {
     private List<FeaturedEventModel> getNextPlanetaryEvents(Calendar now) {
         List<FeaturedEventModel> events = new ArrayList<>();
 
-        // 6 variáveis independentes para garantir que um evento não apague o outro
-        FeaturedEventModel nextOuterConj = null, nextOpp = null;
-        FeaturedEventModel nextInfConj = null, nextSupConj = null;
-        FeaturedEventModel nextEastElong = null, nextWestElong = null;
+        // Reduzimos para 5 "vagas" de cards planetários
+        FeaturedEventModel nextGeneralConj = null; // Unificada: Superior (internos) + Conjunção (externos)
+        FeaturedEventModel nextInfConj = null;
+        FeaturedEventModel nextOpp = null;
+        FeaturedEventModel nextEastElong = null;
+        FeaturedEventModel nextWestElong = null;
 
         for (int i = 0; i < 8; i++) {
             if (i == 2) continue; // Pula a Terra
@@ -121,48 +123,43 @@ public class HomeFragment extends Fragment {
             Calendar cDate = Planets.getNextConjunctionDate(now, p);
             Calendar oDate = Planets.getNextOppositionDate(now, p);
 
-            if (i == 0 || i == 1) { // Mercúrio e Vênus (Planetas Internos)
+            if (i == 0 || i == 1) { // Mercúrio e Vênus
 
-                // Conjunção Superior (Atrás do Sol)
+                // Conjunção Superior alimenta a vaga geral de Conjunção
                 if (cDate != null && cDate.after(now)) {
-                    if (nextSupConj == null || cDate.before(nextSupConj.date)) {
-                        nextSupConj = new FeaturedEventModel("Conjunção Superior: " + pName, cDate, "Atrás do Sol", R.id.nav_conjunction_opposition, "Planetary");
+                    if (nextGeneralConj == null || cDate.before(nextGeneralConj.date)) {
+                        nextGeneralConj = new FeaturedEventModel("Conjunção: " + pName, cDate, "Atrás do Sol (Superior)", R.id.nav_conjunction_opposition, "Planetary");
                     }
                 }
 
-                // Conjunção Inferior (Entre a Terra e o Sol)
+                // Conjunção Inferior permanece em sua vaga exclusiva
                 if (oDate != null && oDate.after(now)) {
                     if (nextInfConj == null || oDate.before(nextInfConj.date)) {
                         nextInfConj = new FeaturedEventModel("Conjunção Inferior: " + pName, oDate, "Entre a Terra e o Sol", R.id.nav_conjunction_opposition, "Planetary");
                     }
                 }
 
-                // Elongação Leste
+                // Elongações
                 Elongation ee = Planets.getNextGreatestEasternElongation(now, p);
-                if (ee != null && ee.date.after(now)) {
-                    if (nextEastElong == null || ee.date.before(nextEastElong.date)) {
-                        nextEastElong = new FeaturedEventModel("Elongação Leste: " + pName, ee.date, "Melhor visibilidade ao entardecer", R.id.nav_conjunction_opposition, "Planetary");
-                    }
+                if (ee != null && ee.date.after(now) && (nextEastElong == null || ee.date.before(nextEastElong.date))) {
+                    nextEastElong = new FeaturedEventModel("Elongação Leste: " + pName, ee.date, "Melhor visibilidade ao entardecer", R.id.nav_conjunction_opposition, "Planetary");
                 }
 
-                // Elongação Oeste
                 Elongation we = Planets.getNextGreatestWesternElongation(now, p);
-                if (we != null && we.date.after(now)) {
-                    if (nextWestElong == null || we.date.before(nextWestElong.date)) {
-                        nextWestElong = new FeaturedEventModel("Elongação Oeste: " + pName, we.date, "Melhor visibilidade ao amanhecer", R.id.nav_conjunction_opposition, "Planetary");
-                    }
+                if (we != null && we.date.after(now) && (nextWestElong == null || we.date.before(nextWestElong.date))) {
+                    nextWestElong = new FeaturedEventModel("Elongação Oeste: " + pName, we.date, "Melhor visibilidade ao amanhecer", R.id.nav_conjunction_opposition, "Planetary");
                 }
 
-            } else { // Marte a Netuno (Planetas Externos)
+            } else { // Planetas Externos (Marte a Netuno)
 
-                // Conjunção (Alinhado com o Sol)
+                // Conjunção também alimenta a vaga geral de Conjunção
                 if (cDate != null && cDate.after(now)) {
-                    if (nextOuterConj == null || cDate.before(nextOuterConj.date)) {
-                        nextOuterConj = new FeaturedEventModel("Conjunção: " + pName, cDate, "Alinhamento com o Sol", R.id.nav_conjunction_opposition, "Planetary");
+                    if (nextGeneralConj == null || cDate.before(nextGeneralConj.date)) {
+                        nextGeneralConj = new FeaturedEventModel("Conjunção: " + pName, cDate, "Alinhamento com o Sol", R.id.nav_conjunction_opposition, "Planetary");
                     }
                 }
 
-                // Oposição (Brilho Máximo)
+                // Oposição
                 if (oDate != null && oDate.after(now)) {
                     if (nextOpp == null || oDate.before(nextOpp.date)) {
                         nextOpp = new FeaturedEventModel("Oposição: " + pName, oDate, "Brilho máximo e melhor visibilidade", R.id.nav_conjunction_opposition, "Planetary");
@@ -171,11 +168,10 @@ public class HomeFragment extends Fragment {
             }
         }
 
-        // Adiciona os vencedores de cada uma das 6 categorias à lista final
-        if (nextOuterConj != null) events.add(nextOuterConj);
-        if (nextOpp != null) events.add(nextOpp);
+        // Adiciona apenas 1 representante por categoria lógica
+        if (nextGeneralConj != null) events.add(nextGeneralConj);
         if (nextInfConj != null) events.add(nextInfConj);
-        if (nextSupConj != null) events.add(nextSupConj);
+        if (nextOpp != null) events.add(nextOpp);
         if (nextEastElong != null) events.add(nextEastElong);
         if (nextWestElong != null) events.add(nextWestElong);
 

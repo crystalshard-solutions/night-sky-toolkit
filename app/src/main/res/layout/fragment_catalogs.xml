@@ -97,7 +97,7 @@
                 app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
                 app:spanCount="2"
                 tools:listitem="@layout/item_tool_card"
-                tools:itemCount="4" />
+                tools:itemCount="3" />
 
             <TextView
                 style="@style/ToolGroupTitle"

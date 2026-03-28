@@ -130,7 +130,11 @@
     <string name="search">Search</string>
     <string name="update">Update data</string>
     <string name="reset_search">Clear</string>
-    <string name="search_is_invalid">Invalid search.</string>
+    <string name="find_object_by_name">Find object by name</string>
+    <string name="find_object_by_location">Find object by location</string>
+    <string name="search_cannot_be_blank">Search cannot be blank</string>
+    <string name="search_is_invalid">Search string is invalid</string>
+    <string name="enter_numeric_values">Please enter numeric values</string>
     <string name="all">All</string>
     <string name="none">None</string>
     <string name="no_results_found">No results found.</string>
@@ -1043,6 +1047,39 @@
         <item>@string/find_wavelength</item>
         <item>@string/find_airy_disc_diameter</item>
     </string-array>
+
+    <!-- NGCIC -->
+    <string name="single_star">Single Star</string>
+    <string name="double_star">Double Star</string>
+    <string name="triple_star">Triple Star</string>
+    <string name="quadruple_star">Quadruple Star</string>
+    <string name="compact_galaxy">Compact Galaxy</string>
+    <string name="mixed_compact_galaxy">Mixed Compact Galaxy</string>
+    <string name="peculiar_compact_galaxy">Peculiar Compact Galaxy</string>
+    <string name="dark_nebula">Dark Nebula</string>
+    <string name="dwarf_galaxy">Dwarf Galaxy</string>
+    <string name="ringed_dwarf_galaxy">Ringed Dwarf Galaxy</string>
+    <string name="emission_nebula">Emission Nebula</string>
+    <string name="elliptical_galaxy">Elliptical Galaxy</string>
+    <string name="peculiar_elliptical_galaxy">Peculiar Elliptical Galaxy</string>
+    <string name="globular_cluster">Globular Cluster</string>
+    <string name="peculiar_galaxy">Peculiar Galaxy</string>
+    <string name="irregular_galaxy">Irregular Galaxy</string>
+    <string name="peculiar_irregular_galaxy">Peculiar Irregular Galaxy</string>
+    <string name="irregular_barred_galaxy">Irregular Barred Galaxy</string>
+    <string name="peculiar_irregular_barred_galaxy">Peculiar Irregular Barred Galaxy</string>
+    <string name="open_cluster">Open Cluster</string>
+    <string name="nova">Nova</string>
+    <string name="planetary_nebula">Planetary Nebula</string>
+    <string name="reflection_nebula">Reflection Nebula</string>
+    <string name="ring_galaxy">Ring Galaxy</string>
+    <string name="supernova_remnant">Supernova Remnant</string>
+    <string name="barred_spiral_galaxy">Barred Spiral Galaxy</string>
+    <string name="peculiar_barred_spiral_galaxy">Peculiar Barred Spiral Galaxy</string>
+    <string name="spiral_galaxy">Spiral Galaxy</string>
+    <string name="dwarf_elliptical_galaxy">Dwarf Elliptical Galaxy</string>
+    <string name="dwarf_irregular_galaxy">Dwarf Irregular Galaxy</string>
+    <string name="unknown_type">Unknown Type</string>
 
     <!-- Subtexts -->
     <string name="subtext_concepts">Maps, Stars, Orbits and References.</string>
