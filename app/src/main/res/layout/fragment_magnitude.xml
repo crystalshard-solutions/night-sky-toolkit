@@ -5,31 +5,52 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/windowBackground">
+    android:background="@color/deep_space_background">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        app:elevation="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="16dp"
+            app:layout_scrollFlags="scroll|enterAlways">
+
+            <TextView
+                style="@style/ToolGroupTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Calculadora de Magnitude" />
+
+        </LinearLayout>
+    </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true"
+        android:clipToPadding="false"
+        android:paddingBottom="100dp"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
-
-            <TextView
-                style="@style/ToolGroupTitle"
-                android:text="Parâmetros de Magnitude" />
+            android:paddingHorizontal="16dp">
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                style="@style/ToolCategoryCard"
-                app:cardBackgroundColor="?attr/colorSurface"
-                app:strokeWidth="1.5dp"
-                app:strokeColor="?attr/colorSurfaceVariant">
+                app:cardCornerRadius="16dp"
+                app:cardBackgroundColor="@color/stellar_bg_panel"
+                app:strokeWidth="0dp"
+                android:layout_marginBottom="24dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -40,8 +61,8 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/find"
-                        android:textColor="?attr/colorOnSurfaceVariant"
+                        android:text="O que você deseja encontrar?"
+                        android:textColor="@color/stellar_dim_gray"
                         android:textAppearance="?attr/textAppearanceLabelMedium"
                         android:textStyle="bold"
                         android:textAllCaps="true" />
@@ -50,115 +71,154 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
+                        android:layout_marginBottom="24dp"
                         android:background="@drawable/button_background"
                         android:padding="4dp">
 
                         <Spinner
-                            android:id="@+id/findSpinner"
+                            android:id="@+id/spinnerCalcType"
                             android:layout_width="match_parent"
                             android:layout_height="48dp"
-                            android:backgroundTint="?attr/colorOnSurfaceVariant" />
+                            android:backgroundTint="@color/background_blue" />
                     </LinearLayout>
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="20dp"
-                        android:text="Magnitude Visual (m)"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textAppearance="?attr/textAppearanceLabelMedium"
-                        android:textStyle="bold"
-                        android:textAllCaps="true" />
-
-                    <EditText
-                        android:id="@+id/vismag"
+                    <LinearLayout
+                        android:id="@+id/layoutVisMag"
                         android:layout_width="match_parent"
-                        android:layout_height="56dp"
-                        android:layout_marginTop="8dp"
-                        android:background="@drawable/button_background"
-                        android:gravity="center"
-                        android:inputType="numberDecimal|numberSigned"
-                        android:text="0"
-                        android:textColor="?attr/colorOnSurface" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="20dp"
-                        android:text="Distância (ly)"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textAppearance="?attr/textAppearanceLabelMedium"
-                        android:textStyle="bold"
-                        android:textAllCaps="true" />
+                        android:orientation="vertical"
+                        android:layout_marginBottom="12dp">
 
-                    <EditText
-                        android:id="@+id/distance"
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Magnitude Visual (m)"
+                            android:textColor="@color/stellar_dim_gray"
+                            android:textAppearance="?attr/textAppearanceLabelSmall"
+                            android:textStyle="bold"
+                            android:textAllCaps="true" />
+
+                        <EditText
+                            android:id="@+id/inputVisMag"
+                            android:layout_width="match_parent"
+                            android:layout_height="56dp"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/button_background"
+                            android:paddingHorizontal="16dp"
+                            android:inputType="numberDecimal|numberSigned"
+                            android:textColorHint="#454A66"
+                            android:textColor="@color/white" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layoutDistance"
                         android:layout_width="match_parent"
-                        android:layout_height="56dp"
-                        android:layout_marginTop="8dp"
-                        android:background="@drawable/button_background"
-                        android:gravity="center"
-                        android:inputType="numberDecimal"
-                        android:text="0"
-                        android:textColor="?attr/colorOnSurface" />
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginBottom="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Distância (Anos-luz)"
+                            android:textColor="@color/stellar_dim_gray"
+                            android:textAppearance="?attr/textAppearanceLabelSmall"
+                            android:textStyle="bold"
+                            android:textAllCaps="true" />
+
+                        <EditText
+                            android:id="@+id/inputDistance"
+                            android:layout_width="match_parent"
+                            android:layout_height="56dp"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/button_background"
+                            android:paddingHorizontal="16dp"
+                            android:inputType="numberDecimal|numberSigned"
+                            android:textColorHint="#454A66"
+                            android:textColor="@color/white" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/layoutAbsMag"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Magnitude Absoluta (M)"
+                            android:textColor="@color/stellar_dim_gray"
+                            android:textAppearance="?attr/textAppearanceLabelSmall"
+                            android:textStyle="bold"
+                            android:textAllCaps="true" />
+
+                        <EditText
+                            android:id="@+id/inputAbsMag"
+                            android:layout_width="match_parent"
+                            android:layout_height="56dp"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/button_background"
+                            android:paddingHorizontal="16dp"
+                            android:inputType="numberDecimal|numberSigned"
+                            android:textColorHint="#454A66"
+                            android:textColor="@color/white" />
+                    </LinearLayout>
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/calculate"
+                        android:id="@+id/btnCalculate"
                         android:layout_width="match_parent"
                         android:layout_height="60dp"
                         android:layout_marginTop="24dp"
-                        android:text="@string/calculate"
+                        android:text="Calcular"
                         android:textStyle="bold"
-                        app:backgroundTint="?attr/colorPrimary"
-                        app:rippleColor="?attr/colorOnPrimary"
-                        android:textColor="?attr/colorOnPrimary"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        app:backgroundTint="@color/stellar_gold"
+                        android:textColor="@color/black"
                         app:cornerRadius="16dp"
-                        app:elevation="4dp" />
+                        app:elevation="2dp" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <TextView
-                style="@style/ToolGroupTitle"
-                android:text="Análise de Brilho" />
+            <TextView style="@style/ToolGroupTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Resultado" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:cardCornerRadius="24dp"
+                android:layout_height="120dp"
+                app:cardCornerRadius="16dp"
                 app:cardBackgroundColor="@color/surface_card"
-                app:strokeWidth="0dp">
+                app:strokeWidth="1dp"
+                app:strokeColor="@color/stroke">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:gravity="center">
 
                     <TextView
+                        android:id="@+id/lblResultTarget"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Magnitude Absoluta (M)"
-                        android:textColor="?attr/colorOnSurfaceVariant"
-                        android:textAppearance="?attr/textAppearanceLabelMedium"
-                        android:textAllCaps="true" />
+                        android:text="Magnitude Absoluta"
+                        android:textColor="@color/stellar_dim_gray"
+                        android:textAppearance="?attr/textAppearanceLabelSmall"
+                        android:textStyle="bold"
+                        android:textAllCaps="true"
+                        android:layout_marginBottom="4dp"/>
 
                     <TextView
-                        android:id="@+id/MagnitudeResult"
+                        android:id="@+id/txtResult"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:textColor="?attr/colorPrimary"
-                        android:textAppearance="?attr/textAppearanceDisplayMedium"
+                        android:textColor="@color/white"
+                        android:textAppearance="?attr/textAppearanceDisplaySmall"
                         android:textStyle="bold"
                         tools:text="4.83" />
-
                 </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="100dp" />
+            </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
