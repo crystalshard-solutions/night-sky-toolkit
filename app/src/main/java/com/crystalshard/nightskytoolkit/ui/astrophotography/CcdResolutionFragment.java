@@ -1,66 +1,88 @@
 package com.crystalshard.nightskytoolkit.ui.astrophotography;
 
+import android.content.Context;
 import android.os.Bundle;
-
-import androidx.fragment.app.Fragment;
-
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.Toast;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 
 import com.crystalshard.nightskytoolkit.R;
+import com.crystalshard.nightskytoolkit.databinding.FragmentCcdResolutionBinding;
+import com.crystalshard.tables.Astrophotography;
+import com.crystalshard.utils.Utility;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link CcdResolutionFragment#newInstance} factory method to
- * create an instance of this fragment.
- */
 public class CcdResolutionFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
+    private FragmentCcdResolutionBinding binding;
 
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
-
-    public CcdResolutionFragment() {
-        // Required empty public constructor
-    }
-
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment CcdResolutionFragment.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static CcdResolutionFragment newInstance(String param1, String param2) {
-        CcdResolutionFragment fragment = new CcdResolutionFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
+    @Override
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        binding = FragmentCcdResolutionBinding.inflate(inflater, container, false);
+        return binding.getRoot();
     }
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        binding.btnCalculate.setOnClickListener(v -> calculate());
+    }
+
+    private void calculate() {
+        hideKeyboard();
+        try {
+            String pixelSizeStr = binding.inputPixelSize.getText().toString();
+            String focalLengthStr = binding.inputFocalLength.getText().toString();
+
+            if (pixelSizeStr.isEmpty() || focalLengthStr.isEmpty()) {
+                Toast.makeText(getContext(), "Tamanho do pixel e distância focal são obrigatórios.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            double pixelSize = Double.parseDouble(pixelSizeStr);
+            double focalLength = Double.parseDouble(focalLengthStr);
+
+            String ccdWidthStr = binding.inputCcdWidth.getText().toString();
+            String ccdHeightStr = binding.inputCcdHeight.getText().toString();
+
+            double ccdWidth = ccdWidthStr.isEmpty() ? 0.0 : Double.parseDouble(ccdWidthStr);
+            double ccdHeight = ccdHeightStr.isEmpty() ? 0.0 : Double.parseDouble(ccdHeightStr);
+
+            // Calcula a resolução usando a biblioteca legada
+            double resolution = Astrophotography.getCCDResolution(pixelSize, focalLength);
+
+            binding.txtResScale.setText(Utility.decimalShortFormat.format(resolution) + "\"/pixel");
+
+            // Calcula o FOV apenas se a resolução do sensor foi informada
+            if (ccdWidth > 0.0 && ccdHeight > 0.0) {
+                double widthFOV = resolution * ccdWidth;
+                double heightFOV = resolution * ccdHeight;
+                binding.txtResFov.setText(Utility.decimalShortFormat.format(widthFOV) + "\" x " + Utility.decimalShortFormat.format(heightFOV) + "\"");
+            } else {
+                binding.txtResFov.setText("---");
+            }
+
+        } catch (NumberFormatException e) {
+            Toast.makeText(getContext(), R.string.enter_numeric_values, Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void hideKeyboard() {
+        View view = requireActivity().getCurrentFocus();
+        if (view != null) {
+            InputMethodManager imm = (InputMethodManager) requireActivity().getSystemService(Context.INPUT_METHOD_SERVICE);
+            imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
         }
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_ccd_resolution, container, false);
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }
