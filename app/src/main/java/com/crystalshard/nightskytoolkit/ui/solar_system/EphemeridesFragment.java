@@ -45,7 +45,7 @@ import com.crystalshard.utils.DrawPhaseImageView;
 import com.crystalshard.utils.Utility;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
-
+import androidx.annotation.Nullable;
 import java.text.DateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -79,47 +79,94 @@ public class EphemeridesFragment extends Fragment {
         return binding.getRoot();
     }
 
-    public void onViewCreated(@NonNull View view, Bundle savedInstanceState) {
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
         suspendUpdate = false;
+
+        // Recupera as preferências de configuração do app
         useCurrentLocation = requireContext().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("location_permission_granted", false);
         useDMS = requireContext().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("use_dms", true);
         useMetric = requireContext().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("use_metric", true);
+
+        // Inicializa o cliente de localização do Google Play Services
         fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(requireContext());
 
+        // LOGICA DE SELEÇÃO: Se houver argumentos (veio do card), usa o objeto.
+        // Se não (veio do menu), força o Sol como padrão ignorando o histórico.
+        if (getArguments() != null && getArguments().containsKey("object")) {
+            solarObject = getArguments().getString("object");
+        } else {
+            solarObject = getString(R.string.sun);
+        }
+
+        // Configura a localização inicial e o fuso horário
         Calendar currentTime = new GregorianCalendar();
         updateLocation(currentTime);
 
+        // Inicia o loop de atualização da UI (Altitude/Azimute em tempo real)
         handler.postDelayed(runnable, 500);
 
-        String[] solarObjects = new String[] {getString(R.string.sun), getString(R.string.moon), getString(R.string.mercury), getString(R.string.venus), getString(R.string.earth), getString(R.string.mars), getString(R.string.jupiter), getString(R.string.saturn), getString(R.string.uranus), getString(R.string.neptune), getString(R.string.pluto), getString(R.string.ceres), getString(R.string.haumea), getString(R.string.makemake), getString(R.string.eris)};
-        ArrayAdapter<String> sadapter = new ArrayAdapter<String>(requireContext(), R.layout.spinner_item, solarObjects);
+        // Lista de objetos do Sistema Solar para o Spinner
+        String[] solarObjects = new String[] {
+                getString(R.string.sun),
+                getString(R.string.moon),
+                getString(R.string.mercury),
+                getString(R.string.venus),
+                getString(R.string.earth),
+                getString(R.string.mars),
+                getString(R.string.jupiter),
+                getString(R.string.saturn),
+                getString(R.string.uranus),
+                getString(R.string.neptune),
+                getString(R.string.pluto),
+                getString(R.string.ceres),
+                getString(R.string.haumea),
+                getString(R.string.makemake),
+                getString(R.string.eris)
+        };
+
+        // Configura o Adapter do Spinner com o layout customizado
+        ArrayAdapter<String> sadapter = new ArrayAdapter<>(requireContext(), R.layout.spinner_item, solarObjects);
         sadapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         binding.objectSpinner.setAdapter(sadapter);
 
-        int position = -1;
+        // Busca a posição do objeto na lista para setar o Spinner corretamente
+        int position = 0; // Se não encontrar, o Sol (índice 0) é o destino
         for (int i = 0; i < solarObjects.length; i++) {
-            if (solarObjects[i].equals(solarObject)) {
+            if (solarObjects[i].equalsIgnoreCase(solarObject)) {
                 position = i;
                 break;
             }
         }
-        if (position != -1) {
-            binding.objectSpinner.setSelection(position);
-        }
 
+        // Força a seleção sem animação para evitar disparos extras de listeners no carregamento
+        binding.objectSpinner.setSelection(position, false);
+
+        // Listener de seleção: sempre que o usuário mudar o objeto, a tela se reconstrói
         binding.objectSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                updateDisplay(binding.objectSpinner.getSelectedItem().toString());
-                updateContent(binding.objectSpinner.getSelectedItem().toString());
+                String selected = parent.getItemAtPosition(position).toString();
+
+                // Atualiza a variável global e persiste a escolha no SharedPreferences
+                solarObject = selected;
+                requireContext().getSharedPreferences("Ephemerides", MODE_PRIVATE)
+                        .edit()
+                        .putString("object", selected)
+                        .apply();
+
+                // Chama as funções de atualização de dados técnicos e visuais
+                updateDisplay(selected);
+                updateContent(selected);
             }
 
             @Override
-            public void onNothingSelected(AdapterView<?> parent) {}
+            public void onNothingSelected(AdapterView<?> parent) {
+                // Comportamento padrão: nada a fazer
+            }
         });
-
     }
 
     private final Runnable runnable = new Runnable() {
@@ -127,7 +174,7 @@ public class EphemeridesFragment extends Fragment {
             if (!suspendUpdate) {
                 updateDisplay(binding.objectSpinner.getSelectedItem().toString());
             }
-            handler.postDelayed(this, 100);
+            handler.postDelayed(this, 1000);
         }
     };
 
