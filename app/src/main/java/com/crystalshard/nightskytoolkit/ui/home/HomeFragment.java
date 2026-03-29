@@ -16,9 +16,7 @@ import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.contentprovider.CaldwellContentProvider;
 import com.crystalshard.nightskytoolkit.contentprovider.CometsContentProvider;
 import com.crystalshard.nightskytoolkit.contentprovider.MessierContentProvider;
-import com.crystalshard.nightskytoolkit.database.CaldwellTable;
 import com.crystalshard.nightskytoolkit.database.CometsTable;
-import com.crystalshard.nightskytoolkit.database.MessierTable;
 import com.crystalshard.nightskytoolkit.databinding.FragmentHomeBinding;
 import com.crystalshard.tables.*;
 import com.crystalshard.utils.Utility;
@@ -207,10 +205,9 @@ public class HomeFragment extends Fragment {
 
     private List<FeaturedEventModel> getUpcomingMeteors(Calendar now) {
         List<FeaturedEventModel> events = new ArrayList<>();
-        int file = Utility.GetLanguage(requireContext()).equals("pt") ? R.raw.meteorshowers_br : R.raw.meteorshowers_en;
         FeaturedEventModel next = null;
 
-        try (InputStream is = getResources().openRawResource(file);
+        try (InputStream is = getResources().openRawResource(R.raw.meteorshowers);
              BufferedReader reader = new BufferedReader(new InputStreamReader(is))) {
             String line;
             while ((line = reader.readLine()) != null) {

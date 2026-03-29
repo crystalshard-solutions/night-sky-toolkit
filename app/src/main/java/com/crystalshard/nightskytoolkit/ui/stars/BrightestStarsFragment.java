@@ -37,10 +37,9 @@ public class BrightestStarsFragment extends Fragment {
 
         binding.title.setText(getString(R.string.submenu_brightest_stars));
 
-        int file = Utility.GetLanguage(requireContext()).equals("pt") ? R.raw.brightstars_br : R.raw.brightstars_en;
         List<BrightStarsAdapter.BrightStarModel> items = new ArrayList<>();
 
-        try (InputStream inputStream = getResources().openRawResource(file);
+        try (InputStream inputStream = getResources().openRawResource(R.raw.brightstars);
              BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream))) {
 
             String line;

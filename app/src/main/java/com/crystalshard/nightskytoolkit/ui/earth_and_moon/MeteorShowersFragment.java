@@ -40,14 +40,13 @@ public class MeteorShowersFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        int file = Utility.GetLanguage(requireContext()).equals("pt") ? R.raw.meteorshowers_br : R.raw.meteorshowers_en;
         List<MeteorShowersAdapter.MeteorShowerModel> items = new ArrayList<>();
 
         Calendar currentDate = new GregorianCalendar();
         Calendar cal = new GregorianCalendar();
         cal.set(Calendar.HOUR_OF_DAY, 0); cal.set(Calendar.MINUTE, 0); cal.set(Calendar.SECOND, 0);
 
-        try (InputStream inputStream = getResources().openRawResource(file);
+        try (InputStream inputStream = getResources().openRawResource(R.raw.meteorshowers);
              BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream))) {
 
             String line;

@@ -45,7 +45,7 @@ public class GlossaryDatabaseHelper extends SQLiteOpenHelper {
 
     private String getAssetFileName() {
         // Se o aparelho estiver em português, puxa o banco BR. Senão, vai de EN.
-        if (java.util.Locale.getDefault().getLanguage().equals("pt")) {
+        if (java.util.Locale.getDefault().getLanguage().startsWith("pt")) {
             return "glossary_br.mp3";
         }
         return "glossary_en.mp3";

@@ -15,14 +15,7 @@ public class PolarFinderConstellationNames {
     public EquatorialCoordinate[] southNamePoints = new EquatorialCoordinate[3];
 
     public PolarFinderConstellationNames(Context context) {
-        int file;
-        int file2;
-        if (Utility.GetLanguage(context).equals("pt")) {
-            file = R.raw.polarnorthconstnames_br;
-        } else {
-            file = R.raw.polarnorthconstnames_en;
-        }
-        InputStream inputStream = context.getResources().openRawResource(file);
+        InputStream inputStream = context.getResources().openRawResource(R.raw.polarnorthconstnames);
         InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
         BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
         int i = 0;
@@ -38,12 +31,7 @@ public class PolarFinderConstellationNames {
         } catch (IOException e2) {
             e2.printStackTrace();
         }
-        if (Utility.GetLanguage(context).equals("pt")) {
-            file2 = R.raw.polarsouthconstnames_br;
-        } else {
-            file2 = R.raw.polarsouthconstnames_en;
-        }
-        InputStream inputStream2 = context.getResources().openRawResource(file2);
+        InputStream inputStream2 = context.getResources().openRawResource(R.raw.polarsouthconstnames);
         InputStreamReader inputStreamReader2 = new InputStreamReader(inputStream2);
         BufferedReader bufferedReader2 = new BufferedReader(inputStreamReader2);
         int i2 = 0;

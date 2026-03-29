@@ -48,7 +48,7 @@ public class GlossaryFragment extends Fragment {
         String lang = Utility.GetLanguage(requireContext());
         String alphabet;
 
-        if (lang.equals("pt")) {
+        if (lang.startsWith("pt")) {
             // Alfabeto Latino completo usado no Brasil/Portugal
             alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
         } else {

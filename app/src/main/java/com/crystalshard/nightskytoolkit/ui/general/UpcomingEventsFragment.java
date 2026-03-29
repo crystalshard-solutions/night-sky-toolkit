@@ -169,7 +169,7 @@ public class UpcomingEventsFragment extends Fragment {
         }
 
         // Meteor showers
-        InputStream inputStream = getResources().openRawResource(R.raw.meteorshowers_en);
+        InputStream inputStream = getResources().openRawResource(R.raw.meteorshowers);
         BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
         Calendar cal = DateTime.getDatePart(DateTime.getUTCTime(new GregorianCalendar()));
         do {

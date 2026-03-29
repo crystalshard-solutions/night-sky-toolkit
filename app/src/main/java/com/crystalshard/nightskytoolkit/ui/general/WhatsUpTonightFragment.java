@@ -301,7 +301,7 @@ public class WhatsUpTonightFragment extends Fragment {
                 }
             }
             // Meteor showers
-            int file = R.raw.meteorshowers_en;
+            int file = R.raw.meteorshowers;
             InputStream inputStream = getResources().openRawResource(file);
             InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
             BufferedReader bufferedReader = new BufferedReader(inputStreamReader);
