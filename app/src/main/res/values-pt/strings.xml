@@ -1,0 +1,1303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="true_height">Altura Real</string>
+    <string name="apparent_height">Altura Aparente</string>
+    <string name="action_settings">Configurações</string>
+    <string name="action_help">Ajuda</string>
+    <string name="action_about">Sobre</string>
+    <string name="app_name">Night Sky Toolkit</string>
+    <string name="always_light">Sempre claro esta noite</string>
+    <string name="find">Buscar</string>
+    <string name="height">Altura</string>
+    <string name="refraction">Refração</string>
+    <string name="object">Objeto</string>
+    <string name="planet">Planeta</string>
+    <string name="date_utc">Data (UTC)</string>
+    <string name="latlong">Lat/Long</string>
+    <string name="menu_astrophotography">Astrofotografia</string>
+    <string name="menu_exposure_time">Tempo de Exposição</string>
+    <string name="menu_max_untracked_exposure_time">Exposição Máx. sem Rastreio</string>
+    <string name="menu_optimal_focal_ratio">Razão Focal Ideal</string>
+    <string name="menu_ccd_resolution">Resolução do CCD</string>
+    <string name="menu_calculators">Calculadoras</string>
+    <string name="menu_coordinates">Coordenadas</string>
+    <string name="menu_concepts">Entendendo o Céu</string>
+    <string name="menu_angular_separation">Separação Angular</string>
+    <string name="menu_atmospheric_extinction">Extinção Atmosférica</string>
+    <string name="menu_coordinate_conversion">Conversão de Coordenadas</string>
+    <string name="menu_dms_to_decimal">GMS para Decimal</string>
+    <string name="menu_precession">Precessão</string>
+    <string name="menu_deep_sky">Céu Profundo</string>
+    <string name="menu_earth_and_moon">Terra e Lua</string>
+    <string name="menu_exploring">Explorando</string>
+    <string name="menu_general">Geral</string>
+    <string name="menu_home">Início</string>
+    <string name="menu_observation_log">Diário de Observação</string>
+    <string name="menu_manage_equipment">Gerenciar Equipamento</string>
+    <string name="menu_export_equipment">Exportar Equipamento</string>
+    <string name="menu_navigation">No Campo</string>
+    <string name="menu_export_log">Exportar Diário</string>
+    <string name="menu_log">Registros de Bordo</string>
+    <string name="menu_log_entry">Nova Entrada no Log</string>
+    <string name="menu_view_log_entries">Ver Registros</string>
+    <string name="menu_references">Referências</string>
+    <string name="menu_solar_system">Sistema Solar</string>
+    <string name="menu_stars">Estrelas</string>
+    <string name="menu_telescope">Telescópio</string>
+    <string name="menu_telescope_calculator">Calculadora do Telescópio</string>
+    <string name="menu_telescope_magnification">Aumento do Telescópio</string>
+    <string name="menu_telescope_resolving_power">Poder de Resolução</string>
+    <string name="menu_telescope_fratio">Razão Focal</string>
+    <string name="menu_tools">Ferramentas</string>
+    <string name="menu_symbols">Símbolos Astronômicos</string>
+    <string name="menu_constants">Constantes Astronômicas</string>
+    <string name="menu_glossary">Glossário</string>
+    <string name="menu_units">Unidades do SI</string>
+    <string name="nav_header_desc">Cabeçalho de navegação</string>
+    <string name="nav_header_subtitle">Crystalshard Developers</string>
+    <string name="navigation_drawer_close">Fechar menu de navegação</string>
+    <string name="navigation_drawer_open">Abrir menu de navegação</string>
+    <string name="no_upcoming_events">Sem eventos próximos</string>
+    <string name="location_not_granted">O acesso à localização não foi concedido. Vá às configurações do dispositivo para reativá-lo.</string>
+    <string name="location_disabled">Localização desativada. Você pode inserir suas próprias coordenadas.</string>
+    <string name="unable_draw_on_canvas">Não foi possível desenhar na tela</string>
+    <string name="use_dms">Usar GMS</string>
+    <string name="use_metric">Usar Sistema Métrico</string>
+    <string name="use_current_location">Usar localização atual</string>
+    <string name="only_decimal">Apenas graus decimais.</string>
+    <string name="submenu_astronomical_time">Tempo Astronômico</string>
+    <string name="submenu_compass">Bússola Inclinômetro</string>
+    <string name="submenu_planisphere">Planisfério</string>
+    <string name="submenu_polar_finder">Buscador Polar</string>
+    <string name="submenu_atmospheric_refraction">Refração Atmosférica</string>
+    <string name="submenu_daylight_map">Mapa de Luz Solar</string>
+    <string name="submenu_eclipses">Eclipses</string>
+    <string name="submenu_equinoxes">Equinócios</string>
+    <string name="submenu_meteor_showers">Chuvas de Meteoros</string>
+    <string name="submenu_moon_calendar">Calendário Lunar</string>
+    <string name="submenu_satellites">Satélites</string>
+    <string name="submenu_satellite">Satélite</string>
+    <string name="submenu_solar_calendar">Calendário Solar</string>
+    <string name="submenu_upcoming_events">Próximos Eventos</string>
+    <string name="submenu_visual_limiting_magnitude">Magnitude Visual Limite</string>
+    <string name="submenu_whats_up_now">O que está visível agora</string>
+    <string name="submenu_whats_up_tonight">O que está visível esta noite</string>
+    <string name="submenu_comet">Cometa</string>
+    <string name="submenu_comets">Cometas</string>
+    <string name="submenu_conjunction_opposition">Conjunção/Oposição</string>
+    <string name="submenu_ephemerides">Efemérides</string>
+    <string name="submenu_jupiter_moons">Luas de Júpiter</string>
+    <string name="submenu_near_earth_asteroid">Asteroide Próximo à Terra</string>
+    <string name="submenu_near_earth_asteroids">Asteroides Próximos à Terra</string>
+    <string name="submenu_planetary_orbits">Órbitas Planetárias</string>
+    <string name="submenu_saturns_moons">Luas de Saturno</string>
+    <string name="submenu_brightest_stars">Estrelas Mais Brilhantes</string>
+    <string name="submenu_constellations">Constelações</string>
+    <string name="submenu_hertzsprung_russel_diagram">Diagrama Hertzsprung-Russel</string>
+    <string name="submenu_magnitude">Magnitude</string>
+    <string name="submenu_stellar_classification">Classificação Estelar</string>
+    <string name="submenu_variable_stars">Estrelas Variáveis</string>
+    <string name="submenu_visual_binary_stars">Estrelas Binárias Visuais</string>
+    <string name="submenu_caldwell_catalog">Catálogo Caldwell</string>
+    <string name="submenu_caldwell_details">Detalhes de Objeto Caldwell</string>
+    <string name="submenu_cosmological_redshift">Redshift Cosmológico</string>
+    <string name="submenu_messier_catalog">Catálogo Messier</string>
+    <string name="submenu_messier_details">Detalhes de Objeto Messier</string>
+    <string name="submenu_ngc_ic_catalog">Catálogo NGC/IC</string>
+    <string name="submenu_simbad_object_search">Busca de Objetos SIMBAD</string>
+    <string name="submenu_angular_separation">Separação Angular</string>
+    <string name="submenu_atmospheric_extinction">Extinção Atmosférica</string>
+    <string name="submenu_coordinate_conversion">Conversão de Coordenadas</string>
+    <string name="submenu_dms_decimal">GMS para Decimal</string>
+    <string name="submenu_precession">Precessão</string>
+    <string name="submenu_telescope_fratio">Razão Focal</string>
+    <string name="submenu_telescope_magnification">Aumento do Telescópio</string>
+    <string name="submenu_telescope_resolving_power">Poder de Resolução</string>
+    <string name="submenu_telescope_calculator">Calculadora do Telescópio</string>
+    <string name="submenu_ccd_resolution">Resolução CCD</string>
+    <string name="submenu_optimal_focal_ratio">Razão Focal Ideal</string>
+    <string name="submenu_exposure_time">Tempo de Exposição</string>
+    <string name="submenu_max_untracked_exposure_time">Exposição Máx. sem Rastreio</string>
+    <string name="submenu_manage_equipment">Gerenciar Equipamento</string>
+    <string name="submenu_log_entry">Entrada no Log</string>
+    <string name="submenu_view_log_entries">Ver Entradas no Log</string>
+    <string name="submenu_export_log">Exportar Log</string>
+    <string name="submenu_astronomical_constants">Constantes Astronômicas</string>
+    <string name="submenu_astronomical_symbols">Símbolos Astronômicos</string>
+    <string name="submenu_glossary">Glossário</string>
+    <string name="submenu_si_units">Unidades do SI</string>
+    <string name="title_activity_main">MainActivity</string>
+    <string name="search">Buscar</string>
+    <string name="update">Atualizar dados</string>
+    <string name="reset_search">Limpar</string>
+    <string name="find_object_by_name">Buscar objeto por nome</string>
+    <string name="find_object_by_location">Buscar objeto por localização</string>
+    <string name="search_cannot_be_blank">A busca não pode estar vazia</string>
+    <string name="search_is_invalid">Texto de busca inválido</string>
+    <string name="enter_numeric_values">Por favor, insira valores numéricos</string>
+    <string name="all">Todos</string>
+    <string name="none">Nenhum</string>
+    <string name="no_results_found">Nenhum resultado encontrado.</string>
+    <string name="unknown">Desconhecido</string>
+    <string name="no_memory_image">Sem imagem na memória</string>
+    <string name="pause">Pausar</string>
+    <string name="speed">Velocidade:</string>
+    <string name="no_network_connection_available">Sem conexão de rede disponível</string>
+    <string name="error_retrieving_data">Erro ao recuperar dados</string>
+    <string name="downloading">Baixando...</string>
+    <string name="regional_preferences">Preferências Regionais</string>
+    <string name="language">Idioma</string>
+
+    <string name="visible">Visível Agora</string>
+    <string name="not_visible">Nenhum planeta visível agora</string>
+    <string name="imminent">Eventos Iminentes</string>
+    <string name="today">Hoje</string>
+    <string name="for_today">Para Hoje</string>
+    <string name="in">Em</string>
+    <string name="telescope_easy">Fácil - Olho Nu</string>
+    <string name="telescope_medium">Intermediário - Telescópio</string>
+    <string name="telescope_hard">Difícil - Céu Escuro</string>
+    <string name="catalogs">Catálogos</string>
+
+
+    <string name="alt">Alt</string>
+    <string name="altitude">Altitude</string>
+    <string name="azi">Azi</string>
+    <string name="azim">Azim</string>
+    <string name="azimuth">Azimute</string>
+    <string name="mag">Mag</string>
+    <string name="mag_delta">Delta de Mag</string>
+    <string name="diameter">Diâmetro</string>
+
+    <string name="sun">Sol</string>
+    <string name="sunrise">Nascer do Sol</string>
+    <string name="sunrise_sunset">Nascer/Pôr do Sol</string>
+    <string name="sunset">Pôr do Sol</string>
+    <string name="rise">Nascer</string>
+    <string name="rises_at">nasce às</string>
+    <string name="rising_time">Horário do Nascer</string>
+    <string name="set">Pôr</string>
+    <string name="sets_at">e se põe às</string>
+
+    <string name="star">Estrela</string>
+    <string name="star_cloud">Nuvem estelar</string>
+    <string name="star_group">Grupo estelar</string>
+    <string name="stars">Estrelas</string>
+    <string name="constellation">Constelação</string>
+
+
+    <string name="darkness">Escuridão</string>
+    <string name="anc">(A/N/C)</string>
+    <string name="cna">(C/N/A)</string>
+    <string name="civil_twilight_end">Fim do Crepúsculo Civil</string>
+    <string name="civil_twilight_ends">O crepúsculo civil termina</string>
+    <string name="civil_twilight_lasts_all_night">O crepúsculo civil dura a noite toda</string>
+    <string name="civil_twilight_start">Início do Crepúsculo Civil</string>
+    <string name="nautical_twilight_end">Fim do Crep. Náutico</string>
+    <string name="nautical_twilight_ends">O crepúsculo náutico termina</string>
+    <string name="nautical_twilight_lasts_all_night">O crepúsculo náutico dura a noite toda</string>
+    <string name="nautical_twilight_start">Início do Crep. Náutico</string>
+    <string name="astronomical_twilight_end">Fim do Crep. Astrônomico</string>
+    <string name="astronomical_twilight_ends">O crepúsculo astronômico termina</string>
+    <string name="astronomical_twilight_lasts_all_night">O crepúsculo astrônomico dura a noite toda</string>
+    <string name="astronomical_twilight_start">Início do Crep. Astrônomico</string>
+    <string name="twilight_start">Início do Crepúsculo</string>
+    <string name="twilight_start_full">O crepúsculo começa</string>
+    <string name="twilight_end">Fim do Crepúsculo</string>
+    <string name="twilight_end_full">O crepúsculo termina</string>
+
+    <string name="mercury">Mercúrio</string>
+    <string name="venus">Vênus</string>
+    <string name="earth">Terra</string>
+    <string name="mars">Marte</string>
+    <string name="jupiter">Júpiter</string>
+    <string name="saturn">Saturno</string>
+    <string name="uranus">Urano</string>
+    <string name="neptune">Netuno</string>
+    <string name="dwarf_planet">Planeta anão</string>
+    <string name="pluto">Plutão</string>
+    <string name="ceres">Ceres</string>
+    <string name="haumea">Haumea</string>
+    <string name="makemake">Makemake</string>
+    <string name="eris">Éris</string>
+    <string name="terrestrial_planet">Planeta terrestre</string>
+    <string name="gas_giant">Gigante Gasoso</string>
+    <string name="jupiter_great_red_spot_visible">A Grande Mancha Vermelha de Júpiter está visível.</string>
+    <string name="jupiter_great_red_spot_not_visible">A Grande Mancha Vermelha de Júpiter não estará visível.</string>
+    <string name="jupiter_great_red_spot_next_transit">Próximo trânsito da Grande Mancha Vermelha</string>
+    <string name="jupiter_great_red_spot_transit_times">Horários de trânsito da Grande Mancha Vermelha:</string>
+    <string name="jupiter_masses">Massas de Júpiter</string>
+    <string name="great_red_spot_transits">Trânsitos da Grande Mancha Vermelha</string>
+    <string name="ring_tilt">Inclinação dos Anéis</string>
+    <string name="planet_type">Tipo de Planeta</string>
+
+    <string name="moon">Lua</string>
+    <string name="phase">Fase</string>
+    <string name="moon_phase">Fase da Lua</string>
+    <string name="newm">Lua Nova</string>
+    <string name="waxing_crescent">Lua Crescente</string>
+    <string name="first_quarter">Quarto Crescente</string>
+    <string name="waxing_gibbous">Gibosa Crescente</string>
+    <string name="full">Lua Cheia</string>
+    <string name="waning_gibbous">Gibosa Minguante</string>
+    <string name="last_quarter">Quarto Minguante</string>
+    <string name="waning_crescent">Lua Minguante</string>
+    <string name="moonrise">Nascer da Lua</string>
+    <string name="moonrise_moonset">Nascer / Pôr da Lua</string>
+    <string name="moonset">Pôr da Lua</string>
+    <string name="age">Idade</string>
+    <string name="days">Dias</string>
+    <string name="days_not_capital">dias</string>
+    <string name="stage">Estágio</string>
+    <string name="libration_longitude">Libração em Longitude</string>
+    <string name="libration_latitude">Libração em Latitude</string>
+    <string name="position_angle">Ângulo de Posição</string>
+    <string name="io">Io</string>
+    <string name="europa">Europa</string>
+    <string name="ganymede">Ganimedes</string>
+    <string name="callisto">Calisto</string>
+    <string name="enceladus">Encélado</string>
+    <string name="titan">Titã</string>
+    <string name="tethys">Tétis</string>
+    <string name="dione">Dione</string>
+    <string name="rhea">Reia</string>
+    <string name="good_for_planets">Bom para Lua e Planetas</string>
+    <string name="good_for_deep_sky">Bom para Objetos de Céu Profundo</string>
+
+    <string name="conjunction">Conjunção</string>
+    <string name="opposition">Oposição</string>
+    <string name="inferior_conjunction">Conjunção Inferior</string>
+    <string name="superior_conjunction">Conjunção Superior</string>
+    <string name="greatest_eastern_elongation">Máxima Elongação Oriental</string>
+    <string name="greatest_western_elongation">Máxima Elongação Ocidental</string>
+    <string name="elon">Elong.</string>
+    <string name="is_at_aphelion">{0} está no afélio</string>
+    <string name="is_at_conjunction">{0} está em conjunção</string>
+    <string name="is_at_greatest_eastern_elongation">{0} está na máxima elongação oriental</string>
+    <string name="is_at_greatest_eastern_elongation_at">está na máxima elongação oriental em</string>
+    <string name="is_at_greatest_western_elongation">{0} está na máxima elongação ocidental</string>
+    <string name="is_at_greatest_western_elongation_at">está na máxima elongação ocidental em</string>
+    <string name="is_at_opposition">{0} está em oposição</string>
+    <string name="is_at_opposition_at">está em oposição em</string>
+    <string name="is_at_perihelion">{0} está no periélio</string>
+
+    <string name="events">Eventos</string>
+    <string name="event_type">Tipo de Evento</string>
+    <string name="march_equinox">Equinócio de Março</string>
+    <string name="june_solstice">Solstício de Junho</string>
+    <string name="september_equinox">Equinócio de Setembro</string>
+    <string name="december_solstice">Solstício de Dezembro</string>
+
+    <string name="penumbral">Penumbral</string>
+    <string name="umbral">Umbral</string>
+    <string name="total">Total</string>
+    <string name="central">Central</string>
+    <string name="not_central">Não central</string>
+    <string name="partial">Parcial</string>
+    <string name="annular">Anular</string>
+    <string name="annular_total">Anular total</string>
+    <string name="lunar_eclipse">Eclipse lunar</string>
+    <string name="solar_eclipse">Eclipse solar</string>
+    <string name="lunar_eclipses">Eclipses Lunares</string>
+    <string name="solar_eclipses">Eclipses Solares</string>
+    <string name="lunar_eclipse_between">Eclipse Lunar entre {0} (UTC) e {1} (UTC)</string>
+    <string name="lunar_eclipse_max">O máximo do eclipse ocorre às {0} (UTC)</string>
+    <string name="transit">Trânsito</string>
+    <string name="transit_is_at">O trânsito é às</string>
+    <string name="transittime">Horário do Trânsito</string>
+    <string name="no_transit_visible">Nenhum trânsito visível durante a noite</string>
+    <string name="maximum_eclipse">Eclipse Máximo</string>
+    <string name="eclipse_type">Tipo de Eclipse</string>
+    <string name="start_time">Início</string>
+    <string name="end_time">Fim</string>
+
+    <string name="meteor_shower_is_nearing_peak">a chuva de meteoros está perto do pico</string>
+    <string name="comet_at_perihelion">Cometa {0} no periélio</string>
+    <string name="showers">Chuvas</string>
+
+    <string name="andromeda_name">Andrômeda</string>
+    <string name="andromeda_abbr">And</string>
+    <string name="andromeda_genitive">Andromedae</string>
+    <string name="andromeda_meaning">Princesa acorrentada</string>
+    <string name="andromeda_brighteststar">Alpheratz</string>
+
+    <string name="antlia_name">Antlia</string>
+    <string name="antlia_abbr">Ant</string>
+    <string name="antlia_genitive">Antliae</string>
+    <string name="antlia_meaning">Máquina Pneumática</string>
+    <string name="antlia_brighteststar">Alpha Antliae</string>
+
+    <string name="apus_name">Apus</string>
+    <string name="apus_abbr">Aps</string>
+    <string name="apus_genitive">Apodis</string>
+    <string name="apus_meaning">Ave-do-paraíso</string>
+    <string name="apus_brighteststar">Alpha Apodis</string>
+
+    <string name="aquarius_name">Aquarius</string>
+    <string name="aquarius_abbr">Aqr</string>
+    <string name="aquarius_genitive">Aquarii</string>
+    <string name="aquarius_meaning">Aquário (Portador da Água)</string>
+    <string name="aquarius_brighteststar">Sadalsuud</string>
+
+    <string name="aquila_name">Aquila</string>
+    <string name="aquila_abbr">Aql</string>
+    <string name="aquila_genitive">Aquilae</string>
+    <string name="aquila_meaning">Águia</string>
+    <string name="aquila_brighteststar">Altair</string>
+
+    <string name="ara_name">Ara</string>
+    <string name="ara_abbr">Ara</string>
+    <string name="ara_genitive">Arae</string>
+    <string name="ara_meaning">Altar</string>
+    <string name="ara_brighteststar">Beta Arae</string>
+
+    <string name="aries_name">Aries</string>
+    <string name="aries_abbr">Ari</string>
+    <string name="aries_genitive">Arietis</string>
+    <string name="aries_meaning">Áries (Carneiro)</string>
+    <string name="aries_brighteststar">Hamal</string>
+
+    <string name="auriga_name">Auriga</string>
+    <string name="auriga_abbr">Aur</string>
+    <string name="auriga_genitive">Aurigae</string>
+    <string name="auriga_meaning">Cocheiro</string>
+    <string name="auriga_brighteststar">Capella</string>
+
+    <string name="bootes_name">Boötes</string>
+    <string name="bootes_abbr">Boo</string>
+    <string name="bootes_genitive">Boötis</string>
+    <string name="bootes_meaning">Boieiro (Pastor)</string>
+    <string name="bootes_brighteststar">Arcturus</string>
+
+    <string name="caelum_name">Caelum</string>
+    <string name="caelum_abbr">Cae</string>
+    <string name="caelum_genitive">Caeli</string>
+    <string name="caelum_meaning">Cinzel (Buril)</string>
+    <string name="caelum_brighteststar">Alpha Caeli</string>
+
+    <string name="camelopardalis_name">Camelopardalis</string>
+    <string name="camelopardalis_abbr">Cam</string>
+    <string name="camelopardalis_genitive">Camelopardalis</string>
+    <string name="camelopardalis_meaning">Girafa</string>
+    <string name="camelopardalis_brighteststar">Beta Camelopardalis</string>
+
+    <string name="cancer_name">Cancer</string>
+    <string name="cancer_abbr">Cnc</string>
+    <string name="cancer_genitive">Cancri</string>
+    <string name="cancer_meaning">Caranguejo (Câncer)</string>
+    <string name="cancer_brighteststar">Tarf</string>
+
+    <string name="canes_venatici_name">Canes Venatici</string>
+    <string name="canes_venatici_abbr">CVn</string>
+    <string name="canes_venatici_genitive">Canum Venaticorum</string>
+    <string name="canes_venatici_meaning">Cães de Caça</string>
+    <string name="canes_venatici_brighteststar">Cor Caroli</string>
+
+    <string name="canis_major_name">Canis Major</string>
+    <string name="canis_major_abbr">CMa</string>
+    <string name="canis_major_genitive">Canis Majoris</string>
+    <string name="canis_major_meaning">Cão Maior</string>
+    <string name="canis_major_brighteststar">Sirius</string>
+
+    <string name="canis_minor_name">Canis Minor</string>
+    <string name="canis_minor_abbr">CMi</string>
+    <string name="canis_minor_genitive">Canis Minoris</string>
+    <string name="canis_minor_meaning">Cão Menor</string>
+    <string name="canis_minor_brighteststar">Procyon</string>
+
+    <string name="capricornus_name">Capricornus</string>
+    <string name="capricornus_abbr">Cap</string>
+    <string name="capricornus_genitive">Capricorni</string>
+    <string name="capricornus_meaning">Capricórnio (Cabra-do-mar)</string>
+    <string name="capricornus_brighteststar">Deneb Algedi</string>
+
+    <string name="carina_name">Carina</string>
+    <string name="carina_abbr">Car</string>
+    <string name="carina_genitive">Carinae</string>
+    <string name="carina_meaning">Quilha (do Navio)</string>
+    <string name="carina_brighteststar">Canopus</string>
+
+    <string name="cassiopeia_name">Cassiopeia</string>
+    <string name="cassiopeia_abbr">Cas</string>
+    <string name="cassiopeia_genitive">Cassiopeiae</string>
+    <string name="cassiopeia_meaning">A Rainha</string>
+    <string name="cassiopeia_brighteststar">Schedar</string>
+
+    <string name="centaurus_name">Centaurus</string>
+    <string name="centaurus_abbr">Cen</string>
+    <string name="centaurus_genitive">Centauri</string>
+    <string name="centaurus_meaning">Centauro</string>
+    <string name="centaurus_brighteststar">Rigil Kentaurus</string>
+
+    <string name="cepheus_name">Cepheus</string>
+    <string name="cepheus_abbr">Cep</string>
+    <string name="cepheus_genitive">Cephei</string>
+    <string name="cepheus_meaning">O Rei</string>
+    <string name="cepheus_brighteststar">Alderamin</string>
+
+    <string name="cetus_name">Cetus</string>
+    <string name="cetus_abbr">Cet</string>
+    <string name="cetus_genitive">Ceti</string>
+    <string name="cetus_meaning">Baleia (Monstro Marinho)</string>
+    <string name="cetus_brighteststar">Diphda</string>
+
+    <string name="chamaeleon_name">Chamaeleon</string>
+    <string name="chamaeleon_abbr">Cha</string>
+    <string name="chamaeleon_genitive">Chamaeleontis</string>
+    <string name="chamaeleon_meaning">Camaleão</string>
+    <string name="chamaeleon_brighteststar">Alpha Chamaeleontis</string>
+
+    <string name="circinus_name">Circinus</string>
+    <string name="circinus_abbr">Cir</string>
+    <string name="circinus_genitive">Circini</string>
+    <string name="circinus_meaning">Compasso</string>
+    <string name="circinus_brighteststar">Alpha Circini</string>
+
+    <string name="columba_name">Columba</string>
+    <string name="columba_abbr">Col</string>
+    <string name="columba_genitive">Columbae</string>
+    <string name="columba_meaning">Pomba</string>
+    <string name="columba_brighteststar">Phact</string>
+
+    <string name="coma_berenices_name">Coma Berenices</string>
+    <string name="coma_berenices_abbr">Com</string>
+    <string name="coma_berenices_genitive">Comae Berenices</string>
+    <string name="coma_berenices_meaning">Cabeleira de Berenice</string>
+    <string name="coma_berenices_brighteststar">Beta Comae Berenices</string>
+
+    <string name="corona_australis_name">Corona Australis</string>
+    <string name="corona_australis_abbr">CrA</string>
+    <string name="corona_australis_genitive">Coronae Australis</string>
+    <string name="corona_australis_meaning">Coroa Austral</string>
+    <string name="corona_australis_brighteststar">Alpha Coronae Australis</string>
+
+    <string name="corona_borealis_name">Corona Borealis</string>
+    <string name="corona_borealis_abbr">CrB</string>
+    <string name="corona_borealis_genitive">Coronae Borealis</string>
+    <string name="corona_borealis_meaning">Coroa Boreal</string>
+    <string name="corona_borealis_brighteststar">Alphecca</string>
+
+    <string name="corvus_name">Corvus</string>
+    <string name="corvus_abbr">Crv</string>
+    <string name="corvus_genitive">Corvi</string>
+    <string name="corvus_meaning">Corvo</string>
+    <string name="corvus_brighteststar">Gienah</string>
+
+    <string name="crater_name">Crater</string>
+    <string name="crater_abbr">Crt</string>
+    <string name="crater_genitive">Crateris</string>
+    <string name="crater_meaning">Taça</string>
+    <string name="crater_brighteststar">Delta Crateris</string>
+
+    <string name="crux_name">Crux</string>
+    <string name="crux_abbr">Cru</string>
+    <string name="crux_genitive">Crucis</string>
+    <string name="crux_meaning">Cruzeiro do Sul</string>
+    <string name="crux_brighteststar">Acrux</string>
+
+    <string name="cygnus_name">Cygnus</string>
+    <string name="cygnus_abbr">Cyg</string>
+    <string name="cygnus_genitive">Cygni</string>
+    <string name="cygnus_meaning">Cisne</string>
+    <string name="cygnus_brighteststar">Deneb</string>
+
+    <string name="delphinus_name">Delphinus</string>
+    <string name="delphinus_abbr">Del</string>
+    <string name="delphinus_genitive">Delphini</string>
+    <string name="delphinus_meaning">Golfinho</string>
+    <string name="delphinus_brighteststar">Rotanev</string>
+
+    <string name="dorado_name">Dorado</string>
+    <string name="dorado_abbr">Dor</string>
+    <string name="dorado_genitive">Doradus</string>
+    <string name="dorado_meaning">Peixe-Dourado</string>
+    <string name="dorado_brighteststar">Alpha Doradus</string>
+
+    <string name="draco_name">Draco</string>
+    <string name="draco_abbr">Dra</string>
+    <string name="draco_genitive">Draconis</string>
+    <string name="draco_meaning">Dragão</string>
+    <string name="draco_brighteststar">Eltanin</string>
+
+    <string name="equuleus_name">Equuleus</string>
+    <string name="equuleus_abbr">Equ</string>
+    <string name="equuleus_genitive">Equulei</string>
+    <string name="equuleus_meaning">Potro (Cavalinho)</string>
+    <string name="equuleus_brighteststar">Kitalpha</string>
+
+    <string name="eridanus_name">Eridanus</string>
+    <string name="eridanus_abbr">Eri</string>
+    <string name="eridanus_genitive">Eridani</string>
+    <string name="eridanus_meaning">Rio Erídano</string>
+    <string name="eridanus_brighteststar">Achernar</string>
+
+    <string name="fornax_name">Fornax</string>
+    <string name="fornax_abbr">For</string>
+    <string name="fornax_genitive">Fornacis</string>
+    <string name="fornax_meaning">Fornalha Química</string>
+    <string name="fornax_brighteststar">Alpha Fornacis</string>
+
+    <string name="gemini_name">Gemini</string>
+    <string name="gemini_abbr">Gem</string>
+    <string name="gemini_genitive">Geminorum</string>
+    <string name="gemini_meaning">Gêmeos</string>
+    <string name="gemini_brighteststar">Pollux</string>
+
+    <string name="grus_name">Grus</string>
+    <string name="grus_abbr">Gru</string>
+    <string name="grus_genitive">Gruis</string>
+    <string name="grus_meaning">Garça (Grou)</string>
+    <string name="grus_brighteststar">Alnair</string>
+
+    <string name="hercules_name">Hercules</string>
+    <string name="hercules_abbr">Her</string>
+    <string name="hercules_genitive">Herculis</string>
+    <string name="hercules_meaning">Hércules</string>
+    <string name="hercules_brighteststar">Kornephoros</string>
+
+    <string name="horologium_name">Horologium</string>
+    <string name="horologium_abbr">Hor</string>
+    <string name="horologium_genitive">Horologii</string>
+    <string name="horologium_meaning">Relógio</string>
+    <string name="horologium_brighteststar">Alpha Horologii</string>
+
+    <string name="hydra_name">Hydra</string>
+    <string name="hydra_abbr">Hya</string>
+    <string name="hydra_genitive">Hydrae</string>
+    <string name="hydra_meaning">Hidra (Fêmea)</string>
+    <string name="hydra_brighteststar">Alphard</string>
+
+    <string name="hydrus_name">Hydrus</string>
+    <string name="hydrus_abbr">Hyi</string>
+    <string name="hydrus_genitive">Hydri</string>
+    <string name="hydrus_meaning">Hidra (Macho)</string>
+    <string name="hydrus_brighteststar">Beta Hydri</string>
+
+    <string name="indus_name">Indus</string>
+    <string name="indus_abbr">Ind</string>
+    <string name="indus_genitive">Indi</string>
+    <string name="indus_meaning">Índio</string>
+    <string name="indus_brighteststar">Alpha Indi</string>
+
+    <string name="lacerta_name">Lacerta</string>
+    <string name="lacerta_abbr">Lac</string>
+    <string name="lacerta_genitive">Lacertae</string>
+    <string name="lacerta_meaning">Lagarto</string>
+    <string name="lacerta_brighteststar">Alpha Lacertae</string>
+
+    <string name="leo_name">Leo</string>
+    <string name="leo_abbr">Leo</string>
+    <string name="leo_genitive">Leonis</string>
+    <string name="leo_meaning">Leão</string>
+    <string name="leo_brighteststar">Regulus</string>
+
+    <string name="leo_minor_name">Leo Minor</string>
+    <string name="leo_minor_abbr">LMi</string>
+    <string name="leo_minor_genitive">Leonis Minoris</string>
+    <string name="leo_minor_meaning">Leão Menor</string>
+    <string name="leo_minor_brighteststar">Praecipua</string>
+
+    <string name="lepus_name">Lepus</string>
+    <string name="lepus_abbr">Lep</string>
+    <string name="lepus_genitive">Leporis</string>
+    <string name="lepus_meaning">Lebre</string>
+    <string name="lepus_brighteststar">Arneb</string>
+
+    <string name="libra_name">Libra</string>
+    <string name="libra_abbr">Lib</string>
+    <string name="libra_genitive">Librae</string>
+    <string name="libra_meaning">Libra (Balança)</string>
+    <string name="libra_brighteststar">Zubeneschamali</string>
+
+    <string name="lupus_name">Lupus</string>
+    <string name="lupus_abbr">Lup</string>
+    <string name="lupus_genitive">Lupi</string>
+    <string name="lupus_meaning">Lobo</string>
+    <string name="lupus_brighteststar">Alpha Lupi</string>
+
+    <string name="lynx_name">Lynx</string>
+    <string name="lynx_abbr">Lyn</string>
+    <string name="lynx_genitive">Lyncis</string>
+    <string name="lynx_meaning">Lince</string>
+    <string name="lynx_brighteststar">Alpha Lyncis</string>
+
+    <string name="lyra_name">Lyra</string>
+    <string name="lyra_abbr">Lyr</string>
+    <string name="lyra_genitive">Lyrae</string>
+    <string name="lyra_meaning">Lira</string>
+    <string name="lyra_brighteststar">Vega</string>
+
+    <string name="mensa_name">Mensa</string>
+    <string name="mensa_abbr">Men</string>
+    <string name="mensa_genitive">Mensae</string>
+    <string name="mensa_meaning">Montanha da Mesa</string>
+    <string name="mensa_brighteststar">Alpha Mensae</string>
+
+    <string name="microscopium_name">Microscopium</string>
+    <string name="microscopium_abbr">Mic</string>
+    <string name="microscopium_genitive">Microscopii</string>
+    <string name="microscopium_meaning">Microscópio</string>
+    <string name="microscopium_brighteststar">Gamma Microscopii</string>
+
+    <string name="monoceros_name">Monoceros</string>
+    <string name="monoceros_abbr">Mon</string>
+    <string name="monoceros_genitive">Monocerotis</string>
+    <string name="monoceros_meaning">Unicórnio</string>
+    <string name="monoceros_brighteststar">Alpha Monocerotis</string>
+
+    <string name="musca_name">Musca</string>
+    <string name="musca_abbr">Mus</string>
+    <string name="musca_genitive">Muscae</string>
+    <string name="musca_meaning">Mosca</string>
+    <string name="musca_brighteststar">Alpha Muscae</string>
+
+    <string name="norma_name">Norma</string>
+    <string name="norma_abbr">Nor</string>
+    <string name="norma_genitive">Normae</string>
+    <string name="norma_meaning">Esquadro</string>
+    <string name="norma_brighteststar">Gamma 2 Normae</string>
+
+    <string name="octans_name">Octans</string>
+    <string name="octans_abbr">Oct</string>
+    <string name="octans_genitive">Octantis</string>
+    <string name="octans_meaning">Oitante</string>
+    <string name="octans_brighteststar">Nu Octantis</string>
+
+    <string name="ophiuchus_name">Ophiuchus</string>
+    <string name="ophiuchus_abbr">Oph</string>
+    <string name="ophiuchus_genitive">Ophiuchi</string>
+    <string name="ophiuchus_meaning">Serpentário</string>
+    <string name="ophiuchus_brighteststar">Rasalhague</string>
+
+    <string name="orion_name">Orion</string>
+    <string name="orion_abbr">Ori</string>
+    <string name="orion_genitive">Orionis</string>
+    <string name="orion_meaning">O Caçador</string>
+    <string name="orion_brighteststar">Rigel</string>
+
+    <string name="pavo_name">Pavo</string>
+    <string name="pavo_abbr">Pav</string>
+    <string name="pavo_genitive">Pavonis</string>
+    <string name="pavo_meaning">Pavão</string>
+    <string name="pavo_brighteststar">Peacock</string>
+
+    <string name="pegasus_name">Pegasus</string>
+    <string name="pegasus_abbr">Peg</string>
+    <string name="pegasus_genitive">Pegasi</string>
+    <string name="pegasus_meaning">Pégaso (Cavalo Alado)</string>
+    <string name="pegasus_brighteststar">Enif</string>
+
+    <string name="perseus_name">Perseus</string>
+    <string name="perseus_abbr">Per</string>
+    <string name="perseus_genitive">Persei</string>
+    <string name="perseus_meaning">O Herói</string>
+    <string name="perseus_brighteststar">Mirfak</string>
+
+    <string name="phoenix_name">Phoenix</string>
+    <string name="phoenix_abbr">Phe</string>
+    <string name="phoenix_genitive">Phoenicis</string>
+    <string name="phoenix_meaning">Fênix</string>
+    <string name="phoenix_brighteststar">Ankaa</string>
+
+    <string name="pictor_name">Pictor</string>
+    <string name="pictor_abbr">Pic</string>
+    <string name="pictor_genitive">Pictoris</string>
+    <string name="pictor_meaning">Cavalete do Pintor</string>
+    <string name="pictor_brighteststar">Alpha Pictoris</string>
+
+    <string name="pisces_name">Pisces</string>
+    <string name="pisces_abbr">Psc</string>
+    <string name="pisces_genitive">Piscium</string>
+    <string name="pisces_meaning">Peixes</string>
+    <string name="pisces_brighteststar">Alpherg</string>
+
+    <string name="piscis_austrinus_name">Piscis Austrinus</string>
+    <string name="piscis_austrinus_abbr">PsA</string>
+    <string name="piscis_austrinus_genitive">Piscis Austrini</string>
+    <string name="piscis_austrinus_meaning">Peixe Austral</string>
+    <string name="piscis_austrinus_brighteststar">Fomalhaut</string>
+
+    <string name="puppis_name">Puppis</string>
+    <string name="puppis_abbr">Pup</string>
+    <string name="puppis_genitive">Puppis</string>
+    <string name="puppis_meaning">Popa (do Navio)</string>
+    <string name="puppis_brighteststar">Naos</string>
+
+    <string name="pyxis_name">Pyxis</string>
+    <string name="pyxis_abbr">Pyx</string>
+    <string name="pyxis_genitive">Pyxidis</string>
+    <string name="pyxis_meaning">Bússola</string>
+    <string name="pyxis_brighteststar">Alpha Pyxidis</string>
+
+    <string name="reticulum_name">Reticulum</string>
+    <string name="reticulum_abbr">Ret</string>
+    <string name="reticulum_genitive">Reticuli</string>
+    <string name="reticulum_meaning">Retículo</string>
+    <string name="reticulum_brighteststar">Alpha Reticuli</string>
+
+    <string name="sagitta_name">Sagitta</string>
+    <string name="sagitta_abbr">Sge</string>
+    <string name="sagitta_genitive">Sagittae</string>
+    <string name="sagitta_meaning">Flecha</string>
+    <string name="sagitta_brighteststar">Gamma Sagittae</string>
+
+    <string name="sagittarius_name">Sagittarius</string>
+    <string name="sagittarius_abbr">Sgr</string>
+    <string name="sagittarius_genitive">Sagittarii</string>
+    <string name="sagittarius_meaning">Sagitário (Arqueiro)</string>
+    <string name="sagittarius_brighteststar">Kaus Australis</string>
+
+    <string name="scorpius_name">Scorpius</string>
+    <string name="scorpius_abbr">Sco</string>
+    <string name="scorpius_genitive">Scorpii</string>
+    <string name="scorpius_meaning">Escorpião</string>
+    <string name="scorpius_brighteststar">Antares</string>
+
+    <string name="sculptor_name">Sculptor</string>
+    <string name="sculptor_abbr">Scl</string>
+    <string name="sculptor_genitive">Sculptoris</string>
+    <string name="sculptor_meaning">Escultor</string>
+    <string name="sculptor_brighteststar">Alpha Sculptoris</string>
+
+    <string name="scutum_name">Scutum</string>
+    <string name="scutum_abbr">Sct</string>
+    <string name="scutum_genitive">Scuti</string>
+    <string name="scutum_meaning">Escudo</string>
+    <string name="scutum_brighteststar">Alpha Scuti</string>
+
+    <string name="serpens_name">Serpens</string>
+    <string name="serpens_abbr">Ser</string>
+    <string name="serpens_genitive">Serpentis</string>
+    <string name="serpens_meaning">Serpente</string>
+    <string name="serpens_brighteststar">Unukalhai</string>
+
+    <string name="sextans_name">Sextans</string>
+    <string name="sextans_abbr">Sex</string>
+    <string name="sextans_genitive">Sextantis</string>
+    <string name="sextans_meaning">Sextante</string>
+    <string name="sextans_brighteststar">Alpha Sextantis</string>
+
+    <string name="taurus_name">Taurus</string>
+    <string name="taurus_abbr">Tau</string>
+    <string name="taurus_genitive">Tauri</string>
+    <string name="taurus_meaning">Touro</string>
+    <string name="taurus_brighteststar">Aldebaran</string>
+
+    <string name="telescopium_name">Telescopium</string>
+    <string name="telescopium_abbr">Tel</string>
+    <string name="telescopium_genitive">Telescopii</string>
+    <string name="telescopium_meaning">Telescópio</string>
+    <string name="telescopium_brighteststar">Alpha Telescopii</string>
+
+    <string name="triangulum_name">Triangulum</string>
+    <string name="triangulum_abbr">Tri</string>
+    <string name="triangulum_genitive">Trianguli</string>
+    <string name="triangulum_meaning">Triângulo</string>
+    <string name="triangulum_brighteststar">Metallah</string>
+
+    <string name="triangulum_australe_name">Triangulum Australe</string>
+    <string name="triangulum_australe_abbr">TrA</string>
+    <string name="triangulum_australe_genitive">Trianguli Australis</string>
+    <string name="triangulum_australe_meaning">Triângulo Austral</string>
+    <string name="triangulum_australe_brighteststar">Atria</string>
+
+    <string name="tucana_name">Tucana</string>
+    <string name="tucana_abbr">Tuc</string>
+    <string name="tucana_genitive">Tucanae</string>
+    <string name="tucana_meaning">Tucano</string>
+    <string name="tucana_brighteststar">Alpha Tucanae</string>
+
+    <string name="ursa_major_name">Ursa Major</string>
+    <string name="ursa_major_abbr">UMa</string>
+    <string name="ursa_major_genitive">Ursae Majoris</string>
+    <string name="ursa_major_meaning">Ursa Maior</string>
+    <string name="ursa_major_brighteststar">Alioth</string>
+
+    <string name="ursa_minor_name">Ursa Minor</string>
+    <string name="ursa_minor_abbr">UMi</string>
+    <string name="ursa_minor_genitive">Ursae Minoris</string>
+    <string name="ursa_minor_meaning">Ursa Menor</string>
+    <string name="ursa_minor_brighteststar">Polaris</string>
+
+    <string name="vela_name">Vela</string>
+    <string name="vela_abbr">Vel</string>
+    <string name="vela_genitive">Velorum</string>
+    <string name="vela_meaning">Vela (do Navio)</string>
+    <string name="vela_brighteststar">Suhail</string>
+
+    <string name="virgo_name">Virgo</string>
+    <string name="virgo_abbr">Vir</string>
+    <string name="virgo_genitive">Virginis</string>
+    <string name="virgo_meaning">Virgem</string>
+    <string name="virgo_brighteststar">Spica</string>
+
+    <string name="volans_name">Volans</string>
+    <string name="volans_abbr">Vol</string>
+    <string name="volans_genitive">Volantis</string>
+    <string name="volans_meaning">Peixe-Voador</string>
+    <string name="volans_brighteststar">Gamma Volantis</string>
+
+    <string name="vulpecula_name">Vulpecula</string>
+    <string name="vulpecula_abbr">Vul</string>
+    <string name="vulpecula_genitive">Vulpeculae</string>
+    <string name="vulpecula_meaning">Raposa</string>
+    <string name="vulpecula_brighteststar">Anser</string>
+
+
+    <string name="current_date">Data</string>
+    <string name="start_date">Data de Início</string>
+    <string name="end_date">Data de Término</string>
+    <string name="timezone">Fuso Horário</string>
+    <string name="start_time_utc">Horário de Início (UTC)</string>
+    <string name="starting_epoch">Época Inicial</string>
+    <string name="starts">começa</string>
+    <string name="length_of_night">Duração da noite (horas)</string>
+    <string name="within_10_degree">{0} e {1} estão a menos de 10° um do outro.</string>
+    <string name="within_1_degree">{0} e {1} estão a menos de 1° um do outro.</string>
+    <string name="within_2_degree">{0} e {1} estão a menos de 2° um do outro.</string>
+    <string name="within_3_degree">{0} e {1} estão a menos de 3° um do outro.</string>
+    <string name="within_4_degree">{0} e {1} estão a menos de 4° um do outro.</string>
+    <string name="within_5_degree">{0} e {1} estão a menos de 5° um do outro.</string>
+    <string name="longitude">Longitude</string>
+    <string name="latitude">Latitude</string>
+    <string name="hour">Hora</string>
+    <string name="day">Dia</string>
+    <string name="month">Mês</string>
+    <string name="year">Ano</string>
+    <string name="ra">AR</string>
+    <string name="decl">Decl</string>
+
+    <string name="local_apparent_sidereal_time">Tempo Sideral Aparente Local</string>
+    <string name="local_apparent_time">Tempo Aparente Local</string>
+    <string name="local_mean_sidereal_time">Tempo Sideral Médio Local</string>
+    <string name="local_mean_time">Tempo Médio Local</string>
+    <string name="local_time">Hora Local</string>
+    <string name="greenwich_mean_sidereal_time">Tempo Sideral Médio de Greenwich</string>
+    <string name="julian_date">Data Juliana</string>
+    <string name="modified_julian_date">Data Juliana Modificada</string>
+    <string name="noon">Meio-dia</string>
+    <string name="utc_time">Hora UTC</string>
+    <string name="eot">Equação do Tempo</string>
+
+    <string name="values">Valores</string>
+    <string name="elevation">Elevação</string>
+    <string name="date">Data</string>
+    <string name="temperature">Temperatura</string>
+    <string name="humidity">Umidade</string>
+    <string name="snellen_ratio">Razão de Snellen</string>
+    <string name="observer_experience">Experiência do Observador</string>
+    <string name="observer_age">Idade do Observador</string>
+    <string name="target_altitude">Altitude do Alvo</string>
+    <string name="target_azimuth">Azimute do Alvo</string>
+    <string name="result">Resultado</string>
+    <string name="total_sky_brightness">Brilho Total do Céu</string>
+    <string name="lunar_contribution">Contribuição Lunar</string>
+    <string name="extinction_coefficient">Coeficiente de Extinção</string>
+    <string name="extinction">Extinção</string>
+    <string name="calculate">Calcular</string>
+    <string name="nanolamberts">nanoLamberts</string>
+    <string name="vmagperarcsec">V mag/arcsec²</string>
+    <string name="vmag_per_airmass">V mag/airmass</string>
+    <string name="vmag">V mag</string>
+
+    <string name="shower_name">Nome da Chuva</string>
+    <string name="peak">Pico</string>
+    <string name="zenith_hourly">Taxa Horária Zenital (ZHR)</string>
+    <string name="velocity">Velocidade</string>
+    <string name="rate">Taxa</string>
+
+    <string name="no_observation_experience">Sem experiência de observação</string>
+    <string name="very_little_experience">Muitíssimo pouca experiência</string>
+    <string name="little_experience">Pouca experiência</string>
+    <string name="some_experience">Alguma experiência</string>
+    <string name="below_average_experience">Experiência abaixo da média</string>
+    <string name="average_experience">Experiência média</string>
+    <string name="above_average_experience">Experiência acima da média</string>
+    <string name="very_experienced">Muito experiente</string>
+    <string name="highly_experienced">Altamente experiente</string>
+    <string name="very_highly_experienced">Muitíssimo experiente</string>
+    <string name="exceptionally_experienced">Excepcionalmente experiente</string>
+
+    <string name="january">Janeiro</string>
+    <string name="february">Fevereiro</string>
+    <string name="march">Março</string>
+    <string name="april">Abril</string>
+    <string name="may">Maio</string>
+    <string name="june">Junho</string>
+    <string name="july">Julho</string>
+    <string name="august">Agosto</string>
+    <string name="september">Setembro</string>
+    <string name="october">Outubro</string>
+    <string name="november">Novembro</string>
+    <string name="december">Dezembro</string>
+
+    <string name="observational_data">Dados de Observação</string>
+    <string name="physical_properties">Propriedades Físicas</string>
+    <string name="distance">Distância</string>
+    <string name="angular_diameter">Diâmetro Angular</string>
+    <string name="apparent_right_ascension">Ascensão Reta Aparente</string>
+    <string name="apparent_declination">Declinação Aparente</string>
+    <string name="apparent_magnitude">Magnitude Aparente</string>
+    <string name="luminosity">Luminosidade</string>
+    <string name="mass">Massa</string>
+    <string name="radius">Raio</string>
+    <string name="surface_temperature">Temperatura de Superfície</string>
+    <string name="mean_ecliptic_lon">Longitude Eclíptica Média</string>
+    <string name="mean_anomaly">Anomalia Média</string>
+    <string name="ecliptic_longitude">Longitude Eclíptica</string>
+    <string name="ecliptic_latitude">Latitude Eclíptica</string>
+    <string name="current_altitude">Altitude Atual</string>
+    <string name="current_azimuth">Azimute Atual</string>
+    <string name="carrington_rotation_number">Número de Rotação de Carrington</string>
+    <string name="mean_ecliptic_longitude">Longitude Eclíptica Média</string>
+    <string name="orbital_properties">Propriedades Orbitais</string>
+    <string name="ascending_node">Nó Ascendente</string>
+    <string name="descending_node">Nó Descendente</string>
+    <string name="quadrature">Quadraturam</string>
+    <string name="comet">Cometa</string>
+    <string name="eccentricity">Excentricidade</string>
+    <string name="inclination">Inclinação</string>
+    <string name="bright_limb">Limbo Iluminado</string>
+    <string name="mean_elongation">Elongação Média</string>
+    <string name="distance_to_earth">Distância até a Terra</string>
+    <string name="conjunctions">Conjunções</string>
+    <string name="oppositions">Oposições</string>
+    <string name="perihelion">Periélio</string>
+    <string name="aphelion">Afélio</string>
+    <string name="perihelion_date">Data do Periélio</string>
+    <string name="aphelion_date">Data do Afélio</string>
+    <string name="orbital_period">Período Orbital</string>
+    <string name="avg_orbital_velocity">Velocidade Orbital Média</string>
+    <string name="orbital_inclination">Inclinação Orbital</string>
+    <string name="orbital_eccentricity">Excentricidade Orbital</string>
+    <string name="mean_longitude">Longitude Média</string>
+    <string name="perihelion_longitude">Longitude do Periélio</string>
+    <string name="equatorial_radius">Raio Equatorial</string>
+    <string name="avg_albedo">Albedo Médio</string>
+    <string name="escape_velocity">Velocidade de Escape</string>
+    <string name="avg_density">Densidade Média</string>
+    <string name="oblateness">Achatamento</string>
+    <string name="rotational_period">Período de Rotação</string>
+    <string name="sidereal_period">Período Sideral</string>
+    <string name="surface_gravity">Gravidade de Superfície</string>
+    <string name="number_of_satellites">Número de Satélites</string>
+
+    <string name="telescopes">Telescópios</string>
+    <string name="mounts">Montagens</string>
+    <string name="eyepieces">Oculares</string>
+    <string name="barlow_lenses">Lentes Barlow</string>
+    <string name="filters">Filtros</string>
+    <string name="cameras">Câmeras</string>
+    <string name="misc_equipment">Equipamentos Diversos</string>
+    <string name="locations">Locais de Observação</string>
+
+    <string name="aperture">Abertura</string>
+    <string name="focallength">Distância Focal</string>
+    <string name="fratio">Razão Focal</string>
+
+    <string name="find_aperture">Calcular Abertura</string>
+    <string name="find_focal_length">Calcular Distância Focal</string>
+    <string name="find_fratio">Calcular Razão Focal</string>
+
+    <string-array name="telescope_fratio_types_array">
+        <item>@string/find_aperture</item>
+        <item>@string/find_focal_length</item>
+        <item>@string/find_fratio</item>
+    </string-array>
+
+    <string name="enter_numeric_values_all_values">Por favor, insira valores numéricos válidos em todos os campos.</string>
+
+    <string name="find_magnification">Calcular Aumento</string>
+    <string name="find_telescope_focal_length">Calcular Dist. Focal do Telescópio</string>
+    <string name="find_eyepiece_focal_length">Calcular Dist. Focal da Ocular</string>
+
+    <string name="magnification">Aumento</string>
+    <string name="telescope_focal_length">Distância Focal do Telescópio</string>
+    <string name="eyepiece_focal_length">Distância Focal da Ocular</string>
+
+    <string-array name="telescope_magnification_types_array">
+        <item>@string/find_magnification</item>
+        <item>@string/find_telescope_focal_length</item>
+        <item>@string/find_eyepiece_focal_length</item>
+    </string-array>
+
+    <string name="find_wavelength">Calcular Comprimento de Onda</string>
+    <string name="find_airy_disc_diameter">Calcular Diâmetro do Disco de Airy</string>
+    <string name="wavelength">Comprimento de Onda</string>
+    <string name="airydisc_diameter">Diâmetro do Disco de Airy</string>
+
+    <string-array name="telescope_airydisc_types_array">
+        <item>@string/find_aperture</item>
+        <item>@string/find_wavelength</item>
+        <item>@string/find_airy_disc_diameter</item>
+    </string-array>
+
+    <string name="new_observation">Nova Observação</string>
+    <string name="time_and_conditions">Horário e Condições</string>
+    <string name="equipment_header">Equipamento</string>
+    <string name="save_observation">Salvar Observação</string>
+
+    <string name="target_hint">Alvo (Ex: M42, Júpiter)</string>
+    <string name="notes_hint">Notas da Observação</string>
+    <string name="begin_date_label">Início: %s</string>
+    <string name="end_date_label">Fim: %s</string>
+    <string name="conditions_hint">Condições do Céu</string>
+
+    <string-array name="conditions_array">
+        <item>Excelente</item>
+        <item>Boa</item>
+        <item>Média</item>
+        <item>Ruim</item>
+        <item>Muito Ruim</item>
+        <item>Diurno/Teste</item>
+    </string-array>
+
+    <string name="target_name_required_field">O nome do alvo é um campo obrigatório.</string>
+    <string name="log_entry_save_successful">Observação salva com sucesso!</string>
+    <string name="log_entry_error_saving">Erro ao salvar observação.</string>
+    <string name="log_entry_unable_save">Não foi possível salvar. Tente novamente.</string>
+
+    <string name="view_log_entries_title">Consultar Diário de Observação</string>
+    <string name="search_type_hint">Tipo de Busca</string>
+    <string name="target_search_hint">Nome do Alvo</string>
+    <string name="location_search_hint">Selecionar Local</string>
+    <string name="date_range_search_hint">Selecionar Período</string>
+    <string name="search_button_text">Buscar</string>
+
+    <string name="find_by_target">Buscar por Alvo</string>
+    <string name="find_by_location">Buscar por Localização</string>
+    <string name="find_by_date">Buscar por Data</string>
+
+    <string name="delete">Excluir</string>
+    <string name="sure_want_delete">Tem certeza que deseja excluir</string>
+    <string name="cancel">Cancelar</string>
+    <string name="deleted">Excluído</string>
+
+    <string name="export_observations_title">Exportar Observações</string>
+    <string name="export_card_description">Isso gerará um relatório em texto de todas as suas entradas no diário, incluindo alvos, notas, condições do céu e equipamentos usados.</string>
+    <string name="generate_and_share">Gerar e Compartilhar</string>
+    <string name="log_export">Exportação do Diário de Observação</string>
+    <string name="log_entries">Entradas do Diário de Observação</string>
+    <string name="target">Alvo</string>
+    <string name="telescope">Telescópio</string>
+    <string name="mount">Montagem</string>
+    <string name="eyepiece">Ocular</string>
+    <string name="barlow_lens">Lente Barlow</string>
+    <string name="filter">Filtro</string>
+    <string name="camera">Câmera</string>
+    <string name="location">Localização</string>
+    <string name="unable_to_share_data">Não foi possível compartilhar os dados.</string>
+
+    <string name="single_star">Estrela Única</string>
+    <string name="double_star">Estrela Dupla</string>
+    <string name="triple_star">Estrela Tripla</string>
+    <string name="quadruple_star">Estrela Quádrupla</string>
+    <string name="compact_galaxy">Galáxia Compacta</string>
+    <string name="mixed_compact_galaxy">Galáxia Compacta Mista</string>
+    <string name="peculiar_compact_galaxy">Galáxia Compacta Peculiar</string>
+    <string name="dark_nebula">Nebulosa Escura</string>
+    <string name="dwarf_galaxy">Galáxia Anã</string>
+    <string name="ringed_dwarf_galaxy">Galáxia Anã Anelada</string>
+    <string name="emission_nebula">Nebulosa de Emissão</string>
+    <string name="elliptical_galaxy">Galáxia Elíptica</string>
+    <string name="peculiar_elliptical_galaxy">Galáxia Elíptica Peculiar</string>
+    <string name="globular_cluster">Aglomerado Globular</string>
+    <string name="peculiar_galaxy">Galáxia Peculiar</string>
+    <string name="irregular_galaxy">Galáxia Irregular</string>
+    <string name="peculiar_irregular_galaxy">Galáxia Irregular Peculiar</string>
+    <string name="irregular_barred_galaxy">Galáxia Irregular Barrada</string>
+    <string name="peculiar_irregular_barred_galaxy">Galáxia Irregular Barrada Peculiar</string>
+    <string name="open_cluster">Aglomerado Aberto</string>
+    <string name="nova">Nova</string>
+    <string name="planetary_nebula">Nebulosa Planetária</string>
+    <string name="reflection_nebula">Nebulosa de Reflexão</string>
+    <string name="ring_galaxy">Galáxia em Anel</string>
+    <string name="supernova_remnant">Remanescente de Supernova</string>
+    <string name="barred_spiral_galaxy">Galáxia Espiral Barrada</string>
+    <string name="peculiar_barred_spiral_galaxy">Galáxia Espiral Barrada Peculiar</string>
+    <string name="spiral_galaxy">Galáxia Espiral</string>
+    <string name="dwarf_elliptical_galaxy">Galáxia Elíptica Anã</string>
+    <string name="dwarf_irregular_galaxy">Galáxia Irregular Anã</string>
+    <string name="unknown_type">Tipo Desconhecido</string>
+
+    <string name="blue">Azul</string>
+    <string name="bluewhite">Branco-Azulado</string>
+    <string name="white">Branco</string>
+    <string name="yellowwhite">Branco-Amarelado</string>
+    <string name="yellow">Amarelo</string>
+    <string name="orange">Laranja</string>
+    <string name="red">Vermelho</string>
+    <string name="redbrown">Marrom-Avermelhado</string>
+    <string name="brown">Marrom</string>
+    <string name="darkbrown">Marrom Escuro</string>
+
+    <string name="weak">Fraca</string>
+    <string name="medium">Média</string>
+    <string name="strong">Forte</string>
+    <string name="very_weak">Muito Fraca</string>
+    <string name="extr_weak">Extremamente Fraca</string>
+
+    <string name="solar_system">Sistema Solar</string>
+    <string name="zodiac">Zodíaco</string>
+    <string name="other">Outros</string>
+
+    <string name="aries">Áries</string>
+    <string name="taurus">Touro</string>
+    <string name="gemini">Gêmeos</string>
+    <string name="cancer">Câncer</string>
+    <string name="leo">Leão</string>
+    <string name="virgo">Virgem</string>
+    <string name="libra">Libra</string>
+    <string name="scorpius">Escorpião</string>
+    <string name="sagittarius">Sagitário</string>
+    <string name="capricornicus">Capricórnio</string>
+    <string name="aquarius">Aquário</string>
+    <string name="piscis">Peixes</string>
+
+    <string name="speed_of_light">Velocidade da Luz no Vácuo</string>
+    <string name="gravitational_constant">Constante Gravitacional de Newton</string>
+    <string name="planck_constant">Constante de Planck</string>
+    <string name="electron_charge">Carga Elementar</string>
+    <string name="mass_of_electron">Massa do Elétron</string>
+    <string name="mass_of_proton">Massa do Próton</string>
+    <string name="mass_of_neutron">Massa do Nêutron</string>
+    <string name="mass_of_hydrogen">Massa do Hidrogênio</string>
+    <string name="amu">Constante de Massa Atômica</string>
+    <string name="avogadros_number">Constante de Avogadro</string>
+    <string name="boltzmann_constant">Constante de Boltzmann</string>
+    <string name="electron_volt">Elétron-volt</string>
+    <string name="radiation_density_constant">Constante de Densidade de Radiação</string>
+    <string name="stefanboltzmann_constant">Constante de Stefan-Boltzmann</string>
+    <string name="fine_structure_constant">Constante de Estrutura Fina</string>
+    <string name="rydberg_constant">Constante de Rydberg</string>
+    <string name="astronomical_unit">Unidade Astronômica</string>
+    <string name="light_year">Ano-luz</string>
+    <string name="parsec">Parsec</string>
+    <string name="hubble_constant">Constante de Hubble</string>
+    <string name="solar_luminosity">Luminosidade Solar</string>
+    <string name="solar_mass">Massa Solar</string>
+    <string name="solar_radius">Raio Solar</string>
+    <string name="solar_effective_temp">Temperatura Efetiva Solar</string>
+
+    <string name="base_unit">Unidade de Base</string>
+    <string name="symbol">Símbolo</string>
+    <string name="quantity">Grandeza</string>
+    <string name="derived_unit">Unidade Derivada</string>
+    <string name="derivation">Derivação</string>
+    <string name="prefix">Prefixo</string>
+    <string name="factor">Fator</string>
+
+    <string name="length_lower">comprimento</string>
+    <string name="mass_lower">massa</string>
+    <string name="time">tempo</string>
+    <string name="electric_current_lower">corrente elétrica</string>
+    <string name="temperature_lower">temperatura</string>
+    <string name="quantity_substance_lower">quantidade de substância</string>
+    <string name="luminous_intensity_lower">intensidade luminosa</string>
+
+    <string name="frequency_lower">frequência</string>
+    <string name="force_lower">força</string>
+    <string name="pressure_lower">pressão</string>
+    <string name="energy_lower">energia</string>
+    <string name="power_lower">potência</string>
+    <string name="electric_charge_lower">carga elétrica</string>
+    <string name="voltage_lower">tensão (voltagem)</string>
+    <string name="electrical_capacitance_lower">capacitância elétrica</string>
+    <string name="electrical_resistance_lower">resistência elétrica</string>
+    <string name="magnetic_flux_lower">fluxo magnético</string>
+    <string name="magnetic_field_strength_lower">densidade de fluxo magnético</string>
+    <string name="inductance_lower">indutância</string>
+    <string name="luminous_flux_lower">fluxo luminoso</string>
+    <string name="illuminance_lower">iluminância</string>
+    <string name="radioactivity_lower">radioatividade</string>
+
+    <string name="subtext_concepts">Mapas, Estrelas, Órbitas e Referências.</string>
+    <string name="subtext_equipment">Aumento, Razão Focal e Resolução de CCD.</string>
+    <string name="subtext_navigation">Alinhamento, Efemérides e Geometria Celestial.</string>
+    <string name="subtext_astrophotograpy">Captura e Precisão.</string>
+
+    <string name="help_concepts">Desvende os segredos das estrelas e aprenda a ler os mapas que guiam os navegadores do cosmos.</string>
+    <string name="help_telescope_calculator">Calcula o diâmetro do disco de Airy, comprimento de onda ou abertura.</string>
+    <string name="help_angular_separation">Encontra a distância angular entre dois objetos celestes.</string>
+    <string name="help_astronomical_time_short">Exibe o tempo em múltiplos formatos astronômicos.</string>
+    <string name="help_astronomical_time">Exibe o tempo em formatos como UTC, Sideral e Dia Juliano.</string>
+    <string name="help_astronomical_constants">Lista de constantes comuns usadas na astronomia.</string>
+    <string name="help_glossary">Um glossário de termos astronômicos comuns.</string>
+    <string name="help_astronomical_symbols">Lista de símbolos astronômicos frequentemente usados.</string>
+    <string name="help_astrophotography">Informações e dicas sobre astrofotografia.</string>
+    <string name="help_atmospheric_extinction">Estima a perda de magnitude devido à atmosfera em diferentes altitudes.</string>
+    <string name="help_atmospheric_refraction">Calcula a altura aparente e real de objetos devido à refração.</string>
+    <string name="help_aurora">Previsão de 30 minutos da extensão da aurora usando o Modelo Ovation Prime.</string>
+    <string name="help_brightest_stars">Lista das 300 estrelas mais brilhantes, ordenadas por magnitude visual.</string>
+    <string name="help_caldwell_catalog">Catálogo de 109 objetos de céu profundo compilado por Caldwell-Moore.</string>
+    <string name="help_ccd_resolution">Calcula a resolução de pixels do CCD com base na distância focal e tamanho do pixel.</string>
+    <string name="help_clinometer_compass">Veja as coordenadas celestes de um objeto apontando sua câmera.</string>
+    <string name="help_comets">Detalhes e busca por cometas conhecidos (dados do Minor Planet Center).</string>
+    <string name="help_compass">Mostra a direção do dispositivo e as posições relativas do Sol e da Lua.</string>
+    <string name="help_conjunction_opposition">Datas para conjunções, oposições e máximas elongações.</string>
+    <string name="help_constellations">Informações e diagramas para todas as 88 constelações.</string>
+    <string name="help_coordinates">Informações fundamentais sobre sistemas de coordenadas celestes.</string>
+    <string name="help_coordinate_conversion">Converte coordenadas entre os sistemas Horizonte, Equatorial, Eclíptico e Galáctico.</string>
+    <string name="help_cosmological_redshift">Calcula o redshift, distância ou velocidade radial usando a Lei de Hubble.</string>
+    <string name="help_daylight_map">Mapa mostrando as áreas atuais de luz e escuridão, além das posições do Sol/Lua.</string>
+    <string name="help_deep_sky">Informações gerais sobre objetos de céu profundo.</string>
+    <string name="help_dms_decimal">Converte ângulos entre Graus/Minutos/Segundos (GMS) e notação decimal.</string>
+    <string name="help_earth_and_moon">Fenômenos incluindo fases lunares, eclipses e efeitos atmosféricos.</string>
+    <string name="help_eclipses">Calcula informações sobre eclipses solares e lunares para um ano específico.</string>
+    <string name="help_ephemerides">Calcula horários de nascer/pôr, posições e propriedades para os planetas, Sol e Lua.</string>
+    <string name="help_equinoxes">Encontra as datas e horários para os equinócios e solstícios.</string>
+    <string name="help_exoplanetsearch">Detalhes de todos os exoplanetas confirmados (dados do NASA Exoplanet Archive).</string>
+    <string name="help_telescope_fratio">Calcula a razão focal, distância focal ou abertura com base nos outros dois valores.</string>
+    <string name="help_general">Conhecimento astronômico geral e fundamental.</string>
+    <string name="help_greekalphabet">O alfabeto grego conforme usado na notação astronômica.</string>
+    <string name="help_hertzsprung_russel_diagram">Mostra a relação entre a luminosidade de uma estrela e sua temperatura.</string>
+    <string name="help_jupiters_moons">Imagem mostrando a posição atual e a previsão para 12 dias das luas galileanas.</string>
+    <string name="help_magnitude">Converte entre magnitude visual e magnitude absoluta.</string>
+    <string name="help_marsmap">Mapa interativo de Marte (dados da API do Google Maps, NASA/JPL/ASU/MSSS).</string>
+    <string name="help_max_untracked_exposure_time">Calcula o tempo máximo de exposição sem rastreio para evitar rastros de estrelas.</string>
+    <string name="help_messier_catalog">Catálogo de 110 objetos de céu profundo compilado por Charles Messier.</string>
+    <string name="help_meteor_showers">Detalhes sobre as principais chuvas de meteoros anuais, incluindo ZHR e fase da lua.</string>
+    <string name="help_moon_calendar">Fase diária da Lua, horários de nascer e pôr para um mês/ano selecionado.</string>
+    <string name="help_moonmap">Mapa interativo da Lua (dados da API do Google Maps, NASA/USGS).</string>
+    <string name="help_near_earth_asteroids">Detalhes sobre asteroides com órbitas próximas à da Terra.</string>
+    <string name="help_exposure_time">Encontra o tempo de exposição equivalente ao alterar as razões focais.</string>
+    <string name="help_ngc_ic_catalog">Busca por mais de 13.000 objetos de céu profundo no catálogo NGC/IC.</string>
+    <string name="help_observation_log">Informações gerais sobre como usar o recurso de diário de observação.</string>
+    <string name="help_manage_equipment">Gerencie equipamentos de observação e locais.</string>
+    <string name="help_log_entry">Registre suas sessões de observação das estrelas.</string>
+    <string name="help_view_log_entries">Veja o histórico de suas sessões de observação.</string>
+    <string name="help_export_log">Exporte seus logs para um arquivo txt.</string>
+    <string name="help_optimal_focal_ratio">Encontra a razão focal ideal do CCD para astrofotografia.</string>
+    <string name="help_planetary_orbits">Visualização das posições dos planetas em suas órbitas ao redor do Sol.</string>
+    <string name="help_planisphere">Mostra o céu visível em um horário e local especificados.</string>
+    <string name="help_polar_finder">Ajuda a localizar o polo celestial usando constelações proeminentes.</string>
+    <string name="help_precession">Calcula coordenadas equatoriais precessadas entre diferentes épocas.</string>
+    <string name="help_references">Informações sobre fontes de dados e materiais de referência.</string>
+    <string name="help_satellites">Informações orbitais e de observação para vários satélites.</string>
+    <string name="help_saturns_moons">Imagem mostrando a posição atual e a previsão para 12 dias das 5 maiores luas de Saturno.</string>
+    <string name="help_settings">Configuração e preferências do aplicativo.</string>
+    <string name="help_simbad_object_search">Busca no banco de dados SIMBAD (mais de 7,3 milhões de objetos) por nome ou coordenadas.</string>
+    <string name="help_si_units">Lista de unidades do SI e prefixos comuns em uso geral.</string>
+    <string name="help_skymap">Visualização do céu em tempo real baseada na orientação do dispositivo com rastreio opcional.</string>
+    <string name="help_soho">Carrega as imagens solares mais recentes do satélite SOHO (requer internet).</string>
+    <string name="help_solar_calendar">Detalhes de eventos solares para o mês especificado.</string>
+    <string name="help_solar_system">Informações gerais sobre o Sol, planetas e outros objetos do sistema solar.</string>
+    <string name="help_stars">Informações gerais sobre propriedades e classificação estelar.</string>
+    <string name="help_stellar_classification">Lista de classificações estelares e suas propriedades associadas.</string>
+    <string name="help_telescope">Informações gerais e conceitos sobre telescópios.</string>
+    <string name="help_telescope_resolving_power">Calcula aumento, poder de resolução, pupila de saída e magnitude limite.</string>
+    <string name="help_telescope_magnification">Calcula o aumento, distância focal do telescópio ou distância focal da ocular.</string>
+    <string name="help_transitingexoplanets">Busca por trânsitos de exoplanetas conhecidos visíveis em uma noite específica.</string>
+    <string name="help_upcoming_events">Lista de eventos astronômicos interessantes.</string>
+    <string name="help_variable_stars">Busca por estrelas variáveis por nome ou coordenadas (mais de 14.500 estrelas).</string>
+    <string name="help_visual_binary_stars">Busca por estrelas binárias visuais por nome ou coordenadas (mais de 1.700 estrelas).</string>
+    <string name="help_visuallimitingmagnitude">Calcula o brilho do céu e a magnitude visual limite baseada em fatores do observador.</string>
+    <string name="help_visual_limiting_magnitude_short">Calcula a magnitude visual limite considerando fatores do observador e condições do céu.</string>
+    <string name="help_weatherforecast">Previsão de 72 horas incluindo seeing e transparência atmosférica (dados de 7timer.com).</string>
+    <string name="help_whats_up_tonight">Informações sobre fenômenos visíveis esta noite, como planetas, informações da Lua e eclipses.</string>
+    <string name="help_whats_up_now">Informações sobre quais objetos celestes estão visíveis no céu no momento.</string>
+
+    <string name="lorem_ipsum">Lorem Ipsum</string>
+    <string name="hello_blank_fragment">Olá fragmento em branco</string>
+
+</resources>

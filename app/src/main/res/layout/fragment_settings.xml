@@ -191,7 +191,6 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="40dp"
             app:cardCornerRadius="16dp"
             app:cardBackgroundColor="@color/stellar_bg_panel"
             app:strokeWidth="1dp"
@@ -247,6 +246,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:cardCornerRadius="16dp"
+            android:layout_marginBottom="100dp"
             app:cardBackgroundColor="@color/stellar_bg_panel"
             app:strokeWidth="1dp"
             app:strokeColor="@color/stroke">
