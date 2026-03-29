@@ -88,13 +88,12 @@ public class HomeFragment extends Fragment {
     private void updateFeaturedEventsList(Calendar now) {
         List<FeaturedEventModel> featuredEvents = new ArrayList<>();
 
-        // Coleta estritamente 1 representante de cada categoria solicitada
-        featuredEvents.addAll(getNextPlanetaryEvents(now)); // Retorna até 6 eventos
-        featuredEvents.addAll(getNextEclipses(now));        // Retorna até 2 eventos (1 Solar, 1 Lunar)
-        featuredEvents.addAll(getNextEquinoxSolstice(now)); // Retorna 1 evento
-        featuredEvents.addAll(getUpcomingMeteors(now));     // Retorna 1 evento
-        featuredEvents.addAll(getUpcomingComets(now));      // Retorna 1 evento
-        featuredEvents.addAll(getNextLunarPhases(now));     // Retorna 1 evento
+        featuredEvents.addAll(getNextPlanetaryEvents(now));
+        featuredEvents.addAll(getNextEclipses(now));
+        featuredEvents.addAll(getNextEquinoxSolstice(now));
+        featuredEvents.addAll(getUpcomingMeteors(now));
+        featuredEvents.addAll(getUpcomingComets(now));
+        featuredEvents.addAll(getNextLunarPhases(now));
 
         // Ordenação Cronológica para a RecyclerView
         featuredEvents.sort((e1, e2) -> e1.date.compareTo(e2.date));
@@ -108,8 +107,7 @@ public class HomeFragment extends Fragment {
     private List<FeaturedEventModel> getNextPlanetaryEvents(Calendar now) {
         List<FeaturedEventModel> events = new ArrayList<>();
 
-        // Reduzimos para 5 "vagas" de cards planetários
-        FeaturedEventModel nextGeneralConj = null; // Unificada: Superior (internos) + Conjunção (externos)
+        FeaturedEventModel nextGeneralConj = null;
         FeaturedEventModel nextInfConj = null;
         FeaturedEventModel nextOpp = null;
         FeaturedEventModel nextEastElong = null;
@@ -124,22 +122,18 @@ public class HomeFragment extends Fragment {
             Calendar oDate = Planets.getNextOppositionDate(now, p);
 
             if (i == 0 || i == 1) { // Mercúrio e Vênus
-
-                // Conjunção Superior alimenta a vaga geral de Conjunção
                 if (cDate != null && cDate.after(now)) {
                     if (nextGeneralConj == null || cDate.before(nextGeneralConj.date)) {
                         nextGeneralConj = new FeaturedEventModel("Conjunção: " + pName, cDate, "Atrás do Sol (Superior)", R.id.nav_conjunction_opposition, "Planetary");
                     }
                 }
 
-                // Conjunção Inferior permanece em sua vaga exclusiva
                 if (oDate != null && oDate.after(now)) {
                     if (nextInfConj == null || oDate.before(nextInfConj.date)) {
                         nextInfConj = new FeaturedEventModel("Conjunção Inferior: " + pName, oDate, "Entre a Terra e o Sol", R.id.nav_conjunction_opposition, "Planetary");
                     }
                 }
 
-                // Elongações
                 Elongation ee = Planets.getNextGreatestEasternElongation(now, p);
                 if (ee != null && ee.date.after(now) && (nextEastElong == null || ee.date.before(nextEastElong.date))) {
                     nextEastElong = new FeaturedEventModel("Elongação Leste: " + pName, ee.date, "Melhor visibilidade ao entardecer", R.id.nav_conjunction_opposition, "Planetary");
@@ -150,16 +144,13 @@ public class HomeFragment extends Fragment {
                     nextWestElong = new FeaturedEventModel("Elongação Oeste: " + pName, we.date, "Melhor visibilidade ao amanhecer", R.id.nav_conjunction_opposition, "Planetary");
                 }
 
-            } else { // Planetas Externos (Marte a Netuno)
-
-                // Conjunção também alimenta a vaga geral de Conjunção
+            } else { // Planetas Externos
                 if (cDate != null && cDate.after(now)) {
                     if (nextGeneralConj == null || cDate.before(nextGeneralConj.date)) {
                         nextGeneralConj = new FeaturedEventModel("Conjunção: " + pName, cDate, "Alinhamento com o Sol", R.id.nav_conjunction_opposition, "Planetary");
                     }
                 }
 
-                // Oposição
                 if (oDate != null && oDate.after(now)) {
                     if (nextOpp == null || oDate.before(nextOpp.date)) {
                         nextOpp = new FeaturedEventModel("Oposição: " + pName, oDate, "Brilho máximo e melhor visibilidade", R.id.nav_conjunction_opposition, "Planetary");
@@ -168,7 +159,6 @@ public class HomeFragment extends Fragment {
             }
         }
 
-        // Adiciona apenas 1 representante por categoria lógica
         if (nextGeneralConj != null) events.add(nextGeneralConj);
         if (nextInfConj != null) events.add(nextInfConj);
         if (nextOpp != null) events.add(nextOpp);
@@ -269,17 +259,22 @@ public class HomeFragment extends Fragment {
 
     private List<FeaturedEventModel> getNextLunarPhases(Calendar now) {
         List<FeaturedEventModel> events = new ArrayList<>();
-        Calendar newMoon = Moon.getNextNewMoon(now);
-        Calendar fullMoon = Moon.getNextFullMoon(now);
+        List<FeaturedEventModel> nextPhases = new ArrayList<>();
 
-        // Avalia qual das duas é a ABSOLUTAMENTE mais próxima de hoje para retornar apenas 1 Fase da Lua
-        if (newMoon != null && fullMoon != null) {
-            if (newMoon.before(fullMoon)) {
-                events.add(new FeaturedEventModel(getString(R.string.newm), newMoon, "Início do Ciclo Lunar", R.id.nav_ephemerides, "Ephemerides-Moon"));
-            } else {
-                events.add(new FeaturedEventModel(getString(R.string.full), fullMoon, "Iluminação Máxima", R.id.nav_ephemerides, "Ephemerides-Moon"));
-            }
+        // Usando os métodos "Old" que são derivados diretamente do getMoonAge(),
+        // garantindo consistência com a matemática do MoonCalendarFragment.
+        nextPhases.add(new FeaturedEventModel(getString(R.string.newm), Moon.getNextNewMoonOld(now), "Início do Ciclo Lunar", R.id.nav_ephemerides, "Ephemerides-Moon"));
+        nextPhases.add(new FeaturedEventModel("Quarto Crescente", Moon.getNextFirstQuarterOld(now), "Fase Crescente", R.id.nav_ephemerides, "Ephemerides-Moon"));
+        nextPhases.add(new FeaturedEventModel(getString(R.string.full), Moon.getNextFullMoonOld(now), "Iluminação Máxima", R.id.nav_ephemerides, "Ephemerides-Moon"));
+        nextPhases.add(new FeaturedEventModel("Quarto Minguante", Moon.getNextLastQuarterOld(now), "Fase Minguante", R.id.nav_ephemerides, "Ephemerides-Moon"));
+
+        // Ordena as quatro fases para encontrar a cronologicamente mais próxima de hoje
+        nextPhases.sort((e1, e2) -> e1.date.compareTo(e2.date));
+
+        if (!nextPhases.isEmpty()) {
+            events.add(nextPhases.get(0));
         }
+
         return events;
     }
 
@@ -301,7 +296,13 @@ public class HomeFragment extends Fragment {
 
         int sunRiseMin = Utility.timeToMinutes(sunrise);
         int sunSetMin = Utility.timeToMinutes(sunset);
-        boolean isDaytime = nowMin >= sunRiseMin && nowMin < sunSetMin;
+
+        boolean isDaytime;
+        if (sunRiseMin < sunSetMin) {
+            isDaytime = nowMin >= sunRiseMin && nowMin < sunSetMin;
+        } else {
+            isDaytime = nowMin >= sunRiseMin || nowMin < sunSetMin;
+        }
 
         double moonPhase = Moon.getMoonPhase(utcDate);
         double moonAge = Moon.getMoonAge(utcDate);
@@ -316,31 +317,66 @@ public class HomeFragment extends Fragment {
         int astroEnd = Utility.timeToMinutes(astroEndStr);
         int mRise = Utility.timeToMinutes(moonRiseStr);
         int mSet = Utility.timeToMinutes(moonSetStr);
+
         int nightEnd = (astroEnd < astroStart) ? astroEnd + 1440 : astroEnd;
         int adjustedMSet = (mSet < astroStart) ? mSet + 1440 : mSet;
         int adjustedMRise = (mRise < astroStart) ? mRise + 1440 : mRise;
 
         int idealStart = -1, idealEnd = -1;
+
+        boolean moonRisesDuringNight = adjustedMRise > astroStart && adjustedMRise < nightEnd;
+        boolean moonSetsDuringNight = adjustedMSet > astroStart && adjustedMSet < nightEnd;
+
         if (moonPhase < 0.15) {
-            // Fase menor que 15% = Noite inteira livre
             idealStart = astroStart;
             idealEnd = nightEnd;
-        } else if (adjustedMSet > astroStart && adjustedMSet < nightEnd) {
-            // A lua se põe DURANTE a noite. O céu fica ideal DEPOIS que ela se põe.
+        } else if (moonRisesDuringNight && moonSetsDuringNight) {
+            if (adjustedMSet < adjustedMRise) {
+                idealStart = adjustedMSet;
+                idealEnd = adjustedMRise;
+            } else {
+                idealStart = astroStart;
+                idealEnd = adjustedMRise;
+            }
+        } else if (moonSetsDuringNight) {
             idealStart = adjustedMSet;
             idealEnd = nightEnd;
-        } else if (adjustedMRise > astroStart && adjustedMRise < nightEnd) {
-            // A lua nasce DURANTE a noite. O céu é ideal ANTES dela nascer.
+        } else if (moonRisesDuringNight) {
             idealStart = astroStart;
             idealEnd = adjustedMRise;
+        } else {
+            int midNight = (astroStart + nightEnd) / 2;
+            int midNightNorm = midNight % 1440;
+            boolean isMoonUp = (mRise < mSet) ?
+                    (midNightNorm >= mRise && midNightNorm <= mSet) :
+                    (midNightNorm >= mRise || midNightNorm <= mSet);
+
+            if (!isMoonUp) {
+                idealStart = astroStart;
+                idealEnd = nightEnd;
+            }
         }
 
-        binding.txtNightQuality.setText(isDaytime ? "Céu Diurno" : (idealStart != -1 ? "Ideal para Céu Profundo" : "Observação Lunar/Planetária"));
+        String statusText;
+        if (isDaytime) {
+            statusText = "Céu Diurno";
+        } else if (idealStart != -1) {
+            int currentNightMin = nowMin < 720 ? nowMin + 1440 : nowMin;
+            if (currentNightMin >= idealStart && currentNightMin < idealEnd) {
+                statusText = "Ideal para Céu Profundo";
+            } else {
+                statusText = "Observação Lunar/Planetária";
+            }
+        } else {
+            statusText = "Observação Lunar/Planetária";
+        }
 
-        // Usa módulo (% 1440) para converter horas além da meia-noite (ex: 26:00 volta para 02:00)
+        binding.txtNightQuality.setText(statusText);
+
         binding.txtDeepSkyRange.setText(idealStart != -1 ?
                 Utility.minutesToTime(idealStart % 1440) + " — " + Utility.minutesToTime(idealEnd % 1440) :
                 "--:-- — --:--");
+
         binding.txtCardLocationFooter.setText(String.format("Lat: %.2f Lon: %.2f | %s", latitude, longitude, Utility.dateTimeFormatZoned.format(now.getTime())));
     }
 
