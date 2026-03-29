@@ -12,6 +12,7 @@ import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.databinding.FragmentNavigationBinding;
 import java.util.ArrayList;
 import java.util.List;
+import android.content.Context;
 
 public class NavigationFragment extends Fragment {
 
@@ -44,7 +45,12 @@ public class NavigationFragment extends Fragment {
 
     private void setupEphemerides() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
-        tools.add(new ConceptsAdapter.ToolModel("Ephemerides", android.R.drawable.ic_menu_mylocation, R.id.nav_ephemerides));
+        tools.add(new ConceptsAdapter.ToolModel("Ephemerides", android.R.drawable.ic_menu_mylocation, R.id.nav_ephemerides, () -> {
+            requireContext().getSharedPreferences("Ephemerides", Context.MODE_PRIVATE)
+                    .edit()
+                    .putString("object", getString(R.string.sun))
+                    .apply();
+        }));
         tools.add(new ConceptsAdapter.ToolModel("Jupiter Moons", android.R.drawable.ic_menu_view, R.id.nav_jupiter_moons));
         tools.add(new ConceptsAdapter.ToolModel("Saturn Moons", android.R.drawable.ic_menu_view, R.id.nav_saturn_moons));
 

@@ -89,16 +89,16 @@ public class FeaturedEventsAdapter extends RecyclerView.Adapter<FeaturedEventsAd
             String tag = event.eventTag;
             int iconRes;
 
-            if (tag.contains("Comet-")) {
-                iconRes = android.R.drawable.ic_menu_send; // O rastro do ícone lembra a cauda de um cometa
+            if (tag.startsWith("Comet|")) {
+                iconRes = android.R.drawable.ic_menu_send;
             } else if (tag.equals("Meteor Shower")) {
-                iconRes = android.R.drawable.star_on; // Estrela brilhante para o pico da chuva
+                iconRes = android.R.drawable.star_on;
             } else if (tag.equals("Eclipse")) {
-                iconRes = android.R.drawable.presence_invisible; // Um círculo simples representando o disco oculto
-            } else if (tag.equals("Planetary") || tag.equals("Conjunction")) {
-                iconRes = android.R.drawable.presence_online; // Um ponto sólido para o brilho planetário
-            } else if (tag.contains("Ephemerides-Moon")) {
-                iconRes = android.R.drawable.ic_menu_month; // Calendário mensal para as fases
+                iconRes = android.R.drawable.presence_invisible;
+            } else if (tag.startsWith("Planetary|") || tag.equals("Conjunction")) {
+                iconRes = android.R.drawable.presence_online;
+            } else if (tag.startsWith("Ephemerides|")) {
+                iconRes = android.R.drawable.ic_menu_month;
             } else {
                 iconRes = android.R.drawable.ic_menu_my_calendar;
             }
@@ -109,17 +109,25 @@ public class FeaturedEventsAdapter extends RecyclerView.Adapter<FeaturedEventsAd
             itemView.setOnClickListener(v -> {
                 NavController navController = Navigation.findNavController(v);
 
-                if (tag.contains("Comet-")) {
-                    String cometName = tag.replace("Comet-", "");
+                if (tag.startsWith("Comet|")) {
+                    String cometName = tag.replace("Comet|", "");
                     activity.getSharedPreferences("comet_info", MODE_PRIVATE)
                             .edit().putString("cometName", cometName).apply();
                     navController.navigate(R.id.nav_comet_details);
 
-                } else if (tag.contains("Ephemerides-")) {
-                    String object = tag.replace("Ephemerides-", "");
+                } else if (tag.startsWith("Ephemerides|")) {
+                    // Agora 'object' possui a string exatamente como o seu strings.xml a define
+                    String object = tag.replace("Ephemerides|", "");
                     activity.getSharedPreferences("Ephemerides", MODE_PRIVATE)
                             .edit().putString("object", object).apply();
                     navController.navigate(R.id.nav_ephemerides);
+
+                } else if (tag.startsWith("Planetary|")) {
+                    String planetEnumStr = tag.replace("Planetary|", "");
+                    // Passa o Enum em string caso a próxima tela precise focar no planeta clicado
+                    activity.getSharedPreferences("PlanetaryEvents", MODE_PRIVATE)
+                            .edit().putString("selected_planet", planetEnumStr).apply();
+                    navController.navigate(event.destinationId);
 
                 } else {
                     navController.navigate(event.destinationId);

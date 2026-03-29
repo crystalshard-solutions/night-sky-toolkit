@@ -22,11 +22,22 @@ public class ConceptsAdapter extends RecyclerView.Adapter<ConceptsAdapter.ToolVi
         public String name;
         public int iconRes;
         public int destinationId;
+        public Runnable onClickAction; // Guarda a ação customizada, se existir
 
+        // Construtor original (usado pelos cards normais)
         public ToolModel(String name, int iconRes, int destinationId) {
             this.name = name;
             this.iconRes = iconRes;
             this.destinationId = destinationId;
+            this.onClickAction = null;
+        }
+
+        // Novo construtor (usado pelo card de Efemérides para injetar a regra do Sol)
+        public ToolModel(String name, int iconRes, int destinationId, Runnable onClickAction) {
+            this.name = name;
+            this.iconRes = iconRes;
+            this.destinationId = destinationId;
+            this.onClickAction = onClickAction;
         }
     }
 
@@ -63,6 +74,12 @@ public class ConceptsAdapter extends RecyclerView.Adapter<ConceptsAdapter.ToolVi
 
             // Ação de clique para o fragmento específico da ferramenta
             itemView.setOnClickListener(v -> {
+                // Se o card tiver uma ação customizada (como limpar a memória), execute-a primeiro
+                if (tool.onClickAction != null) {
+                    tool.onClickAction.run();
+                }
+
+                // Em seguida, faz a navegação normal
                 if (tool.destinationId != 0) {
                     Navigation.findNavController(v).navigate(tool.destinationId);
                 }

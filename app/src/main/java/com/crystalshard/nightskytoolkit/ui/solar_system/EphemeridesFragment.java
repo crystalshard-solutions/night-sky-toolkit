@@ -90,22 +90,24 @@ public class EphemeridesFragment extends Fragment {
         useDMS = requireContext().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("use_dms", true);
         useMetric = requireContext().getSharedPreferences("app_preferences", MODE_PRIVATE).getBoolean("use_metric", true);
 
-        // Inicializa o cliente de localização do Google Play Services
+        // Inicializa o cliente de localização
         fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(requireContext());
 
-        // LOGICA DE SELEÇÃO: Se houver argumentos (veio do card), usa o objeto.
-        // Se não (veio do menu), força o Sol como padrão ignorando o histórico.
+        // 1. Centraliza a leitura do histórico e define o Sol como fallback padrão direto na leitura.
+        // O valor salvo no SharedPreferences pelo HomeFragment já vem traduzido.
+        solarObject = requireContext().getSharedPreferences("Ephemerides", MODE_PRIVATE)
+                .getString("object", getString(R.string.sun));
+
+        // 2. Aplica o argumento via Bundle, se existir (sem o bloco 'else' destrutivo que forçava o Sol).
         if (getArguments() != null && getArguments().containsKey("object")) {
             solarObject = getArguments().getString("object");
-        } else {
-            solarObject = getString(R.string.sun);
         }
 
         // Configura a localização inicial e o fuso horário
         Calendar currentTime = new GregorianCalendar();
         updateLocation(currentTime);
 
-        // Inicia o loop de atualização da UI (Altitude/Azimute em tempo real)
+        // Inicia o loop de atualização da UI
         handler.postDelayed(runnable, 500);
 
         // Lista de objetos do Sistema Solar para o Spinner
@@ -127,37 +129,23 @@ public class EphemeridesFragment extends Fragment {
                 getString(R.string.eris)
         };
 
-        // Configura o Adapter do Spinner com o layout customizado
+        // 3. Configura o Adapter do Spinner
         ArrayAdapter<String> sadapter = new ArrayAdapter<>(requireContext(), R.layout.spinner_item, solarObjects);
         sadapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         binding.objectSpinner.setAdapter(sadapter);
 
-        // Busca a posição do objeto na lista para setar o Spinner corretamente
-        int position = 0; // Se não encontrar, o Sol (índice 0) é o destino
-        for (int i = 0; i < solarObjects.length; i++) {
-            if (solarObjects[i].equalsIgnoreCase(solarObject)) {
-                position = i;
-                break;
-            }
-        }
-
-        // Força a seleção sem animação para evitar disparos extras de listeners no carregamento
-        binding.objectSpinner.setSelection(position, false);
-
-        // Listener de seleção: sempre que o usuário mudar o objeto, a tela se reconstrói
+        // 4. Defina o Listener PRIMEIRO, antes de tentar setar a posição programaticamente
         binding.objectSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                 String selected = parent.getItemAtPosition(position).toString();
 
-                // Atualiza a variável global e persiste a escolha no SharedPreferences
                 solarObject = selected;
                 requireContext().getSharedPreferences("Ephemerides", MODE_PRIVATE)
                         .edit()
                         .putString("object", selected)
                         .apply();
 
-                // Chama as funções de atualização de dados técnicos e visuais
                 updateDisplay(selected);
                 updateContent(selected);
             }
@@ -167,6 +155,20 @@ public class EphemeridesFragment extends Fragment {
                 // Comportamento padrão: nada a fazer
             }
         });
+
+        // 5. Busca a posição do objeto na lista para setar o Spinner corretamente
+        int position = 0;
+        for (int i = 0; i < solarObjects.length; i++) {
+            if (solarObjects[i].equalsIgnoreCase(solarObject)) {
+                position = i;
+                break;
+            }
+        }
+
+        // 6. Força a seleção no Spinner e puxa as informações para popular a tela no carregamento inicial
+        binding.objectSpinner.setSelection(position, false);
+        updateDisplay(solarObjects[position]);
+        updateContent(solarObjects[position]);
     }
 
     private final Runnable runnable = new Runnable() {

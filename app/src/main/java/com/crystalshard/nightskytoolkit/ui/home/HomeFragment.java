@@ -121,39 +121,41 @@ public class HomeFragment extends Fragment {
             Calendar cDate = Planets.getNextConjunctionDate(now, p);
             Calendar oDate = Planets.getNextOppositionDate(now, p);
 
+            String tag = "Planetary|" + p.name();
+
             if (i == 0 || i == 1) { // Mercúrio e Vênus
                 if (cDate != null && cDate.after(now)) {
                     if (nextGeneralConj == null || cDate.before(nextGeneralConj.date)) {
-                        nextGeneralConj = new FeaturedEventModel("Conjunção: " + pName, cDate, "Atrás do Sol (Superior)", R.id.nav_conjunction_opposition, "Planetary");
+                        nextGeneralConj = new FeaturedEventModel(R.string.conjunction + ": " + pName, cDate, "Atrás do Sol (Superior)", R.id.nav_conjunction_opposition, tag);
                     }
                 }
 
                 if (oDate != null && oDate.after(now)) {
                     if (nextInfConj == null || oDate.before(nextInfConj.date)) {
-                        nextInfConj = new FeaturedEventModel("Conjunção Inferior: " + pName, oDate, "Entre a Terra e o Sol", R.id.nav_conjunction_opposition, "Planetary");
+                        nextInfConj = new FeaturedEventModel(R.string.inferior_conjunction + ": " + pName, oDate, "Entre a Terra e o Sol", R.id.nav_conjunction_opposition, tag);
                     }
                 }
 
                 Elongation ee = Planets.getNextGreatestEasternElongation(now, p);
                 if (ee != null && ee.date.after(now) && (nextEastElong == null || ee.date.before(nextEastElong.date))) {
-                    nextEastElong = new FeaturedEventModel("Elongação Leste: " + pName, ee.date, "Melhor visibilidade ao entardecer", R.id.nav_conjunction_opposition, "Planetary");
+                    nextEastElong = new FeaturedEventModel("Elongação Leste: " + pName, ee.date, "Melhor visibilidade ao entardecer", R.id.nav_conjunction_opposition, tag);
                 }
 
                 Elongation we = Planets.getNextGreatestWesternElongation(now, p);
                 if (we != null && we.date.after(now) && (nextWestElong == null || we.date.before(nextWestElong.date))) {
-                    nextWestElong = new FeaturedEventModel("Elongação Oeste: " + pName, we.date, "Melhor visibilidade ao amanhecer", R.id.nav_conjunction_opposition, "Planetary");
+                    nextWestElong = new FeaturedEventModel("Elongação Oeste: " + pName, we.date, "Melhor visibilidade ao amanhecer", R.id.nav_conjunction_opposition, tag);
                 }
 
             } else { // Planetas Externos
                 if (cDate != null && cDate.after(now)) {
                     if (nextGeneralConj == null || cDate.before(nextGeneralConj.date)) {
-                        nextGeneralConj = new FeaturedEventModel("Conjunção: " + pName, cDate, "Alinhamento com o Sol", R.id.nav_conjunction_opposition, "Planetary");
+                        nextGeneralConj = new FeaturedEventModel("Conjunção: " + pName, cDate, "Alinhamento com o Sol", R.id.nav_conjunction_opposition, tag);
                     }
                 }
 
                 if (oDate != null && oDate.after(now)) {
                     if (nextOpp == null || oDate.before(nextOpp.date)) {
-                        nextOpp = new FeaturedEventModel("Oposição: " + pName, oDate, "Brilho máximo e melhor visibilidade", R.id.nav_conjunction_opposition, "Planetary");
+                        nextOpp = new FeaturedEventModel("Oposição: " + pName, oDate, "Brilho máximo e melhor visibilidade", R.id.nav_conjunction_opposition, tag);
                     }
                 }
             }
@@ -248,7 +250,7 @@ public class HomeFragment extends Fragment {
                     }
 
                     if (d.after(now) && (next == null || d.before(next.date))) {
-                        next = new FeaturedEventModel(getString(R.string.submenu_comet) + ": " + name, d, getString(R.string.perihelion), R.id.nav_comet_details, "Comet-" + name);
+                        next = new FeaturedEventModel(getString(R.string.submenu_comet) + ": " + name, d, getString(R.string.perihelion), R.id.nav_comet_details, "Comet|" + name);
                     }
                 } while (cursor.moveToNext());
             }
@@ -261,14 +263,15 @@ public class HomeFragment extends Fragment {
         List<FeaturedEventModel> events = new ArrayList<>();
         List<FeaturedEventModel> nextPhases = new ArrayList<>();
 
-        // Usando os métodos "Old" que são derivados diretamente do getMoonAge(),
-        // garantindo consistência com a matemática do MoonCalendarFragment.
-        nextPhases.add(new FeaturedEventModel(getString(R.string.newm), Moon.getNextNewMoonOld(now), "Início do Ciclo Lunar", R.id.nav_ephemerides, "Ephemerides-Moon"));
-        nextPhases.add(new FeaturedEventModel("Quarto Crescente", Moon.getNextFirstQuarterOld(now), "Fase Crescente", R.id.nav_ephemerides, "Ephemerides-Moon"));
-        nextPhases.add(new FeaturedEventModel(getString(R.string.full), Moon.getNextFullMoonOld(now), "Iluminação Máxima", R.id.nav_ephemerides, "Ephemerides-Moon"));
-        nextPhases.add(new FeaturedEventModel("Quarto Minguante", Moon.getNextLastQuarterOld(now), "Fase Minguante", R.id.nav_ephemerides, "Ephemerides-Moon"));
+        // Captura o nome da Lua traduzido de forma segura
+        String moonName = getString(R.string.moon);
+        String tag = "Ephemerides|" + moonName;
 
-        // Ordena as quatro fases para encontrar a cronologicamente mais próxima de hoje
+        nextPhases.add(new FeaturedEventModel(getString(R.string.newm), Moon.getNextNewMoonOld(now), "Início do Ciclo Lunar", R.id.nav_ephemerides, tag));
+        nextPhases.add(new FeaturedEventModel("Quarto Crescente", Moon.getNextFirstQuarterOld(now), "Fase Crescente", R.id.nav_ephemerides, tag));
+        nextPhases.add(new FeaturedEventModel(getString(R.string.full), Moon.getNextFullMoonOld(now), "Iluminação Máxima", R.id.nav_ephemerides, tag));
+        nextPhases.add(new FeaturedEventModel("Quarto Minguante", Moon.getNextLastQuarterOld(now), "Fase Minguante", R.id.nav_ephemerides, tag));
+
         nextPhases.sort((e1, e2) -> e1.date.compareTo(e2.date));
 
         if (!nextPhases.isEmpty()) {
