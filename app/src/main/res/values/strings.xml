@@ -1051,6 +1051,62 @@
         <item>@string/find_airy_disc_diameter</item>
     </string-array>
 
+    <string name="new_observation">New Observation</string>
+    <string name="time_and_conditions">Time and Conditions</string>
+    <string name="equipment_header">Equipment</string>
+    <string name="save_observation">Save Observation</string>
+
+    <string name="target_hint">Target (Ex: M42, Jupiter)</string>
+    <string name="notes_hint">Observation Notes</string>
+    <string name="begin_date_label">Begin: %s</string>
+    <string name="end_date_label">End: %s</string>
+    <string name="conditions_hint">Sky Conditions</string>
+
+    <string-array name="conditions_array">
+        <item>Excellent</item>
+        <item>Good</item>
+        <item>Average</item>
+        <item>Poor</item>
+        <item>Very Poor</item>
+        <item>Daytime/Test</item>
+    </string-array>
+
+    <string name="target_name_required_field">Target name is a required field.</string>
+    <string name="log_entry_save_successful">Observation saved successfully!</string>
+    <string name="log_entry_error_saving">Error saving observation.</string>
+    <string name="log_entry_unable_save">Unable to save. Please try again.</string>
+
+    <string name="view_log_entries_title">Consult Observation Log</string>
+    <string name="search_type_hint">Search Type</string>
+    <string name="target_search_hint">Target Name</string>
+    <string name="location_search_hint">Select Location</string>
+    <string name="date_range_search_hint">Select Period</string>
+    <string name="search_button_text">Search</string>
+
+    <string name="find_by_target">Find by Target</string>
+    <string name="find_by_location">Find by Location</string>
+    <string name="find_by_date">Find by Date</string>
+
+    <string name="delete">Delete</string>
+    <string name="sure_want_delete">Are you sure you want to delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="deleted">Deleted</string>
+
+    <string name="export_observations_title">Export Observations</string>
+    <string name="export_card_description">This will generate a text report of all your log entries, including targets, notes, sky conditions, and equipment used.</string>
+    <string name="generate_and_share">Generate and Share</string>
+    <string name="log_export">Observation Log Export</string>
+    <string name="log_entries">Observation Log Entries</string>
+    <string name="target">Target</string>
+    <string name="telescope">Telescope</string>
+    <string name="mount">Mount</string>
+    <string name="eyepiece">Eyepiece</string>
+    <string name="barlow_lens">Barlow Lens</string>
+    <string name="filter">Filter</string>
+    <string name="camera">Camera</string>
+    <string name="location">Location</string>
+    <string name="unable_to_share_data">Unable to share data.</string>
+
     <!-- NGCIC -->
     <string name="single_star">Single Star</string>
     <string name="double_star">Double Star</string>
