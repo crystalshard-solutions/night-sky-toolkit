@@ -397,12 +397,40 @@ public class HomeFragment extends Fragment {
 
     private void updatePlanetsCarousel(Calendar utcDate) {
         List<PlanetsAdapter.PlanetModel> visiblePlanets = new ArrayList<>();
+
         for (int i = 0; i < 8; i++) {
-            if (i == 2) continue;
+            if (i == 2) continue; // Pula a Terra
+
             PlanetEnum p = PlanetEnum.values()[i];
             HorizonCoordinate hor = Coordinate.convertEquToHor(utcDate, longitude, latitude, Planets.getApparentEquPos(utcDate, p));
-            if (hor.altitude > 0) visiblePlanets.add(new PlanetsAdapter.PlanetModel(getString(planetConstants.planets[i].name), Planets.getMagnitude(utcDate, p), hor.altitude, Utility.getPlanetIcon(p)));
+
+            if (hor.altitude > 0) {
+                // Prepara os dados extras para o desenho da fase
+                boolean drawPhase = (p == PlanetEnum.Mercury || p == PlanetEnum.Venus);
+                double phase = 1.0;
+                boolean darkLeft = false;
+
+                if (drawPhase) {
+                    phase = Planets.getPhase(utcDate, p);
+                    Calendar nextOpp = Planets.getNextOppositionDate(utcDate, p);
+                    Calendar nextConj = Planets.getNextConjunctionDate(utcDate, p);
+                    darkLeft = nextOpp.getTimeInMillis() > nextConj.getTimeInMillis();
+                }
+
+                // Adiciona o planeta na lista com o modelo atualizado
+                visiblePlanets.add(new PlanetsAdapter.PlanetModel(
+                        getString(planetConstants.planets[i].name),
+                        Planets.getMagnitude(utcDate, p),
+                        hor.altitude,
+                        Utility.getPlanetIcon(p),
+                        p,           // Passamos o Enum para o Adapter saber qual planeta é
+                        drawPhase,
+                        phase,
+                        darkLeft
+                ));
+            }
         }
+
         binding.rvVisibleNow.setVisibility(visiblePlanets.isEmpty() ? View.GONE : View.VISIBLE);
         binding.txtNoPlanets.setVisibility(visiblePlanets.isEmpty() ? View.VISIBLE : View.GONE);
         if (!visiblePlanets.isEmpty()) binding.rvVisibleNow.setAdapter(new PlanetsAdapter(requireActivity(), visiblePlanets));

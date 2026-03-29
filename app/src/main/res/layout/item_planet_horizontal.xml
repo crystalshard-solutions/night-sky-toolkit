@@ -16,7 +16,7 @@
         android:layout_height="wrap_content"
         android:padding="16dp">
 
-        <ImageView
+        <com.crystalshard.utils.DrawPhaseImageView
             android:id="@+id/imgPlanetIcon"
             android:layout_width="56dp"
             android:layout_height="56dp"

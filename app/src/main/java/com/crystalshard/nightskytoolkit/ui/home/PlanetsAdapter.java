@@ -10,6 +10,7 @@ import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.RecyclerView;
 import com.crystalshard.nightskytoolkit.R;
 import com.crystalshard.nightskytoolkit.databinding.ItemPlanetHorizontalBinding;
+import com.crystalshard.tables.PlanetEnum;
 import java.util.List;
 
 public class PlanetsAdapter extends RecyclerView.Adapter<PlanetsAdapter.PlanetViewHolder> {
@@ -41,20 +42,31 @@ public class PlanetsAdapter extends RecyclerView.Adapter<PlanetsAdapter.PlanetVi
         return planetList.size();
     }
 
+    // --- MODELO ATUALIZADO ---
     public static class PlanetModel {
         public String name;
         public double magnitude;
         public double altitude;
         public int iconRes;
+        public PlanetEnum planetEnum;
+        public boolean drawPhase;
+        public double phase;
+        public boolean darkLeft;
 
-        public PlanetModel(String name, double magnitude, double altitude, int iconRes) {
+        public PlanetModel(String name, double magnitude, double altitude, int iconRes,
+                           PlanetEnum planetEnum, boolean drawPhase, double phase, boolean darkLeft) {
             this.name = name;
             this.magnitude = magnitude;
             this.altitude = altitude;
             this.iconRes = iconRes;
+            this.planetEnum = planetEnum;
+            this.drawPhase = drawPhase;
+            this.phase = phase;
+            this.darkLeft = darkLeft;
         }
     }
 
+    // --- VIEWHOLDER ATUALIZADO ---
     static class PlanetViewHolder extends RecyclerView.ViewHolder {
         private final ItemPlanetHorizontalBinding binding;
 
@@ -69,24 +81,44 @@ public class PlanetsAdapter extends RecyclerView.Adapter<PlanetsAdapter.PlanetVi
             binding.txtPlanetAlt.setText(String.format("Alt: %.0f°", planet.altitude));
             binding.imgPlanetIcon.setImageResource(planet.iconRes);
 
-            // Cores baseadas na posição no horizonte
+            // Cores do horizonte
             if (planet.altitude > 30) {
-                binding.txtPlanetAlt.setTextColor(Color.parseColor("#4CAF50")); // Verde: Longe da turbulência
+                binding.txtPlanetAlt.setTextColor(Color.parseColor("#4CAF50"));
             } else if (planet.altitude > 10) {
-                binding.txtPlanetAlt.setTextColor(Color.parseColor("#FF9800")); // Laranja: Atmosfera densa
+                binding.txtPlanetAlt.setTextColor(Color.parseColor("#FF9800"));
             } else {
-                binding.txtPlanetAlt.setTextColor(Color.parseColor("#F44336")); // Vermelho: Quase invisível
+                binding.txtPlanetAlt.setTextColor(Color.parseColor("#F44336"));
             }
 
-            // Ação de Clique: Salva e Navega
+            // --- LÓGICA DE DESENHO DA FASE ---
+            if (planet.drawPhase) {
+                binding.imgPlanetIcon.drawPhase = true;
+                binding.imgPlanetIcon.phase = planet.phase;
+                binding.imgPlanetIcon.darkLeft = planet.darkLeft;
+
+                // Usa .post() para garantir que a View já tem dimensões (height/width) carregadas
+                binding.imgPlanetIcon.post(() -> {
+                    double sizeRatio = binding.imgPlanetIcon.getHeight() / 200.0d;
+                    // Define o raio específico de ajuste para Vênus (97) ou Mercúrio (95)
+                    double radiusBase = (planet.planetEnum == PlanetEnum.Venus) ? 97.0d : 95.0d;
+
+                    binding.imgPlanetIcon.radius = (int) Math.round(radiusBase * sizeRatio);
+                    binding.imgPlanetIcon.centreX = (binding.imgPlanetIcon.getWidth() / 2) + ((int) Math.round(1.0d * sizeRatio));
+                    binding.imgPlanetIcon.centreY = binding.imgPlanetIcon.getHeight() / 2;
+                    binding.imgPlanetIcon.invalidate();
+                });
+            } else {
+                // Para os outros planetas, garante que o canvas de sombra fique desativado
+                binding.imgPlanetIcon.drawPhase = false;
+                binding.imgPlanetIcon.invalidate();
+            }
+
+            // Ação de Clique
             itemView.setOnClickListener(v -> {
-                // Prepara o sistema para abrir o planeta correto
                 activity.getSharedPreferences("Ephemerides", MODE_PRIVATE)
                         .edit()
                         .putString("object", planet.name)
                         .apply();
-
-                // Dispara a viagem para os detalhes
                 Navigation.findNavController(v).navigate(R.id.nav_ephemerides);
             });
         }
