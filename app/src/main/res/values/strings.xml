@@ -35,6 +35,7 @@
     <string name="menu_home">Home</string>
     <string name="menu_observation_log">Observation Log</string>
     <string name="menu_manage_equipment">Manage Equipment</string>
+    <string name="menu_export_equipment">Export Equipment</string>
     <string name="menu_navigation">In The Field</string>
     <string name="menu_export_log">Export Log</string>
     <string name="menu_log">Boarding Logs</string>

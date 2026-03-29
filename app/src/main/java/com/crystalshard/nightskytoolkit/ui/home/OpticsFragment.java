@@ -36,6 +36,7 @@ public class OpticsFragment extends Fragment {
     private void setupManagement() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
         tools.add(new ConceptsAdapter.ToolModel("Manage Gear", android.R.drawable.ic_menu_myplaces, R.id.nav_manage_equipment));
+        tools.add(new ConceptsAdapter.ToolModel("Export (.txt)", android.R.drawable.ic_menu_save, R.id.nav_export_equipment));
 
         binding.rvManagement.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvManagement.setAdapter(new ConceptsAdapter(tools));

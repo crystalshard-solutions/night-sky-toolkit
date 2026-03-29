@@ -697,6 +697,12 @@
         tools:layout="@layout/fragment_manage_equipment" />
 
     <fragment
+        android:id="@+id/nav_export_equipment"
+        android:name="com.crystalshard.nightskytoolkit.ui.observation_log.ExportEquipmentFragment"
+        android:label="@string/menu_export_equipment"
+        tools:layout="@layout/fragment_export_equipment" />
+
+    <fragment
         android:id="@+id/nav_export_log"
         android:name="com.crystalshard.nightskytoolkit.ui.observation_log.ExportLogFragment"
         android:label="@string/menu_export_log"
