@@ -4,11 +4,10 @@ import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
+import com.crystalshard.utils.Utility;
+
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
 
 public class GlossaryDatabaseHelper extends SQLiteOpenHelper {
 
@@ -46,9 +45,9 @@ public class GlossaryDatabaseHelper extends SQLiteOpenHelper {
     private String getAssetFileName() {
         // Se o aparelho estiver em português, puxa o banco BR. Senão, vai de EN.
         if (java.util.Locale.getDefault().getLanguage().startsWith("pt")) {
-            return "glossary_br.mp3";
+            return "pt/glossary.mp3";
         }
-        return "glossary_en.mp3";
+        return "en/glossary.mp3";
     }
 
     private void copyDatabase(File dbFile) throws java.io.IOException {

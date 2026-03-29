@@ -1,11 +1,16 @@
 package com.crystalshard.nightskytoolkit.ui.home;
 
 import static android.content.Context.MODE_PRIVATE;
+import static com.crystalshard.tables.PlanetEnum.Jupiter;
+import static com.crystalshard.tables.PlanetEnum.Saturn;
+
 import android.app.Activity;
+import android.content.Context;
 import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.RecyclerView;
 import com.crystalshard.nightskytoolkit.R;
@@ -81,13 +86,14 @@ public class PlanetsAdapter extends RecyclerView.Adapter<PlanetsAdapter.PlanetVi
             binding.txtPlanetAlt.setText(String.format("Alt: %.0f°", planet.altitude));
             binding.imgPlanetIcon.setImageResource(planet.iconRes);
 
+            Context context = itemView.getContext();
             // Cores do horizonte
             if (planet.altitude > 30) {
-                binding.txtPlanetAlt.setTextColor(Color.parseColor("#4CAF50"));
+                binding.txtPlanetAlt.setTextColor(ContextCompat.getColor(context, R.color.difficulty_easy));
             } else if (planet.altitude > 10) {
-                binding.txtPlanetAlt.setTextColor(Color.parseColor("#FF9800"));
+                binding.txtPlanetAlt.setTextColor(ContextCompat.getColor(context, R.color.difficulty_medium));
             } else {
-                binding.txtPlanetAlt.setTextColor(Color.parseColor("#F44336"));
+                binding.txtPlanetAlt.setTextColor(ContextCompat.getColor(context, R.color.difficulty_hard));
             }
 
             // --- LÓGICA DE DESENHO DA FASE ---
@@ -115,11 +121,17 @@ public class PlanetsAdapter extends RecyclerView.Adapter<PlanetsAdapter.PlanetVi
 
             // Ação de Clique
             itemView.setOnClickListener(v -> {
-                activity.getSharedPreferences("Ephemerides", MODE_PRIVATE)
-                        .edit()
-                        .putString("object", planet.name)
-                        .apply();
-                Navigation.findNavController(v).navigate(R.id.nav_ephemerides);
+                if (planet.planetEnum.equals(Jupiter)){
+                    Navigation.findNavController(v).navigate(R.id.nav_jupiter_moons);
+                } else if (planet.planetEnum.equals(Saturn)) {
+                    Navigation.findNavController(v).navigate(R.id.nav_saturn_moons);
+                } else {
+                    activity.getSharedPreferences("Ephemerides", MODE_PRIVATE)
+                            .edit()
+                            .putString("object", planet.name)
+                            .apply();
+                    Navigation.findNavController(v).navigate(R.id.nav_ephemerides);
+                }
             });
         }
     }

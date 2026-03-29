@@ -199,7 +199,7 @@ public class VisualLimitingMagnitudeFragment extends Fragment {
                 currentDate.set(Calendar.MINUTE, minute1);
 
                 binding.dateBtn.setText(Utility.dateTimeFormat.format(currentDate.getTime()));
-                binding.line.setBackgroundColor(Color.parseColor("#000000"));
+                binding.line.setBackgroundColor(Color.parseColor(String.valueOf(R.color.black)));
 
             }, hour, minute, true);
 

@@ -40,7 +40,7 @@ public class MeteorShowersAdapter extends RecyclerView.Adapter<MeteorShowersAdap
 
         // Destaque visual: Se a lua estiver muito cheia (>75%), fica vermelho. Senão, branco.
         if (shower.moonPhase > 75) {
-            holder.txtMoon.setTextColor(android.graphics.Color.parseColor("#FF5252")); // Vermelho alerta
+            holder.txtMoon.setTextColor(android.graphics.Color.parseColor(String.valueOf(R.color.difficulty_hard)));
         } else {
             holder.txtMoon.setTextColor(android.graphics.Color.WHITE);
         }

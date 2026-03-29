@@ -267,7 +267,7 @@ public class PlanetaryOrbitsFragment extends Fragment implements SurfaceHolder.C
         canvas.drawBitmap(sunBitmap, (Rect) null, new Rect((int) (centerX - 30.0d), (int) (centerY - 30.0d), (int) (30.0d + centerX), (int) (30.0d + centerY)), paint);
 
         Paint sunGlow = new Paint();
-        sunGlow.setColor(Color.parseColor("#FFD700"));
+        sunGlow.setColor(Color.parseColor(String.valueOf(R.color.stellar_gold)));
         sunGlow.setAlpha(40);
         canvas.drawCircle((float)centerX, (float)centerY, 30f, sunGlow);
 

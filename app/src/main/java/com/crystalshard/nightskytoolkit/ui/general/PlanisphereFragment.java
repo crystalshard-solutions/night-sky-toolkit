@@ -206,7 +206,7 @@ public class PlanisphereFragment extends Fragment implements SurfaceHolder.Callb
             xOffset = 0;
             yOffset = 100;
         }
-        planisphere.drawPlanisphere(requireContext(), canvas, latitude, longitude, width, height, xOffset, yOffset, utcDate, timezone, Color.parseColor("#FFD700"), Color.WHITE, Color.parseColor("#454A66"), false);
+        planisphere.drawPlanisphere(requireContext(), canvas, latitude, longitude, width, height, xOffset, yOffset, utcDate, timezone, Color.parseColor(String.valueOf(R.color.stellar_gold)), Color.WHITE, Color.parseColor(String.valueOf(R.color.text_gray)), false);
 
         Paint paint = new Paint();
         paint.setColor(-16777216);
