@@ -35,6 +35,9 @@ public class SettingsFragment extends Fragment {
     public Double latitude;
     public Double longitude;
 
+    private static final String[] language_options = {"Default", "English", "Português"};
+    private static final String[] language_codes = {"default", "en", "br"};
+
     private static final String[] zones = ZonesTable.ZONES;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
@@ -64,6 +67,14 @@ public class SettingsFragment extends Fragment {
         String initial_zone = requireActivity().getSharedPreferences("user_info", MODE_PRIVATE).getString("timezone", zones[28]); // 28 means UTC
         binding.timezonenum.setSelection(Arrays.asList(zones).indexOf(initial_zone));
         binding.timezonenum.setEnabled(!isGPSGranted);
+
+        ArrayAdapter<String> langAdapter = new ArrayAdapter<>(requireActivity(), R.layout.spinner_item, language_options);
+        langAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        binding.languageSpinner.setAdapter(langAdapter);
+
+        String currentLang = requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE)
+                .getString("language_code", "default");
+        binding.languageSpinner.setSelection(Arrays.asList(language_codes).indexOf(currentLang));
 
         return binding.getRoot();
     }
@@ -126,7 +137,37 @@ public class SettingsFragment extends Fragment {
             }
         }));
 
+        binding.languageSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                String selectedCode = language_codes[position];
+                String savedCode = requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE)
+                        .getString("language_code", "default");
 
+                if (!selectedCode.equals(savedCode)) {
+                    applyLanguage(selectedCode);
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {}
+        });
+
+    }
+
+    private void applyLanguage(String langCode) {
+        requireActivity().getSharedPreferences("app_preferences", MODE_PRIVATE)
+                .edit().putString("language_code", langCode).apply();
+
+        if (langCode.equals("default")) {
+            // Volta para o idioma do sistema
+            androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+                    androidx.core.os.LocaleListCompat.getEmptyLocaleList());
+        } else {
+            // Força o idioma escolhido
+            androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+                    androidx.core.os.LocaleListCompat.forLanguageTags(langCode));
+        }
     }
 
     private void getLocation() {

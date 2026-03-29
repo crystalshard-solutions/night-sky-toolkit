@@ -205,7 +205,7 @@ public class HomeFragment extends Fragment {
 
     private List<FeaturedEventModel> getUpcomingMeteors(Calendar now) {
         List<FeaturedEventModel> events = new ArrayList<>();
-        int file = Utility.GetLanguage(requireContext()).equals("en") ? R.raw.meteorshowers_en : R.raw.meteorshowers_br;
+        int file = Utility.GetLanguage(requireContext()).equals("pt") ? R.raw.meteorshowers_br : R.raw.meteorshowers_en;
         FeaturedEventModel next = null;
 
         try (InputStream is = getResources().openRawResource(file);

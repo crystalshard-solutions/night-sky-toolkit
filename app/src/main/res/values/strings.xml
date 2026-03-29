@@ -146,6 +146,8 @@
     <string name="no_network_connection_available">No network connection available</string>
     <string name="error_retrieving_data">Error retrieving data</string>
     <string name="downloading">Downloading...</string>
+    <string name="regional_preferences">Regional Preferences</string>
+    <string name="language">Language</string>
 
     <!-- Home -->
     <string name="visible">Visible Now</string>

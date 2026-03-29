@@ -40,7 +40,7 @@ public class MeteorShowersFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        int file = Utility.GetLanguage(requireContext()).equals("en") ? R.raw.meteorshowers_en : R.raw.meteorshowers_br;
+        int file = Utility.GetLanguage(requireContext()).equals("pt") ? R.raw.meteorshowers_br : R.raw.meteorshowers_en;
         List<MeteorShowersAdapter.MeteorShowerModel> items = new ArrayList<>();
 
         Calendar currentDate = new GregorianCalendar();

@@ -17,10 +17,10 @@ public class PolarFinderConstellationNames {
     public PolarFinderConstellationNames(Context context) {
         int file;
         int file2;
-        if (Utility.GetLanguage(context).equals("en")) {
-            file = R.raw.polarnorthconstnames_en;
-        } else {
+        if (Utility.GetLanguage(context).equals("pt")) {
             file = R.raw.polarnorthconstnames_br;
+        } else {
+            file = R.raw.polarnorthconstnames_en;
         }
         InputStream inputStream = context.getResources().openRawResource(file);
         InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
@@ -38,10 +38,10 @@ public class PolarFinderConstellationNames {
         } catch (IOException e2) {
             e2.printStackTrace();
         }
-        if (Utility.GetLanguage(context).equals("en")) {
-            file2 = R.raw.polarsouthconstnames_en;
-        } else {
+        if (Utility.GetLanguage(context).equals("pt")) {
             file2 = R.raw.polarsouthconstnames_br;
+        } else {
+            file2 = R.raw.polarsouthconstnames_en;
         }
         InputStream inputStream2 = context.getResources().openRawResource(file2);
         InputStreamReader inputStreamReader2 = new InputStreamReader(inputStream2);
