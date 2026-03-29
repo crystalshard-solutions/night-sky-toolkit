@@ -23,6 +23,7 @@ public class GearCategoryAdapter extends RecyclerView.Adapter<GearCategoryAdapte
     // 1. Criamos uma interface para comunicar o clique
     public interface OnGearItemClickListener {
         void onGearItemClick(String itemType, int itemId);
+        void onGearItemDelete(String itemType, int itemId, String itemName);
     }
 
     private final List<EquipmentCategory> categories;
@@ -53,14 +54,27 @@ public class GearCategoryAdapter extends RecyclerView.Adapter<GearCategoryAdapte
 
         holder.itemsContainer.removeAllViews();
 
+        // Dentro do for (EquipmentItem item : category.items) no onBindViewHolder:
+
         for (EquipmentItem item : category.items) {
             View childView = LayoutInflater.from(context).inflate(R.layout.item_gear_child, holder.itemsContainer, false);
+
             TextView txtName = childView.findViewById(R.id.txtItemName);
+            ImageView btnEdit = childView.findViewById(R.id.btnEdit);
+            ImageView btnDelete = childView.findViewById(R.id.btnDelete);
+
             txtName.setText(item.name);
 
-            // 3. Dispara o listener ao clicar em um item existente (Edição)
-            childView.setOnClickListener(v -> {
+            // Clique no nome ou no lápis abre a edição
+            View.OnClickListener editListener = v -> {
                 if (listener != null) listener.onGearItemClick(item.itemType, item.id);
+            };
+            txtName.setOnClickListener(editListener);
+            btnEdit.setOnClickListener(editListener);
+
+            // Clique na lixeira dispara a exclusão
+            btnDelete.setOnClickListener(v -> {
+                if (listener != null) listener.onGearItemDelete(item.itemType, item.id, item.name);
             });
 
             holder.itemsContainer.addView(childView);

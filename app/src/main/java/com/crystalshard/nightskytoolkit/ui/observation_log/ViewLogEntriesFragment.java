@@ -2,7 +2,6 @@ package com.crystalshard.nightskytoolkit.ui.observation_log;
 
 import static android.content.Context.MODE_PRIVATE;
 
-import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
@@ -66,14 +65,11 @@ public class ViewLogEntriesFragment extends Fragment {
         binding.btnSearch.setOnClickListener(v -> performSearch());
         binding.fabAddEntry.setOnClickListener(v -> navigateToEntry("0"));
 
-        // Prioridade: 1. Restaurar busca anterior | 2. Se não houver, carregar tudo
-        if (!loadSearchState()) {
-            loadAllEntries();
-        }
+        // Sempre carrega todos os registros ao entrar no fragmento
+        loadAllEntries();
     }
 
     private void loadAllEntries() {
-        // Usamos o URI que traz todos os registros
         Uri allUri = ObservationLogContentProvider.LOGITEM_ALL_URI;
         executeQuery(allUri);
     }
@@ -102,6 +98,7 @@ public class ViewLogEntriesFragment extends Fragment {
         };
         ArrayAdapter<String> typeAdapter = new ArrayAdapter<>(requireContext(), android.R.layout.simple_list_item_1, types);
         binding.spnSearchType.setAdapter(typeAdapter);
+        binding.spnSearchType.setText(types[0], false); // Default visual
 
         binding.spnSearchType.setOnItemClickListener((parent, view, position, id) -> {
             binding.tilTargetSearch.setVisibility(View.GONE);
@@ -161,17 +158,16 @@ public class ViewLogEntriesFragment extends Fragment {
 
     private void performSearch() {
         Uri searchUri;
-        String searchVal;
 
         if (currentSearchType.equals(OLLogItemTable.COLUMN_TARGET)) {
-            searchVal = binding.etTargetSearch.getText().toString().trim();
+            String searchVal = binding.etTargetSearch.getText().toString().trim();
             if (searchVal.isEmpty()) {
                 Toast.makeText(getContext(), R.string.search_cannot_be_blank, Toast.LENGTH_SHORT).show();
                 return;
             }
             searchUri = Uri.parse(ObservationLogContentProvider.LOGITEM_BYTARGET_URI + searchVal.replace(" ", "%20"));
         } else if (currentSearchType.equals(OLLogItemTable.COLUMN_LOCATION)) {
-            searchVal = String.valueOf(selectedLocationId);
+            String searchVal = String.valueOf(selectedLocationId);
             searchUri = Uri.parse(ObservationLogContentProvider.LOGITEM_BYLOCATION_URI + searchVal);
         } else {
             if (dateFromMs == 0 || dateToMs == 0) {
@@ -182,19 +178,16 @@ public class ViewLogEntriesFragment extends Fragment {
             Calendar cTo = new GregorianCalendar(); cTo.setTimeInMillis(dateToMs);
             double fromJD = DateTime.getJulianDay(DateTime.getUTCFromZoneTime(cFrom, prefTimezone));
             double toJD = DateTime.getJulianDay(DateTime.getUTCFromZoneTime(cTo, prefTimezone));
-            searchVal = Utility.decimalLongFormat.format(fromJD) + "-" + Utility.decimalLongFormat.format(toJD);
+            String searchVal = Utility.decimalLongFormat.format(fromJD) + "-" + Utility.decimalLongFormat.format(toJD);
             searchUri = Uri.parse(ObservationLogContentProvider.LOGITEM_BYDATE_URI + searchVal);
         }
 
-        saveSearchState(searchVal);
         executeQuery(searchUri);
     }
 
     private void executeQuery(Uri uri) {
         entryList.clear();
         String[] projection = {"id", OLLogItemTable.COLUMN_BEGINDATEJD, OLLogItemTable.COLUMN_LOCATION, OLLogItemTable.COLUMN_TARGET};
-
-        // Ordenação pelo mais recente: COLUMN_BEGINDATEJD em ordem decrescente (DESC)
         String sortOrder = OLLogItemTable.COLUMN_BEGINDATEJD + " DESC";
 
         try (Cursor cursor = requireActivity().getContentResolver().query(uri, projection, null, null, sortOrder)) {
@@ -214,10 +207,8 @@ public class ViewLogEntriesFragment extends Fragment {
 
         adapter.notifyDataSetChanged();
 
-        // Feedback visual se realmente não houver nada no banco de dados
         if (entryList.isEmpty()) {
             binding.rvLogEntries.setVisibility(View.GONE);
-            // Aqui você poderia mostrar uma view de "Lista Vazia" se tiver no XML
         } else {
             binding.rvLogEntries.setVisibility(View.VISIBLE);
         }
@@ -248,42 +239,6 @@ public class ViewLogEntriesFragment extends Fragment {
                 .replace(R.id.nav_host_fragment_content_main, fragment)
                 .addToBackStack(null)
                 .commit();
-    }
-
-    private void saveSearchState(String val) {
-        SharedPreferences prefs = requireActivity().getSharedPreferences("log_search_prefs", MODE_PRIVATE);
-        prefs.edit()
-                .putString("last_type", currentSearchType)
-                .putString("last_val", val)
-                .putBoolean("have_searched", true)
-                .apply();
-    }
-
-    private boolean loadSearchState() {
-        SharedPreferences prefs = requireActivity().getSharedPreferences("log_search_prefs", MODE_PRIVATE);
-        if (prefs.getBoolean("have_searched", false)) {
-            currentSearchType = prefs.getString("last_type", OLLogItemTable.COLUMN_TARGET);
-            String lastVal = prefs.getString("last_val", "");
-
-            // Configura a UI visualmente para refletir o tipo de busca salva
-            if (currentSearchType.equals(OLLogItemTable.COLUMN_TARGET)) {
-                binding.spnSearchType.setText(getString(R.string.find_by_target), false);
-                binding.tilTargetSearch.setVisibility(View.VISIBLE);
-                binding.etTargetSearch.setText(lastVal);
-                executeQuery(Uri.parse(ObservationLogContentProvider.LOGITEM_BYTARGET_URI + lastVal.replace(" ", "%20")));
-            } else if (currentSearchType.equals(OLLogItemTable.COLUMN_LOCATION)) {
-                binding.spnSearchType.setText(getString(R.string.find_by_location), false);
-                binding.tilLocationSearch.setVisibility(View.VISIBLE);
-                selectedLocationId = Integer.parseInt(lastVal);
-                executeQuery(Uri.parse(ObservationLogContentProvider.LOGITEM_BYLOCATION_URI + lastVal));
-            } else {
-                binding.spnSearchType.setText(getString(R.string.find_by_date), false);
-                binding.btnDateRangeSearch.setVisibility(View.VISIBLE);
-                executeQuery(Uri.parse(ObservationLogContentProvider.LOGITEM_BYDATE_URI + lastVal));
-            }
-            return true;
-        }
-        return false;
     }
 
     @Override

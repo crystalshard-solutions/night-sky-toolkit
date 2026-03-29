@@ -57,7 +57,7 @@
             android:layout_centerVertical="true"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:src="@android:drawable/ic_menu_delete"
-            app:tint="@color/text_gray" />
+            app:tint="@color/red" />
 
     </RelativeLayout>
 </com.google.android.material.card.MaterialCardView>

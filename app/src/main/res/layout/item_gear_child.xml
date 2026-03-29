@@ -14,9 +14,8 @@
     <View
         android:layout_width="6dp"
         android:layout_height="6dp"
-        android:background="#454A66"
-        android:layout_marginEnd="16dp"
-        app:cardCornerRadius="3dp" />
+        android:background="@color/text_gray"
+        android:layout_marginEnd="16dp" />
 
     <TextView
         android:id="@+id/txtItemName"
@@ -28,9 +27,20 @@
         tools:text="Celestron NexStar 8SE" />
 
     <ImageView
-        android:layout_width="16dp"
-        android:layout_height="16dp"
+        android:id="@+id/btnEdit"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:padding="4dp"
         android:src="@android:drawable/ic_menu_edit"
-        app:tint="#454A66" />
+        app:tint="@color/text_gray" />
+
+    <ImageView
+        android:id="@+id/btnDelete"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="8dp"
+        android:padding="4dp"
+        android:src="@android:drawable/ic_menu_delete"
+        app:tint="@color/red" />
 
 </LinearLayout>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="maroon">#FFA91D3A</color>
-    <color name="red">#FFC73659</color>
+    <color name="red">#E57373</color>
     <color name="grey">#FFCCCCCC</color>
     <color name="grey2">#FF999999</color>
 
