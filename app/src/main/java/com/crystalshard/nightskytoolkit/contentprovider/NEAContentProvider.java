@@ -49,7 +49,7 @@ public class NEAContentProvider extends ContentProvider {
     @Override
     public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {
         SQLiteQueryBuilder queryBuilder = new SQLiteQueryBuilder();
-        checkColumns(projection);
+        //checkColumns(projection);
         queryBuilder.setTables(NEATable.TABLE_NEA);
         int uriType = sURIMatcher.match(uri);
 

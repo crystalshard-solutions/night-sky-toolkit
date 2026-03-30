@@ -44,7 +44,7 @@ public class CometsContentProvider extends ContentProvider {
     @Override
     public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {
         SQLiteQueryBuilder queryBuilder = new SQLiteQueryBuilder();
-        checkColumns(projection);
+        //checkColumns(projection);
         queryBuilder.setTables("comets"); // Use o nome direto da tabela
 
         int uriType = sURIMatcher.match(uri);
