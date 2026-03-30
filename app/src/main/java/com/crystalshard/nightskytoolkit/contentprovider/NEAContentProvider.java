@@ -53,9 +53,24 @@ public class NEAContentProvider extends ContentProvider {
         queryBuilder.setTables(NEATable.TABLE_NEA);
         int uriType = sURIMatcher.match(uri);
 
+        String[] internalSelectionArgs = selectionArgs;
+
         switch (uriType) {
             case NEAOBJECTS:
-                queryBuilder.appendWhere(NEATable.COLUMN_NAME + " like '%" + uri.getLastPathSegment() + "%'");
+                // Usamos o placeholder '?' para evitar crash com nomes como "O'Keefe"
+                queryBuilder.appendWhere(NEATable.COLUMN_NAME + " LIKE ?");
+
+                // Expandimos os argumentos de seleção para incluir o parâmetro da busca
+                String searchTerm = "%" + uri.getLastPathSegment() + "%";
+                if (internalSelectionArgs == null) {
+                    internalSelectionArgs = new String[]{searchTerm};
+                } else {
+                    // Caso já existam argumentos, concatenamos (lógica simples de expansão)
+                    String[] newArgs = new String[internalSelectionArgs.length + 1];
+                    System.arraycopy(internalSelectionArgs, 0, newArgs, 0, internalSelectionArgs.length);
+                    newArgs[newArgs.length - 1] = searchTerm;
+                    internalSelectionArgs = newArgs;
+                }
                 break;
             case NEAOBJECTSALL:
                 break;
@@ -67,13 +82,15 @@ public class NEAContentProvider extends ContentProvider {
         }
 
         SQLiteDatabase db = this.database.getReadableDatabase();
-        Cursor cursor = queryBuilder.query(db, projection, selection, selectionArgs, null, null, sortOrder, "100");
+
+        // Passamos os selectionArgs agora tratados com segurança
+        Cursor cursor = queryBuilder.query(db, projection, selection, internalSelectionArgs, null, null, sortOrder, "100");
+
         if (cursor != null) {
             cursor.setNotificationUri(getContext().getContentResolver(), uri);
         }
         return cursor;
     }
-
     @Override
     public String getType(Uri uri) {
         return null;

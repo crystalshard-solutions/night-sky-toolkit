@@ -1,11 +1,12 @@
 package com.crystalshard.nightskytoolkit.database;
 
 import android.content.Context;
-import android.content.res.AssetManager;
+import android.content.SharedPreferences;
 import android.database.sqlite.SQLiteDatabase;
-import android.database.sqlite.SQLiteException;
 import android.database.sqlite.SQLiteOpenHelper;
+
 import com.crystalshard.utils.Utility;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -13,195 +14,72 @@ import java.io.InputStream;
 import java.io.OutputStream;
 
 public class MessierDatabaseHelper extends SQLiteOpenHelper {
-    private static File DATABASE_FILE = null;
-    private static final String DATABASE_NAME = "messier.db";
-    private static final String DATABASE_STORED_NAME = "messier_{0}.db";
-    private static final int VERSION = 5;
-    private static MessierDatabaseHelper mInstance;
-    private final String languageCode;
-    private boolean mInvalidDatabaseFile;
-    private boolean mIsUpgraded;
-    private int mOpenConnections;
 
-    public static synchronized MessierDatabaseHelper getInstance(Context context) {
-        MessierDatabaseHelper messierDatabaseHelper;
-        synchronized (MessierDatabaseHelper.class) {
-            if (mInstance == null) {
-                mInstance = new MessierDatabaseHelper(context.getApplicationContext());
-            }
-            messierDatabaseHelper = mInstance;
-        }
-        return messierDatabaseHelper;
-    }
+    private static final String DATABASE_NAME = "messier.db";
+    private static final String PREFS_NAME = "MessierPrefs";
+    private static final String KEY_DB_LANG = "db_language";
+    private static final int VERSION = 5;
+
+    private final Context context;
 
     public MessierDatabaseHelper(Context context) {
-        super(context, DATABASE_NAME,  null, VERSION);
-
-        DATABASE_FILE = context.getDatabasePath(DATABASE_NAME);
-        if (!DATABASE_FILE.exists()) {
-            copyDatabase(context);
-        }
-
-        this.mInvalidDatabaseFile = false;
-        this.mIsUpgraded = false;
-        this.mOpenConnections = 0;
-        this.languageCode = Utility.GetLanguage(context);
-        SQLiteDatabase db = null;
-        try {
-            db = getReadableDatabase();
-            if (db != null) {
-                db.close();
-            }
-            DATABASE_FILE = context.getDatabasePath(DATABASE_NAME);
-            if (this.mInvalidDatabaseFile) {
-                copyDatabase(context);
-            }
-            if (this.mIsUpgraded) {
-                doUpgrade(context);
-            }
-            if (db != null && db.isOpen()) {
-                db.close();
-            }
-        } catch (SQLiteException e) {
-            if (db != null && db.isOpen()) {
-                db.close();
-            }
-        } catch (Throwable th) {
-            if (db != null && db.isOpen()) {
-                db.close();
-            }
-            throw th;
-        }
+        super(context, DATABASE_NAME, null, VERSION);
+        this.context = context;
     }
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
-    public void onCreate(SQLiteDatabase db) {
-        this.mInvalidDatabaseFile = true;
-    }
+    public void checkAndCopyDatabaseIfNeeded() {
+        File dbFile = context.getDatabasePath(DATABASE_NAME);
+        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
-    public void onUpgrade(SQLiteDatabase database, int old_version, int new_version) {
-        this.mInvalidDatabaseFile = true;
-        this.mIsUpgraded = true;
-    }
+        // Define o idioma exigido pela UI
+        String currentLang = Utility.GetLanguage(context).startsWith("pt") ? "pt" : "en";
+        String savedLang = prefs.getString(KEY_DB_LANG, "");
 
-    private void doUpgrade(Context context) {
-        if (DATABASE_FILE.exists()) {
-            DATABASE_FILE.delete();
-        }
-        copyDatabase(context);
-    }
+        // Se o arquivo não existir ou o idioma mudou, força a cópia
+        if (!dbFile.exists() || !currentLang.equals(savedLang)) {
+            dbFile.getParentFile().mkdirs();
 
-    @Override // android.database.sqlite.SQLiteOpenHelper
-    public synchronized void onOpen(SQLiteDatabase db) {
-        super.onOpen(db);
-        this.mOpenConnections++;
-        if (!db.isReadOnly()) {
-            db.execSQL("PRAGMA foreign_keys=ON;");
-        }
-    }
+            close(); // Fecha conexões ativas
 
-    @Override // android.database.sqlite.SQLiteOpenHelper, java.lang.AutoCloseable
-    public synchronized void close() {
-        this.mOpenConnections--;
-        if (this.mOpenConnections == 0) {
-            super.close();
-        }
-    }
+            if (dbFile.exists()) {
+                dbFile.delete();
+            }
 
-    private void copyDatabase(Context context) {
-        AssetManager assetManager = context.getResources().getAssets();
-        InputStream in = null;
-        OutputStream out = null;
-        Throwable th;
-        try {
-            String assetPath = Utility.GetLocalisedFilename(this.languageCode, DATABASE_STORED_NAME);
-            in = assetManager.open(Utility.GetLocalisedFilename(this.languageCode, DATABASE_STORED_NAME));
-            OutputStream out2 = new FileOutputStream(DATABASE_FILE);
             try {
-                byte[] buffer = new byte[1024];
-                while (true) {
-                    int read = in.read(buffer);
-                    if (read == -1) {
-                        break;
-                    } else {
-                        out2.write(buffer, 0, read);
-                    }
-                }
-                if (in != null) {
-                    try {
-                        in.close();
-                    } catch (IOException e) {
-                    }
-                }
-                if (out2 != null) {
-                    try {
-                        out2.close();
-                    } catch (IOException e2) {
-                    }
-                }
-            } catch (IOException e3) {
-                out = out2;
-                if (in != null) {
-                    try {
-                        in.close();
-                    } catch (IOException e4) {
-                    }
-                }
-                if (out != null) {
-                    try {
-                        out.close();
-                    } catch (IOException e5) {
-                    }
-                }
-                setDatabaseVersion();
-                this.mInvalidDatabaseFile = false;
-            } catch (Throwable throwable) {
-                th = throwable;
-                out = out2;
-                if (in != null) {
-                    try {
-                        in.close();
-                    } catch (IOException e6) {
-                    }
-                }
-                if (out == null) {
-                    throw throwable;
-                }
-                try {
-                    out.close();
-                    throw throwable;
-                } catch (IOException e7) {
-                    throw throwable;
-                }
+                copyDatabase(dbFile, currentLang);
+                prefs.edit().putString(KEY_DB_LANG, currentLang).apply();
+            } catch (IOException e) {
+                e.printStackTrace();
+                throw new RuntimeException("Falha ao extrair banco Messier (" + currentLang + ")", e);
             }
-        } catch (IOException e8) {
-        } catch (Throwable th2) {
-            th = th2;
-        }
-        setDatabaseVersion();
-        this.mInvalidDatabaseFile = false;
-    }
-
-    private void setDatabaseVersion() {
-        SQLiteDatabase db = null;
-        try {
-            db = SQLiteDatabase.openDatabase(DATABASE_FILE.getAbsolutePath(), null, 0);
-            db.execSQL("PRAGMA user_version = 5");
-            if (db != null && db.isOpen()) {
-                db.close();
-            }
-        } catch (SQLiteException e) {
-            if (db != null && db.isOpen()) {
-                db.close();
-            }
-        } catch (Throwable th) {
-            if (db != null && db.isOpen()) {
-                db.close();
-            }
-            throw th;
         }
     }
 
+    private void copyDatabase(File dbFile, String lang) throws IOException {
+        String assetName = lang + "/messier.db";
 
+        try (InputStream in = context.getAssets().open(assetName);
+             OutputStream out = new FileOutputStream(dbFile)) {
+
+            byte[] buffer = new byte[1024];
+            int length;
+            while ((length = in.read(buffer)) > 0) {
+                out.write(buffer, 0, length);
+            }
+        }
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        // Vazio: o banco já vem estruturado
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        File dbFile = context.getDatabasePath(DATABASE_NAME);
+        if (dbFile.exists()) {
+            dbFile.delete();
+        }
+        checkAndCopyDatabaseIfNeeded();
+    }
 }

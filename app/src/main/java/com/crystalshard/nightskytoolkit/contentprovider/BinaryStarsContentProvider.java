@@ -36,13 +36,13 @@ public class BinaryStarsContentProvider extends ContentProvider {
         sURIMatcher.addURI(AUTHORITY, "binarystars/fetch/#", 30);
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public boolean onCreate() {
         this.database = new BinaryStarsDatabaseHelper(getContext());
         return true;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {
         SQLiteQueryBuilder queryBuilder = new SQLiteQueryBuilder();
         checkColumns(projection);
@@ -60,7 +60,7 @@ public class BinaryStarsContentProvider extends ContentProvider {
                 for (int i = 0; i < valsStr.length; i++) {
                     vals[i] = Double.parseDouble(valsStr[i]);
                 }
-                queryBuilder.appendWhere("ra >= " + String.valueOf(vals[0] - (vals[2] / 15.0d)) + " AND ra <= " + String.valueOf(vals[0] + (vals[2] / 15.0d)) + " AND decl >= " + String.valueOf(vals[1] - vals[2]) + " AND decl <= " + String.valueOf(vals[1] + vals[2]));
+                queryBuilder.appendWhere("ra >= " + (vals[0] - (vals[2] / 15.0d)) + " AND ra <= " + (vals[0] + (vals[2] / 15.0d)) + " AND decl >= " + (vals[1] - vals[2]) + " AND decl <= " + (vals[1] + vals[2]));
                 break;
             case 30:
                 queryBuilder.appendWhere("id=" + uri.getLastPathSegment());
@@ -68,6 +68,10 @@ public class BinaryStarsContentProvider extends ContentProvider {
             default:
                 throw new IllegalArgumentException("Unknown URI: " + uri);
         }
+
+        // Exige a verificação e extração do banco antes de tentar ler
+        this.database.checkAndCopyDatabaseIfNeeded();
+
         SQLiteDatabase db = this.database.getReadableDatabase();
         Cursor cursor = queryBuilder.query(db, projection, selection, selectionArgs, null, null, sortOrder, "100");
         if (cursor != null) {
@@ -76,22 +80,22 @@ public class BinaryStarsContentProvider extends ContentProvider {
         return cursor;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public String getType(Uri uri) {
         return null;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public Uri insert(Uri uri, ContentValues values) {
         return null;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public int delete(Uri uri, String selection, String[] selectionArgs) {
         return 0;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs) {
         return 0;
     }

@@ -58,6 +58,7 @@ public class CometsContentProvider extends ContentProvider {
             default:
                 throw new IllegalArgumentException("Unknown URI: " + uri);
         }
+        this.database.checkAndCopyDatabaseIfNeeded();
         SQLiteDatabase db = this.database.getReadableDatabase();
         Cursor cursor = queryBuilder.query(db, projection, selection, selectionArgs, null, null, sortOrder, "500");
         if (cursor != null) {

@@ -15,7 +15,7 @@ import java.io.OutputStream;
 public class ObservationLogDatabaseHelper extends SQLiteOpenHelper {
     private static File DATABASE_FILE = null;
     private static final String DATABASE_NAME = "observinglog.db";
-    private static final String DATABASE_STORED_NAME = "observinglog.mp3";
+    private static final String DATABASE_STORED_NAME = "en/observinglog.mp3";
     private static final int VERSION = 10;
     private static ObservationLogDatabaseHelper mInstance;
     private int mOpenConnections = 0;
