@@ -170,9 +170,12 @@ public class Utility {
 
     public static String GetLanguage(Context context) {
         try {
-            if (Locale.getDefault().getISO3Language().equalsIgnoreCase("rus")) {
-                return "ru";
+            String lang = java.util.Locale.getDefault().getLanguage();
+
+            if (lang.equalsIgnoreCase("pt")) {
+                return "pt";
             }
+
             return "en";
         } catch (Exception e) {
             return "en";

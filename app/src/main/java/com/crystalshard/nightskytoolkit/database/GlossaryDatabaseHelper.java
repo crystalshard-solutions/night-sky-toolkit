@@ -1,6 +1,7 @@
 package com.crystalshard.nightskytoolkit.database;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
@@ -12,8 +13,8 @@ import java.io.IOException;
 public class GlossaryDatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "glossary.db";
-    // Mantendo o nome de arquivo camuflado do seu legado
-    //private static final String DATABASE_STORED_NAME = "glossary_{0}.mp3";
+    private static final String PREFS_NAME = "GlossaryPrefs";
+    private static final String KEY_DB_LANG = "db_language";
     private static final int VERSION = 6;
 
     private final Context context;
@@ -21,37 +22,39 @@ public class GlossaryDatabaseHelper extends SQLiteOpenHelper {
     public GlossaryDatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, VERSION);
         this.context = context;
-
-        // Copia o banco do assets ANTES do SQLite tentar abri-lo
-        checkAndCopyDatabase();
+        // A verificação saiu do construtor para evitar o travamento do Singleton.
     }
 
-    private void checkAndCopyDatabase() {
+    public void checkAndCopyDatabaseIfNeeded() {
         File dbFile = context.getDatabasePath(DATABASE_NAME);
+        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
 
-        if (!dbFile.exists()) {
-            // Garante que o diretório "databases" do app exista
+        String currentLang = Utility.GetLanguage(context).startsWith("pt") ? "pt" : "en";
+        String savedLang = prefs.getString(KEY_DB_LANG, "");
+
+        // Se o arquivo sumiu ou o idioma da interface ficou diferente do banco salvo
+        if (!dbFile.exists() || !currentLang.equals(savedLang)) {
             dbFile.getParentFile().mkdirs();
 
+            // Fecha qualquer conexão aberta antes de apagar o arquivo físico
+            close();
+
+            if (dbFile.exists()) {
+                dbFile.delete();
+            }
+
             try {
-                copyDatabase(dbFile);
+                copyDatabase(dbFile, currentLang);
+                prefs.edit().putString(KEY_DB_LANG, currentLang).apply();
             } catch (IOException e) {
                 e.printStackTrace();
-                throw new RuntimeException("Falha ao copiar o banco de dados do Glossário", e);
+                throw new RuntimeException("Falha ao copiar o banco de dados do Glossário no idioma: " + currentLang, e);
             }
         }
     }
 
-    private String getAssetFileName() {
-        // Se o aparelho estiver em português, puxa o banco BR. Senão, vai de EN.
-        if (java.util.Locale.getDefault().getLanguage().startsWith("pt")) {
-            return "pt/glossary.mp3";
-        }
-        return "en/glossary.mp3";
-    }
-
-    private void copyDatabase(File dbFile) throws java.io.IOException {
-        String assetName = getAssetFileName();
+    private void copyDatabase(File dbFile, String lang) throws java.io.IOException {
+        String assetName = lang + "/glossary.mp3";
 
         try (java.io.InputStream in = context.getAssets().open(assetName);
              java.io.OutputStream out = new java.io.FileOutputStream(dbFile)) {
@@ -71,13 +74,13 @@ public class GlossaryDatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // Se a versão subir, apagamos o banco velho e forçamos a cópia do novo
         File dbFile = context.getDatabasePath(DATABASE_NAME);
         if (dbFile.exists()) {
             dbFile.delete();
         }
         try {
-            copyDatabase(dbFile);
+            String currentLang = Utility.GetLanguage(context).startsWith("pt") ? "pt" : "en";
+            copyDatabase(dbFile, currentLang);
         } catch (IOException e) {
             e.printStackTrace();
         }

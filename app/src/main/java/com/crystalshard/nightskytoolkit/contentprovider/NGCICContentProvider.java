@@ -41,7 +41,7 @@ public class NGCICContentProvider extends ContentProvider {
     @Override // android.content.ContentProvider
     public boolean onCreate() {
         this.database = new NGCICDatabaseHelper(getContext());
-        return false;
+        return true;
     }
 
     @Override // android.content.ContentProvider

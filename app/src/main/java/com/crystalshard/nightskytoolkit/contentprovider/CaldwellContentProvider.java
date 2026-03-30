@@ -34,7 +34,7 @@ public class CaldwellContentProvider extends ContentProvider {
 
     public boolean onCreate() {
         this.database = new CaldwellDatabaseHelper(getContext());
-        return false;
+        return true;
     }
 
     public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {

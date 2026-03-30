@@ -39,7 +39,7 @@ public class BinaryStarsContentProvider extends ContentProvider {
     @Override // android.content.ContentProvider
     public boolean onCreate() {
         this.database = new BinaryStarsDatabaseHelper(getContext());
-        return false;
+        return true;
     }
 
     @Override // android.content.ContentProvider

@@ -28,20 +28,24 @@ public class GlossaryContentProvider extends ContentProvider {
         sURIMatcher.addURI(AUTHORITY, "glossary/search/*", 10);
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public boolean onCreate() {
         this.database = new GlossaryDatabaseHelper(getContext());
-        return false;
+        return true;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {
         SQLiteQueryBuilder queryBuilder = new SQLiteQueryBuilder();
         checkColumns(projection);
         queryBuilder.setTables(GlossaryTable.TABLE_GLOSSARY);
         int uriType = sURIMatcher.match(uri);
+
         switch (uriType) {
             case 10:
+                // Valida e extrai o banco no idioma correto ANTES de abrir a conexão de leitura
+                this.database.checkAndCopyDatabaseIfNeeded();
+
                 queryBuilder.appendWhere("name like '" + uri.getLastPathSegment() + "%'");
                 SQLiteDatabase db = this.database.getReadableDatabase();
                 Cursor cursor = queryBuilder.query(db, projection, selection, selectionArgs, null, null, sortOrder, "100");
@@ -54,22 +58,22 @@ public class GlossaryContentProvider extends ContentProvider {
         }
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public String getType(Uri uri) {
         return null;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public Uri insert(Uri uri, ContentValues values) {
         return null;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public int delete(Uri uri, String selection, String[] selectionArgs) {
         return 0;
     }
 
-    @Override // android.content.ContentProvider
+    @Override
     public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs) {
         return 0;
     }

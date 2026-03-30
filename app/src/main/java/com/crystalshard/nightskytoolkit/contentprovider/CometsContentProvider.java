@@ -37,7 +37,7 @@ public class CometsContentProvider extends ContentProvider {
     @Override
     public boolean onCreate() {
         this.database = new CometsDatabaseHelper(getContext());
-        return false;
+        return true;
     }
 
     @Override

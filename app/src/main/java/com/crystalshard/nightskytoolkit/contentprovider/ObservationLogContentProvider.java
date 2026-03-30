@@ -202,7 +202,7 @@ public class ObservationLogContentProvider extends ContentProvider {
     @Override // android.content.ContentProvider
     public boolean onCreate() {
         this.database = new ObservationLogDatabaseHelper(getContext());
-        return false;
+        return true;
     }
 
     @Override // android.content.ContentProvider
