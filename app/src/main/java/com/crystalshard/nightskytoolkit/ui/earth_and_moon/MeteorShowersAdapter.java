@@ -1,10 +1,12 @@
 package com.crystalshard.nightskytoolkit.ui.earth_and_moon;
 
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 import com.crystalshard.nightskytoolkit.R;
 
@@ -31,18 +33,17 @@ public class MeteorShowersAdapter extends RecyclerView.Adapter<MeteorShowersAdap
         MeteorShowerModel shower = showers.get(position);
 
         holder.txtName.setText(shower.name);
-        holder.txtPeak.setText("PICO: " + shower.peakDate);
+        holder.txtPeak.setText(holder.itemView.getContext().getString(R.string.peak) + ": " + shower.peakDate);
         holder.txtMoon.setText(shower.moonPhase + "%");
         holder.txtPeriod.setText(shower.startDate + " — " + shower.endDate);
         holder.txtZhr.setText(shower.zhr + " /h");
         holder.txtRadiant.setText(shower.ra + " / " + shower.declination);
         holder.txtVelocity.setText(shower.velocity);
 
-        // Destaque visual: Se a lua estiver muito cheia (>75%), fica vermelho. Senão, branco.
         if (shower.moonPhase > 75) {
-            holder.txtMoon.setTextColor(android.graphics.Color.parseColor(String.valueOf(R.color.difficulty_hard)));
+            holder.txtMoon.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.difficulty_hard));
         } else {
-            holder.txtMoon.setTextColor(android.graphics.Color.WHITE);
+            holder.txtMoon.setTextColor(Color.WHITE);
         }
     }
 
@@ -66,12 +67,10 @@ public class MeteorShowersAdapter extends RecyclerView.Adapter<MeteorShowersAdap
         }
     }
 
-    // Modelo interno para manter os dados limpos
-    // Substitua apenas o bloco do modelo no final do seu Adapter atual
     public static class MeteorShowerModel {
         String name, startDate, endDate, peakDate, ra, declination, zhr, velocity;
         int moonPhase;
-        Calendar peakCalendar; // Nova variável para ordenação matemática
+        Calendar peakCalendar;
 
         public MeteorShowerModel(String name, String startDate, String endDate, String peakDate, String ra, String declination, String zhr, String velocity, int moonPhase, Calendar peakCalendar) {
             this.name = name; this.startDate = startDate; this.endDate = endDate; this.peakDate = peakDate;

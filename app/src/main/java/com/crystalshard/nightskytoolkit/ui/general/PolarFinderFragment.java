@@ -10,7 +10,7 @@ import android.graphics.Paint;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.util.Log;
+import androidx.core.content.ContextCompat;
 import android.view.LayoutInflater;
 import android.view.SurfaceHolder;
 import android.view.View;
@@ -207,7 +207,24 @@ public class PolarFinderFragment extends Fragment implements SurfaceHolder.Callb
             xOffset = 0;
             yOffset = 100;
         }
-        polarfinder.drawPolarFinder(requireContext(), canvas, latitude, longitude, width, height, xOffset, yOffset, utcDate, timezone, Color.parseColor(String.valueOf(R.color.stellar_gold)), Color.WHITE, Color.parseColor(String.valueOf(R.color.text_gray)), false);
+        //polarfinder.drawPolarFinder(requireContext(), canvas, latitude, longitude, width, height, xOffset, yOffset, utcDate, timezone, Color.parseColor(String.valueOf(R.color.stellar_gold)), Color.WHITE, Color.parseColor(String.valueOf(R.color.text_gray)), false);
+
+        polarfinder.drawPolarFinder(
+                requireContext(),
+                canvas,
+                latitude,
+                longitude,
+                width,
+                height,
+                xOffset,
+                yOffset,
+                utcDate,
+                timezone,
+                ContextCompat.getColor(requireContext(), R.color.stellar_gold),
+                Color.WHITE,
+                ContextCompat.getColor(requireContext(), R.color.text_gray),
+                false
+        );
 
         Paint paint = new Paint();
         paint.setColor(-16777216);
