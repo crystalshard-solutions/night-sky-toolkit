@@ -35,9 +35,9 @@ public class LogFragment extends Fragment {
     private void setupLogActions() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
 
-        tools.add(new ConceptsAdapter.ToolModel("New Log Entry", android.R.drawable.ic_menu_add, R.id.nav_log_entry));
-        tools.add(new ConceptsAdapter.ToolModel("View History", android.R.drawable.ic_menu_recent_history, R.id.nav_view_log_entries));
-        tools.add(new ConceptsAdapter.ToolModel("Export (.txt)", android.R.drawable.ic_menu_save, R.id.nav_export_log));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_log_entry), android.R.drawable.ic_menu_add, R.id.nav_log_entry));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_view_log_entries), android.R.drawable.ic_menu_recent_history, R.id.nav_view_log_entries));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_export_log), android.R.drawable.ic_menu_save, R.id.nav_export_log));
 
         binding.rvLogActions.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvLogActions.setAdapter(new ConceptsAdapter(tools));

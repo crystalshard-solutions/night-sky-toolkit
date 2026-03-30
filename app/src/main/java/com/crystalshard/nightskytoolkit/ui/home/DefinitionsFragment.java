@@ -29,11 +29,9 @@ public class DefinitionsFragment extends Fragment {
 
         NavController navController = Navigation.findNavController(view);
 
-        // Grupo 1: Entender o Céu -> FragmentLogs
         binding.cardGroupLogs.setOnClickListener(v ->
                 navController.navigate(R.id.action_nav_definitions_to_fragment_log));
 
-        // Grupo 2: Preparar o Equipamento -> FragmentReferences
         binding.cardGroupReferences.setOnClickListener(v ->
                 navController.navigate(R.id.action_nav_definitions_to_fragment_references));
 

@@ -35,10 +35,10 @@ public class ReferencesFragment extends Fragment {
     private void setupReferencesActions() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
 
-        tools.add(new ConceptsAdapter.ToolModel("Glossary", android.R.drawable.ic_menu_add, R.id.nav_glossary));
-        tools.add(new ConceptsAdapter.ToolModel("Symbols", android.R.drawable.ic_menu_recent_history, R.id.nav_astronomical_symbols));
-        tools.add(new ConceptsAdapter.ToolModel("Constants", android.R.drawable.ic_menu_save, R.id.nav_astronomical_constants));
-        tools.add(new ConceptsAdapter.ToolModel("SI Units", android.R.drawable.ic_menu_save, R.id.nav_si_units));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_glossary), android.R.drawable.ic_menu_add, R.id.nav_glossary));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_astronomical_symbols), android.R.drawable.ic_menu_recent_history, R.id.nav_astronomical_symbols));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_astronomical_constants), android.R.drawable.ic_menu_save, R.id.nav_astronomical_constants));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_si_units), android.R.drawable.ic_menu_save, R.id.nav_si_units));
 
         binding.rvReferencesActions.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvReferencesActions.setAdapter(new ConceptsAdapter(tools));

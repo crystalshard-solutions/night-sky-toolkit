@@ -122,6 +122,7 @@
     <string name="submenu_log_entry">Entrada no Log</string>
     <string name="submenu_view_log_entries">Ver Entradas no Log</string>
     <string name="submenu_export_log">Exportar Log</string>
+    <string name="submenu_export_equiment">Exportar Equipmento</string>
     <string name="submenu_astronomical_constants">Constantes Astronômicas</string>
     <string name="submenu_astronomical_symbols">Símbolos Astronômicos</string>
     <string name="submenu_glossary">Glossário</string>
@@ -1350,7 +1351,9 @@
     <string name="references_subtitle">Glossário, símbolos, constantes e unidades SI.</string>
     <string name="references_subtitle_b">Listas de Concceitos e símbolos.</string>
     <string name="references_header_1">Padronização de Dados e Linguagem Técnica</string>
-
+    <string name="settings_header_1">Unidades e Formatos</string>
+    <string name="settings_header_2">Posicionamento Global</string>
+    <string name="settings_header_3">Sincronização</string>
 
     <string name="lorem_ipsum">Lorem Ipsum</string>
     <string name="hello_blank_fragment">Olá fragmento em branco</string>

@@ -123,6 +123,7 @@
     <string name="submenu_log_entry">Log Entry</string>
     <string name="submenu_view_log_entries">View Log Entries</string>
     <string name="submenu_export_log">Export Log</string>
+    <string name="submenu_export_equiment">Export Equipment</string>
     <string name="submenu_astronomical_constants">Astronomical Constants</string>
     <string name="submenu_astronomical_symbols">Astronomical Symbols</string>
     <string name="submenu_glossary">Glossary</string>
@@ -1377,10 +1378,9 @@
     <string name="references_subtitle">Glossary, symbols, constants, and SI units.</string>
     <string name="references_subtitle_b">Concept lists and symbols.</string>
     <string name="references_header_1">Technical Language and Data Standards</string>
-
-    <string name="settings_header_1">Unidades e Formatos</string>
-    <string name="settings_header_2">Posicionamento Global</string>
-    <string name="settings_header_3">Sincronização</string>
+    <string name="settings_header_1">Units and Formats</string>
+    <string name="settings_header_2">Global Positioning</string>
+    <string name="settings_header_3">Synchronization</string>
 
     <string name="lorem_ipsum">Lorem Ipsum</string>
     <!-- TODO: Remove or change this placeholder text -->

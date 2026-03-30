@@ -29,15 +29,12 @@ public class ToolsFragment extends Fragment {
 
         NavController navController = Navigation.findNavController(view);
 
-        // Grupo 1: Entender o Céu -> FragmentConcepts
         binding.cardGroupConcepts.setOnClickListener(v ->
                 navController.navigate(R.id.action_nav_tools_to_fragment_concepts));
 
-        // Grupo 2: Preparar o Equipamento -> FragmentOptics
         binding.cardGroupOptics.setOnClickListener(v ->
                 navController.navigate(R.id.action_nav_tools_to_fragment_optics));
 
-        // Grupo 3: No Campo -> FragmentNavigation
         binding.cardGroupField.setOnClickListener(v ->
                 navController.navigate(R.id.action_nav_tools_to_fragment_navigation));
 

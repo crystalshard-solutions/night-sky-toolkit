@@ -36,8 +36,8 @@ public class NavigationFragment extends Fragment {
 
     private void setupAlignmentTools() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
-        tools.add(new ConceptsAdapter.ToolModel("Clinometer & Compass", android.R.drawable.ic_menu_mylocation, R.id.nav_clinometer_compass));
-        tools.add(new ConceptsAdapter.ToolModel("Polar Finder", android.R.drawable.ic_menu_compass, R.id.nav_polar_finder));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_compass), android.R.drawable.ic_menu_mylocation, R.id.nav_clinometer_compass));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_polar_finder), android.R.drawable.ic_menu_compass, R.id.nav_polar_finder));
 
         binding.rvAlignmentTools.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvAlignmentTools.setAdapter(new ConceptsAdapter(tools));
@@ -45,14 +45,14 @@ public class NavigationFragment extends Fragment {
 
     private void setupEphemerides() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
-        tools.add(new ConceptsAdapter.ToolModel("Ephemerides", android.R.drawable.ic_menu_mylocation, R.id.nav_ephemerides, () -> {
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_ephemerides), android.R.drawable.ic_menu_mylocation, R.id.nav_ephemerides, () -> {
             requireContext().getSharedPreferences("Ephemerides", Context.MODE_PRIVATE)
                     .edit()
                     .putString("object", getString(R.string.sun))
                     .apply();
         }));
-        tools.add(new ConceptsAdapter.ToolModel("Jupiter Moons", android.R.drawable.ic_menu_view, R.id.nav_jupiter_moons));
-        tools.add(new ConceptsAdapter.ToolModel("Saturn Moons", android.R.drawable.ic_menu_view, R.id.nav_saturn_moons));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_jupiter_moons), android.R.drawable.ic_menu_view, R.id.nav_jupiter_moons));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_saturns_moons), android.R.drawable.ic_menu_view, R.id.nav_saturn_moons));
 
         binding.rvEphemerides.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvEphemerides.setAdapter(new ConceptsAdapter(tools));
@@ -60,9 +60,9 @@ public class NavigationFragment extends Fragment {
 
     private void setupCelestialMath() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
-        tools.add(new ConceptsAdapter.ToolModel("Limiting Mag", android.R.drawable.ic_menu_view, R.id.nav_visual_limiting_magnitude));
-        tools.add(new ConceptsAdapter.ToolModel("Refraction", android.R.drawable.ic_menu_view, R.id.nav_atmospheric_refraction));
-        tools.add(new ConceptsAdapter.ToolModel("Atmospheric Extinction", android.R.drawable.ic_menu_info_details, R.id.nav_atmospheric_extinction));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_visual_limiting_magnitude), android.R.drawable.ic_menu_view, R.id.nav_visual_limiting_magnitude));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_atmospheric_refraction), android.R.drawable.ic_menu_view, R.id.nav_atmospheric_refraction));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_atmospheric_extinction), android.R.drawable.ic_menu_info_details, R.id.nav_atmospheric_extinction));
 
         binding.rvCelestialMath.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvCelestialMath.setAdapter(new ConceptsAdapter(tools));

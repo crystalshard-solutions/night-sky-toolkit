@@ -74,8 +74,8 @@ public class ConceptsFragment extends Fragment {
 
     private void setupGeometry() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
-        tools.add(new ConceptsAdapter.ToolModel("Orbits", android.R.drawable.ic_menu_rotate, R.id.nav_planetary_orbits));
-        tools.add(new ConceptsAdapter.ToolModel("Conjunctions & Oppositions", android.R.drawable.ic_menu_share, R.id.nav_conjunction_opposition));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_planetary_orbits), android.R.drawable.ic_menu_rotate, R.id.nav_planetary_orbits));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_conjunction_opposition), android.R.drawable.ic_menu_share, R.id.nav_conjunction_opposition));
 
         binding.rvGeometry.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvGeometry.setAdapter(new ConceptsAdapter(tools));

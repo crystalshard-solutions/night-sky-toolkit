@@ -37,7 +37,6 @@ public class FeaturedEventsAdapter extends RecyclerView.Adapter<FeaturedEventsAd
     public void onBindViewHolder(@NonNull EventViewHolder holder, int position) {
         HomeFragment.FeaturedEventModel event = eventList.get(position);
 
-        // Lógica de Cores Alternadas (Stellar Palette)
         // @color/stellar_bg_panel (Dark Navy) e @color/stroke (Deep Navy)
         int color = (position % 2 == 0) ? 0xFF111421 : 0xFF1E2235;
         holder.binding.getRoot().setCardBackgroundColor(color);
@@ -61,7 +60,6 @@ public class FeaturedEventsAdapter extends RecyclerView.Adapter<FeaturedEventsAd
         public void bind(HomeFragment.FeaturedEventModel event, Activity activity) {
             binding.txtEventTitle.setText(event.title);
 
-            // 1. Lógica de Tempo (Hoje / Em X dias)
             Calendar now = Calendar.getInstance();
             now.set(Calendar.HOUR_OF_DAY, 0);
             now.set(Calendar.MINUTE, 0);
@@ -85,7 +83,6 @@ public class FeaturedEventsAdapter extends RecyclerView.Adapter<FeaturedEventsAd
             }
             binding.txtEventDescription.setText(timing + " • " + event.description);
 
-            // 2. Seleção de Ícones Genéricos do Sistema Android
             String tag = event.eventTag;
             int iconRes;
 
@@ -105,7 +102,6 @@ public class FeaturedEventsAdapter extends RecyclerView.Adapter<FeaturedEventsAd
 
             binding.imgEventIcon.setImageResource(iconRes);
 
-            // 3. Lógica de Clique e Navegação
             itemView.setOnClickListener(v -> {
                 NavController navController = Navigation.findNavController(v);
 
@@ -116,7 +112,6 @@ public class FeaturedEventsAdapter extends RecyclerView.Adapter<FeaturedEventsAd
                     navController.navigate(R.id.nav_comet_details);
 
                 } else if (tag.startsWith("Ephemerides|")) {
-                    // Agora 'object' possui a string exatamente como o seu strings.xml a define
                     String object = tag.replace("Ephemerides|", "");
                     activity.getSharedPreferences("Ephemerides", MODE_PRIVATE)
                             .edit().putString("object", object).apply();
@@ -124,7 +119,6 @@ public class FeaturedEventsAdapter extends RecyclerView.Adapter<FeaturedEventsAd
 
                 } else if (tag.startsWith("Planetary|")) {
                     String planetEnumStr = tag.replace("Planetary|", "");
-                    // Passa o Enum em string caso a próxima tela precise focar no planeta clicado
                     activity.getSharedPreferences("PlanetaryEvents", MODE_PRIVATE)
                             .edit().putString("selected_planet", planetEnumStr).apply();
                     navController.navigate(event.destinationId);
