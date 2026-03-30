@@ -59,7 +59,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
                         android:layout_marginEnd="16dp"
-                        android:text="@string/menu_concepts"
+                        android:text="@string/concepts_title"
                         android:textColor="@color/white"
                         android:textAppearance="?attr/textAppearanceDisplayMedium"
                         android:textStyle="bold"
@@ -86,7 +86,7 @@
             <TextView
                 style="@style/ToolGroupTitle"
                 android:layout_marginTop="24dp"
-                android:text="Marcadores Temporais e Eventos de Larga Escala" />
+                android:text="@string/concepts_header_1" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvTime"
@@ -102,7 +102,7 @@
             <TextView
                 style="@style/ToolGroupTitle"
                 android:layout_marginTop="24dp"
-                android:text="Controle de Luminosidade Natural" />
+                android:text="@string/concepts_header_2" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvLight"
@@ -118,7 +118,7 @@
             <TextView
                 style="@style/ToolGroupTitle"
                 android:layout_marginTop="24dp"
-                android:text="Orientação Geográfica e Visibilidade do Céu" />
+                android:text="@string/concepts_header_3" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvOrientation"
@@ -134,7 +134,7 @@
             <TextView
                 style="@style/ToolGroupTitle"
                 android:layout_marginTop="24dp"
-                android:text="Mapeamento de Regiões e Fenômenos Sazonais" />
+                android:text="@string/concepts_header_4" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvRegions"
@@ -150,7 +150,7 @@
             <TextView
                 style="@style/ToolGroupTitle"
                 android:layout_marginTop="24dp"
-                android:text="Dinâmica e Geometria Planetária" />
+                android:text="@string/concepts_header_5" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvGeometry"

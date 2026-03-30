@@ -21,7 +21,7 @@
     <string name="menu_ccd_resolution">Resolução do CCD</string>
     <string name="menu_calculators">Calculadoras</string>
     <string name="menu_coordinates">Coordenadas</string>
-    <string name="menu_concepts">Entendendo o Céu</string>
+    <string name="menu_concepts">Conceitos</string>
     <string name="menu_angular_separation">Separação Angular</string>
     <string name="menu_atmospheric_extinction">Extinção Atmosférica</string>
     <string name="menu_coordinate_conversion">Conversão de Coordenadas</string>
@@ -37,7 +37,7 @@
     <string name="menu_export_equipment">Exportar Equipamento</string>
     <string name="menu_navigation">No Campo</string>
     <string name="menu_export_log">Exportar Diário</string>
-    <string name="menu_log">Registros de Bordo</string>
+    <string name="menu_log">Diário de Bordo</string>
     <string name="menu_log_entry">Nova Entrada no Log</string>
     <string name="menu_view_log_entries">Ver Registros</string>
     <string name="menu_references">Referências</string>
@@ -1211,11 +1211,6 @@
     <string name="illuminance_lower">iluminância</string>
     <string name="radioactivity_lower">radioatividade</string>
 
-    <string name="subtext_concepts">Mapas, Estrelas, Órbitas e Referências.</string>
-    <string name="subtext_equipment">Aumento, Razão Focal e Resolução de CCD.</string>
-    <string name="subtext_navigation">Alinhamento, Efemérides e Geometria Celestial.</string>
-    <string name="subtext_astrophotograpy">Captura e Precisão.</string>
-
     <string name="help_concepts">Desvende os segredos das estrelas e aprenda a ler os mapas que guiam os navegadores do cosmos.</string>
     <string name="help_telescope_calculator">Calcula o diâmetro do disco de Airy, comprimento de onda ou abertura.</string>
     <string name="help_angular_separation">Encontra a distância angular entre dois objetos celestes.</string>
@@ -1296,6 +1291,66 @@
     <string name="help_weatherforecast">Previsão de 72 horas incluindo seeing e transparência atmosférica (dados de 7timer.com).</string>
     <string name="help_whats_up_tonight">Informações sobre fenômenos visíveis esta noite, como planetas, informações da Lua e eclipses.</string>
     <string name="help_whats_up_now">Informações sobre quais objetos celestes estão visíveis no céu no momento.</string>
+
+
+    <string name="behind_sun">Atrás do Sol (Superior)</string>
+    <string name="between_earth">Entre a Terra e o Sol</string>
+    <string name="best_afternoon">Melhor visibilidade ao entardecer</string>
+    <string name="best_morning">Melhor visibilidade ao amanhecer</string>
+    <string name="sun_align">Alinhamento com o Sol</string>
+    <string name="max_bright">Brilho máximo e melhor visibilidade</string>
+    <string name="season_change">Mudança de Estação</string>
+    <string name="daylight">Céu Diurno</string>
+    <string name="deep_sky_ideal">Ideal para Céu Profundo</string>
+    <string name="planets_moon_ideal">Observação Lunar/Planetária</string>
+    <string name="observation_window">JANELA DE OBSERVAÇÃO</string>
+    <string name="darkness_astro">Escuridão Astronômica</string>
+    <string name="sky_ideal">Céu Ideal</string>
+
+    <string name="concepts_subtitle">Mapas, Estrelas, Órbitas e Referências.</string>
+    <string name="equipment_subtitle">Aumento, Razão Focal e Resolução de CCD.</string>
+    <string name="navigation_subtitle">Alinhamento, Efemérides e Geometria Celestial.</string>
+    <string name="astrophotography_subtitle">Captura e Precisão.</string>
+    <string name="tools_title">Prepare sua lente</string>
+    <string name="tools_subtitle">Explore instrumentos de precisão desenhados para desbravar o céu noturno e suas mecânicas.</string>
+    <string name="concepts_title">Entendendo o Céu</string>
+    <string name="concepts_header_1">Marcadores Temporais e Eventos de Larga Escala</string>
+    <string name="concepts_header_2">Controle de Luminosidade Natural</string>
+    <string name="concepts_header_3">Orientação Geográfica e Visibilidade do Céu</string>
+    <string name="concepts_header_4">Mapeamento de Regiões e Fenômenos Sazonais</string>
+    <string name="concepts_header_5">Dinâmica e Geometria Planetária</string>
+    <string name="equipment_header_1">Inventário de Equipamentos</string>
+    <string name="navigation_subtitle_b">Oriente seu equipamento e localize alvos em tempo real com precisão matemática.</string>
+
+    <string name="navigation_header_1">Alinhamento e Referencial de Rastreio</string>
+    <string name="navigation_header_2">Cálculo de Posicionamento Instantâneo</string>
+    <string name="navigation_header_3">Quantificação de Interferência Atmosférica</string>
+    <string name="astrophotography_subtitle_b">Domine o tempo de exposição e a luz profunda para capturar a beleza oculta do cosmos.</string>
+    <string name="astrophotography_header_1">Otimização de Rendimento Fotográfico</string>
+    <string name="astrophotography_header_2">Cronometria e Estabilidade da Captura</string>
+    <string name="exploring_title">Consulte os astros</string>
+    <string name="exploring_subtitle">Navegue por catálogos profundos e utilize calculadoras para processar dados celestes.</string>
+    <string name="catalogs_subtitle">Sistema Solar, Estrelas e Céus Profundos.</string>
+    <string name="calculators_title">Calculadoras</string>
+    <string name="calculators_subtitle">Cálculos óticos, astronômicos e físicos.</string>
+    <string name="calculators_subtitle_b">Calcule e converta medidas.</string>
+    <string name="catalogs_subtitle_b">Viaje pelos catálogos estelares e encontre seu próximo alvo entre milhões de objetos celestes.</string>
+    <string name="catalogs_header_1">Indexação de Objetos de Céu Profundo</string>
+    <string name="catalogs_header_2">Rastreio de Objetos Transientes e Móveis</string>
+    <string name="catalogs_header_3">Catálogos de Estrelas</string>
+    <string name="catalogs_header_4">Tipologia e Evolução Estelar</string>
+    <string name="calculators_header_1">Conversões de Sistemas</string>
+    <string name="calculators_header_2">Distância entre estrelas</string>
+    <string name="calculators_header_3">Brilho e Distortão</string>
+    <string name="definitions_title">Sua história no céu</string>
+    <string name="definitions_subtitle">Documente suas jornadas de observação e consulte os fundamentos que regem o cosmos.</string>
+    <string name="log_subtitle">Registros de observação, histórico e exportação.</string>
+    <string name="log_subtitle_b">Registre suas sessões, anote detalhes atmosféricos e preserve suas memórias sob as estrelas.</string>
+    <string name="log_header_1">Registro e Gestão de Dados Observacionais</string>
+    <string name="references_subtitle">Glossário, símbolos, constantes e unidades SI.</string>
+    <string name="references_subtitle_b">Listas de Concceitos e símbolos.</string>
+    <string name="references_header_1">Padronização de Dados e Linguagem Técnica</string>
+
 
     <string name="lorem_ipsum">Lorem Ipsum</string>
     <string name="hello_blank_fragment">Olá fragmento em branco</string>

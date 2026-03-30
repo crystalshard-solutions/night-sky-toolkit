@@ -44,7 +44,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Prepare sua lente"
+                        android:text="@string/tools_title"
                         android:textColor="@color/white"
                         android:textAppearance="?attr/textAppearanceDisplayMedium"
                         android:textStyle="bold"
@@ -54,7 +54,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="Explore instrumentos de precisão desenhados para desbravar o céu noturno e suas mecânicas."
+                        android:text="@string/tools_subtitle"
                         android:textColor="@color/stellar_dim_gray"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:lineSpacingExtra="4dp" />
@@ -109,7 +109,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
                         android:layout_marginEnd="16dp"
-                        android:text="@string/menu_concepts"
+                        android:text="@string/concepts_title"
                         android:textColor="@color/white"
                         android:textAppearance="?attr/textAppearanceTitleMedium"
                         android:textStyle="bold"
@@ -120,7 +120,7 @@
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="@string/subtext_concepts"
+                        android:text="@string/concepts_subtitle"
                         android:textColor="@color/stellar_dim_gray"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:layout_marginTop="2dp"
@@ -193,7 +193,7 @@
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="@string/subtext_equipment"
+                        android:text="@string/equipment_subtitle"
                         android:textColor="@color/stellar_dim_gray"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:layout_marginTop="2dp"
@@ -266,7 +266,7 @@
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="@string/subtext_navigation"
+                        android:text="@string/navigation_subtitle"
                         android:textColor="@color/stellar_dim_gray"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:layout_marginTop="2dp"

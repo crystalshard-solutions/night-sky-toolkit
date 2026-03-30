@@ -59,7 +59,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
                         android:layout_marginEnd="16dp"
-                        android:text="No Campo"
+                        android:text="@string/menu_navigation"
                         android:textColor="@color/white"
                         android:textAppearance="?attr/textAppearanceDisplayMedium"
                         android:textStyle="bold"
@@ -72,7 +72,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="Oriente seu equipamento e localize alvos em tempo real com precisão matemática."
+                        android:text="@string/navigation_subtitle_b"
                         android:textColor="@color/text_gray_2"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:lineSpacingExtra="3dp"
@@ -86,7 +86,7 @@
             <TextView
                 style="@style/ToolGroupTitle"
                 android:layout_marginTop="24dp"
-                android:text="Alinhamento e Referencial de Rastreio" />
+                android:text="@string/navigation_header_1" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvAlignmentTools"
@@ -102,7 +102,7 @@
             <TextView
                 style="@style/ToolGroupTitle"
                 android:layout_marginTop="24dp"
-                android:text="Cálculo de Posicionamento Instantâneo" />
+                android:text="@string/navigation_header_2" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvEphemerides"
@@ -118,7 +118,7 @@
             <TextView
                 style="@style/ToolGroupTitle"
                 android:layout_marginTop="24dp"
-                android:text="Quantificação de Interferência Atmosférica" />
+                android:text="@string/navigation_header_3" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvCelestialMath"

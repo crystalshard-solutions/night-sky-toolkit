@@ -64,15 +64,12 @@ public class DeepSkyAdapter extends RecyclerView.Adapter<DeepSkyAdapter.DeepSkyV
         }
 
         public void bind(DeepSkyModel object, Activity activity) {
-            // Textos principais
-            binding.txtObjectName.setText(String.format("%s - %s", object.id, object.name));
+            binding.txtObjectName.setText(String.format("%s", object.name));
             binding.txtObjectType.setText(object.type);
             binding.txtObjectMag.setText(String.format("MAG %.1f", object.magnitude));
 
-            // Agora preenchendo a altitude que existe no seu XML
             binding.txtObjectAlt.setText(String.format("Alt: %.0f°", object.altitude));
 
-            // O Glide agora vai brilhar sem a máscara de tinta
             com.bumptech.glide.Glide.with(activity)
                     .load(object.imageRes)
                     .placeholder(android.R.drawable.ic_menu_gallery)
@@ -82,7 +79,6 @@ public class DeepSkyAdapter extends RecyclerView.Adapter<DeepSkyAdapter.DeepSkyV
 
             setDifficultyChip(object.magnitude);
 
-            // Clique para Detalhes
             itemView.setOnClickListener(v -> {
                 androidx.navigation.NavController navController = androidx.navigation.Navigation.findNavController(v);
                 String cleanId = object.id.replaceAll("[^0-9]", "");

@@ -22,7 +22,7 @@
     <string name="menu_ccd_resolution">CCD Resolution</string>
     <string name="menu_calculators">Calculators</string>
     <string name="menu_coordinates">Coordinates</string>
-    <string name="menu_concepts">Understanding the Sky</string>
+    <string name="menu_concepts">Concepts</string>
     <string name="menu_angular_separation">Angular Separation</string>
     <string name="menu_atmospheric_extinction">Atmospheric Extinction</string>
     <string name="menu_coordinate_conversion">Coordinate Conversion</string>
@@ -1238,11 +1238,6 @@
     <string name="illuminance_lower">illuminance</string>
     <string name="radioactivity_lower">radioactivity</string>
 
-    <!-- Subtexts -->
-    <string name="subtext_concepts">Maps, Stars, Orbits and References.</string>
-    <string name="subtext_equipment">Magnification, F-ratio and CCD Resolution.</string>
-    <string name="subtext_navigation">Aligment, Ephemerides and Celestial Geometry.</string>
-    <string name="subtext_astrophotograpy">Capture and Precision.</string>
 
     <!-- Help -->
     <string name="help_concepts">Desvende os segredos das estrelas e aprenda a ler os mapas que guiam os navegadores do cosmos.</string>
@@ -1325,6 +1320,67 @@
     <string name="help_weatherforecast">72-hour forecast including seeing and atmosphere transparency (data from 7timer.com).</string>
     <string name="help_whats_up_tonight">Information on visible phenomena tonight, like planets, Moon info, and eclipses.</string>
     <string name="help_whats_up_now">Information on which celestial objects are currently visible in the sky.</string>
+
+    <string name="behind_sun">Behind the Sun (Superior)</string>
+    <string name="between_earth">Between the Earth and the Sun</string>
+    <string name="best_afternoon">Best visibility at sunset</string>
+    <string name="best_morning">Best visibility at sunrise</string>
+    <string name="sun_align">Alignment with the Sun</string>
+    <string name="max_bright">Maximum brightness and best visibility</string>
+    <string name="season_change">Change of Season</string>
+    <string name="daylight">Daytime Sky</string>
+    <string name="deep_sky_ideal">Ideal for Deep Sky</string>
+    <string name="planets_moon_ideal">Lunar/Planetary Observation</string>
+    <string name="observation_window">OBSERVATION WINDOW</string>
+    <string name="darkness_astro">Astronomical Darkness</string>
+    <string name="sky_ideal">Ideal Sky</string>
+
+    <string name="concepts_subtitle">Maps, Stars, Orbits and References.</string>
+    <string name="equipment_subtitle">Magnification, F-ratio and CCD Resolution.</string>
+    <string name="navigation_subtitle">Aligment, Ephemerides and Celestial Geometry.</string>
+    <string name="astrophotography_subtitle">Capture and Precision.</string>
+    <string name="tools_title">Ready your lens</string>
+    <string name="tools_subtitle">Explore precision instruments built to navigate the night sky and its mechanics.</string>
+    <string name="concepts_title">Understanding the Sky</string>
+    <string name="concepts_header_1">Temporal Markers and Large-Scale Events</string>
+    <string name="concepts_header_2">Natural Luminosity Control</string>
+    <string name="concepts_header_3">Geographic Alignment and Sky Visibility</string>
+    <string name="concepts_header_4">Region Mapping and Seasonal Phenomena</string>
+    <string name="concepts_header_5">Planetary Dynamics and Geometry</string>
+    <string name="equipment_header_1">Equipment Inventory</string>
+    <string name="navigation_subtitle_b">Align your gear and locate targets in real-time with mathematical precision.</string>
+    <string name="navigation_header_1">Alignment and Tracking Frames</string>
+    <string name="navigation_header_2">Real-Time Position Computing</string>
+    <string name="navigation_header_3">Atmospheric Interference Metrics</string>
+    <string name="astrophotography_subtitle_b">Master exposure times and deep-field light to capture the hidden beauty of the cosmos.</string>
+    <string name="astrophotography_header_1">Optimizing Photographic Output</string>
+    <string name="astrophotography_header_2">Capture Timing and Stability</string>
+    <string name="exploring_title">Consult the Heavens</string>
+    <string name="exploring_subtitle">Browse deep catalogs and use calculators to process celestial data.</string>
+    <string name="catalogs_subtitle">Solar System, Stars, and Deep Sky.</string>
+    <string name="catalogs_subtitle_b">Journey through stellar catalogs and find your next target among millions of celestial objects.</string>
+    <string name="catalogs_header_1">Deep Sky Object Indexing</string>
+    <string name="catalogs_header_2">Transient and Moving Object Tracking</string>
+    <string name="catalogs_header_3">Star Catalogs</string>
+    <string name="catalogs_header_4">Stellar Typology and Evolution</string>
+    <string name="calculators_title">Calculators</string>
+    <string name="calculators_subtitle">Optical, Astronomical, and Physical Calculations.</string>
+    <string name="calculators_subtitle_b">Compute and convert measurements.</string>
+    <string name="calculators_header_1">Coordinate System Conversions</string>
+    <string name="calculators_header_2">Interstellar Distances</string>
+    <string name="calculators_header_3">Luminosity and Distortion</string>
+    <string name="definitions_title">Your Legacy in the Sky</string>
+    <string name="definitions_subtitle">Document your observation journeys and study the laws governing the cosmos.</string>
+    <string name="log_subtitle">Observation logs, history, and exports.</string>
+    <string name="log_subtitle_b">Log your sessions, record atmospheric details, and preserve your memories under the stars.</string>
+    <string name="log_header_1">Managing Observational Data and Logs</string>
+    <string name="references_subtitle">Glossary, symbols, constants, and SI units.</string>
+    <string name="references_subtitle_b">Concept lists and symbols.</string>
+    <string name="references_header_1">Technical Language and Data Standards</string>
+
+    <string name="settings_header_1">Unidades e Formatos</string>
+    <string name="settings_header_2">Posicionamento Global</string>
+    <string name="settings_header_3">Sincronização</string>
 
     <string name="lorem_ipsum">Lorem Ipsum</string>
     <!-- TODO: Remove or change this placeholder text -->

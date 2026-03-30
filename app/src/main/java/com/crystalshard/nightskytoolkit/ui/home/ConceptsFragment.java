@@ -37,9 +37,9 @@ public class ConceptsFragment extends Fragment {
 
     private void setupTime() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
-        tools.add(new ConceptsAdapter.ToolModel("Astro Time", android.R.drawable.ic_menu_recent_history, R.id.nav_astronomical_time));
-        tools.add(new ConceptsAdapter.ToolModel("Equinoxes", android.R.drawable.ic_menu_today, R.id.nav_equinoxes));
-        tools.add(new ConceptsAdapter.ToolModel("Eclipses", android.R.drawable.ic_menu_compass, R.id.nav_eclipses));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_astronomical_time), android.R.drawable.ic_menu_recent_history, R.id.nav_astronomical_time));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_equinoxes), android.R.drawable.ic_menu_today, R.id.nav_equinoxes));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_eclipses), android.R.drawable.ic_menu_compass, R.id.nav_eclipses));
 
         binding.rvTime.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvTime.setAdapter(new ConceptsAdapter(tools));
@@ -47,8 +47,8 @@ public class ConceptsFragment extends Fragment {
 
     private void setupLight() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
-        tools.add(new ConceptsAdapter.ToolModel("Solar Calendar", android.R.drawable.ic_menu_today, R.id.nav_solar_calendar));
-        tools.add(new ConceptsAdapter.ToolModel("Moon Calendar", android.R.drawable.ic_menu_month, R.id.nav_moon_calendar));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_solar_calendar), android.R.drawable.ic_menu_today, R.id.nav_solar_calendar));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_moon_calendar), android.R.drawable.ic_menu_month, R.id.nav_moon_calendar));
 
         binding.rvLight.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvLight.setAdapter(new ConceptsAdapter(tools));
@@ -56,8 +56,8 @@ public class ConceptsFragment extends Fragment {
 
     private void setupOrientation() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
-        tools.add(new ConceptsAdapter.ToolModel("Planisphere", android.R.drawable.ic_menu_mylocation, R.id.nav_planisphere));
-        tools.add(new ConceptsAdapter.ToolModel("Daylight Map", android.R.drawable.ic_menu_mapmode, R.id.nav_daylight_map));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_planisphere), android.R.drawable.ic_menu_mylocation, R.id.nav_planisphere));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_daylight_map), android.R.drawable.ic_menu_mapmode, R.id.nav_daylight_map));
 
         binding.rvOrientation.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvOrientation.setAdapter(new ConceptsAdapter(tools));
@@ -65,8 +65,8 @@ public class ConceptsFragment extends Fragment {
 
     private void setupRegions() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
-        tools.add(new ConceptsAdapter.ToolModel("Constellations", android.R.drawable.ic_menu_edit, R.id.nav_constellations));
-        tools.add(new ConceptsAdapter.ToolModel("Meteor Showers", android.R.drawable.ic_menu_slideshow, R.id.nav_meteor_showers));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_constellations), android.R.drawable.ic_menu_edit, R.id.nav_constellations));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_meteor_showers), android.R.drawable.ic_menu_slideshow, R.id.nav_meteor_showers));
 
         binding.rvRegions.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvRegions.setAdapter(new ConceptsAdapter(tools));

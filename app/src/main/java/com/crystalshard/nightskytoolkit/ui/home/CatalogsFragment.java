@@ -37,9 +37,9 @@ public class CatalogsFragment extends Fragment {
 
     private void setupIndexing() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
-        tools.add(new ConceptsAdapter.ToolModel("Messier Catalog", android.R.drawable.ic_menu_search, R.id.nav_messier_catalog));
-        tools.add(new ConceptsAdapter.ToolModel("Caldwell Catalog", android.R.drawable.ic_menu_search, R.id.nav_caldwell_catalog));
-        tools.add(new ConceptsAdapter.ToolModel("NGC/IC Search", android.R.drawable.ic_search_category_default, R.id.nav_ngc_ic_catalog_search));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_messier_catalog), android.R.drawable.ic_menu_search, R.id.nav_messier_catalog));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_caldwell_catalog), android.R.drawable.ic_menu_search, R.id.nav_caldwell_catalog));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_ngc_ic_catalog), android.R.drawable.ic_search_category_default, R.id.nav_ngc_ic_catalog_search));
 
         binding.rvIndexing.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvIndexing.setAdapter(new ConceptsAdapter(tools));
@@ -47,9 +47,9 @@ public class CatalogsFragment extends Fragment {
 
     private void setupSearching() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
-        tools.add(new ConceptsAdapter.ToolModel("Satellites", android.R.drawable.ic_menu_send, R.id.nav_satellites_search));
-        tools.add(new ConceptsAdapter.ToolModel("Comets", android.R.drawable.ic_menu_search, R.id.nav_comets_search));
-        tools.add(new ConceptsAdapter.ToolModel("N.E. Asteroids", android.R.drawable.ic_menu_help, R.id.nav_nea_search));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_satellite), android.R.drawable.ic_menu_send, R.id.nav_satellites_search));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_comets), android.R.drawable.ic_menu_search, R.id.nav_comets_search));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_near_earth_asteroid), android.R.drawable.ic_menu_help, R.id.nav_nea_search));
 
         binding.rvSearching.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvSearching.setAdapter(new ConceptsAdapter(tools));
@@ -57,9 +57,9 @@ public class CatalogsFragment extends Fragment {
 
     private void setupStars() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
-        tools.add(new ConceptsAdapter.ToolModel("Brightest Stars", android.R.drawable.btn_star_big_on, R.id.nav_brightest_stars));
-        tools.add(new ConceptsAdapter.ToolModel("Variable Stars", android.R.drawable.ic_menu_gallery, R.id.nav_variable_stars_search));
-        tools.add(new ConceptsAdapter.ToolModel("Binary Stars", android.R.drawable.ic_menu_share, R.id.nav_binary_stars_search));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_brightest_stars), android.R.drawable.btn_star_big_on, R.id.nav_brightest_stars));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_variable_stars), android.R.drawable.ic_menu_gallery, R.id.nav_variable_stars_search));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_visual_binary_stars), android.R.drawable.ic_menu_share, R.id.nav_binary_stars_search));
 
 
         binding.rvStars.setLayoutManager(new GridLayoutManager(getContext(), 2));
@@ -68,8 +68,8 @@ public class CatalogsFragment extends Fragment {
 
     private void setupEvolution() {
         List<ConceptsAdapter.ToolModel> tools = new ArrayList<>();
-        tools.add(new ConceptsAdapter.ToolModel("Stellar Classification", android.R.drawable.ic_menu_sort_alphabetically, R.id.nav_stellar_classification));
-        tools.add(new ConceptsAdapter.ToolModel("H-R Diagram", android.R.drawable.ic_menu_gallery, R.id.nav_hertzsprung_russel_diagram));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_stellar_classification), android.R.drawable.ic_menu_sort_alphabetically, R.id.nav_stellar_classification));
+        tools.add(new ConceptsAdapter.ToolModel(getString(R.string.submenu_hertzsprung_russel_diagram), android.R.drawable.ic_menu_gallery, R.id.nav_hertzsprung_russel_diagram));
 
         binding.rvEvolution.setLayoutManager(new GridLayoutManager(getContext(), 2));
         binding.rvEvolution.setAdapter(new ConceptsAdapter(tools));

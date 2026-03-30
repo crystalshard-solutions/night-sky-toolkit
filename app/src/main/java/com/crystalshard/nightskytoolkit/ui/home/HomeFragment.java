@@ -93,7 +93,6 @@ public class HomeFragment extends Fragment {
         featuredEvents.addAll(getUpcomingComets(now));
         featuredEvents.addAll(getNextLunarPhases(now));
 
-        // Ordenação Cronológica para a RecyclerView
         featuredEvents.sort((e1, e2) -> e1.date.compareTo(e2.date));
 
         if (!featuredEvents.isEmpty()) {
@@ -124,36 +123,36 @@ public class HomeFragment extends Fragment {
             if (i == 0 || i == 1) { // Mercúrio e Vênus
                 if (cDate != null && cDate.after(now)) {
                     if (nextGeneralConj == null || cDate.before(nextGeneralConj.date)) {
-                        nextGeneralConj = new FeaturedEventModel(R.string.conjunction + ": " + pName, cDate, "Atrás do Sol (Superior)", R.id.nav_conjunction_opposition, tag);
+                        nextGeneralConj = new FeaturedEventModel(getString(R.string.conjunction) + ": " + pName, cDate, getString(R.string.behind_sun), R.id.nav_conjunction_opposition, tag);
                     }
                 }
 
                 if (oDate != null && oDate.after(now)) {
                     if (nextInfConj == null || oDate.before(nextInfConj.date)) {
-                        nextInfConj = new FeaturedEventModel(R.string.inferior_conjunction + ": " + pName, oDate, "Entre a Terra e o Sol", R.id.nav_conjunction_opposition, tag);
+                        nextInfConj = new FeaturedEventModel(getString(R.string.inferior_conjunction) + ": " + pName, oDate, getString(R.string.between_earth), R.id.nav_conjunction_opposition, tag);
                     }
                 }
 
                 Elongation ee = Planets.getNextGreatestEasternElongation(now, p);
                 if (ee != null && ee.date.after(now) && (nextEastElong == null || ee.date.before(nextEastElong.date))) {
-                    nextEastElong = new FeaturedEventModel("Elongação Leste: " + pName, ee.date, "Melhor visibilidade ao entardecer", R.id.nav_conjunction_opposition, tag);
+                    nextEastElong = new FeaturedEventModel(getString(R.string.greatest_eastern_elongation) + ": " + pName, ee.date, getString(R.string.best_afternoon), R.id.nav_conjunction_opposition, tag);
                 }
 
                 Elongation we = Planets.getNextGreatestWesternElongation(now, p);
                 if (we != null && we.date.after(now) && (nextWestElong == null || we.date.before(nextWestElong.date))) {
-                    nextWestElong = new FeaturedEventModel("Elongação Oeste: " + pName, we.date, "Melhor visibilidade ao amanhecer", R.id.nav_conjunction_opposition, tag);
+                    nextWestElong = new FeaturedEventModel(getString(R.string.greatest_western_elongation) + ": " + pName, we.date, getString(R.string.best_morning), R.id.nav_conjunction_opposition, tag);
                 }
 
             } else { // Planetas Externos
                 if (cDate != null && cDate.after(now)) {
                     if (nextGeneralConj == null || cDate.before(nextGeneralConj.date)) {
-                        nextGeneralConj = new FeaturedEventModel("Conjunção: " + pName, cDate, "Alinhamento com o Sol", R.id.nav_conjunction_opposition, tag);
+                        nextGeneralConj = new FeaturedEventModel(getString(R.string.conjunction) + ": " + pName, cDate, getString(R.string.sun_align), R.id.nav_conjunction_opposition, tag);
                     }
                 }
 
                 if (oDate != null && oDate.after(now)) {
                     if (nextOpp == null || oDate.before(nextOpp.date)) {
-                        nextOpp = new FeaturedEventModel("Oposição: " + pName, oDate, "Brilho máximo e melhor visibilidade", R.id.nav_conjunction_opposition, tag);
+                        nextOpp = new FeaturedEventModel(getString(R.string.opposition) + ": " + pName, oDate, getString(R.string.max_bright), R.id.nav_conjunction_opposition, tag);
                     }
                 }
             }
@@ -181,8 +180,8 @@ public class HomeFragment extends Fragment {
                 if (e.maximumEclipse.after(now) && (nextLunar == null || e.maximumEclipse.before(nextLunar.maximumEclipse))) nextLunar = e;
             }
         }
-        if (nextSolar != null) events.add(new FeaturedEventModel("Eclipse Solar " + nextSolar.type, nextSolar.maximumEclipse, "Evento Solar", R.id.nav_eclipses, "Eclipse"));
-        if (nextLunar != null) events.add(new FeaturedEventModel("Eclipse Lunar " + nextLunar.type, nextLunar.maximumEclipse, "Evento Lunar", R.id.nav_eclipses, "Eclipse"));
+        if (nextSolar != null) events.add(new FeaturedEventModel(getString(R.string.solar_eclipse) + " " + nextSolar.type, nextSolar.maximumEclipse, getString(R.string.submenu_eclipses), R.id.nav_eclipses, "Eclipse"));
+        if (nextLunar != null) events.add(new FeaturedEventModel(getString(R.string.lunar_eclipse) + " " + nextLunar.type, nextLunar.maximumEclipse, getString(R.string.submenu_eclipses), R.id.nav_eclipses, "Eclipse"));
         return events;
     }
 
@@ -195,7 +194,7 @@ public class HomeFragment extends Fragment {
             for (EquinoxType type : EquinoxType.values()) {
                 Calendar d = Equinoxes.getEquinox(y, type);
                 if (d.after(now) && (next == null || d.before(next.date))) {
-                    next = new FeaturedEventModel(formatEquinoxName(type), d, "Mudança de Estação", R.id.nav_equinoxes, "Equinox");
+                    next = new FeaturedEventModel(formatEquinoxName(type), d, getString(R.string.season_change), R.id.nav_equinoxes, "Equinox");
                 }
             }
         }
@@ -260,14 +259,13 @@ public class HomeFragment extends Fragment {
         List<FeaturedEventModel> events = new ArrayList<>();
         List<FeaturedEventModel> nextPhases = new ArrayList<>();
 
-        // Captura o nome da Lua traduzido de forma segura
         String moonName = getString(R.string.moon);
         String tag = "Ephemerides|" + moonName;
 
-        nextPhases.add(new FeaturedEventModel(getString(R.string.newm), Moon.getNextNewMoonOld(now), "Início do Ciclo Lunar", R.id.nav_ephemerides, tag));
-        nextPhases.add(new FeaturedEventModel("Quarto Crescente", Moon.getNextFirstQuarterOld(now), "Fase Crescente", R.id.nav_ephemerides, tag));
-        nextPhases.add(new FeaturedEventModel(getString(R.string.full), Moon.getNextFullMoonOld(now), "Iluminação Máxima", R.id.nav_ephemerides, tag));
-        nextPhases.add(new FeaturedEventModel("Quarto Minguante", Moon.getNextLastQuarterOld(now), "Fase Minguante", R.id.nav_ephemerides, tag));
+        nextPhases.add(new FeaturedEventModel(getString(R.string.newm), Moon.getNextNewMoonOld(now), getString(R.string.moon_phase), R.id.nav_ephemerides, tag));
+        nextPhases.add(new FeaturedEventModel(getString(R.string.first_quarter), Moon.getNextFirstQuarterOld(now), getString(R.string.moon_phase), R.id.nav_ephemerides, tag));
+        nextPhases.add(new FeaturedEventModel(getString(R.string.full), Moon.getNextFullMoonOld(now), getString(R.string.moon_phase), R.id.nav_ephemerides, tag));
+        nextPhases.add(new FeaturedEventModel(getString(R.string.last_quarter), Moon.getNextLastQuarterOld(now), getString(R.string.moon_phase), R.id.nav_ephemerides, tag));
 
         nextPhases.sort((e1, e2) -> e1.date.compareTo(e2.date));
 
@@ -277,8 +275,6 @@ public class HomeFragment extends Fragment {
 
         return events;
     }
-
-    // --- MÉTODOS DE SUPORTE À UI (HERO, PLANETAS, DEEP SKY) ---
 
     private void updateHeroCard(Calendar utcDate) {
         double prefTimezone = 0.0;
@@ -359,16 +355,16 @@ public class HomeFragment extends Fragment {
 
         String statusText;
         if (isDaytime) {
-            statusText = "Céu Diurno";
+            statusText = getString(R.string.daylight);
         } else if (idealStart != -1) {
             int currentNightMin = nowMin < 720 ? nowMin + 1440 : nowMin;
             if (currentNightMin >= idealStart && currentNightMin < idealEnd) {
-                statusText = "Ideal para Céu Profundo";
+                statusText = getString(R.string.deep_sky_ideal);
             } else {
-                statusText = "Observação Lunar/Planetária";
+                statusText = getString(R.string.planets_moon_ideal);
             }
         } else {
-            statusText = "Observação Lunar/Planetária";
+            statusText = getString(R.string.planets_moon_ideal);
         }
 
         binding.txtNightQuality.setText(statusText);
@@ -405,7 +401,6 @@ public class HomeFragment extends Fragment {
             HorizonCoordinate hor = Coordinate.convertEquToHor(utcDate, longitude, latitude, Planets.getApparentEquPos(utcDate, p));
 
             if (hor.altitude > 0) {
-                // Prepara os dados extras para o desenho da fase
                 boolean drawPhase = (p == PlanetEnum.Mercury || p == PlanetEnum.Venus);
                 double phase = 1.0;
                 boolean darkLeft = false;
@@ -417,13 +412,12 @@ public class HomeFragment extends Fragment {
                     darkLeft = nextOpp.getTimeInMillis() > nextConj.getTimeInMillis();
                 }
 
-                // Adiciona o planeta na lista com o modelo atualizado
                 visiblePlanets.add(new PlanetsAdapter.PlanetModel(
                         getString(planetConstants.planets[i].name),
                         Planets.getMagnitude(utcDate, p),
                         hor.altitude,
                         Utility.getPlanetIcon(p),
-                        p,           // Passamos o Enum para o Adapter saber qual planeta é
+                        p,
                         drawPhase,
                         phase,
                         darkLeft

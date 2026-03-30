@@ -47,7 +47,6 @@ public class PlanetsAdapter extends RecyclerView.Adapter<PlanetsAdapter.PlanetVi
         return planetList.size();
     }
 
-    // --- MODELO ATUALIZADO ---
     public static class PlanetModel {
         public String name;
         public double magnitude;
@@ -71,7 +70,6 @@ public class PlanetsAdapter extends RecyclerView.Adapter<PlanetsAdapter.PlanetVi
         }
     }
 
-    // --- VIEWHOLDER ATUALIZADO ---
     static class PlanetViewHolder extends RecyclerView.ViewHolder {
         private final ItemPlanetHorizontalBinding binding;
 
@@ -87,7 +85,6 @@ public class PlanetsAdapter extends RecyclerView.Adapter<PlanetsAdapter.PlanetVi
             binding.imgPlanetIcon.setImageResource(planet.iconRes);
 
             Context context = itemView.getContext();
-            // Cores do horizonte
             if (planet.altitude > 30) {
                 binding.txtPlanetAlt.setTextColor(ContextCompat.getColor(context, R.color.difficulty_easy));
             } else if (planet.altitude > 10) {
@@ -96,16 +93,13 @@ public class PlanetsAdapter extends RecyclerView.Adapter<PlanetsAdapter.PlanetVi
                 binding.txtPlanetAlt.setTextColor(ContextCompat.getColor(context, R.color.difficulty_hard));
             }
 
-            // --- LÓGICA DE DESENHO DA FASE ---
             if (planet.drawPhase) {
                 binding.imgPlanetIcon.drawPhase = true;
                 binding.imgPlanetIcon.phase = planet.phase;
                 binding.imgPlanetIcon.darkLeft = planet.darkLeft;
 
-                // Usa .post() para garantir que a View já tem dimensões (height/width) carregadas
                 binding.imgPlanetIcon.post(() -> {
                     double sizeRatio = binding.imgPlanetIcon.getHeight() / 200.0d;
-                    // Define o raio específico de ajuste para Vênus (97) ou Mercúrio (95)
                     double radiusBase = (planet.planetEnum == PlanetEnum.Venus) ? 97.0d : 95.0d;
 
                     binding.imgPlanetIcon.radius = (int) Math.round(radiusBase * sizeRatio);
@@ -114,12 +108,10 @@ public class PlanetsAdapter extends RecyclerView.Adapter<PlanetsAdapter.PlanetVi
                     binding.imgPlanetIcon.invalidate();
                 });
             } else {
-                // Para os outros planetas, garante que o canvas de sombra fique desativado
                 binding.imgPlanetIcon.drawPhase = false;
                 binding.imgPlanetIcon.invalidate();
             }
 
-            // Ação de Clique
             itemView.setOnClickListener(v -> {
                 if (planet.planetEnum.equals(Jupiter)){
                     Navigation.findNavController(v).navigate(R.id.nav_jupiter_moons);

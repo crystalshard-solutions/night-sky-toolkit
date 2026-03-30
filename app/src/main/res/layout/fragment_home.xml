@@ -42,7 +42,7 @@
                             android:id="@+id/txtNightStatusLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="JANELA DE OBSERVAÇÃO"
+                            android:text="@string/observation_window"
                             android:textColor="@color/stellar_gold"
                             android:textAppearance="?attr/textAppearanceLabelMedium"
                             android:letterSpacing="0.1"
@@ -55,7 +55,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="Céu Profundo Disponível"
+                            android:text="@string/deep_sky_ideal"
                             android:textColor="@color/white"
                             android:textAppearance="?attr/textAppearanceHeadlineSmall"
                             android:textStyle="bold"
@@ -105,7 +105,7 @@
                                 android:layout_columnWeight="1"
                                 android:layout_marginBottom="16dp"
                                 android:orientation="vertical">
-                                <TextView style="@style/HeroLabel" android:text="Crepúsculo Ast." />
+                                <TextView style="@style/HeroLabel" android:text="@string/darkness_astro" />
                                 <TextView android:id="@+id/txtAstroTwilightRange" style="@style/HeroValue" tools:text="19:15 — 04:42" />
                             </LinearLayout>
 
@@ -115,7 +115,7 @@
                                 android:layout_columnWeight="1"
                                 android:layout_marginBottom="16dp"
                                 android:orientation="vertical">
-                                <TextView style="@style/HeroLabel" android:textColor="@color/stellar_gold" android:text="Céu Ideal (DSO)" />
+                                <TextView style="@style/HeroLabel" android:textColor="@color/stellar_gold" android:text="@string/sky_ideal" />
                                 <TextView android:id="@+id/txtDeepSkyRange" style="@style/HeroValue" tools:text="22:30 — 04:42" />
                             </LinearLayout>
 
@@ -124,7 +124,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_columnWeight="1"
                                 android:orientation="vertical">
-                                <TextView style="@style/HeroLabel" android:text="Sol (Nascer/Pôr)" />
+                                <TextView style="@style/HeroLabel" android:text="@string/sunrise_sunset" />
                                 <TextView android:id="@+id/txtSunRange" style="@style/HeroValue" tools:text="05:50 — 18:10" />
                             </LinearLayout>
 
@@ -133,7 +133,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_columnWeight="1"
                                 android:orientation="vertical">
-                                <TextView style="@style/HeroLabel" android:text="Lua (Nascer/Pôr)" />
+                                <TextView style="@style/HeroLabel" android:text="@string/moonrise_moonset" />
                                 <TextView android:id="@+id/txtMoonRange" style="@style/HeroValue" tools:text="14:20 — 02:15" />
                             </LinearLayout>
                         </GridLayout>

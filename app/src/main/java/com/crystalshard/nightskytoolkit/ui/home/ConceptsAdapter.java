@@ -12,19 +12,16 @@ public class ConceptsAdapter extends RecyclerView.Adapter<ConceptsAdapter.ToolVi
 
     private final List<ToolModel> toolList;
 
-    // Construtor do Adapter
     public ConceptsAdapter(List<ToolModel> toolList) {
         this.toolList = toolList;
     }
 
-    // --- CLASSE DE MODELO INTERNA ---
     public static class ToolModel {
         public String name;
         public int iconRes;
         public int destinationId;
-        public Runnable onClickAction; // Guarda a ação customizada, se existir
+        public Runnable onClickAction;
 
-        // Construtor original (usado pelos cards normais)
         public ToolModel(String name, int iconRes, int destinationId) {
             this.name = name;
             this.iconRes = iconRes;
@@ -32,7 +29,6 @@ public class ConceptsAdapter extends RecyclerView.Adapter<ConceptsAdapter.ToolVi
             this.onClickAction = null;
         }
 
-        // Novo construtor (usado pelo card de Efemérides para injetar a regra do Sol)
         public ToolModel(String name, int iconRes, int destinationId, Runnable onClickAction) {
             this.name = name;
             this.iconRes = iconRes;
@@ -59,7 +55,6 @@ public class ConceptsAdapter extends RecyclerView.Adapter<ConceptsAdapter.ToolVi
         return toolList.size();
     }
 
-    // --- VIEWHOLDER ---
     static class ToolViewHolder extends RecyclerView.ViewHolder {
         private final ItemToolCardBinding binding;
 
@@ -72,14 +67,11 @@ public class ConceptsAdapter extends RecyclerView.Adapter<ConceptsAdapter.ToolVi
             binding.txtToolName.setText(tool.name);
             binding.imgToolIcon.setImageResource(tool.iconRes);
 
-            // Ação de clique para o fragmento específico da ferramenta
             itemView.setOnClickListener(v -> {
-                // Se o card tiver uma ação customizada (como limpar a memória), execute-a primeiro
                 if (tool.onClickAction != null) {
                     tool.onClickAction.run();
                 }
 
-                // Em seguida, faz a navegação normal
                 if (tool.destinationId != 0) {
                     Navigation.findNavController(v).navigate(tool.destinationId);
                 }

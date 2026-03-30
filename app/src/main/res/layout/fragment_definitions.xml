@@ -44,7 +44,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Sua história no céu"
+                        android:text="@string/definitions_title"
                         android:textColor="@color/white"
                         android:textAppearance="?attr/textAppearanceDisplayMedium"
                         android:textStyle="bold"
@@ -54,7 +54,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="Documente suas jornadas de observação e consulte os fundamentos que regem o cosmos."
+                        android:text="@string/definitions_subtitle"
                         android:textColor="@color/stellar_dim_gray"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:lineSpacingExtra="4dp" />
@@ -109,7 +109,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
                         android:layout_marginEnd="16dp"
-                        android:text="Diário de Bordo"
+                        android:text="@string/menu_log"
                         android:textColor="@color/white"
                         android:textAppearance="?attr/textAppearanceTitleMedium"
                         android:textStyle="bold"
@@ -120,7 +120,7 @@
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="Registros de observação, histórico e exportação."
+                        android:text="@string/log_subtitle"
                         android:textColor="@color/stellar_dim_gray"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:layout_marginTop="2dp"
@@ -182,7 +182,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="16dp"
                         android:layout_marginEnd="16dp"
-                        android:text="Referências"
+                        android:text="@string/menu_references"
                         android:textColor="@color/white"
                         android:textAppearance="?attr/textAppearanceTitleMedium"
                         android:textStyle="bold"
@@ -193,7 +193,7 @@
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:text="Glossário, símbolos, constantes e unidades SI."
+                        android:text="@string/references_subtitle"
                         android:textColor="@color/stellar_dim_gray"
                         android:textAppearance="?attr/textAppearanceBodyLarge"
                         android:layout_marginTop="2dp"
