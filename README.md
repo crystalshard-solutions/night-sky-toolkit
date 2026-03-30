@@ -1,113 +1,55 @@
-Night Sky Toolkit 🔭 - Your Open-Source Astronomy Companion
+# Night Sky Toolkit 🔭
+### Your Open-Source Astronomy Companion
 
-Project Overview
+---
 
-Night Sky Toolkit is a comprehensive, feature-rich suite of astronomy tools designed for amateur astronomers, stargazers, and students. Whether you're planning an observation session, calculating telescope parameters, or simply tracking celestial events, this app provides the reference and calculations you need.
+## Project Overview
 
-This project serves as a study and skill-demonstration platform for Java/Android development. It's a clean-room, open-source version of a previously discontinued app, meticulously cleaned of any potential spyware or data-collection mechanisms. Your data stays with you.
+Night Sky Toolkit is a comprehensive suite of astronomy tools for amateur astronomers, stargazers, and students. It provides references and calculations for planning observation sessions, calculating telescope parameters, and tracking celestial events.
 
-Core Objectives: Learning & Demonstration
+This project serves as a study and skill-demonstration platform for **Java/Android development**. It is a clean-room, open-source version of a previously discontinued app, rebuilt without spyware or data-collection mechanisms. Your data stays with you.
 
-This project aims to demonstrate proficiency in several key areas of modern software development:
+---
 
-- Java Programming: Mastering idiomatic and effective Java code within the Android ecosystem.
+## Learning & Demonstration Objectives
 
-- Debugging & Refactoring: Implementing a robust, maintainable codebase free of legacy issues.
+This project demonstrates proficiency in several areas of modern software development:
 
-- Data Persistence (CRUD & Databases): Designing and implementing a robust local database (likely SQLite with Room) for the Observation Log and user settings.
+* **Java Programming:** Mastering idiomatic code within the Android ecosystem.
+* **Debugging & Refactoring:** Maintaining a robust codebase free of legacy issues.
+* **Data Persistence:** Implementing local databases using **SQLite with Room** for observation logs and settings.
+* **Git Versioning:** Efficient branching, merging, and collaboration practices.
+* **Testing:** Ensuring reliability through Unit and Integration testing.
+* **Design Patterns:** Applying **MVVM**, Singleton, and Factory patterns for scalable code.
+* **Technical Documentation:** Providing clear and helpful developer documentation.
 
-- Git Versioning: Demonstrating efficient branching, merging, and collaboration practices.
+---
 
-- Unit & Integration Testing: Ensuring code reliability and functionality through rigorous testing.
+## 🌌 Features
 
-- Design Patterns: Applying patterns (e.g., MVVM, Singleton, Factory) to create scalable and modular code.
+The app is organized into functional categories covering immediate viewing conditions and deep-sky references.
 
-- Technical Documentation: Providing clear, concise, and helpful developer documentation.
+### Tools
+* **Understanding the Sky:** Astro Time, Equinoxes, Eclipses, Solar/Moon Calendars, Planisphere, Daylight Map, Constellations, Meteor Showers, Orbits, and Conjunction/Opposition.
+* **Equipment Management:** Manage Gear (Export/Import), Telescope Calculators (F-Ratio, Magnification, Resolving Power).
+* **In the Field:** Clinometer Compass, Polar Finder, Ephemerides, Jovian/Saturnian Moons, Limiting Magnitude, Atmospheric Refraction, and Extinction.
 
-🌌 Features
+### Exploring
+* **Catalogs:** Messier, Caldwell, NGC/IC, Satellites, Comets, NE Asteroids, Brightest Stars, Variable Stars, and Visual Binary Stars.
+* **Astrophysics:** Stellar Classification, HR Diagram.
+* **Calculators:** DMS to Decimal, Coordinate Conversion, Angular Separation, Precession, Magnitude, and Redshift.
+* **Astrophotography:** CCD Resolution, Optimal Focal Ratio, Exposure Time, and Max Untracked Exposure.
 
-The app is broken down into eight functional categories, covering everything from immediate viewing conditions to deep-sky references.
+### Concepts & Records
+* **Observation Logs:** Log Entry, History, and Data Export/Import.
+* **References:** Glossary, Symbols, Constants, and SI Units.
 
-✅ Implemented
-⚠️ Implementing
-❌ Not implemented
+---
 
-General:
-- ✅ What's Up Now
-- ✅ What's Up Tonight
-- ✅ Upcoming Events
-- ✅ Astronomical Time
-- ✅ Clinometer Compass
-- ✅ Planisphere
-- ✅ Polar Finder
-- ✅ Visal Limiting Magnitude
+## 🤝 Contribution & License
 
-Earth and Moon:
-- ✅ Solar Calendar
-- ✅ Moon Calendar
-- ✅ Daylight Map
-- ✅ Eclipses
-- ✅ Equinoxes
-- ✅ Meteor Showers
-- ⚠️ Satellites
-- ❌ Atmospheric Refraction
+This is an open-source project. Contributions are welcome. If you want to improve the app or report issues, please contact the maintainer:
 
-Solar System:
-- ❌ Ephemerides
-- ❌ Conjuction/Opposition
-- ❌ Planetary Orbits
-- ❌ Jupter's Moons
-- ❌ Saturn's Moons
-- ❌ Comets
-- ❌ Near-Earth Asteroids
+📩 **Email:** [brunoras.astronomia101.gmail.com](mailto:brunoras.astronomia101.gmail.com)
 
-Stars:
-- ❌ Brightest Stars
-- ❌ Constellations
-- ❌ Hertzsprung-Russel Diagram
-- ❌ Magnitude
-- ❌ Stellar Classification
-- ❌ Variable Stars
-- ❌ Visual Binary Stars
-
-Deep Sky:
-- ❌ Caldwell Catalog
-- ❌ Messier Catalog
-- ❌ NGC/IC Catalog
-- ❌ SIMBAD Object Search
-- ❌ Cosmological Redshift
-
-Coordinates:
-- ❌ Angular Separation
-- ❌ Atmospheric Extinction
-- ❌ Coordinate Conversion
-- ❌ DMS to Decimal
-- ❌ Precession
-
-Telescope:
-- ❌ Telescope F-Ratio
-- ❌ Telescope Magnification
-- ❌ Telescope Resolving Power
-- ❌ Telescope Calculator
-
-Astrophotography:
-- ❌ CCD Resolution
-- ❌ Optimal Focal Ratio
-- ❌ Exposure Time
-- ❌ Max Untracked Exposure Time<
-
-Observation Log:
-- ❌ Manage Equipment
-- ❌ Log Entry
-- ❌ View Log Entries
-- ❌ Export Log
-
-References:
-- ❌ Astronomical Constants
-- ❌ Astronomical Symbols
-- ❌ Glossary
-- ❌ SI Units
-
-🤝 Contribution & License
-
-This is an open-source project, and contributions are welcome! If you're interested in improving the app, please talk send a email to brunoras@outlook.com!
+---
