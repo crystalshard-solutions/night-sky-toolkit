@@ -12,6 +12,7 @@ import com.crystalshard.nightskytoolkit.database.CometsTable;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
+import androidx.annotation.NonNull;
 
 public class CometsContentProvider extends ContentProvider {
     private static final String AUTHORITY = "com.crystalshard.contentprovider.comets";
@@ -44,11 +45,12 @@ public class CometsContentProvider extends ContentProvider {
     public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {
         SQLiteQueryBuilder queryBuilder = new SQLiteQueryBuilder();
         checkColumns(projection);
-        queryBuilder.setTables(CometsTable.TABLE_COMETS);
+        queryBuilder.setTables("comets"); // Use o nome direto da tabela
+
         int uriType = sURIMatcher.match(uri);
         switch (uriType) {
             case 10:
-                queryBuilder.appendWhere("name like '%" + uri.getLastPathSegment() + "%'");
+                queryBuilder.appendWhere("name LIKE '%" + uri.getLastPathSegment() + "%'");
                 break;
             case 20:
                 break;
@@ -58,13 +60,34 @@ public class CometsContentProvider extends ContentProvider {
             default:
                 throw new IllegalArgumentException("Unknown URI: " + uri);
         }
-        this.database.checkAndCopyDatabaseIfNeeded();
+
+        // O Android agora chama o onCreate do Helper automaticamente aqui se o banco não existir
         SQLiteDatabase db = this.database.getReadableDatabase();
         Cursor cursor = queryBuilder.query(db, projection, selection, selectionArgs, null, null, sortOrder, "500");
+
         if (cursor != null) {
             cursor.setNotificationUri(getContext().getContentResolver(), uri);
         }
         return cursor;
+    }
+
+    @Override
+    public int bulkInsert(@NonNull Uri uri, @NonNull ContentValues[] values) {
+        SQLiteDatabase db = this.database.getWritableDatabase();
+        db.beginTransaction();
+        int rowsInserted = 0;
+        try {
+            for (ContentValues value : values) {
+                if (db.insert("comets", null, value) != -1) {
+                    rowsInserted++;
+                }
+            }
+            db.setTransactionSuccessful();
+        } finally {
+            db.endTransaction();
+        }
+        if (getContext() != null) getContext().getContentResolver().notifyChange(uri, null);
+        return rowsInserted;
     }
 
     @Override
